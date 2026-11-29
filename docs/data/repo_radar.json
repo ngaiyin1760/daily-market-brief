@@ -1,107 +1,98 @@
 {
- "generated_at": "2026-11-28 11:53 HKT",
+ "generated_at": "2026-11-29 11:01 HKT",
  "repos": [
   {
-   "name": "openBitFun/OpenBitFun",
-   "url": "https://github.com/openBitFun/OpenBitFun",
-   "language": "Rust",
-   "description": "OpenBitFun combines a high-performance agent runtime written in Rust with a polished desktop application. It pairs the depth of a Code Agent with open, general-purpose capabilities for work beyond software development.",
+   "name": "electricsheephq/lcm-x",
+   "url": "https://github.com/electricsheephq/lcm-x",
+   "language": "Python",
+   "description": "Lossless memory for Hermes Agent: every turn kept in a local store, not compacted away, and searchable by your agent.",
    "keywords": [
-    "AI agent",
-    "AI coding assistant"
+    "AI memory"
    ],
-   "trendshift_pos": 2,
-   "stars": 4405,
+   "trendshift_pos": 6,
+   "stars": 326,
    "fork": false,
    "parent_name": "",
-   "one_liner": "A high-performance agent runtime built in Rust designed to power sophisticated, general-purpose code agents.",
+   "one_liner": "A lossless memory storage solution designed to provide AI agents with persistent, searchable, and non-compacted context.",
    "bullets": [
-    "Built with a Rust-based runtime for high-concurrency and memory-safe agent execution.",
-    "Integrates a polished desktop UI with deep code-agent capabilities for complex workflows.",
-    "Designed for developers needing an extensible framework for autonomous software engineering tasks.",
-    "Focuses on bridging the gap between raw LLM reasoning and practical desktop automation."
+    "Built in Python to serve as a long-term memory layer for the Hermes Agent.",
+    "Implements a local storage architecture that prevents context loss through summarization or compaction.",
+    "Enables high-fidelity retrieval for agentic workflows requiring deep historical context.",
+    "Optimized for developers building autonomous agents that need to maintain state across long-running sessions."
    ],
-   "img": "openBitFun_OpenBitFun_0.jpg",
-   "img_alt": "Four working modes: Minimal, Standard, Ultimate, and Creative",
-   "img2": "openBitFun_OpenBitFun_1.jpg",
-   "img2_alt": "Switching between connected computers and remotely controlling the selected device from a phone"
+   "img": "electricsheephq_lcm-x_0.jpg",
+   "img_alt": "LCM-X"
   },
   {
-   "name": "DeadInternetStudios/100x-engineer-skill",
-   "url": "https://github.com/DeadInternetStudios/100x-engineer-skill",
-   "language": "JavaScript",
-   "description": "100x is a skill by a former Cursor engineer that turns prompts into formally verified, production-ready code",
-   "keywords": [
-    "AI skills"
-   ],
-   "trendshift_pos": 9,
-   "stars": 962,
-   "fork": false,
-   "parent_name": "",
-   "one_liner": "A specialized tool for transforming natural language prompts into formally verified, production-ready code.",
-   "bullets": [
-    "Leverages advanced prompt engineering techniques developed by former Cursor engineers.",
-    "Focuses on formal verification to ensure code reliability and security in production environments.",
-    "Automates the transition from high-level intent to executable, high-quality software artifacts.",
-    "Ideal for quant developers or fintech engineers requiring high-assurance code generation."
-   ]
-  },
-  {
-   "name": "pithings/unkernel",
-   "url": "https://github.com/pithings/unkernel",
-   "language": "TypeScript",
-   "description": "A real Linux kernel, compiled to WebAssembly. It boots to a shell in less than a second.",
+   "name": "Root0ne/gguf-radar",
+   "url": "https://github.com/Root0ne/gguf-radar",
+   "language": "Python",
+   "description": "Checks LLM model files for hidden malware and poisoned chat templates without running them, and builds clean copies of GGUF files.",
    "keywords": [],
-   "trendshift_pos": 13,
-   "stars": 2345,
+   "trendshift_pos": 21,
+   "stars": 262,
    "fork": false,
    "parent_name": "",
-   "one_liner": "A full Linux kernel compiled to WebAssembly that boots to a shell in under one second.",
+   "one_liner": "A security-focused utility for scanning GGUF-formatted LLM files for malicious payloads and poisoned chat templates.",
    "bullets": [
-    "Utilizes WebAssembly (Wasm) to achieve near-instantaneous kernel boot times in browser environments.",
-    "Provides a sandboxed, portable infrastructure layer for running Linux-based tools anywhere.",
-    "Enables lightweight, ephemeral compute environments for edge-based data processing.",
-    "Significant for infra-focused developers building secure, browser-based execution platforms."
+    "Python-based static analysis tool that inspects model files without executing them.",
+    "Identifies hidden malware and malicious prompt injection vectors within model metadata.",
+    "Provides a sanitization workflow to rebuild clean, safe versions of GGUF files.",
+    "Essential infrastructure for enterprises and researchers deploying open-weights models from untrusted sources."
    ]
   },
   {
-   "name": "m-bain/whisperX",
-   "url": "https://github.com/m-bain/whisperX",
-   "language": "Python",
-   "description": "WhisperX:  Automatic Speech Recognition with Word-level Timestamps (& Diarization)",
-   "keywords": [
-    "Speech to text"
-   ],
-   "trendshift_pos": 16,
-   "stars": 25963,
+   "name": "Zabaca/peat",
+   "url": "https://github.com/Zabaca/peat",
+   "language": "Rust",
+   "description": "Peat: a fork of Neon's open-source serverless Postgres, kept on the latest PostgreSQL (19), with a Kubernetes operator. Not affiliated with Neon or Databricks.",
+   "keywords": [],
+   "trendshift_pos": 19,
+   "stars": 52,
    "fork": false,
    "parent_name": "",
-   "one_liner": "An advanced automatic speech recognition system providing word-level timestamps and speaker diarization.",
+   "one_liner": "A high-performance, serverless-ready fork of the Neon Postgres engine, updated to support PostgreSQL 19.",
    "bullets": [
-    "Built on top of OpenAI's Whisper model with optimized alignment for precise word-level timing.",
-    "Includes robust speaker diarization to identify and separate multiple voices in audio streams.",
-    "Essential for financial compliance, meeting transcription, and automated trading signal extraction from audio.",
-    "High-performance Python stack optimized for accurate, large-scale audio processing tasks."
+    "Rust-based storage engine architecture optimized for cloud-native database workloads.",
+    "Includes a dedicated Kubernetes operator for seamless deployment and orchestration.",
+    "Maintains parity with the latest PostgreSQL releases while providing serverless scaling capabilities.",
+    "Targeted at infrastructure engineers building high-availability data backends for fintech or SaaS applications."
    ]
   },
   {
-   "name": "asgeirtj/system_prompts_leaks",
-   "url": "https://github.com/asgeirtj/system_prompts_leaks",
-   "language": "Python",
-   "description": "Leaked system prompts of ChatGPT, Claude, Gemini and more. The hidden system prompt of every popular chatbot, in full, every version since May 2025. Also Anthropic Claude Code, OpenAI Codex, Google Antigravity, xAI Grok, Meta Muse, Moonshot Kimi, Alibaba Qwen, Z.ai GLM ZCode, MiniMax, Cursor, Perplexity, DeepSeek and 30+ others. Updated daily.",
-   "keywords": [
-    "Curated list"
-   ],
-   "trendshift_pos": 14,
-   "stars": 72992,
+   "name": "Mashiro0619/PerPay",
+   "url": "https://github.com/Mashiro0619/PerPay",
+   "language": "TypeScript",
+   "description": "免挂机监听、免商户签约，适合个人开发者的支付系统。仅支持支付宝；支持多个业务网站、使用多个支付宝账号。",
+   "keywords": [],
+   "trendshift_pos": 12,
+   "stars": 315,
    "fork": false,
    "parent_name": "",
-   "one_liner": "A comprehensive, version-controlled repository of system prompts for major LLMs including ChatGPT, Claude, and Gemini.",
+   "one_liner": "A lightweight, decentralized payment integration system for personal developers to accept Alipay transactions.",
    "bullets": [
-    "Maintains a historical archive of hidden system instructions for leading AI models since May 2025.",
-    "Provides critical insights into the safety guardrails and behavioral constraints of proprietary AI agents.",
-    "Serves as a vital resource for security researchers and AI engineers auditing model alignment.",
-    "Enables comparative analysis of how different providers structure their agentic reasoning frameworks."
+    "TypeScript-based backend system that eliminates the need for complex merchant sign-ups or server-side hanging processes.",
+    "Supports multi-tenant architectures, allowing a single instance to manage multiple business sites and Alipay accounts.",
+    "Provides a low-friction entry point for individual developers to monetize services without traditional payment gateway overhead.",
+    "Useful for micro-SaaS or side projects requiring automated payment verification and order tracking."
+   ]
+  },
+  {
+   "name": "opentrap/opentrap",
+   "url": "https://github.com/opentrap/opentrap",
+   "language": "Java",
+   "description": "A free, open-source alternative to Burp Suite: an intercepting proxy and web app security testing suite with Repeater, Intruder, Collaborator and a built-in OWASP ZAP scanner. Linux, AGPL-3.0.",
+   "keywords": [],
+   "trendshift_pos": 2,
+   "stars": 569,
+   "fork": false,
+   "parent_name": "",
+   "one_liner": "A comprehensive, open-source web application security testing suite designed as an alternative to Burp Suite.",
+   "bullets": [
+    "Java-based intercepting proxy featuring integrated Repeater, Intruder, and Collaborator modules.",
+    "Includes a native OWASP ZAP scanner for automated vulnerability detection.",
+    "Provides a robust toolkit for security researchers and developers to audit web traffic and API endpoints.",
+    "Ideal for fintech developers performing security regression testing on sensitive transaction flows."
    ]
   }
  ]
