@@ -1,98 +1,100 @@
 {
- "generated_at": "2026-11-29 11:01 HKT",
+ "generated_at": "2026-11-30 11:24 HKT",
  "repos": [
   {
-   "name": "electricsheephq/lcm-x",
-   "url": "https://github.com/electricsheephq/lcm-x",
+   "name": "datawhalechina/dive-into-embodied-ai",
+   "url": "https://github.com/datawhalechina/dive-into-embodied-ai",
    "language": "Python",
-   "description": "Lossless memory for Hermes Agent: every turn kept in a local store, not compacted away, and searchable by your agent.",
+   "description": "从零到一搭建一台具身智能机器人:深入强化学习、World-Model、VLA 等智能决策方法的工程落地,贯穿仿真环境、控制器、运动规划、感知系统等技能树模块,并在真实项目中跑通\"决策—控制—感知\"完整链路。",
    "keywords": [
-    "AI memory"
+    "Learning resources"
    ],
-   "trendshift_pos": 6,
-   "stars": 326,
+   "trendshift_pos": 20,
+   "stars": 859,
    "fork": false,
    "parent_name": "",
-   "one_liner": "A lossless memory storage solution designed to provide AI agents with persistent, searchable, and non-compacted context.",
+   "one_liner": "A comprehensive educational roadmap and engineering guide for building embodied AI agents and robotics.",
    "bullets": [
-    "Built in Python to serve as a long-term memory layer for the Hermes Agent.",
-    "Implements a local storage architecture that prevents context loss through summarization or compaction.",
-    "Enables high-fidelity retrieval for agentic workflows requiring deep historical context.",
-    "Optimized for developers building autonomous agents that need to maintain state across long-running sessions."
-   ],
-   "img": "electricsheephq_lcm-x_0.jpg",
-   "img_alt": "LCM-X"
+    "Tech Stack: Python-based framework integrating Reinforcement Learning, World Models, and VLA (Vision-Language-Action) models.",
+    "Purpose: Provides a complete end-to-end pipeline for robotics, covering perception, decision-making, and motion control.",
+    "Use Cases: Ideal for researchers and engineers looking to bridge the gap between LLM-based reasoning and physical world interaction.",
+    "Components: Includes modules for simulation environments, controller design, and real-world deployment workflows."
+   ]
   },
   {
-   "name": "Root0ne/gguf-radar",
-   "url": "https://github.com/Root0ne/gguf-radar",
+   "name": "google-gemini/demolab",
+   "url": "https://github.com/google-gemini/demolab",
+   "language": "—",
+   "description": "Skills, prompts, and scripts used to build and reproduce Gemini model demos",
+   "keywords": [
+    "AI skills"
+   ],
+   "trendshift_pos": 24,
+   "stars": 3146,
+   "fork": false,
+   "parent_name": "",
+   "one_liner": "A repository of official prompts, scripts, and technical patterns used to build and reproduce Google Gemini model demos.",
+   "bullets": [
+    "Tech Stack: Multi-modal prompt engineering patterns and Python-based automation scripts for LLM interaction.",
+    "Purpose: Serves as a reference implementation for developers to understand how to leverage Gemini's multimodal capabilities effectively.",
+    "Use Cases: Useful for AI engineers building production-grade LLM applications that require high-fidelity reasoning and tool use.",
+    "Components: Contains curated prompt libraries, architectural patterns for agentic workflows, and reproduction scripts."
+   ]
+  },
+  {
+   "name": "CloakHQ/CloakBrowser",
+   "url": "https://github.com/CloakHQ/CloakBrowser",
    "language": "Python",
-   "description": "Checks LLM model files for hidden malware and poisoned chat templates without running them, and builds clean copies of GGUF files.",
-   "keywords": [],
-   "trendshift_pos": 21,
-   "stars": 262,
+   "description": "Stealth Chromium that passes every bot detection test. Drop-in Playwright replacement with source-level fingerprint patches. 50+ tests passed.",
+   "keywords": [
+    "Browser automation"
+   ],
+   "trendshift_pos": 3,
+   "stars": 34291,
    "fork": false,
    "parent_name": "",
-   "one_liner": "A security-focused utility for scanning GGUF-formatted LLM files for malicious payloads and poisoned chat templates.",
+   "one_liner": "A stealth-focused Chromium browser designed to bypass sophisticated bot detection systems for web scraping and automation.",
    "bullets": [
-    "Python-based static analysis tool that inspects model files without executing them.",
-    "Identifies hidden malware and malicious prompt injection vectors within model metadata.",
-    "Provides a sanitization workflow to rebuild clean, safe versions of GGUF files.",
-    "Essential infrastructure for enterprises and researchers deploying open-weights models from untrusted sources."
+    "Tech Stack: Python-based automation with source-level patches to the Chromium engine to mask fingerprinting.",
+    "Purpose: Enables seamless web automation and data collection by mimicking human browser behavior at the hardware and software level.",
+    "Use Cases: Critical for fintech data gathering, market intelligence, and competitive analysis where bot-detection is a barrier.",
+    "Components: Drop-in Playwright replacement, fingerprint randomization engine, and automated test suite."
    ]
   },
   {
-   "name": "Zabaca/peat",
-   "url": "https://github.com/Zabaca/peat",
+   "name": "clipy-recorder/clipy",
+   "url": "https://github.com/clipy-recorder/clipy",
    "language": "Rust",
-   "description": "Peat: a fork of Neon's open-source serverless Postgres, kept on the latest PostgreSQL (19), with a Kubernetes operator. Not affiliated with Neon or Databricks.",
+   "description": "The AI-native screen recorder. Record your screen and talk; the people you share it with and your AI agents both get it.",
    "keywords": [],
-   "trendshift_pos": 19,
-   "stars": 52,
+   "trendshift_pos": 5,
+   "stars": 1459,
    "fork": false,
    "parent_name": "",
-   "one_liner": "A high-performance, serverless-ready fork of the Neon Postgres engine, updated to support PostgreSQL 19.",
+   "one_liner": "An AI-native screen recording tool that captures video and audio for immediate processing by AI agents.",
    "bullets": [
-    "Rust-based storage engine architecture optimized for cloud-native database workloads.",
-    "Includes a dedicated Kubernetes operator for seamless deployment and orchestration.",
-    "Maintains parity with the latest PostgreSQL releases while providing serverless scaling capabilities.",
-    "Targeted at infrastructure engineers building high-availability data backends for fintech or SaaS applications."
+    "Tech Stack: Built in Rust for high-performance, low-latency screen capture and stream processing.",
+    "Purpose: Bridges the gap between human visual communication and AI agentic workflows by providing structured, AI-ready recordings.",
+    "Use Cases: Automating documentation for complex trading workflows, technical support, or collaborative AI-assisted development.",
+    "Components: High-performance capture engine, integrated AI-agent hooks, and cross-platform sharing capabilities."
    ]
   },
   {
-   "name": "Mashiro0619/PerPay",
-   "url": "https://github.com/Mashiro0619/PerPay",
-   "language": "TypeScript",
-   "description": "免挂机监听、免商户签约，适合个人开发者的支付系统。仅支持支付宝；支持多个业务网站、使用多个支付宝账号。",
+   "name": "xuchonglang/investing-for-beginners",
+   "url": "https://github.com/xuchonglang/investing-for-beginners",
+   "language": "—",
+   "description": "美股、期权与加密货币知识框架",
    "keywords": [],
-   "trendshift_pos": 12,
-   "stars": 315,
+   "trendshift_pos": 16,
+   "stars": 5260,
    "fork": false,
    "parent_name": "",
-   "one_liner": "A lightweight, decentralized payment integration system for personal developers to accept Alipay transactions.",
+   "one_liner": "A structured knowledge framework covering US stocks, options trading, and cryptocurrency fundamentals.",
    "bullets": [
-    "TypeScript-based backend system that eliminates the need for complex merchant sign-ups or server-side hanging processes.",
-    "Supports multi-tenant architectures, allowing a single instance to manage multiple business sites and Alipay accounts.",
-    "Provides a low-friction entry point for individual developers to monetize services without traditional payment gateway overhead.",
-    "Useful for micro-SaaS or side projects requiring automated payment verification and order tracking."
-   ]
-  },
-  {
-   "name": "opentrap/opentrap",
-   "url": "https://github.com/opentrap/opentrap",
-   "language": "Java",
-   "description": "A free, open-source alternative to Burp Suite: an intercepting proxy and web app security testing suite with Repeater, Intruder, Collaborator and a built-in OWASP ZAP scanner. Linux, AGPL-3.0.",
-   "keywords": [],
-   "trendshift_pos": 2,
-   "stars": 569,
-   "fork": false,
-   "parent_name": "",
-   "one_liner": "A comprehensive, open-source web application security testing suite designed as an alternative to Burp Suite.",
-   "bullets": [
-    "Java-based intercepting proxy featuring integrated Repeater, Intruder, and Collaborator modules.",
-    "Includes a native OWASP ZAP scanner for automated vulnerability detection.",
-    "Provides a robust toolkit for security researchers and developers to audit web traffic and API endpoints.",
-    "Ideal for fintech developers performing security regression testing on sensitive transaction flows."
+    "Tech Stack: Curated educational content and technical documentation focused on financial market mechanics.",
+    "Purpose: Provides a foundational roadmap for quantitative and fundamental analysis in modern financial markets.",
+    "Use Cases: Essential for tech professionals transitioning into fintech or quant roles who need a structured understanding of market instruments.",
+    "Components: Covers risk management, derivative pricing basics, and crypto-asset valuation frameworks."
    ]
   }
  ]
