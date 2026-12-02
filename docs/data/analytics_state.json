@@ -1,60 +1,6 @@
 {
  "backlog": [
   {
-   "_key": "SemiEngineering|https://semiengineering.com/blog-review-nov-25-3/",
-   "blog": "SemiEngineering",
-   "title": "Blog Review: Nov. 25",
-   "link": "https://semiengineering.com/blog-review-nov-25-3/",
-   "summary": "PCIe SVC; co-packaged optics; liquid-cooled data center model; LUT-GEMM; automotive traceability.\nThe post Blog Review: Nov. 25 appeared first on Semiconductor Engineering.",
-   "published": "2026-11-25 08:01 UTC",
-   "_ts": 1795593699,
-   "preview": false,
-   "bullets": [
-    "Cadence is addressing PCIe ordering limitations in multi-host fabrics through the Streamlined Virtual Channel Extended Capability, which standardizes TC-to-VC assignments.",
-    "Industry experts are shifting focus toward co-packaged optics to overcome the scaling and performance bottlenecks inherent in traditional pluggable modules for high-speed data centers.",
-    "Siemens is utilizing complex system-level simulations to model the energy efficiency of 5.22 MW liquid-cooled AI data center pods, accounting for renewable energy integration and climate variables.",
-    "Arm research indicates that lookup-table GEMM can optimize ultra-low-bit LLM performance, provided that hardware constraints and model packing are carefully aligned.",
-    "Manufacturing and design experts emphasize that reducing chip re-spins requires a shift toward better logic verification and data-driven process modeling to minimize reliance on physical wafer experimentation."
-   ],
-   "rating": 4,
-   "read_time": 2
-  },
-  {
-   "_key": "MIT Technology Review|https://www.technologyreview.com/2026/11/25/1149808/the-download-ai-open-records-permafrost-fires/",
-   "blog": "MIT Technology Review",
-   "title": "The Download: AI swamping open records, and firefighting for permafrost",
-   "link": "https://www.technologyreview.com/2026/11/25/1149808/the-download-ai-open-records-permafrost-fires/",
-   "summary": "This is today’s edition of The Download, our weekday newsletter that provides a daily dose of what’s going on in the world of technology. AI is straining America’s open records systems AI has intensified investors’ interest in public records. Over the last few years, venture-backed startups have raised upwards of $100 million to collect data…",
-   "published": "2026-11-25 13:10 UTC",
-   "_ts": 1795612200,
-   "preview": false,
-   "bullets": [
-    "Venture-backed startups have raised over $100 million to scrape public records for AI-driven business intelligence, creating a surge in automated data requests.",
-    "The AI tool 'Artex,' originally developed for cyber defense, was reportedly weaponized to breach non-classified data within US spy agencies.",
-    "Climate researchers are investigating the feedback loop between wildfire-induced permafrost thaw and accelerated greenhouse gas release, highlighting a critical environmental risk for infrastructure.",
-    "The proliferation of AI-generated public records requests is prompting some US states to consider legislation that would make it easier to deny access, potentially threatening government transparency."
-   ],
-   "rating": 4,
-   "read_time": 5
-  },
-  {
-   "_key": "CNEVPOST|https://cnevpost.com/2026/11/25/xpeng-ramps-up-physical-ai-push-2026-ai-day/",
-   "blog": "CNEVPOST",
-   "title": "Xpeng ramps up physical AI push with Q2 2027 Iron robot launch and global smart driving subscriptions",
-   "link": "https://cnevpost.com/2026/11/25/xpeng-ramps-up-physical-ai-push-2026-ai-day/",
-   "summary": "Xpeng unveiled its Turing Physical AI Architecture at 2026 AI Day, setting 2027 for both the official release of its Iron humanoid robot and its first purpose-built robotaxi, the Yoyo-01.\nFor details, please visit CnEVPost (cnev.co).",
-   "published": "2026-11-25 13:24 UTC",
-   "_ts": 1795613045,
-   "preview": false,
-   "bullets": [
-    "Xpeng introduced its Turing Physical AI Architecture (VLA 3.0), a three-layer system designed to share computing and data resources across its vehicles, robotaxis, and humanoid robots.",
-    "The company plans to launch its 'Iron' humanoid robot and a purpose-built robotaxi, the Yoyo-01, in 2027, aiming to solve real-world physical AI constraints through proprietary hardware and software.",
-    "Xpeng will transition to a paid subscription model for its Turing AI smart driving features starting in the second quarter of 2027, signaling a shift toward recurring software revenue."
-   ],
-   "rating": 4,
-   "read_time": 7
-  },
-  {
    "_key": "Stratechery|https://stratechery.com/2026/agentic-commerce-and-cart-construction/",
    "blog": "Stratechery",
    "title": "Agentic Commerce and Cart Construction",
@@ -71,6 +17,24 @@
    ],
    "rating": 4,
    "read_time": 22
+  },
+  {
+   "_key": "SemiEngineering|https://semiengineering.com/bypassing-on-die-ecc-to-characterize-ddr5-rowhammer-eth-zurich-google/",
+   "blog": "SemiEngineering",
+   "title": "Bypassing On-Die ECC To Characterize DDR5 Rowhammer (ETH Zurich, Google)",
+   "link": "https://semiengineering.com/bypassing-on-die-ecc-to-characterize-ddr5-rowhammer-eth-zurich-google/",
+   "summary": "Researchers at ETH Zurich and Google published “ECClipse: Eclipsing On-Die ECC for Rowhammer Characterization on DDR5.” Abstract Excerpt “Rowhammer has been threatening system security for more than a decade. Designing secure mitigations requires understanding how susceptible the underlying DRAM substrate is to Rowhammer. However, the susceptibility of the latest DDR5 devices remains unknown because on-die... » read more\nThe post Bypassing On-Die ECC To Characterize DDR5 Rowhammer (ETH Zurich, Google) appeared first on Semiconductor Engineering.",
+   "published": "2026-11-30 17:06 UTC",
+   "_ts": 1796058399,
+   "preview": false,
+   "bullets": [
+    "Researchers from ETH Zurich and Google developed 'ECClipse,' a technique designed to bypass on-die Error Correction Code (ECC) in DDR5 memory to expose underlying Rowhammer vulnerabilities.",
+    "On-die ECC has historically masked the most susceptible DRAM cells, preventing accurate characterization of memory reliability and security risks in modern DDR5 modules.",
+    "The ECClipse method utilizes alternative failure mechanisms, such as retention failures and Rowpress, to force error visibility despite the presence of integrated ECC hardware.",
+    "This research highlights a critical security gap in current memory standards, suggesting that existing hardware-level mitigations may not be sufficient to prevent sophisticated Rowhammer-based attacks."
+   ],
+   "rating": 4,
+   "read_time": 9
   },
   {
    "_key": "SemiEngineering|https://semiengineering.com/verifier-controlled-multi-agent-ai-for-rtl-generation-repair-and-optimization-imec/",
@@ -141,6 +105,40 @@
    "read_time": 9
   },
   {
+   "_key": "CNEVPOST|https://cnevpost.com/2026/12/01/xpeng-deliveries-nov-2026/",
+   "blog": "CNEVPOST",
+   "title": "Xpeng deliveries top 60,000 for first time in November, setting record for second straight month",
+   "link": "https://cnevpost.com/2026/12/01/xpeng-deliveries-nov-2026/",
+   "summary": "Xpeng delivered 60,041 vehicles in November, with the Mona L05 helping drive sales growth.\nFor details, please visit CnEVPost (cnev.co).",
+   "published": "2026-12-01 00:51 UTC",
+   "_ts": 1796086289,
+   "preview": false,
+   "bullets": [
+    "Xpeng achieved a record 60,041 deliveries in November, marking the fourth consecutive month of sequential growth and a 63.47% year-on-year increase.",
+    "The rapid ramp-up of the Mona L05 SUV has been a primary catalyst, with the model exceeding 10,000 deliveries in its first three weeks of availability.",
+    "The strong November performance helped Xpeng reverse its year-to-date delivery decline, bringing the 11-month total to 394,645 units, a 0.69% increase over the previous year."
+   ],
+   "rating": 4,
+   "read_time": 2
+  },
+  {
+   "_key": "CNEVPOST|https://cnevpost.com/2026/12/01/xiaomi-auto-deliveries-nov-2026/",
+   "blog": "CNEVPOST",
+   "title": "Xiaomi Auto deliveries remain above 50,000 in November as EREVs support growth",
+   "link": "https://cnevpost.com/2026/12/01/xiaomi-auto-deliveries-nov-2026/",
+   "summary": "Xiaomi Auto's November deliveries increased by at least 8.11% year-on-year, marking the second consecutive month of year-on-year growth.\nFor details, please visit CnEVPost (cnev.co).",
+   "published": "2026-12-01 01:21 UTC",
+   "_ts": 1796088079,
+   "preview": false,
+   "bullets": [
+    "Xiaomi Auto maintained monthly deliveries above 50,000 units for the second consecutive month, supported by the successful integration of its new EREV Sky Nomad series.",
+    "The EREV segment has become the primary growth driver, accounting for over 50% of total monthly deliveries, while legacy BEV models face significant year-on-year declines.",
+    "With at least 386,658 vehicles delivered through November, the company has reached approximately 70.3% of its annual delivery target, signaling a likely shortfall for the full year."
+   ],
+   "rating": 4,
+   "read_time": 2
+  },
+  {
    "_key": "CNEVPOST|https://cnevpost.com/2026/12/01/li-auto-deliveries-nov-2026/",
    "blog": "CNEVPOST",
    "title": "Li Auto delivers 45,250 vehicles in November, highest in nearly 2 years",
@@ -175,22 +173,21 @@
    "read_time": 8
   },
   {
-   "_key": "MIT Technology Review|https://www.technologyreview.com/2026/11/25/1149702/ai-is-straining-americas-open-records-systems/",
-   "blog": "MIT Technology Review",
-   "title": "AI is straining America’s open records systems",
-   "link": "https://www.technologyreview.com/2026/11/25/1149702/ai-is-straining-americas-open-records-systems/",
-   "summary": "In Panton, Vermont, population 660, town clerk Kyle Rowe did it all. He crafted budgets, paid vendors, handled property tax disputes, and served as the town’s zoning supervisor and presiding elections officer. During morning office hours at the town hall—a wood-frame structure built as a church in 1858—he also fielded public records requests. Recently, he…",
-   "published": "2026-11-25 10:00 UTC",
-   "_ts": 1795600800,
+   "_key": "Stratechery|https://stratechery.com/2026/eero-enterprise-the-ai-software-paradigm-the-middle-way-of-ai-software-disruption/",
+   "blog": "Stratechery",
+   "title": "Eero Enterprise, The AI Software Paradigm, The Middle Way of AI Software Disruption",
+   "link": "https://stratechery.com/2026/eero-enterprise-the-ai-software-paradigm-the-middle-way-of-ai-software-disruption/",
+   "summary": "AI software will be fundamentally different than human-written software; the real market opportunity for the frontier labs is in being the first to deliver it.",
+   "published": "2026-12-01 11:00 UTC",
+   "_ts": 1796122800,
    "preview": false,
    "bullets": [
-    "Public records offices are facing operational strain as AI tools enable companies to automate and scale targeted data mining for government sales pipelines.",
-    "AI-drafted public records requests are becoming longer and broader in scope, overwhelming local government offices that lack the budget or staff to process the increased volume.",
-    "The monetization of public data by private startups is creating a tension between democratic transparency and the administrative burden placed on local town clerks.",
-    "Legislative responses to the AI-driven request surge may inadvertently reduce government accountability by lowering the threshold for agencies to deny public information requests."
+    "AI-native software represents a fundamental shift in development, moving away from traditional human-written code toward models that are inherently different in structure and execution.",
+    "The primary market opportunity for frontier AI labs lies in being the first to successfully deliver and scale these AI-native software solutions to enterprise customers.",
+    "This transition suggests a 'middle way' of disruption where AI does not merely augment existing software workflows but replaces the underlying paradigm of how software is built and maintained."
    ],
-   "rating": 3,
-   "read_time": 11
+   "rating": 4,
+   "read_time": 3
   },
   {
    "_key": "MIT Technology Review|https://www.technologyreview.com/2026/11/26/1149923/the-next-generation-of-bionic-hands-is-here-and-they-can-feel/",
@@ -416,6 +413,80 @@
    "read_time": 2
   },
   {
+   "_key": "CNEVPOST|https://cnevpost.com/2026/12/01/geely-auto-sales-nov-2026/",
+   "blog": "CNEVPOST",
+   "title": "Geely Auto posts record sales in November, year-to-date exports surpass 1 million units",
+   "link": "https://cnevpost.com/2026/12/01/geely-auto-sales-nov-2026/",
+   "summary": "Geely Auto sold 312,237 vehicles in November, with NEV sales and their share of total sales both hitting record highs.\nFor details, please visit CnEVPost (cnev.co).",
+   "published": "2026-12-01 09:17 UTC",
+   "_ts": 1796116653,
+   "preview": false,
+   "bullets": [
+    "Geely Auto set a new monthly sales record of 312,237 vehicles in November, though year-on-year growth slowed to its lowest level since March.",
+    "Exports have become a vital pillar for the company, accounting for 34.36% of total sales and reaching over 100,000 units for the sixth consecutive month.",
+    "Domestic sales in China remain under pressure, falling 23.63% year-on-year, which highlights a heavy reliance on international expansion to maintain overall growth."
+   ],
+   "rating": 3,
+   "read_time": 8
+  },
+  {
+   "_key": "MIT Technology Review|https://www.technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually/",
+   "blog": "MIT Technology Review",
+   "title": "Anthropic’s bombshell cryptography breakthrough is kind of fine, actually",
+   "link": "https://www.technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually/",
+   "summary": "Anthropic has published new breakthroughs in a form of cryptography that has potential implications for algorithms designed to secure data against attacks run on quantum computers.  The news, which comes after days of speculation among AI and security researchers about a “bombshell” breakthrough in encryption, will come as something of a relief to those who…",
+   "published": "2026-12-01 10:25 UTC",
+   "_ts": 1796120716,
+   "preview": false,
+   "bullets": [
+    "Anthropic’s bombshell cryptography breakthrough is kind of fine, actually\nAfter days of wild rumors, it turns out the company's new algorithm isn't anything to worry about just yet.",
+    "Anthropic has published new breakthroughs in a form of cryptography that has potential implications for algorithms designed to secure data against attacks run on quantum computers.",
+    "The news, which comes after days of speculation among AI and security researchers about a “bombshell” breakthrough in encryption, will come as something of a relief to those who were concerned about a more immediate...",
+    "The lab’s breakthrough is in lattice cryptography, which hides secrets inside high-dimensional grids that are easy to navigate if you have a secret key but very hard if you don’t.",
+    "It has attracted renewed interest in recent years as part of a move toward cryptography that will be able to withstand attacks from future quantum computers."
+   ],
+   "rating": 3,
+   "read_time": 4
+  },
+  {
+   "_key": "MIT Technology Review|https://www.technologyreview.com/2026/12/01/1149847/securing-the-enterprise-with-ai-detection-and-response/",
+   "blog": "MIT Technology Review",
+   "title": "Securing the enterprise with AI detection and response",
+   "link": "https://www.technologyreview.com/2026/12/01/1149847/securing-the-enterprise-with-ai-detection-and-response/",
+   "summary": "A sales manager asks an AI agent to prepare a customer briefing. It searches internal files, the customer relationship management (CRM) system, and email threads, then invokes productivity tools and summarizes the results. The results look credible, but no one can explain which files, identities, applications, or permissions the agent used, or whether it crossed…",
+   "published": "2026-12-01 13:00 UTC",
+   "_ts": 1796130000,
+   "preview": false,
+   "bullets": [
+    "Sponsored\nSecuring the enterprise with AI detection and response\nOrganizations need a new approach to runtime visibility, control, and accountability as AI agents turn ordinary requests into chains of high-stakes...",
+    "In association withCrowdStrike\nA sales manager asks an AI agent to prepare a customer briefing.",
+    "It searches internal files, the customer relationship management (CRM) system, and email threads, then invokes productivity tools and summarizes the results.",
+    "The results look credible, but no one can explain which files, identities, applications, or permissions the agent used, or whether it crossed approved boundaries or exposed sensitive information.",
+    "In the first wave of AI adoption, security leaders were focused on data leakage, intellectual property exposure, and reliable model outputs, but AI agents add a new requirement: organizations must secure systems that..."
+   ],
+   "rating": 3,
+   "read_time": 3
+  },
+  {
+   "_key": "MIT Technology Review|https://www.technologyreview.com/2026/12/01/1148615/building-the-next-cognitive-network/",
+   "blog": "MIT Technology Review",
+   "title": "Building the next cognitive network",
+   "link": "https://www.technologyreview.com/2026/12/01/1148615/building-the-next-cognitive-network/",
+   "summary": "For decades, classical binary computing has formed the foundation of modern digital technology. This deterministic, rule-based system is highly precise and predictable—perfect for mathematical logic, spreadsheets, and database management. But today’s workloads are far more ambiguous and probabilistic in nature. Agentic AI, advanced robotics, and molecular simulations, for instance, are inherently unpredictable, continuous, and approximate.…",
+   "published": "2026-12-01 15:00 UTC",
+   "_ts": 1796137200,
+   "preview": false,
+   "bullets": [
+    "Sponsored\nBuilding the next cognitive network\nAs advanced, probabilistic workloads arrive alongside classical silicon, networks must be fundamentally reimagined to become an active part of a cognitive ecosystem and...",
+    "In partnership withOutshift by Cisco\nFor decades, classical binary computing has formed the foundation of modern digital technology.",
+    "This deterministic, rule-based system is highly precise and predictable—perfect for mathematical logic, spreadsheets, and database management.",
+    "But today’s workloads are far more ambiguous and probabilistic in nature.",
+    "Agentic AI, advanced robotics, and molecular simulations, for instance, are inherently unpredictable, continuous, and approximate."
+   ],
+   "rating": 3,
+   "read_time": 7
+  },
+  {
    "_key": "CNEVPOST|https://cnevpost.com/2026/11/26/nio-onvo-to-launch-updated-l60-black-knight-edition-guangzhou-show/",
    "blog": "CNEVPOST",
    "title": "Nio Onvo to launch updated L60 Black Knight edition at Guangzhou Auto Show on November 27",
@@ -518,147 +589,273 @@
    "read_time": 1
   },
   {
-   "_key": "Stratechery|https://stratechery.com/2026/eero-enterprise-the-ai-software-paradigm-the-middle-way-of-ai-software-disruption/",
-   "blog": "Stratechery",
-   "title": "Eero Enterprise, The AI Software Paradigm, The Middle Way of AI Software Disruption",
-   "link": "https://stratechery.com/2026/eero-enterprise-the-ai-software-paradigm-the-middle-way-of-ai-software-disruption/",
-   "summary": "AI software will be fundamentally different than human-written software; the real market opportunity for the frontier labs is in being the first to deliver it.",
-   "published": "2026-12-01 11:00 UTC",
-   "_ts": 1796122800,
-   "preview": false,
+   "_key": "CNEVPOST|https://cnevpost.com/2026/12/02/nio-plunges-hk-weak-q4-guidance-cost-pressures/",
+   "blog": "CNEVPOST",
+   "title": "Nio plunges 10% in Hong Kong as weak Q4 guidance and cost pressures weigh",
+   "link": "https://cnevpost.com/2026/12/02/nio-plunges-hk-weak-q4-guidance-cost-pressures/",
+   "summary": "As of press time, Nio's Hong Kong shares were down 10.11% at HK$20.1, after its US ADRs closed down 7.27% overnight and fell another 4.48% in after-hours trading.\nFor details, please visit CnEVPost (cnev.co).",
+   "published": "2026-12-02 02:45 UTC",
+   "_ts": 1796179540,
+   "preview": true,
    "bullets": [
-    "AI-native software represents a fundamental shift in development, moving away from traditional human-written code toward models that are inherently different in structure and execution.",
-    "The primary market opportunity for frontier AI labs lies in being the first to successfully deliver and scale these AI-native software solutions to enterprise customers.",
-    "This transition suggests a 'middle way' of disruption where AI does not merely augment existing software workflows but replaces the underlying paradigm of how software is built and maintained."
+    "Nio shares dropped over 10% in Hong Kong following investor concerns regarding weak fourth-quarter guidance and ongoing cost pressures.",
+    "The stock decline reflects broader market anxiety about the company's ability to maintain margins amidst intense competition and high operational expenditures.",
+    "The negative market reaction underscores the sensitivity of EV stocks to forward-looking guidance in the current Chinese automotive landscape."
    ],
    "rating": 4,
-   "read_time": 3
+   "read_time": 1
   },
   {
-   "_key": "CNEVPOST|https://cnevpost.com/2026/12/01/xiaomi-auto-deliveries-nov-2026/",
+   "_key": "CNEVPOST|https://cnevpost.com/2026/12/02/li-auto-debuts-right-hand-drive-mega-thailand/",
    "blog": "CNEVPOST",
-   "title": "Xiaomi Auto deliveries remain above 50,000 in November as EREVs support growth",
-   "link": "https://cnevpost.com/2026/12/01/xiaomi-auto-deliveries-nov-2026/",
-   "summary": "Xiaomi Auto's November deliveries increased by at least 8.11% year-on-year, marking the second consecutive month of year-on-year growth.\nFor details, please visit CnEVPost (cnev.co).",
-   "published": "2026-12-01 01:21 UTC",
-   "_ts": 1796088079,
+   "title": "Li Auto debuts right-hand-drive Mega at Thailand Auto Show, expects overseas deliveries to begin in Q1 2027",
+   "link": "https://cnevpost.com/2026/12/02/li-auto-debuts-right-hand-drive-mega-thailand/",
+   "summary": "The right-hand-drive Li Mega will officially launch in Hong Kong on December 9, with deliveries in Thailand expected to begin in the first quarter of 2027.\nFor details, please visit CnEVPost (cnev.co).",
+   "published": "2026-12-02 11:32 UTC",
+   "_ts": 1796211175,
    "preview": false,
    "bullets": [
-    "Xiaomi Auto maintained monthly deliveries above 50,000 units for the second consecutive month, supported by the successful integration of its new EREV Sky Nomad series.",
-    "The EREV segment has become the primary growth driver, accounting for over 50% of total monthly deliveries, while legacy BEV models face significant year-on-year declines.",
-    "With at least 386,658 vehicles delivered through November, the company has reached approximately 70.3% of its annual delivery target, signaling a likely shortfall for the full year."
+    "Li Auto debuted its right-hand-drive Mega MPV in Thailand, signaling a strategic expansion into Southeast Asian markets with deliveries expected in Q1 2027.",
+    "The company plans to initiate local production in Thailand by Q4 2027 and aims to establish 20 sales and service centers in the country by 2028.",
+    "This international push follows the success of the Li Mega in China, where it has maintained the top sales position among MPVs priced above 500,000 yuan for three consecutive months."
    ],
-   "rating": 4,
+   "rating": 3,
    "read_time": 2
   },
   {
-   "_key": "CNEVPOST|https://cnevpost.com/2026/12/01/xpeng-deliveries-nov-2026/",
-   "blog": "CNEVPOST",
-   "title": "Xpeng deliveries top 60,000 for first time in November, setting record for second straight month",
-   "link": "https://cnevpost.com/2026/12/01/xpeng-deliveries-nov-2026/",
-   "summary": "Xpeng delivered 60,041 vehicles in November, with the Mona L05 helping drive sales growth.\nFor details, please visit CnEVPost (cnev.co).",
-   "published": "2026-12-01 00:51 UTC",
-   "_ts": 1796086289,
-   "preview": false,
-   "bullets": [
-    "Xpeng achieved a record 60,041 deliveries in November, marking the fourth consecutive month of sequential growth and a 63.47% year-on-year increase.",
-    "The rapid ramp-up of the Mona L05 SUV has been a primary catalyst, with the model exceeding 10,000 deliveries in its first three weeks of availability.",
-    "The strong November performance helped Xpeng reverse its year-to-date delivery decline, bringing the 11-month total to 394,645 units, a 0.69% increase over the previous year."
-   ],
-   "rating": 4,
-   "read_time": 2
-  },
-  {
-   "_key": "SemiEngineering|https://semiengineering.com/bypassing-on-die-ecc-to-characterize-ddr5-rowhammer-eth-zurich-google/",
+   "_key": "SemiEngineering|https://semiengineering.com/what-it-will-take-to-trust-ai-in-chip-design/",
    "blog": "SemiEngineering",
-   "title": "Bypassing On-Die ECC To Characterize DDR5 Rowhammer (ETH Zurich, Google)",
-   "link": "https://semiengineering.com/bypassing-on-die-ecc-to-characterize-ddr5-rowhammer-eth-zurich-google/",
-   "summary": "Researchers at ETH Zurich and Google published “ECClipse: Eclipsing On-Die ECC for Rowhammer Characterization on DDR5.” Abstract Excerpt “Rowhammer has been threatening system security for more than a decade. Designing secure mitigations requires understanding how susceptible the underlying DRAM substrate is to Rowhammer. However, the susceptibility of the latest DDR5 devices remains unknown because on-die... » read more\nThe post Bypassing On-Die ECC To Characterize DDR5 Rowhammer (ETH Zurich, Google) appeared first on Semiconductor Engineering.",
-   "published": "2026-11-30 17:06 UTC",
-   "_ts": 1796058399,
+   "title": "What It Will Take To Trust AI In Chip Design",
+   "link": "https://semiengineering.com/what-it-will-take-to-trust-ai-in-chip-design/",
+   "summary": "EDA companies are becoming watchdogs of trust as AI agents take on more aspects of design.\nThe post What It Will Take To Trust AI In Chip Design appeared first on Semiconductor Engineering.",
+   "published": "2026-12-02 08:01 UTC",
+   "_ts": 1796198509,
    "preview": false,
    "bullets": [
-    "Researchers from ETH Zurich and Google developed 'ECClipse,' a technique designed to bypass on-die Error Correction Code (ECC) in DDR5 memory to expose underlying Rowhammer vulnerabilities.",
-    "On-die ECC has historically masked the most susceptible DRAM cells, preventing accurate characterization of memory reliability and security risks in modern DDR5 modules.",
-    "The ECClipse method utilizes alternative failure mechanisms, such as retention failures and Rowpress, to force error visibility despite the presence of integrated ECC hardware.",
-    "This research highlights a critical security gap in current memory standards, suggesting that existing hardware-level mitigations may not be sufficient to prevent sophisticated Rowhammer-based attacks."
+    "EDA companies are becoming watchdogs of trust as AI agents take on more aspects of design.",
+    "Key Takeaways:\n- EDA companies are becoming central to AI trust because their verification tools and methodologies provide a foundation for independently checking autonomous design work.",
+    "- Trusting agentic AI requires more than accurate models.",
+    "- The next challenge is determining when AI-generated results are sufficiently verifiable to justify greater autonomy.",
+    "As AI agents move from assisting chip designers to executing increasingly complex design tasks, the chip industry faces a new challenge — determining whether its actions can be constrained, verified, and trusted."
    ],
-   "rating": 4,
-   "read_time": 9
+   "rating": 3,
+   "read_time": 14
   },
   {
-   "_key": "MIT Technology Review|https://www.technologyreview.com/2026/12/01/1148615/building-the-next-cognitive-network/",
-   "blog": "MIT Technology Review",
-   "title": "Building the next cognitive network",
-   "link": "https://www.technologyreview.com/2026/12/01/1148615/building-the-next-cognitive-network/",
-   "summary": "For decades, classical binary computing has formed the foundation of modern digital technology. This deterministic, rule-based system is highly precise and predictable—perfect for mathematical logic, spreadsheets, and database management. But today’s workloads are far more ambiguous and probabilistic in nature. Agentic AI, advanced robotics, and molecular simulations, for instance, are inherently unpredictable, continuous, and approximate.…",
-   "published": "2026-12-01 15:00 UTC",
-   "_ts": 1796137200,
+   "_key": "SemiEngineering|https://semiengineering.com/engineering-the-software-defined-vehicle-sdv-from-silicon-to-systems/",
+   "blog": "SemiEngineering",
+   "title": "Engineering The Software-Defined Vehicle (SDV) From Silicon to Systems",
+   "link": "https://semiengineering.com/engineering-the-software-defined-vehicle-sdv-from-silicon-to-systems/",
+   "summary": "How to support silicon-to-systems engineering across the full vehicle lifecycle.\nThe post Engineering The Software-Defined Vehicle (SDV) From Silicon to Systems appeared first on Semiconductor Engineering.",
+   "published": "2026-12-02 08:01 UTC",
+   "_ts": 1796198488,
    "preview": false,
    "bullets": [
-    "Sponsored\nBuilding the next cognitive network\nAs advanced, probabilistic workloads arrive alongside classical silicon, networks must be fundamentally reimagined to become an active part of a cognitive ecosystem and...",
-    "In partnership withOutshift by Cisco\nFor decades, classical binary computing has formed the foundation of modern digital technology.",
-    "This deterministic, rule-based system is highly precise and predictable—perfect for mathematical logic, spreadsheets, and database management.",
-    "But today’s workloads are far more ambiguous and probabilistic in nature.",
-    "Agentic AI, advanced robotics, and molecular simulations, for instance, are inherently unpredictable, continuous, and approximate."
+    "Software-defined vehicles are transforming automotive development by making software, AI, silicon, and digital engineering central to competitive differentiation.",
+    "This ebook explores the complexity of SDV engineering and explains why traditional, hardware-dependent validation models are no longer enough.",
+    "Learn how virtual-first development, simulation, virtual ECUs, electronics digital twins, MBSE, and continuous validation can help teams reduce risk and accelerate innovation.",
+    "The ebook also shows how the combined Synopsys and Ansys portfolio supports silicon-to-systems engineering across the full vehicle lifecycle.",
+    "What you’ll Learn:\n- Why SDVs require a new automotive operating model that connects software, silicon, electronics, and vehicle-level systems."
+   ],
+   "rating": 3,
+   "read_time": 1
+  },
+  {
+   "_key": "CNEVPOST|https://cnevpost.com/2026/12/02/chery-group-sales-nov-2026/",
+   "blog": "CNEVPOST",
+   "title": "Chery Group November sales edge up 0.85%, NEV sales top 100,000 for eighth straight month",
+   "link": "https://cnevpost.com/2026/12/02/chery-group-sales-nov-2026/",
+   "summary": "Chery Group sold 274,851 vehicles in November and exported 183,599, bringing its year-to-date exports close to 2 million.\nFor details, please visit CnEVPost (cnev.co).",
+   "published": "2026-12-02 07:46 UTC",
+   "_ts": 1796197589,
+   "preview": false,
+   "bullets": [
+    "Chery Group reported 274,851 vehicle sales in November, with exports accounting for approximately 67% of the total volume.",
+    "The company's NEV sales surpassed 100,000 units for the eighth consecutive month, reaching a cumulative 1.13 million units for the first 11 months of 2026.",
+    "Chery's year-to-date exports are nearing the 2 million mark, highlighting the group's heavy reliance on international market expansion to drive overall growth."
    ],
    "rating": 3,
    "read_time": 7
   },
   {
-   "_key": "MIT Technology Review|https://www.technologyreview.com/2026/12/01/1149847/securing-the-enterprise-with-ai-detection-and-response/",
-   "blog": "MIT Technology Review",
-   "title": "Securing the enterprise with AI detection and response",
-   "link": "https://www.technologyreview.com/2026/12/01/1149847/securing-the-enterprise-with-ai-detection-and-response/",
-   "summary": "A sales manager asks an AI agent to prepare a customer briefing. It searches internal files, the customer relationship management (CRM) system, and email threads, then invokes productivity tools and summarizes the results. The results look credible, but no one can explain which files, identities, applications, or permissions the agent used, or whether it crossed…",
-   "published": "2026-12-01 13:00 UTC",
-   "_ts": 1796130000,
+   "_key": "CNEVPOST|https://cnevpost.com/2026/12/02/gwm-sales-nov-2026/",
+   "blog": "CNEVPOST",
+   "title": "GWM returns to sales growth in November as NEV and overseas sales hit new records",
+   "link": "https://cnevpost.com/2026/12/02/gwm-sales-nov-2026/",
+   "summary": "GWM sold 136,084 vehicles in November, up 2.15% year on year, ending a 3-month streak of declines.\nFor details, please visit CnEVPost (cnev.co).",
+   "published": "2026-12-02 06:58 UTC",
+   "_ts": 1796194724,
    "preview": false,
    "bullets": [
-    "Sponsored\nSecuring the enterprise with AI detection and response\nOrganizations need a new approach to runtime visibility, control, and accountability as AI agents turn ordinary requests into chains of high-stakes...",
-    "In association withCrowdStrike\nA sales manager asks an AI agent to prepare a customer briefing.",
-    "It searches internal files, the customer relationship management (CRM) system, and email threads, then invokes productivity tools and summarizes the results.",
-    "The results look credible, but no one can explain which files, identities, applications, or permissions the agent used, or whether it crossed approved boundaries or exposed sensitive information.",
-    "In the first wave of AI adoption, security leaders were focused on data leakage, intellectual property exposure, and reliable model outputs, but AI agents add a new requirement: organizations must secure systems that..."
+    "Great Wall Motor (GWM) returned to year-on-year sales growth in November with 136,084 units, ending a three-month decline streak.",
+    "NEV sales hit a record 54,241 units, representing nearly 40% of the company's total monthly sales volume.",
+    "Overseas sales also reached a record high of 71,128 units, helping to narrow the year-to-date cumulative sales decline to 1.91%."
    ],
    "rating": 3,
+   "read_time": 7
+  },
+  {
+   "_key": "CNEVPOST|https://cnevpost.com/2026/12/02/catl-saic-gm-wuling-battery-swap-deal-1-million-vehicle-ecosystem/",
+   "blog": "CNEVPOST",
+   "title": "CATL, SAIC-GM-Wuling strike battery swap deal to build 1-million-vehicle ecosystem",
+   "link": "https://cnevpost.com/2026/12/02/catl-saic-gm-wuling-battery-swap-deal-1-million-vehicle-ecosystem/",
+   "summary": "The battery swap version of the Wuling Yangguang L will launch in early 2027, while the Huajing brand's first swap-enabled model is set to debut in the second quarter of 2027.\nFor details, please visit CnEVPost (cnev.co).",
+   "published": "2026-12-02 02:10 UTC",
+   "_ts": 1796177432,
+   "preview": true,
+   "bullets": [
+    "CATL and SAIC-GM-Wuling have entered a strategic partnership to develop a battery-swapping ecosystem targeting a scale of 1 million vehicles.",
+    "The collaboration will see the launch of a swap-enabled Wuling Yangguang L in early 2027, followed by a new model under the Huajing brand in Q2 2027.",
+    "This deal represents a significant expansion of CATL's battery-swapping infrastructure into the high-volume, budget-friendly segment of the Chinese EV market."
+   ],
+   "rating": 3,
+   "read_time": 1
+  },
+  {
+   "_key": "MIT Technology Review|https://www.technologyreview.com/2026/12/02/1150434/wind-and-solar-combo/",
+   "blog": "MIT Technology Review",
+   "title": "How renewables can work together for cheaper power",
+   "link": "https://www.technologyreview.com/2026/12/02/1150434/wind-and-solar-combo/",
+   "summary": "A partnership can be a beautiful thing, especially when each member’s strengths complement the other’s. I’m thinking peanut butter and jelly, Thelma and Louise, and—of course—wind and solar power. Famously, the sun doesn’t always shine and the wind doesn’t always blow, so these key renewable resources don’t produce electricity constantly. But wind and solar are…",
+   "published": "2026-12-02 17:01 UTC",
+   "_ts": 1796230860,
+   "preview": false,
+   "bullets": [
+    "How renewables can work together for cheaper power\nWind and solar are better together, according to a new analysis.",
+    "A partnership can be a beautiful thing, especially when each member’s strengths complement the other’s.",
+    "I’m thinking peanut butter and jelly, Thelma and Louise, and—of course—wind and solar power.",
+    "Famously, the sun doesn’t always shine and the wind doesn’t always blow, so these key renewable resources don’t produce electricity constantly.",
+    "But wind and solar are on different daily and seasonal cycles, so pairing them can help build a cheap and reliable grid, according to a new analysis from Ember, an energy think tank."
+   ],
+   "rating": 2,
+   "read_time": 5
+  },
+  {
+   "_key": "CNEVPOST|https://cnevpost.com/2026/12/02/byd-fang-cheng-bao-brings-shark-pickup-home-to-china/",
+   "blog": "CNEVPOST",
+   "title": "BYD Fang Cheng Bao brings Shark pickup home to China over 2 years after overseas roll-out",
+   "link": "https://cnevpost.com/2026/12/02/byd-fang-cheng-bao-brings-shark-pickup-home-to-china/",
+   "summary": "The Shark pickup starts at 216,800 yuan ($32,320) in China and comes with 6 factory customization packages.\nFor details, please visit CnEVPost (cnev.co).",
+   "published": "2026-12-02 12:53 UTC",
+   "_ts": 1796216008,
+   "preview": false,
+   "bullets": [
+    "BYD's Fang Cheng Bao brand launched the Shark PHEV pickup in China at 216,800 yuan, marking a rare instance of an overseas-first model returning to the domestic market.",
+    "The vehicle utilizes the DMO super hybrid off-road platform and has already recorded 38,367 units in overseas sales during the first 10 months of 2026.",
+    "The domestic launch includes a 'Modification Co-Creation Program' and factory-pre-installed interfaces to cater to the growing demand for customized off-road and camping vehicles."
+   ],
+   "rating": 2,
    "read_time": 3
   },
   {
-   "_key": "MIT Technology Review|https://www.technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually/",
-   "blog": "MIT Technology Review",
-   "title": "Anthropic’s bombshell cryptography breakthrough is kind of fine, actually",
-   "link": "https://www.technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually/",
-   "summary": "Anthropic has published new breakthroughs in a form of cryptography that has potential implications for algorithms designed to secure data against attacks run on quantum computers.  The news, which comes after days of speculation among AI and security researchers about a “bombshell” breakthrough in encryption, will come as something of a relief to those who…",
-   "published": "2026-12-01 10:25 UTC",
-   "_ts": 1796120716,
+   "_key": "Stratechery|https://stratechery.com/2026/aws-reinvent-structural-security-containing-agents/",
+   "blog": "Stratechery",
+   "title": "AWS re:Invent, Structural Security, Containing Agents",
+   "link": "https://stratechery.com/2026/aws-reinvent-structural-security-containing-agents/",
+   "summary": "AWS' big annual announcement was strikingly coherent about how to effectively deliver agentic computing; even better, it came with a new open weights model.",
+   "published": "2026-12-02 11:00 UTC",
+   "_ts": 1796209200,
    "preview": false,
    "bullets": [
-    "Anthropic’s bombshell cryptography breakthrough is kind of fine, actually\nAfter days of wild rumors, it turns out the company's new algorithm isn't anything to worry about just yet.",
-    "Anthropic has published new breakthroughs in a form of cryptography that has potential implications for algorithms designed to secure data against attacks run on quantum computers.",
-    "The news, which comes after days of speculation among AI and security researchers about a “bombshell” breakthrough in encryption, will come as something of a relief to those who were concerned about a more immediate...",
-    "The lab’s breakthrough is in lattice cryptography, which hides secrets inside high-dimensional grids that are easy to navigate if you have a secret key but very hard if you don’t.",
-    "It has attracted renewed interest in recent years as part of a move toward cryptography that will be able to withstand attacks from future quantum computers."
+    "AWS’ big annual announcement was strikingly coherent about how to effectively deliver agentic computing; even better, it came with a new open weights model.",
+    "Subscribe to Stratechery Plus for full access.",
+    "$15 / month or $150 / year\nWith Stratechery Plus you get access to the subscriber-only Stratechery Update and Stratechery Interviews, and the Sharp Tech, Sharp China, Dithering, Greatest of All Talk, and Asianometry...",
+    "Stratechery Update\nSubstantial analysis of the news of the day delivered via three weekly emails or podcasts.",
+    "Stratechery Interviews\nInterviews with leading public CEOs, private company founders, and discussions with fellow analysts."
    ],
-   "rating": 3,
-   "read_time": 4
+   "rating": 2,
+   "read_time": 3
   },
   {
-   "_key": "CNEVPOST|https://cnevpost.com/2026/12/01/geely-auto-sales-nov-2026/",
-   "blog": "CNEVPOST",
-   "title": "Geely Auto posts record sales in November, year-to-date exports surpass 1 million units",
-   "link": "https://cnevpost.com/2026/12/01/geely-auto-sales-nov-2026/",
-   "summary": "Geely Auto sold 312,237 vehicles in November, with NEV sales and their share of total sales both hitting record highs.\nFor details, please visit CnEVPost (cnev.co).",
-   "published": "2026-12-01 09:17 UTC",
-   "_ts": 1796116653,
+   "_key": "MIT Technology Review|https://www.technologyreview.com/2026/12/02/1150376/roundtables-whats-working-whats-changing-whats-next-in-2027/",
+   "blog": "MIT Technology Review",
+   "title": "Roundtables: What’s Working, What’s Changing, What’s Next in 2027",
+   "link": "https://www.technologyreview.com/2026/12/02/1150376/roundtables-whats-working-whats-changing-whats-next-in-2027/",
+   "summary": "Thursday, December 10, 2026 As 2026 comes to a close, what were the biggest storylines that unfolded across AI and climate tech? And what’s coming in 2027? Join MIT Technology Review executive editor Niall Firth in conversation with senior climate reporter Casey Crownhart and AI reporter Grace Huckins as they dissect what happened and look…",
+   "published": "2026-12-02 10:00 UTC",
+   "_ts": 1796205600,
    "preview": false,
    "bullets": [
-    "Geely Auto set a new monthly sales record of 312,237 vehicles in November, though year-on-year growth slowed to its lowest level since March.",
-    "Exports have become a vital pillar for the company, accounting for 34.36% of total sales and reaching over 100,000 units for the sixth consecutive month.",
-    "Domestic sales in China remain under pressure, falling 23.63% year-on-year, which highlights a heavy reliance on international expansion to maintain overall growth."
+    "Roundtables: What’s Working, What’s Changing, What’s Next in 2027\nJoin a subscriber-only conversation dissecting what happened in 2026 and looking ahead to 2027.",
+    "Available only for MIT Technology Review subscribers.",
+    "Thursday, December 10, 2026\nAs 2026 comes to a close, what were the biggest storylines that unfolded across AI and climate tech?",
+    "And what’s coming in 2027?",
+    "Join MIT Technology Review executive editor Niall Firth in conversation with senior climate reporter Casey Crownhart and AI reporter Grace Huckins as they dissect what happened and look ahead."
    ],
-   "rating": 3,
-   "read_time": 8
+   "rating": 2,
+   "read_time": 1
+  },
+  {
+   "_key": "SemiEngineering|https://semiengineering.com/prepared-for-the-quantum-age/",
+   "blog": "SemiEngineering",
+   "title": "Prepared For The Quantum Age",
+   "link": "https://semiengineering.com/prepared-for-the-quantum-age/",
+   "summary": "The role of semiconductors in scaling and commercializing quantum computing, quantum sensing, and post-quantum cryptography, including market opportunities, industrial applications, and policy considerations.\nThe post Prepared For The Quantum Age appeared first on Semiconductor Engineering.",
+   "published": "2026-12-02 08:03 UTC",
+   "_ts": 1796198597,
+   "preview": false,
+   "bullets": [
+    "The role of semiconductors in scaling and commercializing quantum computing, quantum sensing, and post-quantum cryptography, including market opportunities, industrial applications, and policy considerations.",
+    "Quantum technologies have the potential to fundamentally alter the ways in which we compute, communicate, and resolve complex challenges.",
+    "These technologies open up new performance dimensions and create measurable societal and economic value, including everything from faster medication and material development to more efficient energy, mobility, and AI...",
+    "Today we are at the cusp of a global revolution based on quantum technologies.",
+    "Quantum technologies are becoming central in the race for innovation in key industries such as medicine, chemistry, pharmaceuticals, logistics, IoT, and robotics, as well as the environmental and energy industries."
+   ],
+   "rating": 2,
+   "read_time": 1
+  },
+  {
+   "_key": "SemiEngineering|https://semiengineering.com/confidence-aware-radar-vital-sign-monitoring-in-dynamic-scenarios/",
+   "blog": "SemiEngineering",
+   "title": "Confidence-Aware Radar Vital Sign Monitoring In Dynamic Scenarios",
+   "link": "https://semiengineering.com/confidence-aware-radar-vital-sign-monitoring-in-dynamic-scenarios/",
+   "summary": "Reliable radar-based vital sign monitoring in dynamic automotive environments requires a fundamental shift from detection-centric to coherence-preserving processing. \nThe post Confidence-Aware Radar Vital Sign Monitoring In Dynamic Scenarios appeared first on Semiconductor Engineering.",
+   "published": "2026-12-02 08:02 UTC",
+   "_ts": 1796198549,
+   "preview": true,
+   "bullets": [
+    "Reliable radar-based vital sign monitoring in dynamic automotive environments requires a fundamental shift from detection-centric to coherence-preserving processing.",
+    "The post Confidence-Aware Radar Vital Sign Monitoring In Dynamic Scenarios appeared first on Semiconductor Engineering.",
+    "Summary from feed preview (full text unavailable)."
+   ],
+   "rating": 2,
+   "read_time": 1
+  },
+  {
+   "_key": "SemiEngineering|https://semiengineering.com/blog-review-dec-2-3/",
+   "blog": "SemiEngineering",
+   "title": "Blog Review: Dec. 2",
+   "link": "https://semiengineering.com/blog-review-dec-2-3/",
+   "summary": "Securing PCIe traffic; multi-die design; functional safety language; cryptography and AI; data center bottlenecks; satellite signal acquisition; microarchitecture analysis.\nThe post Blog Review: Dec. 2 appeared first on Semiconductor Engineering.",
+   "published": "2026-12-02 08:01 UTC",
+   "_ts": 1796198518,
+   "preview": false,
+   "bullets": [
+    "Securing PCIe traffic; multi-die design; functional safety language; cryptography and AI; data center bottlenecks; satellite signal acquisition; microarchitecture analysis.",
+    "Cadence’s Rajesh Pamujula examines how Integrity and Data Encryption (IDE) secures PCIe traffic, including the roles of link IDE and selective IDE in direct-attached and switched topologies.",
+    "Synopsys’ Greg Sorber chats with Farhang Yazdani of BroadPak about the business tradeoffs, supply chain constraints, and system-level planning required for today’s multi-die designs.",
+    "Siemens’ Yaswanth-Kumar Kalla provides a quick introduction to Accellera’s new Functional Safety Language, which aims to provide a common, machine-readable way to represent and exchange functional-safety information.",
+    "Rambus’ Scott Best and Paul Karazuba question whether an AI lab really discovered a vulnerability capable of undermining the reliability of fundamental cryptographic algorithms."
+   ],
+   "rating": 2,
+   "read_time": 2
+  },
+  {
+   "_key": "CNEVPOST|https://cnevpost.com/2026/12/02/byd-mourns-warren-buffett/",
+   "blog": "CNEVPOST",
+   "title": "BYD mourns Warren Buffett, credits early backing for fueling its NEV push",
+   "link": "https://cnevpost.com/2026/12/02/byd-mourns-warren-buffett/",
+   "summary": "BYD said Buffett's investment wisdom and spirit of long-termism will be remembered.\nFor details, please visit CnEVPost (cnev.co).",
+   "published": "2026-12-02 05:42 UTC",
+   "_ts": 1796190135,
+   "preview": false,
+   "bullets": [
+    "BYD issued a formal tribute to Warren Buffett, acknowledging his 2008 investment as a critical catalyst for the company's early development in the NEV sector.",
+    "Berkshire Hathaway's 17-year holding period saw BYD shares surge approximately 3,890% before the investment firm fully exited its position in early 2025.",
+    "The statement emphasizes the long-term strategic influence Buffett and the late Charlie Munger had on BYD's commitment to technological innovation."
+   ],
+   "rating": 1,
+   "read_time": 3
   }
  ]
 }
