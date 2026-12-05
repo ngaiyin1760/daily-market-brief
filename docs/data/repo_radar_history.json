@@ -1,6 +1,112 @@
 {
  "days": [
   {
+   "date": "2026-12-05",
+   "generated_at": "2026-12-05 11:38 HKT",
+   "repos": [
+    {
+     "name": "alibaba/open-guardrail",
+     "url": "https://github.com/alibaba/open-guardrail",
+     "language": "Go",
+     "description": "Don't just filter what AI agents say — gate what they do. Deterministic, evidence-based action guardrails for AI agents & production workflows.",
+     "keywords": [],
+     "trendshift_pos": 6,
+     "stars": 146,
+     "fork": false,
+     "parent_name": "",
+     "one_liner": "A deterministic, evidence-based security framework for gating AI agent actions in production workflows.",
+     "bullets": [
+      "Built in Go for high-performance, low-latency execution in production environments.",
+      "Implements strict action-gating logic to prevent unauthorized or unsafe AI agent operations.",
+      "Provides evidence-based auditing for compliance and security in enterprise AI deployments.",
+      "Focuses on deterministic control rather than probabilistic filtering of AI outputs."
+     ],
+     "img": "alibaba_open-guardrail_0.jpg",
+     "img_alt": "OpenGuardrail overview: an AI agent submits checks and evidence; OpenGuardrail records an ALLOW or DENY decision with a validity window and audit trail; the execution tool verifies the decision before acting.",
+     "img2": "alibaba_open-guardrail_1.jpg",
+     "img2_alt": "First-batch Run replay. Metrics and alerts are clear, but a rejected write leaves a captured order pending. The agent submits BLOCKED and OpenGuardrail returns DENY."
+    },
+    {
+     "name": "Infisical/infisical",
+     "url": "https://github.com/Infisical/infisical",
+     "language": "TypeScript",
+     "description": "Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents.",
+     "keywords": [],
+     "trendshift_pos": 15,
+     "stars": 31429,
+     "fork": false,
+     "parent_name": "",
+     "one_liner": "An open-source secret management platform designed to secure credentials, certificates, and AI agent access.",
+     "bullets": [
+      "Full-stack TypeScript implementation providing centralized secret and configuration management.",
+      "Supports automated secret injection for CI/CD pipelines, cloud infrastructure, and AI agent environments.",
+      "Features robust access control and audit logging for sensitive infrastructure credentials.",
+      "Essential for securing API keys and environment variables in distributed fintech and AI architectures."
+     ]
+    },
+    {
+     "name": "Drums-Labs/drumsd",
+     "url": "https://github.com/Drums-Labs/drumsd",
+     "language": "Rust",
+     "description": "Host daemon for the Drums shared runtime: many isolated Linux desktops per server, with CRIU restore, fork and reset, for computer-use RL",
+     "keywords": [
+      "Agent sandbox"
+     ],
+     "trendshift_pos": 9,
+     "stars": 230,
+     "fork": false,
+     "parent_name": "",
+     "one_liner": "A shared runtime daemon for hosting isolated Linux desktops to facilitate computer-use reinforcement learning.",
+     "bullets": [
+      "Written in Rust to ensure memory safety and high-concurrency performance.",
+      "Utilizes CRIU (Checkpoint/Restore in Userspace) to enable rapid state restoration and process forking.",
+      "Optimized for AI agent training environments requiring massive parallelization of desktop interactions.",
+      "Provides a sandboxed infrastructure layer for complex agentic workflows."
+     ]
+    },
+    {
+     "name": "seeARMS/keystone",
+     "url": "https://github.com/seeARMS/keystone",
+     "language": "Python",
+     "description": "A free, open-source virtual AI Key and AI Port for UniFi Protect: plain-English search, event descriptions and third-party camera detections with local models.",
+     "keywords": [],
+     "trendshift_pos": 3,
+     "stars": 726,
+     "fork": false,
+     "parent_name": "",
+     "one_liner": "An open-source AI-powered virtual interface for UniFi Protect that enables natural language search and event analysis.",
+     "bullets": [
+      "Python-based integration layer that bridges UniFi Protect camera feeds with local AI models.",
+      "Enables plain-English semantic search across video event metadata and camera detections.",
+      "Supports local model inference to maintain data privacy and reduce reliance on cloud-based AI services.",
+      "Ideal for physical security infrastructure monitoring and automated event reporting."
+     ],
+     "img": "seeARMS_keystone_0.jpg",
+     "img_alt": "UniFi Protect showing Keystone adopted as a virtual AI Key and AI Port"
+    },
+    {
+     "name": "tinybrowser-dev/tinybrowser",
+     "url": "https://github.com/tinybrowser-dev/tinybrowser",
+     "language": "Rust",
+     "description": "A small headless browser for AI agents in a single binary.",
+     "keywords": [
+      "Browser automation"
+     ],
+     "trendshift_pos": 13,
+     "stars": 138,
+     "fork": false,
+     "parent_name": "",
+     "one_liner": "A lightweight, headless browser designed specifically for AI agents, packaged as a single binary.",
+     "bullets": [
+      "Rust-based implementation focusing on minimal resource footprint and high execution speed.",
+      "Designed as a specialized tool for AI agents to navigate and scrape web content efficiently.",
+      "Single-binary distribution simplifies deployment in containerized or serverless infrastructure.",
+      "Reduces the overhead of full-featured browser engines when performing automated web-based tasks."
+     ]
+    }
+   ]
+  },
+  {
    "date": "2026-12-04",
    "generated_at": "2026-12-04 05:31 HKT",
    "repos": [
