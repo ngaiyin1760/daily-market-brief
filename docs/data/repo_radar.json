@@ -1,104 +1,103 @@
 {
- "generated_at": "2026-12-05 11:38 HKT",
+ "generated_at": "2026-12-06 11:13 HKT",
  "repos": [
   {
-   "name": "alibaba/open-guardrail",
-   "url": "https://github.com/alibaba/open-guardrail",
-   "language": "Go",
-   "description": "Don't just filter what AI agents say — gate what they do. Deterministic, evidence-based action guardrails for AI agents & production workflows.",
-   "keywords": [],
-   "trendshift_pos": 6,
-   "stars": 146,
+   "name": "superdurable/dex",
+   "url": "https://github.com/superdurable/dex",
+   "language": "Rust",
+   "description": "Durable Execution(D-EX). No Replay, Zero Dependencies. Forked from iWF of IndeedEng by the creator.",
+   "keywords": [
+    "Workflow automation"
+   ],
+   "trendshift_pos": 2,
+   "stars": 859,
    "fork": false,
    "parent_name": "",
-   "one_liner": "A deterministic, evidence-based security framework for gating AI agent actions in production workflows.",
+   "one_liner": "A durable execution engine designed for reliable, long-running workflows without the need for replay mechanisms.",
    "bullets": [
-    "Built in Go for high-performance, low-latency execution in production environments.",
-    "Implements strict action-gating logic to prevent unauthorized or unsafe AI agent operations.",
-    "Provides evidence-based auditing for compliance and security in enterprise AI deployments.",
-    "Focuses on deterministic control rather than probabilistic filtering of AI outputs."
-   ],
-   "img": "alibaba_open-guardrail_0.jpg",
-   "img_alt": "OpenGuardrail overview: an AI agent submits checks and evidence; OpenGuardrail records an ALLOW or DENY decision with a validity window and audit trail; the execution tool verifies the decision before acting.",
-   "img2": "alibaba_open-guardrail_1.jpg",
-   "img2_alt": "First-batch Run replay. Metrics and alerts are clear, but a rejected write leaves a captured order pending. The agent submits BLOCKED and OpenGuardrail returns DENY."
+    "Built in Rust with a focus on zero-dependency, high-performance execution.",
+    "Implements the Durable Execution (D-EX) pattern to ensure state persistence across process restarts.",
+    "Ideal for complex fintech transaction orchestration and long-running backend processes that require strict consistency.",
+    "Provides a simplified, modern alternative to existing workflow engines like Temporal or iWF."
+   ]
   },
   {
-   "name": "Infisical/infisical",
-   "url": "https://github.com/Infisical/infisical",
-   "language": "TypeScript",
-   "description": "Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents.",
+   "name": "lazu-ai/lazu",
+   "url": "https://github.com/lazu-ai/lazu",
+   "language": "Go",
+   "description": "Open-source AI gateway with a built-in ledger & single-GPU video acceleration — native APIs for Claude, GPT, Gemini, H3, Veo & Seedance.",
+   "keywords": [
+    "Proxy",
+    "LLM gateway"
+   ],
+   "trendshift_pos": 18,
+   "stars": 132,
+   "fork": false,
+   "parent_name": "",
+   "one_liner": "An open-source AI gateway featuring a built-in ledger and hardware-accelerated video processing.",
+   "bullets": [
+    "Written in Go, providing a high-concurrency architecture for managing AI model traffic.",
+    "Includes a native ledger system for tracking usage, billing, and token consumption.",
+    "Supports single-GPU video acceleration for advanced multimodal AI tasks.",
+    "Acts as a unified API gateway for Claude, GPT, Gemini, and specialized video models."
+   ]
+  },
+  {
+   "name": "openai/mcpfs",
+   "url": "https://github.com/openai/mcpfs",
+   "language": "Rust",
+   "description": "MCP Filesystem Tools",
+   "keywords": [],
+   "trendshift_pos": 10,
+   "stars": 1796,
+   "fork": false,
+   "parent_name": "",
+   "one_liner": "A set of filesystem tools for the Model Context Protocol (MCP) to enable LLMs to interact with local storage.",
+   "bullets": [
+    "Developed by OpenAI to standardize how AI agents interact with local file systems.",
+    "Leverages Rust for memory safety and high-speed file operations.",
+    "Allows agentic workflows to read, write, and manage local project files securely.",
+    "Essential infrastructure for developers building autonomous coding or data-analysis agents."
+   ]
+  },
+  {
+   "name": "okimesem1983/blender-ai-mcp-addon",
+   "url": "https://github.com/okimesem1983/blender-ai-mcp-addon",
+   "language": "—",
+   "description": "AI assistant and MCP server for Blender: visual chat, scene tools, multi-agent workflows. Works with ChatGPT/GPT, Claude, Gemini, Ollama, OpenCode. Blender AI addon, copilot for 3D, bpy Python scripting, MCP integration.",
+   "keywords": [],
+   "trendshift_pos": 5,
+   "stars": 1078,
+   "fork": false,
+   "parent_name": "",
+   "one_liner": "An AI assistant and MCP server for Blender that enables multi-agent workflows and visual chat.",
+   "bullets": [
+    "Integrates with major LLMs (Claude, GPT, Gemini, Ollama) via the Model Context Protocol.",
+    "Provides a copilot interface for 3D modeling, scene generation, and bpy Python scripting.",
+    "Supports multi-agent orchestration to automate complex 3D design tasks.",
+    "Bridges the gap between generative AI and professional 3D production pipelines."
+   ],
+   "img": "okimesem1983_blender-ai-mcp-addon_0.jpg",
+   "img_alt": "AI chat workspace with a live Blender scene preview",
+   "img2": "okimesem1983_blender-ai-mcp-addon_1.jpg",
+   "img2_alt": "Agent roles and model configuration"
+  },
+  {
+   "name": "google-deepmind/formal-papers",
+   "url": "https://github.com/google-deepmind/formal-papers",
+   "language": "Lean",
+   "description": "Open collection of machine-checked mathematical and computer science formalizations in Lean 4",
    "keywords": [],
    "trendshift_pos": 15,
-   "stars": 31429,
+   "stars": 294,
    "fork": false,
    "parent_name": "",
-   "one_liner": "An open-source secret management platform designed to secure credentials, certificates, and AI agent access.",
+   "one_liner": "A repository of machine-checked mathematical and computer science formalizations using the Lean 4 theorem prover.",
    "bullets": [
-    "Full-stack TypeScript implementation providing centralized secret and configuration management.",
-    "Supports automated secret injection for CI/CD pipelines, cloud infrastructure, and AI agent environments.",
-    "Features robust access control and audit logging for sensitive infrastructure credentials.",
-    "Essential for securing API keys and environment variables in distributed fintech and AI architectures."
-   ]
-  },
-  {
-   "name": "Drums-Labs/drumsd",
-   "url": "https://github.com/Drums-Labs/drumsd",
-   "language": "Rust",
-   "description": "Host daemon for the Drums shared runtime: many isolated Linux desktops per server, with CRIU restore, fork and reset, for computer-use RL",
-   "keywords": [
-    "Agent sandbox"
-   ],
-   "trendshift_pos": 9,
-   "stars": 230,
-   "fork": false,
-   "parent_name": "",
-   "one_liner": "A shared runtime daemon for hosting isolated Linux desktops to facilitate computer-use reinforcement learning.",
-   "bullets": [
-    "Written in Rust to ensure memory safety and high-concurrency performance.",
-    "Utilizes CRIU (Checkpoint/Restore in Userspace) to enable rapid state restoration and process forking.",
-    "Optimized for AI agent training environments requiring massive parallelization of desktop interactions.",
-    "Provides a sandboxed infrastructure layer for complex agentic workflows."
-   ]
-  },
-  {
-   "name": "seeARMS/keystone",
-   "url": "https://github.com/seeARMS/keystone",
-   "language": "Python",
-   "description": "A free, open-source virtual AI Key and AI Port for UniFi Protect: plain-English search, event descriptions and third-party camera detections with local models.",
-   "keywords": [],
-   "trendshift_pos": 3,
-   "stars": 726,
-   "fork": false,
-   "parent_name": "",
-   "one_liner": "An open-source AI-powered virtual interface for UniFi Protect that enables natural language search and event analysis.",
-   "bullets": [
-    "Python-based integration layer that bridges UniFi Protect camera feeds with local AI models.",
-    "Enables plain-English semantic search across video event metadata and camera detections.",
-    "Supports local model inference to maintain data privacy and reduce reliance on cloud-based AI services.",
-    "Ideal for physical security infrastructure monitoring and automated event reporting."
-   ],
-   "img": "seeARMS_keystone_0.jpg",
-   "img_alt": "UniFi Protect showing Keystone adopted as a virtual AI Key and AI Port"
-  },
-  {
-   "name": "tinybrowser-dev/tinybrowser",
-   "url": "https://github.com/tinybrowser-dev/tinybrowser",
-   "language": "Rust",
-   "description": "A small headless browser for AI agents in a single binary.",
-   "keywords": [
-    "Browser automation"
-   ],
-   "trendshift_pos": 13,
-   "stars": 138,
-   "fork": false,
-   "parent_name": "",
-   "one_liner": "A lightweight, headless browser designed specifically for AI agents, packaged as a single binary.",
-   "bullets": [
-    "Rust-based implementation focusing on minimal resource footprint and high execution speed.",
-    "Designed as a specialized tool for AI agents to navigate and scrape web content efficiently.",
-    "Single-binary distribution simplifies deployment in containerized or serverless infrastructure.",
-    "Reduces the overhead of full-featured browser engines when performing automated web-based tasks."
+    "Utilizes Lean 4, the industry standard for formal verification and automated reasoning.",
+    "Provides a rigorous infrastructure for verifying complex algorithms and mathematical proofs.",
+    "Highly relevant for quant finance and high-assurance systems where code correctness is critical.",
+    "Represents the intersection of AI-assisted formal verification and foundational computer science."
    ]
   }
  ]
