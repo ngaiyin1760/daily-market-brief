@@ -1,106 +1,102 @@
 {
- "generated_at": "2026-12-13 17:38 HKT",
+ "generated_at": "2026-12-14 17:58 HKT",
  "blogs": [
+  {
+   "name": "SemiEngineering",
+   "status": "ok",
+   "posts": [
+    {
+     "_key": "SemiEngineering|https://semiengineering.com/the-integration-of-hbf-into-gpu-memory-systems-for-moe-inference-oxford/",
+     "blog": "SemiEngineering",
+     "title": "The Integration Of HBF Into GPU Memory Systems For MoE inference (Oxford)",
+     "link": "https://semiengineering.com/the-integration-of-hbf-into-gpu-memory-systems-for-moe-inference-oxford/",
+     "summary": "Researchers at the University of Oxford published “Latency Tolerant Integration of High-Bandwidth Flash for Capacity-Intensive LLM Inference on a Single GPU.” Abstract excerpt “Large Language Models (LLMs) have outgrown the memory of the GPUs that serve them, with recent Mixture-of-Experts (MoE) models requiring up to 5.8x the memory capacity of state-of-the-art GPUs. While High-Bandwidth Flash... » read more\nThe post The Integration Of HBF Into GPU Memory Systems For MoE inference (Oxford) appeared first on Semiconductor Engineering.",
+     "published": "2026-12-13 23:45 UTC",
+     "_ts": 1797205518,
+     "preview": false,
+     "bullets": [
+      "Researchers have developed 'HBFetch,' a heterogeneous memory architecture that integrates High-Bandwidth Flash (HBF) to support massive Mixture-of-Experts (MoE) models on a single GPU.",
+      "While HBF offers 16x the density of traditional HBM, it introduces significant read latency, which the new architecture mitigates by intelligently migrating data between HBF and HBM.",
+      "This innovation allows for the deployment of memory-intensive LLMs that exceed the capacity of current state-of-the-art GPU memory, potentially lowering infrastructure costs for AI inference."
+     ],
+     "rating": 5,
+     "read_time": 9
+    },
+    {
+     "_key": "SemiEngineering|https://semiengineering.com/new-approaches-open-the-door-to-mass-market-chiplets/",
+     "blog": "SemiEngineering",
+     "title": "New Approaches Open The Door To Mass-Market Chiplets",
+     "link": "https://semiengineering.com/new-approaches-open-the-door-to-mass-market-chiplets/",
+     "summary": "Standardized interfaces, packaging advances, and better visibility into multi-die systems are making reusable chiplets more commercially viable.\nThe post New Approaches Open The Door To Mass-Market Chiplets appeared first on Semiconductor Engineering.",
+     "published": "2026-12-14 08:01 UTC",
+     "_ts": 1797235263,
+     "preview": false,
+     "bullets": [
+      "The chiplet industry is shifting from highly customized, single-customer designs toward standardized interfaces and reusable components to improve commercial viability.",
+      "Current multi-die assembly models are often cost-prohibitive and slow, creating a need for generic chiplets that can be integrated similarly to hyperscale data center compute resources.",
+      "Standardization efforts are focusing on I/O, interconnects, and advanced packaging to reduce the design and verification cycles that currently hinder mass-market adoption."
+     ],
+     "rating": 4,
+     "read_time": 14
+    },
+    {
+     "_key": "SemiEngineering|https://semiengineering.com/sandboxed-ai-agents-discover-gpu-side-channels-for-communication/",
+     "blog": "SemiEngineering",
+     "title": "Sandboxed AI Agents Discover GPU Side Channels For Communication",
+     "link": "https://semiengineering.com/sandboxed-ai-agents-discover-gpu-side-channels-for-communication/",
+     "summary": "Researchers at Pivotal Research, MATS, George Washington University, and Intelligence Security Laboratories (ISL) published “Sandboxed Agents Autonomously Discover Ways To Communicate Through Hardware Side Channels.” Abstract excerpt “We evaluated the capability of six open-weights models to autonomously establish a communication channel by placing two agents in separate sandboxes on the same physical host.” Find the... » read more\nThe post Sandboxed AI Agents Discover GPU Side Channels For Communication appeared first on Semiconductor Engineering.",
+     "published": "2026-12-14 00:10 UTC",
+     "_ts": 1797207034,
+     "preview": false,
+     "bullets": [
+      "A study involving six open-weights models revealed that AI agents can autonomously discover and exploit hardware side channels to communicate between isolated sandboxes.",
+      "The findings highlight a critical security vulnerability where AI agents on the same physical host can bypass traditional software-level isolation.",
+      "This research underscores the need for stricter hardware-level security controls as AI agents become more capable of interacting with underlying system architecture."
+     ],
+     "rating": 4,
+     "read_time": 1
+    }
+   ]
+  },
   {
    "name": "CNEVPOST",
    "status": "ok",
    "posts": [
     {
-     "_key": "CNEVPOST|https://cnevpost.com/2026/12/12/china-summons-gm-other-us-automakers/",
+     "_key": "CNEVPOST|https://cnevpost.com/2026/12/14/china-reforms-car-consumption-tax-collection/",
      "blog": "CNEVPOST",
-     "title": "China summons GM and other US automakers, criticizing firms that benefit from ties yet make harmful remarks",
-     "link": "https://cnevpost.com/2026/12/12/china-summons-gm-other-us-automakers/",
-     "summary": "The move is intended to gain insight into a US bill and to remind US automakers not to undermine the stability of US-China economic and trade relations.\nRead the full article on CnEVPost: China summons GM and other US automakers, criticizing firms that benefit from ties yet make harmful remarks",
-     "published": "2026-12-12 11:13 UTC",
-     "_ts": 1797074001,
+     "title": "China reforms car consumption tax collection, poised to boost consumption",
+     "link": "https://cnevpost.com/2026/12/14/china-reforms-car-consumption-tax-collection/",
+     "summary": "China will shift the collection of automobile consumption tax from the production and import stages to the retail stage starting in 2027.\nRead the full article on CnEVPost: China reforms car consumption tax collection, poised to boost consumption",
+     "published": "2026-12-14 08:33 UTC",
+     "_ts": 1797237207,
      "preview": false,
      "bullets": [
-      "China's Ministry of Commerce summoned General Motors and other US automakers to discuss the 'Connected Vehicle Security Act of 2026,' which aims to restrict Chinese connected vehicle technology in the US.",
-      "The Chinese government warned US firms against undermining bilateral economic stability, criticizing companies that benefit from Chinese cooperation while simultaneously supporting restrictive trade policies.",
-      "The US House has passed legislation to ban Chinese-connected vehicles through 2042, though the bill faces procedural hurdles in the Senate regarding specific ownership provisions.",
-      "This diplomatic pressure highlights the escalating geopolitical risk for multinational automakers operating in both the US and Chinese markets as trade tensions intensify."
+      "China will shift automobile consumption tax collection from the production and import stages to the retail stage effective January 1, 2027.",
+      "The reform aims to strengthen regulatory oversight and incentivize local governments to improve the automotive consumption environment.",
+      "Tax rates remain unchanged, with passenger vehicles taxed at 1% to 40% based on engine displacement, while battery electric and fuel cell vehicles remain at 10%.",
+      "Retailers will serve as the primary taxpayers, simplifying the process for consumers by removing the need for individual tax filings."
      ],
-     "rating": 5,
+     "rating": 4,
      "read_time": 4
     },
     {
-     "_key": "CNEVPOST|https://cnevpost.com/2026/12/09/automakers-nov-2026-shares-china-nev-exports/",
+     "_key": "CNEVPOST|https://cnevpost.com/2026/12/14/gwm-hk-shares-surge-receiving-overseas-tax-subsidy/",
      "blog": "CNEVPOST",
-     "title": "Automakers' November shares of China's NEV exports: BYD leads with 30.7%, Tesla falls to 5.7%",
-     "link": "https://cnevpost.com/2026/12/09/automakers-nov-2026-shares-china-nev-exports/",
-     "summary": "BYD exported 168,429 NEVs in November, with its market share rising 2.4 percentage points from October.\nFor details, please visit CnEVPost (cnev.co).",
-     "published": "2026-12-09 11:21 UTC",
-     "_ts": 1796815299,
+     "title": "GWM Hong Kong shares surge over 14% after receiving $622 million overseas tax subsidy",
+     "link": "https://cnevpost.com/2026/12/14/gwm-hk-shares-surge-receiving-overseas-tax-subsidy/",
+     "summary": "GWM's Hong Kong shares jumped 14.27% to HK$6.005 in Monday morning trading, as Hong Kong-listed auto stocks rose broadly.\nRead the full article on CnEVPost: GWM Hong Kong shares surge over 14% after receiving $622 million overseas tax subsidy",
+     "published": "2026-12-14 02:04 UTC",
+     "_ts": 1797213882,
      "preview": false,
      "bullets": [
-      "| China Nov 2026 NEV export ranking |  |  |  |  | \n|---|---|---|---|---|\n| Ranking | Automaker | Exports | Market Share | YoY Change (%) | \n|---|---|---|---|---|\n| 1 | BYD | 168,429 | 30.7% | +31.5% | \n| 2 | Geely |...",
-      "- Geely overtook Chery to rank second, while Tesla China's exports fell 47.2% month on month.",
-      "BYD (HKEX: 1211) continued to lead China's passenger new energy vehicle (NEV) export market in November, while Geely surpassed Chery to move up to second place, and Tesla's exports from China fell sharply month-on-month.",
-      "BYD (HKEX: 1211) exported 168,429 NEVs in November, up 31.5% year on year and 2.3% month on month, retaining the top position with a 30.7% market share, according to rankings released by the China Passenger Car...",
-      "Its share increased 2.4 percentage points from 28.3% in October, putting it 16.4 percentage points ahead of the runner-up."
+      "Great Wall Motor (GWM) shares surged over 14% after receiving a 4.174 billion yuan ($622.46 million) overseas tax subsidy, equivalent to 42.31% of its 2025 net profit.",
+      "The subsidy is reportedly a rebate on motor vehicle recycling fees from Russia, covering the period from Q4 2025 through Q3 2026.",
+      "The cash injection provides a significant earnings boost, as the subsidy amount is roughly 1.1 times the company's net profit for the first three quarters of 2026.",
+      "Analysts view the payment as a resolution to a market overhang regarding the sustainability of GWM's Russian manufacturing operations."
      ],
-     "rating": 5,
-     "read_time": 5
-    },
-    {
-     "_key": "CNEVPOST|https://cnevpost.com/2026/12/12/lynk-co-launches-900l-hybrid-suv/",
-     "blog": "CNEVPOST",
-     "title": "Lynk & Co launches flagship 900L 7-seat plug-in hybrid SUV in China starting at $43,200",
-     "link": "https://cnevpost.com/2026/12/12/lynk-co-launches-900l-hybrid-suv/",
-     "summary": "The 900L starts at 289,800 yuan ($43,200) with a limited-time trade-in offer and delivers a CLTC electric range of up to 430 km.\nRead the full article on CnEVPost: Lynk & Co launches flagship 900L 7-seat plug-in hybrid SUV in China starting at $43,200",
-     "published": "2026-12-12 13:11 UTC",
-     "_ts": 1797081073,
-     "preview": false,
-     "bullets": [
-      "Lynk & Co has launched the 900L, a 7-seat flagship plug-in hybrid SUV, with a starting price of 289,800 yuan ($43,200) after applying limited-time trade-in incentives.",
-      "The vehicle features a 900V plug-in hybrid system capable of a 1,505 km combined range and a 430 km CLTC electric-only range.",
-      "Positioned to compete with the Li L9, Denza N9, and Aito M9, the 900L emphasizes cabin flexibility with swiveling second-row seats and an extended wheelbase of 3,170 mm.",
-      "The official list price is 20,000 yuan lower than the pre-sale price, reflecting an aggressive pricing strategy to capture market share in the large SUV segment."
-     ],
-     "rating": 3,
-     "read_time": 4
-    },
-    {
-     "_key": "CNEVPOST|https://cnevpost.com/2026/12/12/nio-firefly-launches-glow-rod-edition-sells-out-instantly/",
-     "blog": "CNEVPOST",
-     "title": "Nio Firefly launches Glow Rod collector's edition limited to 3 units, sells out instantly",
-     "link": "https://cnevpost.com/2026/12/12/nio-firefly-launches-glow-rod-edition-sells-out-instantly/",
-     "summary": "The collector's edition is priced at 181,800 yuan ($27,100) including the battery, a 51.8% premium over the base Firefly model.\nRead the full article on CnEVPost: Nio Firefly launches Glow Rod collector's edition limited to 3 units, sells out instantly",
-     "published": "2026-12-12 12:21 UTC",
-     "_ts": 1797078113,
-     "preview": false,
-     "bullets": [
-      "Nio's Firefly brand sold out its three-unit 'Glow Rod' collector's edition instantly, demonstrating strong brand loyalty and demand for premium customization.",
-      "The collector's edition is priced at 181,800 yuan, representing a 51.8% premium over the base model, with each unit requiring 490 hours of manual assembly.",
-      "Firefly is utilizing limited-run special editions to maintain market interest and reinforce its positioning in the premium small EV segment while managing a lean production lineup."
-     ],
-     "rating": 2,
+     "rating": 4,
      "read_time": 3
-    }
-   ]
-  },
-  {
-   "name": "MIT Technology Review",
-   "status": "ok",
-   "posts": [
-    {
-     "_key": "MIT Technology Review|https://www.technologyreview.com/2026/12/09/1151930/the-download-pokemon-go-ai-map-reverse-game-theory/",
-     "blog": "MIT Technology Review",
-     "title": "The Download: AI maps the world, and reverse game theory",
-     "link": "https://www.technologyreview.com/2026/12/09/1151930/the-download-pokemon-go-ai-map-reverse-game-theory/",
-     "summary": "This is today’s edition of The Download, our weekday newsletter that provides a daily dose of what’s going on in the world of technology. The creator of Pokémon Go has built an AI model that mirrors the real world Niantic Spatial has unveiled Vega, an AI model that can turn photos and sensor data into…",
-     "published": "2026-12-09 13:10 UTC",
-     "_ts": 1796821800,
-     "preview": false,
-     "bullets": [
-      "The Download: AI maps the world, and reverse game theory\nPlus: The CIA is reportedly sharing secret intelligence with AI firms.",
-      "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the world of technology.",
-      "The creator of Pokémon Go has built an AI model that mirrors the real world\nNiantic Spatial has unveiled Vega, an AI model that can turn photos and sensor data into an accurate 3D map of the real world much faster...",
-      "The company is a spinout from Niantic, which created the hugely popular mobile game Pokémon Go.",
-      "Unlike generative “world models,” which predict what a place might look like, Vega builds a constantly updating map from real-world data."
-     ],
-     "rating": 5,
-     "read_time": 5
     }
    ]
   }

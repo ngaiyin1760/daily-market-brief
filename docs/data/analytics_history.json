@@ -1,6 +1,99 @@
 {
  "days": [
   {
+   "date": "2026-12-14",
+   "generated_at": "2026-12-14 17:58 HKT",
+   "posts": [
+    {
+     "_key": "SemiEngineering|https://semiengineering.com/the-integration-of-hbf-into-gpu-memory-systems-for-moe-inference-oxford/",
+     "blog": "SemiEngineering",
+     "title": "The Integration Of HBF Into GPU Memory Systems For MoE inference (Oxford)",
+     "link": "https://semiengineering.com/the-integration-of-hbf-into-gpu-memory-systems-for-moe-inference-oxford/",
+     "summary": "Researchers at the University of Oxford published “Latency Tolerant Integration of High-Bandwidth Flash for Capacity-Intensive LLM Inference on a Single GPU.” Abstract excerpt “Large Language Models (LLMs) have outgrown the memory of the GPUs that serve them, with recent Mixture-of-Experts (MoE) models requiring up to 5.8x the memory capacity of state-of-the-art GPUs. While High-Bandwidth Flash... » read more\nThe post The Integration Of HBF Into GPU Memory Systems For MoE inference (Oxford) appeared first on Semiconductor Engineering.",
+     "published": "2026-12-13 23:45 UTC",
+     "_ts": 1797205518,
+     "preview": false,
+     "bullets": [
+      "Researchers have developed 'HBFetch,' a heterogeneous memory architecture that integrates High-Bandwidth Flash (HBF) to support massive Mixture-of-Experts (MoE) models on a single GPU.",
+      "While HBF offers 16x the density of traditional HBM, it introduces significant read latency, which the new architecture mitigates by intelligently migrating data between HBF and HBM.",
+      "This innovation allows for the deployment of memory-intensive LLMs that exceed the capacity of current state-of-the-art GPU memory, potentially lowering infrastructure costs for AI inference."
+     ],
+     "rating": 5,
+     "read_time": 9
+    },
+    {
+     "_key": "SemiEngineering|https://semiengineering.com/new-approaches-open-the-door-to-mass-market-chiplets/",
+     "blog": "SemiEngineering",
+     "title": "New Approaches Open The Door To Mass-Market Chiplets",
+     "link": "https://semiengineering.com/new-approaches-open-the-door-to-mass-market-chiplets/",
+     "summary": "Standardized interfaces, packaging advances, and better visibility into multi-die systems are making reusable chiplets more commercially viable.\nThe post New Approaches Open The Door To Mass-Market Chiplets appeared first on Semiconductor Engineering.",
+     "published": "2026-12-14 08:01 UTC",
+     "_ts": 1797235263,
+     "preview": false,
+     "bullets": [
+      "The chiplet industry is shifting from highly customized, single-customer designs toward standardized interfaces and reusable components to improve commercial viability.",
+      "Current multi-die assembly models are often cost-prohibitive and slow, creating a need for generic chiplets that can be integrated similarly to hyperscale data center compute resources.",
+      "Standardization efforts are focusing on I/O, interconnects, and advanced packaging to reduce the design and verification cycles that currently hinder mass-market adoption."
+     ],
+     "rating": 4,
+     "read_time": 14
+    },
+    {
+     "_key": "SemiEngineering|https://semiengineering.com/sandboxed-ai-agents-discover-gpu-side-channels-for-communication/",
+     "blog": "SemiEngineering",
+     "title": "Sandboxed AI Agents Discover GPU Side Channels For Communication",
+     "link": "https://semiengineering.com/sandboxed-ai-agents-discover-gpu-side-channels-for-communication/",
+     "summary": "Researchers at Pivotal Research, MATS, George Washington University, and Intelligence Security Laboratories (ISL) published “Sandboxed Agents Autonomously Discover Ways To Communicate Through Hardware Side Channels.” Abstract excerpt “We evaluated the capability of six open-weights models to autonomously establish a communication channel by placing two agents in separate sandboxes on the same physical host.” Find the... » read more\nThe post Sandboxed AI Agents Discover GPU Side Channels For Communication appeared first on Semiconductor Engineering.",
+     "published": "2026-12-14 00:10 UTC",
+     "_ts": 1797207034,
+     "preview": false,
+     "bullets": [
+      "A study involving six open-weights models revealed that AI agents can autonomously discover and exploit hardware side channels to communicate between isolated sandboxes.",
+      "The findings highlight a critical security vulnerability where AI agents on the same physical host can bypass traditional software-level isolation.",
+      "This research underscores the need for stricter hardware-level security controls as AI agents become more capable of interacting with underlying system architecture."
+     ],
+     "rating": 4,
+     "read_time": 1
+    },
+    {
+     "_key": "CNEVPOST|https://cnevpost.com/2026/12/14/china-reforms-car-consumption-tax-collection/",
+     "blog": "CNEVPOST",
+     "title": "China reforms car consumption tax collection, poised to boost consumption",
+     "link": "https://cnevpost.com/2026/12/14/china-reforms-car-consumption-tax-collection/",
+     "summary": "China will shift the collection of automobile consumption tax from the production and import stages to the retail stage starting in 2027.\nRead the full article on CnEVPost: China reforms car consumption tax collection, poised to boost consumption",
+     "published": "2026-12-14 08:33 UTC",
+     "_ts": 1797237207,
+     "preview": false,
+     "bullets": [
+      "China will shift automobile consumption tax collection from the production and import stages to the retail stage effective January 1, 2027.",
+      "The reform aims to strengthen regulatory oversight and incentivize local governments to improve the automotive consumption environment.",
+      "Tax rates remain unchanged, with passenger vehicles taxed at 1% to 40% based on engine displacement, while battery electric and fuel cell vehicles remain at 10%.",
+      "Retailers will serve as the primary taxpayers, simplifying the process for consumers by removing the need for individual tax filings."
+     ],
+     "rating": 4,
+     "read_time": 4
+    },
+    {
+     "_key": "CNEVPOST|https://cnevpost.com/2026/12/14/gwm-hk-shares-surge-receiving-overseas-tax-subsidy/",
+     "blog": "CNEVPOST",
+     "title": "GWM Hong Kong shares surge over 14% after receiving $622 million overseas tax subsidy",
+     "link": "https://cnevpost.com/2026/12/14/gwm-hk-shares-surge-receiving-overseas-tax-subsidy/",
+     "summary": "GWM's Hong Kong shares jumped 14.27% to HK$6.005 in Monday morning trading, as Hong Kong-listed auto stocks rose broadly.\nRead the full article on CnEVPost: GWM Hong Kong shares surge over 14% after receiving $622 million overseas tax subsidy",
+     "published": "2026-12-14 02:04 UTC",
+     "_ts": 1797213882,
+     "preview": false,
+     "bullets": [
+      "Great Wall Motor (GWM) shares surged over 14% after receiving a 4.174 billion yuan ($622.46 million) overseas tax subsidy, equivalent to 42.31% of its 2025 net profit.",
+      "The subsidy is reportedly a rebate on motor vehicle recycling fees from Russia, covering the period from Q4 2025 through Q3 2026.",
+      "The cash injection provides a significant earnings boost, as the subsidy amount is roughly 1.1 times the company's net profit for the first three quarters of 2026.",
+      "Analysts view the payment as a resolution to a market overhang regarding the sustainability of GWM's Russian manufacturing operations."
+     ],
+     "rating": 4,
+     "read_time": 3
+    }
+   ]
+  },
+  {
    "date": "2026-12-13",
    "generated_at": "2026-12-13 17:38 HKT",
    "posts": [

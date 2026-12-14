@@ -1,101 +1,106 @@
 {
- "generated_at": "2026-12-13 17:38 HKT",
+ "generated_at": "2026-12-14 17:58 HKT",
  "repos": [
   {
-   "name": "Hithink-Tech-Org/Financial-API",
-   "url": "https://github.com/Hithink-Tech-Org/Financial-API",
-   "language": "HTML",
-   "description": "同花顺官方 A股金融数据服务，提供股票实时行情、历史行情、财务报表、指数、板块、涨停等数据，适用于 AI Agent、量化研究和应用开发，支持 API、MCP、CLI 和 Python。Official Tonghuashun (HiThink) A-share financial data service providing real-time and historical stock market data, financial statements, indices, sectors and limit-up data for AI agents, quantitative research and application development.",
-   "keywords": [],
-   "trendshift_pos": 22,
-   "stars": 5350,
-   "fork": false,
-   "parent_name": "",
-   "one_liner": "Official A-share financial data service providing real-time and historical market data for AI agents and quant research.",
-   "bullets": [
-    "Provides comprehensive access to A-share stock quotes, financial statements, and index data.",
-    "Supports multiple integration methods including API, CLI, Python SDK, and MCP (Model Context Protocol).",
-    "Designed specifically for AI agent workflows and quantitative trading research.",
-    "Official data source from Tonghuashun (HiThink), ensuring high reliability for financial applications."
-   ]
-  },
-  {
-   "name": "wrong-nebula/sculta",
-   "url": "https://github.com/wrong-nebula/sculta",
-   "language": "Rust",
-   "description": "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server",
-   "keywords": [],
-   "trendshift_pos": 2,
-   "stars": 21440,
-   "fork": false,
-   "parent_name": "",
-   "one_liner": "A high-performance, pure-Rust 3D modeling engine designed for AI agents to perform headless B-rep modeling.",
-   "bullets": [
-    "Built in pure Rust for maximum memory safety and execution speed.",
-    "Functions as an MCP server, allowing LLMs to programmatically generate and manipulate 3D geometry.",
-    "Serves as a lightweight, headless alternative to Blender for automated 3D asset generation.",
-    "Ideal for agentic workflows requiring precise CAD-like B-rep modeling capabilities."
-   ]
-  },
-  {
-   "name": "hejingzhouai/geminidock",
-   "url": "https://github.com/hejingzhouai/geminidock",
-   "language": "Python",
-   "description": "GeminiDock：把 macOS 本机 Gemini.app（任务模式）变成纯后台、零弹窗的 CLI 与 MCP 子代理，供 Antigravity / Codex / Claude Code / Cursor 直接调用 | Turn macOS Gemini.app into a zero-popup background subagent via MCP & CLI",
-   "keywords": [],
-   "trendshift_pos": 18,
-   "stars": 600,
-   "fork": false,
-   "parent_name": "",
-   "one_liner": "A utility that transforms the macOS Gemini app into a background CLI and MCP sub-agent for LLM integration.",
-   "bullets": [
-    "Enables zero-popup, background execution of the Gemini desktop application.",
-    "Exposes Gemini capabilities to external tools like Claude Code, Cursor, and Antigravity via MCP.",
-    "Simplifies the integration of proprietary AI models into local developer toolchains.",
-    "Provides a CLI interface for programmatic interaction with Gemini's task-oriented features."
-   ]
-  },
-  {
-   "name": "ACE-Music/ACE-Music-V1-Flash",
-   "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
-   "language": "Python",
-   "description": "ACE Music V1 Flash: text to whole songs on your own computer, streamed faster than they play. A looped 2B language model, a DiT and an audio decoder for MLX, PyTorch/vLLM and C++.",
+   "name": "KeygraphHQ/shannon",
+   "url": "https://github.com/KeygraphHQ/shannon",
+   "language": "TypeScript",
+   "description": "Shannon is an AI pentester for web applications and APIs. It analyzes your source code, identifies attack vectors, and executes real exploits to prove vulnerabilities before they reach production.",
    "keywords": [
-    "Audio production"
+    "AI agent",
+    "Pentesting"
    ],
-   "trendshift_pos": 12,
-   "stars": 1534,
+   "trendshift_pos": 11,
+   "stars": 53728,
    "fork": false,
    "parent_name": "",
-   "one_liner": "A high-speed, local text-to-song generation engine utilizing a looped 2B language model and DiT architecture.",
+   "one_liner": "An autonomous AI pentester designed to identify and exploit vulnerabilities in web applications and APIs.",
    "bullets": [
-    "Optimized for MLX, PyTorch/vLLM, and C++ backends to enable real-time audio streaming.",
-    "Uses a Diffusion Transformer (DiT) and audio decoder to synthesize full songs from text prompts.",
-    "Designed for local execution, ensuring data privacy and low-latency creative workflows.",
-    "Represents a significant advancement in local generative audio infrastructure."
+    "Built with TypeScript to integrate seamlessly into modern CI/CD pipelines.",
+    "Uses agentic AI to analyze source code and execute real-world exploits.",
+    "Automates security posture assessment to catch vulnerabilities before production deployment.",
+    "Focuses on reducing the manual overhead of traditional application security testing."
+   ],
+   "img": "KeygraphHQ_shannon_0.jpg",
+   "img_alt": "Shannon running an autonomous pentest"
+  },
+  {
+   "name": "AlexsJones/llmfit",
+   "url": "https://github.com/AlexsJones/llmfit",
+   "language": "Rust",
+   "description": "Hundreds of models & providers. One command to find what runs on your hardware.",
+   "keywords": [],
+   "trendshift_pos": 19,
+   "stars": 40475,
+   "fork": false,
+   "parent_name": "",
+   "one_liner": "A high-performance Rust utility to benchmark and identify which LLMs are compatible with your specific hardware.",
+   "bullets": [
+    "Written in Rust for maximum performance and minimal system overhead.",
+    "Provides a unified interface to test hundreds of models across various providers.",
+    "Automates hardware compatibility checks to optimize local AI deployment strategies.",
+    "Essential for developers building local-first AI agents or RAG infrastructure."
+   ],
+   "img": "AlexsJones_llmfit_0.jpg",
+   "img_alt": "llmfit demo: searching for a model, simulating different hardware, and planning a deployment"
+  },
+  {
+   "name": "mikutyan4/P-Accept",
+   "url": "https://github.com/mikutyan4/P-Accept",
+   "language": "Python",
+   "description": "Calibrated paper acceptance probability & positioning for top AI conferences (ICLR, NeurIPS, ICML) with zero-shot transfer to architecture venues — blind peer-anchored ranking, local Web GUI, and Codex/Claude/Gemini Agent Skill.",
+   "keywords": [],
+   "trendshift_pos": 20,
+   "stars": 959,
+   "fork": false,
+   "parent_name": "",
+   "one_liner": "A predictive analytics tool for AI research conferences using calibrated probability models.",
+   "bullets": [
+    "Uses zero-shot transfer learning to predict acceptance probabilities for top-tier AI venues.",
+    "Features a local Web GUI for researchers to analyze paper positioning and peer-anchored rankings.",
+    "Provides data-driven insights into the competitive landscape of academic AI publishing.",
+    "Demonstrates advanced application of statistical modeling in the research ecosystem."
+   ],
+   "img": "mikutyan4_P-Accept_0.jpg",
+   "img_alt": "P-Accept At-a-Glance Benchmark Results",
+   "img2": "mikutyan4_P-Accept_1.jpg",
+   "img2_alt": "How P-Accept Works"
+  },
+  {
+   "name": "abhinavxd/libredesk",
+   "url": "https://github.com/abhinavxd/libredesk",
+   "language": "Go",
+   "description": "Open-source, self-hosted customer support desk in a single binary. A lightweight alternative to Intercom, Zendesk, Chatwoot.",
+   "keywords": [],
+   "trendshift_pos": 13,
+   "stars": 4529,
+   "fork": false,
+   "parent_name": "",
+   "one_liner": "A lightweight, self-hosted customer support desk distributed as a single Go binary.",
+   "bullets": [
+    "Developed in Go, ensuring high concurrency and low resource consumption.",
+    "Serves as a privacy-focused, self-hosted alternative to enterprise SaaS like Zendesk or Intercom.",
+    "Simplifies infrastructure management by packaging the entire stack into a single executable.",
+    "Ideal for fintech or SaaS startups requiring strict data sovereignty and control."
    ]
   },
   {
-   "name": "electricsheephq/heartbeat2",
-   "url": "https://github.com/electricsheephq/heartbeat2",
+   "name": "r-slashslash/AWG-Router",
+   "url": "https://github.com/r-slashslash/AWG-Router",
    "language": "Python",
-   "description": "Give your Hermes agent a working life between messages: wakes, watchers and roles, within daily turn and message caps.",
+   "description": "AmneziaWG: веб-панель для каскада VPN-серверов с балансировкой | AmneziaWG cascade VPN panel with load balancing",
    "keywords": [],
-   "trendshift_pos": 16,
-   "stars": 358,
+   "trendshift_pos": 17,
+   "stars": 502,
    "fork": false,
    "parent_name": "",
-   "one_liner": "An agent orchestration framework that manages the 'working life' of AI agents through roles, watchers, and lifecycle management.",
+   "one_liner": "A web-based management panel for AmneziaWG VPN cascades with integrated load balancing.",
    "bullets": [
-    "Implements a stateful lifecycle for agents, including wake cycles and persistent monitoring.",
-    "Enforces operational constraints such as daily turn limits and message caps.",
-    "Provides a structured framework for building long-running, autonomous agentic systems.",
-    "Focuses on the infrastructure layer of agent reliability and resource management."
-   ],
-   "img": "electricsheephq_heartbeat2_0.jpg",
-   "img_alt": "The agent's receipt for a failure-only watcher on build.log, and /pulse status showing the watcher active while the tests run",
-   "img2": "electricsheephq_heartbeat2_1.jpg",
-   "img2_alt": "The agent's unprompted follow-up listing two failed tests next to the terminal's pytest failures"
+    "Python-based control plane for managing complex, multi-node VPN infrastructure.",
+    "Implements load balancing to optimize traffic routing across distributed server clusters.",
+    "Provides a centralized dashboard for network security and connectivity management.",
+    "Useful for professionals building resilient, censorship-resistant network infrastructure."
+   ]
   }
  ]
 }
