@@ -16,6 +16,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<!-- Firebase compat SDK (deferred): silent cross-device sync; local-only if blocked. -->
+<script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -265,7 +269,10 @@ html[data-view="quick"] .full-edition{display:none}
 .saved-meta{font-size:11.5px;color:var(--muted);margin-top:3px}
 .saved-remove{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--rule);background:transparent;color:var(--ink-soft);cursor:pointer;font-size:15px;line-height:1}
 .saved-remove:hover{background:var(--rule-2);color:var(--ink)}
-.drawer-foot{padding:12px 18px;border-top:1px solid var(--rule);display:flex;justify-content:flex-end}
+.drawer-foot{padding:12px 18px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sync-status{font-size:11.5px;line-height:1.35;color:var(--muted);margin-top:4px;min-height:15px}
+.sync-status.sync-status-err{color:var(--red)}
+.sync-status.sync-status-ok{color:var(--green)}
 
 /* ---------- saved drawer: grouped by category ---------- */
 .saved-group{margin:0 0 12px}
@@ -591,9 +598,9 @@ html[data-view="quick"] .full-edition{display:none}
 
 <div class="drawer-backdrop" id="drawer-backdrop"></div>
 <aside class="drawer" id="saved-drawer" aria-hidden="true" aria-label="Saved stories">
-<div class="drawer-head"><div><div class="kicker">Your reading list</div><h2 class="drawer-title">Saved stories <span class="rnum" id="drawer-count">0</span></h2></div><button class="icon-btn" id="drawer-close" type="button" aria-label="Close saved stories">×</button></div>
+<div class="drawer-head"><div><div class="kicker">Your reading list</div><h2 class="drawer-title">Saved stories <span class="rnum" id="drawer-count">0</span></h2><div class="sync-status" id="sync-status" aria-live="polite"></div></div><button class="icon-btn" id="drawer-close" type="button" aria-label="Close saved stories">×</button></div>
 <div class="drawer-body" id="saved-list"></div>
-<div class="drawer-foot"><button class="ghost-btn" id="saved-clear" type="button">Clear all</button></div>
+<div class="drawer-foot"><button class="ghost-btn" id="sync-auth-btn" type="button">Sign in to sync</button><button class="ghost-btn" id="saved-clear" type="button">Clear all</button></div>
 </aside>
 
 <script>
@@ -679,17 +686,38 @@ html[data-view="quick"] .full-edition{display:none}
   updateProgress();
 
   // ---------- saved stories (dmb_saved map, shared with Archive page) ----------
+  var READ_KEY = 'dmb_read';
+  var MERGE_KEY = 'dmb_sync_merge_v2';
+  var syncPush = { saved: function () {} };
+
   function loadSaved() {
     try { var m = JSON.parse(localStorage.getItem(STORE_KEY)); return (m && typeof m === 'object') ? m : {}; }
+    catch (e) { return {}; }
+  }
+  function getSavedRev() {
+    try { return parseInt(localStorage.getItem('dmb_saved_rev'), 10) || 0; } catch (e) { return 0; }
+  }
+  function setSavedRev(rev) {
+    try { localStorage.setItem('dmb_saved_rev', String(rev)); } catch (e) {}
+  }
+  function loadRead() {
+    try { var m = JSON.parse(localStorage.getItem(READ_KEY)); return (m && typeof m === 'object') ? m : {}; }
     catch (e) { return {}; }
   }
   var savedMap = loadSaved();
   function storeSaved(m) {
     try { localStorage.setItem(STORE_KEY, JSON.stringify(m)); } catch (e) {}
-    try { localStorage.setItem('dmb_saved_rev', String(Date.now())); } catch (e) {}
+    setSavedRev(Date.now());
     if (window.dispatchEvent) {
       try { window.dispatchEvent(new CustomEvent('dmb-saved-change')); } catch (e) {}
     }
+    try { syncPush.saved(); } catch (e) { console.warn('Sync push failed:', e); }
+  }
+  function syncStatus(msg, kind) {
+    var el = document.getElementById('sync-status');
+    if (!el) return;
+    el.textContent = msg || '';
+    el.className = 'sync-status' + (kind === 'err' ? ' sync-status-err' : (kind === 'ok' ? ' sync-status-ok' : ''));
   }
 
   function syncSavedButtons() {
@@ -873,8 +901,247 @@ html[data-view="quick"] .full-edition{display:none}
     if (e.key === STORE_KEY) { savedMap = loadSaved(); syncSavedButtons(); renderSaved(); }
   });
 
+  // ---------- Firebase cloud sync (silent on daily pages; local-only if blocked) ----------
+  var FIREBASE_CONFIG = {
+    apiKey: "AIzaSyCAubF71-5rKvRZ3NoKkOBfpoKVCzW2iYY",
+    authDomain: "daily-market-brief-2d93c.firebaseapp.com",
+    projectId: "daily-market-brief-2d93c",
+    storageBucket: "daily-market-brief-2d93c.firebasestorage.app",
+    messagingSenderId: "813144681948",
+    appId: "1:813144681948:web:2a8f45be4e7019bb03b319"
+  };
+  var fbAuth = null;
+  var fbUser = null;
+
+  function mergeSavedMaps(local, remote) {
+    var out = {}, k;
+    for (k in local) out[k] = local[k];
+    for (k in remote) {
+      if (!out[k] || (remote[k].savedAt || 0) > (out[k].savedAt || 0)) out[k] = remote[k];
+    }
+    return out;
+  }
+  function mergeReadMaps(local, remote) {
+    var out = {}, k;
+    for (k in local) out[k] = local[k];
+    for (k in remote) {
+      var cur = out[k], inc = remote[k];
+      if (!cur) { out[k] = inc; continue; }
+      var viewed = (cur.v || []).slice();
+      (inc.v || []).forEach(function (id) { if (viewed.indexOf(id) === -1) viewed.push(id); });
+      out[k] = { v: viewed, t: Math.max(cur.t || 0, inc.t || 0) };
+    }
+    return out;
+  }
+  function encodeSavedForRemote(map) {
+    var out = {};
+    Object.keys(map || {}).forEach(function (k) {
+      out[encodeURIComponent(k).replace(/\./g, '%2E')] = map[k];
+    });
+    return out;
+  }
+  function decodeSavedFromRemote(map) {
+    var out = {};
+    Object.keys(map || {}).forEach(function (k) {
+      try { out[decodeURIComponent(k)] = map[k]; }
+      catch (e) { console.error('Skipping undecodable saved key:', k, e); }
+    });
+    return out;
+  }
+  function needsReconcile() {
+    try { return localStorage.getItem(MERGE_KEY) !== '1'; } catch (e) { return true; }
+  }
+  function markReconciled() {
+    try { localStorage.setItem(MERGE_KEY, '1'); } catch (e) {}
+  }
+  function timeNow() {
+    var d = new Date();
+    return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+  }
+  function applySyncedState(s, r) {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(s)); } catch (e) {}
+    try { localStorage.setItem(READ_KEY, JSON.stringify(r)); } catch (e) {}
+    savedMap = s;
+    syncSavedButtons();
+    renderSaved();
+  }
+
+  function initFirebaseSync() {
+    if (typeof firebase === 'undefined' || !firebase.initializeApp) {
+      syncStatus('Local only — cloud sync unavailable');
+      var unavailableBtn = document.getElementById('sync-auth-btn');
+      if (unavailableBtn) unavailableBtn.style.display = 'none';
+      return;
+    }
+    try {
+      if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+      fbAuth = firebase.auth();
+      var db = firebase.firestore();
+      var provider = new firebase.auth.GoogleAuthProvider();
+      var syncUser = null;
+      var unsubscribeSnapshot = null;
+      var authBtn = document.getElementById('sync-auth-btn');
+
+      function userDoc() { return db.collection('users').doc(syncUser.uid); }
+      function serverTs() { return firebase.firestore.FieldValue.serverTimestamp(); }
+
+      function updateAuthButton(user) {
+        if (!authBtn) return;
+        authBtn.textContent = user ? 'Sign out' : 'Sign in to sync';
+        authBtn.title = user ? 'Sign out (' + (user.email || '') + ')' : 'Sign in with Google to sync saved stories';
+      }
+
+      function pushSaved() {
+        if (!syncUser) return Promise.resolve();
+        var payload = {
+          saved: encodeSavedForRemote(loadSaved()),
+          savedRev: getSavedRev(),
+          updatedAt: serverTs()
+        };
+        return userDoc().update(payload).catch(function (e) {
+          if (e && e.code === 'not-found') {
+            payload.read = loadRead();
+            return userDoc().set(payload);
+          }
+          throw e;
+        });
+      }
+
+      function initialSync() {
+        return userDoc().get().then(function (snap) {
+          var remote = snap.exists ? (snap.data() || {}) : {};
+          var remoteSaved = decodeSavedFromRemote(remote.saved);
+          var remoteRev = remote.savedRev || 0;
+          var localRev = getSavedRev();
+          var localSaved = loadSaved();
+          var mergedSaved;
+          if (needsReconcile()) {
+            // One-time reconciliation after sync was restored on the v7 page:
+            // union by URL so items saved offline on either device survive.
+            mergedSaved = mergeSavedMaps(localSaved, remoteSaved);
+            markReconciled();
+          } else if (remoteRev > localRev) {
+            mergedSaved = (localRev === 0) ? mergeSavedMaps(localSaved, remoteSaved) : remoteSaved;
+          } else if (localRev === 0 && remoteRev === 0) {
+            mergedSaved = mergeSavedMaps(localSaved, remoteSaved);
+          } else {
+            mergedSaved = localSaved;
+          }
+          var newRev = Math.max(Date.now(), remoteRev + 1, localRev + 1);
+          setSavedRev(newRev);
+          var mergedRead = mergeReadMaps(loadRead(), remote.read || {});
+          applySyncedState(mergedSaved, mergedRead);
+          return userDoc().update(
+            { saved: encodeSavedForRemote(mergedSaved), savedRev: newRev,
+              read: mergedRead, updatedAt: serverTs() })
+            .catch(function (e) {
+              if (e && e.code === 'not-found') {
+                return userDoc().set(
+                  { saved: encodeSavedForRemote(mergedSaved), savedRev: newRev,
+                    read: mergedRead, updatedAt: serverTs() });
+              }
+              throw e;
+            });
+        }).then(function () {
+          syncStatus('Synced · ' + timeNow(), 'ok');
+        }).catch(function (e) {
+          console.error('Initial sync failed:', e && e.code, e);
+          syncStatus('Sync failed — check console/rules', 'err');
+        });
+      }
+
+      function subscribeRemote() {
+        if (unsubscribeSnapshot) unsubscribeSnapshot();
+        unsubscribeSnapshot = userDoc().onSnapshot(function (snap) {
+          if (snap.metadata.hasPendingWrites || !snap.exists) return;
+          var remote = snap.data() || {};
+          var remoteRev = remote.savedRev || 0;
+          if (needsReconcile()) {
+            var folded = mergeSavedMaps(loadSaved(), decodeSavedFromRemote(remote.saved));
+            var rev = Math.max(Date.now(), remoteRev + 1);
+            markReconciled();
+            setSavedRev(rev);
+            applySyncedState(folded, mergeReadMaps(loadRead(), remote.read || {}));
+            pushSaved().then(function () { syncStatus('Synced · ' + timeNow(), 'ok'); })
+              .catch(function (e) { console.error('Sync fold failed:', e); syncStatus('Sync failed', 'err'); });
+            return;
+          }
+          var localRev = getSavedRev();
+          var localSaved = loadSaved();
+          var newSaved = localSaved;
+          var needsPush = false;
+          if (remoteRev > localRev) {
+            newSaved = decodeSavedFromRemote(remote.saved);
+            if (localRev === 0) {
+              var fold = mergeSavedMaps(localSaved, newSaved);
+              if (Object.keys(fold).length !== Object.keys(newSaved).length) {
+                newSaved = fold;
+                setSavedRev(Date.now());
+                needsPush = true;
+              } else { setSavedRev(remoteRev); }
+            } else { setSavedRev(remoteRev); }
+          }
+          var mergedRead = mergeReadMaps(loadRead(), remote.read || {});
+          if (JSON.stringify(newSaved) !== JSON.stringify(localSaved) ||
+              JSON.stringify(mergedRead) !== JSON.stringify(loadRead())) {
+            applySyncedState(newSaved, mergedRead);
+            syncStatus('Synced · ' + timeNow(), 'ok');
+          }
+          if (needsPush) pushSaved();
+        }, function (e) {
+          console.error('Sync listener error:', e && e.code, e);
+          syncStatus('Sync failed — check console/rules', 'err');
+        });
+      }
+
+      function writeSaved() {
+        if (!syncUser) return;
+        pushSaved().then(function () { syncStatus('Synced · ' + timeNow(), 'ok'); })
+          .catch(function (e) {
+            console.error('Sync write (saved) failed:', e && e.code, e);
+            syncStatus('Sync failed — check console/rules', 'err');
+          });
+      }
+
+      authBtn && authBtn.addEventListener('click', function () {
+        if (!fbAuth) return;
+        if (fbUser) {
+          fbAuth.signOut().catch(function (e) { console.warn('Sign-out failed:', e); });
+        } else {
+          fbAuth.signInWithPopup(provider).catch(function (err) {
+            if (err && err.code === 'auth/popup-closed-by-user') return;
+            console.warn('Popup sign-in failed, falling back to redirect:', err && err.code);
+            fbAuth.signInWithRedirect(provider).catch(function (e2) { console.warn('Redirect sign-in failed:', e2); });
+          });
+        }
+      });
+      fbAuth.getRedirectResult().catch(function (e) { console.error('Redirect result error:', e && e.code, e); });
+
+      fbAuth.onAuthStateChanged(function (user) {
+        syncUser = user || null;
+        fbUser = user || null;
+        updateAuthButton(user);
+        if (user) {
+          syncPush.saved = writeSaved;
+          syncStatus('Syncing…');
+          initialSync().then(function () {
+            if (syncUser) subscribeRemote();
+          });
+        } else {
+          syncPush.saved = function () {};
+          syncStatus('Local only — sign in to sync across devices');
+          if (unsubscribeSnapshot) { unsubscribeSnapshot(); unsubscribeSnapshot = null; }
+        }
+      });
+    } catch (e) {
+      console.warn('Firebase sync disabled:', e);
+      syncStatus('Local only — cloud sync unavailable');
+    }
+  }
+
   syncSavedButtons();
   renderSaved();
+  window.addEventListener('load', initFirebaseSync);
 })();
 
 </script>

@@ -2887,15 +2887,26 @@
       // On sign-in: last-writer-wins by savedRev, then write the result back.
       // Union-merge alone resurrects deletions (a removed key is simply absent
       // from the union), so the newer revision is adopted wholesale instead.
+      function needsReconcile() {
+        try { return localStorage.getItem("dmb_sync_merge_v2") !== "1"; } catch (e) { return true; }
+      }
+      function markReconciled() {
+        try { localStorage.setItem("dmb_sync_merge_v2", "1"); } catch (e) {}
+      }
       function initialSync() {
-        userDoc().get().then(function (snap) {
+        return userDoc().get().then(function (snap) {
           var remote = snap.exists ? (snap.data() || {}) : {};
           var remoteSaved = decodeSavedFromRemote(remote.saved);
           var remoteRev = remote.savedRev || 0;
           var localRev = getSavedRev();
           var localSaved = loadSaved();
           var mergedSaved;
-          if (remoteRev > localRev) {
+          if (needsReconcile()) {
+            // One-time reconciliation after sync was restored on the v7 page:
+            // union by URL so items saved offline on either device survive.
+            mergedSaved = mergeSavedMaps(localSaved, remoteSaved);
+            markReconciled();
+          } else if (remoteRev > localRev) {
             // Remote newer: adopt it (deletions stick). A never-synced device
             // (rev 0) may hold pre-sync local items — fold those in.
             mergedSaved = (localRev === 0)
@@ -2905,7 +2916,7 @@
           } else {
             mergedSaved = localSaved;  // local newer: already reflects local deletions
           }
-          var newRev = Date.now();
+          var newRev = Math.max(Date.now(), remoteRev + 1, localRev + 1);
           setSavedRev(newRev);
           var mergedRead = mergeReadMaps(loadRead(), remote.read || {});
           applySyncedState(mergedSaved, mergedRead);
@@ -3032,8 +3043,9 @@
         if (user) {
           syncPush.saved = writeSaved;
           syncPush.read = scheduleReadWrite;
-          initialSync();
-          subscribeRemote();
+          initialSync().then(function () {
+            if (syncUser) subscribeRemote();
+          });
         } else {
           syncPush.saved = function () {};
           syncPush.read = function () {};
