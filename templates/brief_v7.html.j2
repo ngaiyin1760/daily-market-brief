@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-view="quick">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Market Brief — {{ page_date|e }}</title>
+<meta name="theme-color" content="#4338ca">
+<meta name="description" content="Investment AI daily brief — 80% role-relevant AI intelligence, 20% macro.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Market Brief">
+<link rel="manifest" href="{{ base }}/site.webmanifest?v=2">
+<link rel="icon" type="image/svg+xml" href="{{ base }}/icons/v2/logo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ base }}/icons/v2/favicon-32.png">
+<link rel="apple-touch-icon" href="{{ base }}/icons/v2/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+:root{
+  --paper:#f7f2e9; --card:#fffdf8; --ink:#221f1a; --ink-soft:#514c42; --muted:#7d7668;
+  --rule:#e0d8c6; --rule-2:#ece5d6; --accent:#4338ca; --accent-2:#0f766e; --gold:#c9a227;
+  --green:#0d9d6c; --red:#d13438; --amber:#b45309;
+  --tint-accent:rgba(67,56,202,.06); --tint-gold:rgba(201,162,39,.12);
+  --shadow:0 1px 2px rgba(34,31,26,.04), 0 10px 26px rgba(34,31,26,.055);
+  --serif:'Playfair Display',Garamond,Cambria,Georgia,serif;
+  --sans:'Source Sans 3','Segoe UI',-apple-system,'Helvetica Neue',Arial,sans-serif;
+}
+[data-theme="dark"]{
+  --paper:#16141d; --card:#1f1c28; --ink:#ece7db; --ink-soft:#c2bbac; --muted:#9c9485;
+  --rule:#35303f; --rule-2:#2a2636; --accent:#8b8df5; --accent-2:#2dd4bf; --gold:#e0b84e;
+  --green:#34d399; --red:#f87171; --amber:#fbbf24;
+  --tint-accent:rgba(139,141,245,.12); --tint-gold:rgba(224,184,78,.12);
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 12px 30px rgba(0,0,0,.32);
+}
+body{margin:0;font-family:var(--sans);font-size:16px;line-height:1.5;background:var(--paper);color:var(--ink)}
+a{color:inherit}
+button{font-family:inherit}
+::selection{background:rgba(201,162,39,.35)}
+.reading-bar{position:fixed;left:0;top:0;height:3px;width:0;z-index:400;pointer-events:none;
+  background:linear-gradient(90deg,var(--accent),var(--accent-2),var(--gold));transition:width .08s linear}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:120;background:var(--paper);border-bottom:1px solid var(--rule)}
+@supports (backdrop-filter: blur(8px)){
+  .topbar{background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(12px)}
+}
+.topbar-in{max-width:1140px;margin:0 auto;padding:9px 22px;display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto;min-width:0}
+.brand-mark{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex:none;
+  background:linear-gradient(135deg,#4338ca,#0f766e)}
+.brand-mark svg{width:20px;height:20px;display:block}
+.brand-text{display:flex;flex-direction:column;line-height:1.1;min-width:0}
+.brand-name{font-family:var(--serif);font-weight:700;font-size:17.5px;letter-spacing:-.2px;white-space:nowrap}
+.brand-sub{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.09em;font-weight:600}
+.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.date-nav{display:inline-flex;align-items:center;border:1px solid var(--rule);border-radius:999px;background:var(--card);padding:2px}
+.date-arrow{width:26px;height:26px;border:0;background:transparent;color:var(--ink-soft);border-radius:50%;cursor:pointer;font-size:16px;line-height:1;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.date-arrow:hover:not(:disabled){background:var(--rule-2);color:var(--ink)}
+.date-arrow:disabled,.date-arrow.disabled{opacity:.3;cursor:default;pointer-events:none}
+.date-nav select{border:0;background:transparent;color:var(--ink);font:600 13px var(--sans);padding:4px 2px;cursor:pointer;outline:none}
+.view-switch{display:inline-flex;gap:2px;border:1px solid var(--rule);border-radius:999px;background:var(--rule-2);padding:3px}
+.view-btn{border:0;background:transparent;color:var(--ink-soft);font:600 12.5px var(--sans);padding:5px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.view-btn.is-on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.top-btn,.icon-btn{height:32px;border:1px solid var(--rule);border-radius:999px;background:var(--card);color:var(--ink-soft);cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;font:600 12.5px var(--sans);padding:0 11px}
+.icon-btn{width:32px;padding:0}
+.top-btn:hover,.icon-btn:hover{border-color:var(--rule);color:var(--ink);background:var(--rule-2)}
+.count-badge{min-width:18px;height:18px;border-radius:999px;background:var(--accent);color:#fff;font-size:11px;font-weight:700;
+  display:inline-flex;align-items:center;justify-content:center;padding:0 5px}
+.icon-btn .theme-icon{display:none}
+html:not([data-theme="dark"]) .icon-moon{display:block}
+html[data-theme="dark"] .icon-sun{display:block}
+
+/* ---------- page + edition head ---------- */
+.page{max-width:1140px;margin:0 auto;padding:26px 22px 72px}
+.edition-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 28px;flex-wrap:wrap;
+  padding-bottom:16px;margin-bottom:20px;border-bottom:1px solid var(--rule)}
+.eyebrow,.kicker{font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--accent)}
+.edition-title{font-family:var(--serif);font-weight:700;font-size:clamp(24px,3vw,32px);line-height:1.12;letter-spacing:-.3px;margin:5px 0 5px}
+.edition-sub{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:13px;color:var(--ink-soft)}
+.edition-sub strong{color:var(--ink)}
+.sep{color:var(--muted);opacity:.7}
+.mix{min-width:210px}
+.mix-label{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.mix-bar{display:flex;height:6px;border-radius:999px;overflow:hidden;background:var(--rule-2)}
+.mix-role{display:block;background:var(--accent)}
+.mix-macro{display:block;background:var(--gold)}
+.mix-legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;font-size:11.5px;color:var(--ink-soft);font-weight:600}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;flex:none;margin-right:5px;vertical-align:1px}
+
+/* ---------- shared pills / cards ---------- */
+.pill{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;border:1px solid var(--rule);
+  background:var(--card);font-size:11px;font-weight:700;color:var(--ink-soft);letter-spacing:.02em;white-space:nowrap}
+.pill.ghost{background:transparent;color:var(--muted);border-style:dashed}
+.pill.warn{background:var(--tint-gold);border-color:transparent;color:var(--amber)}
+.pill.pick{background:var(--tint-accent);border-color:transparent;color:var(--accent)}
+.pill.macro{background:var(--tint-gold);border-color:transparent;color:var(--ink-soft)}
+.pill.desk{background:transparent;border-color:var(--rule)}
+.pill.desk .dot,.pill.macro .dot{width:6px;height:6px}
+.rating{display:inline-flex;align-items:center;gap:5px;margin-left:auto;white-space:nowrap}
+.stars{color:var(--gold);font-size:13px;letter-spacing:1px}
+.rnum{font-size:11px;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums}
+.card-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.card-top .rating{margin-left:auto}
+.card{border-radius:16px;border:1px solid var(--rule);background:var(--card);box-shadow:var(--shadow)}
+.meta-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:12px}
+.src-link{color:var(--ink-soft);font-weight:600;text-decoration:none;border-bottom:1px solid var(--rule)}
+.src-link:hover{color:var(--accent);border-color:var(--accent)}
+.ext{font-size:10px;color:var(--muted);margin-left:1px}
+.save-btn{display:inline-flex;align-items:center;gap:5px;margin-left:auto;border:1px solid var(--rule);background:transparent;
+  color:var(--ink-soft);font:600 12px var(--sans);padding:4px 9px;border-radius:999px;cursor:pointer}
+.save-btn:hover{background:var(--rule-2);color:var(--ink)}
+.save-btn[aria-pressed="true"]{background:var(--tint-accent);border-color:transparent;color:var(--accent)}
+.save-btn svg{flex:none}
+
+/* ---------- brief grid ---------- */
+.brief-grid{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(285px,1fr);
+  grid-template-areas:"lead side" "also side";gap:14px 22px;align-items:start}
+.lead-card{grid-area:lead;position:relative;overflow:hidden;background:var(--card);border:1px solid var(--rule);
+  border-radius:16px;padding:22px 26px 20px 28px;box-shadow:var(--shadow)}
+.lead-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(var(--accent),var(--accent-2))}
+.lead-title{font-family:var(--serif);font-weight:700;font-size:clamp(26px,3.3vw,35px);line-height:1.14;letter-spacing:-.4px;margin:0 0 11px}
+.lead-title a{text-decoration:none}
+.lead-title a:hover{color:var(--accent)}
+.lead-body{margin:0;font-size:16.5px;line-height:1.58;color:var(--ink-soft)}
+.side{grid-area:side;display:flex;flex-direction:column;gap:14px;min-width:0}
+.question-card{background:linear-gradient(155deg,var(--tint-accent),var(--tint-gold));border:1px solid var(--rule);border-radius:16px;padding:18px 20px 16px}
+.q-title{font-family:var(--serif);font-weight:700;font-size:20.5px;line-height:1.2;letter-spacing:-.2px;margin:6px 0 12px}
+.q-list{margin:0}
+.qrow{margin-bottom:9px}
+.qrow:last-child{margin-bottom:0}
+.qrow dt{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.qrow dd{margin:2px 0 0;font-size:13.5px;line-height:1.45;color:var(--ink-soft)}
+.repo-card{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:16px 20px 15px;box-shadow:var(--shadow)}
+.repo-name{font-size:15.5px;font-weight:700;line-height:1.3;margin:0 0 7px;word-break:break-word}
+.repo-name a{text-decoration:none}
+.repo-name a:hover{color:var(--accent)}
+.repo-desc{margin:0 0 9px;font-size:13.5px;line-height:1.45;color:var(--ink-soft)}
+.repo-try{margin:0;font-size:13px;line-height:1.45;color:var(--ink-soft);border-left:2px solid var(--accent);padding:1px 0 1px 9px}
+.try-label{display:block;font-size:9.5px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+.also{grid-area:also}
+.sec-head,.macro-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:9px}
+.sec-title{font-family:var(--serif);font-weight:700;font-size:21px;letter-spacing:-.2px;margin:0}
+.sec-meta{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.also-item{display:grid;grid-template-columns:32px minmax(0,1fr);gap:6px 10px;background:var(--card);border:1px solid var(--rule);
+  border-radius:12px;padding:14px 16px;margin-bottom:9px;transition:border-color .15s,transform .15s}
+.also-item:hover{border-color:var(--accent);transform:translateY(-1px)}
+.also-num{font-family:var(--serif);font-size:19px;font-weight:700;color:var(--muted);opacity:.65;line-height:1.15;padding-top:2px}
+.item-meta{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:6px}
+.also-title{font-family:var(--serif);font-weight:700;font-size:18.5px;line-height:1.22;letter-spacing:-.15px;margin:0 0 5px}
+.also-title a{text-decoration:none}
+.also-title a:hover{color:var(--accent)}
+.also-why{margin:0;font-size:13.8px;line-height:1.48;color:var(--ink-soft)}
+.also-item .meta-row{margin-top:8px}
+
+/* ---------- markets & macro ---------- */
+.zone{margin-top:30px;padding-top:18px;border-top:1px solid var(--rule)}
+.zone-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.zone-title{font-family:var(--serif);font-weight:700;font-size:22px;letter-spacing:-.2px;margin:0}
+.share-chip{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;background:var(--tint-gold);
+  font-size:11px;font-weight:700;color:var(--ink-soft)}
+.share-chip .dot{margin-right:5px}
+.zone-sub{font-size:12.5px;color:var(--muted)}
+.mkt-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.mkt-card{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:12px 13px 10px;min-width:0;box-shadow:var(--shadow)}
+.mkt-top{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+.mkt-name{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+.mkt-asof{font-size:10.5px;color:var(--muted);white-space:nowrap}
+.mkt-val{font-size:20px;font-weight:700;letter-spacing:-.2px;font-variant-numeric:tabular-nums;margin-top:4px}
+.mkt-chg{font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:1px}
+.up{color:var(--green)} .down{color:var(--red)} .flat{color:var(--muted)}
+.spark{display:block;width:100%;height:36px;margin-top:5px}
+.mkt-card.up .spark{color:var(--green)} .mkt-card.down .spark{color:var(--red)}
+.spark polyline{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.spark polygon{fill:currentColor;opacity:.10;stroke:none}
+.mkt-more{display:flex;flex-wrap:wrap;gap:5px 16px;align-items:baseline;margin-top:9px;padding:8px 13px;border:1px dashed var(--rule);
+  border-radius:9px;font-size:12.5px;color:var(--ink-soft)}
+.mm-label{font-size:10px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+.mm-item{white-space:nowrap}
+.mm-item em{font-style:normal;font-weight:700}
+.cal-line{margin-top:8px;font-size:12.5px;color:var(--ink-soft);padding:0 2px}
+.cal-label{font-size:10px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-right:6px}
+.macro-block{margin-top:16px}
+.macro-head h3{font-family:var(--serif);font-weight:700;font-size:18px;margin:0}
+.macro-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.macro-item{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:13px 15px;display:flex;flex-direction:column;min-width:0}
+.macro-title{font-family:var(--serif);font-weight:700;font-size:16.5px;line-height:1.24;margin:0 0 6px}
+.macro-title a{text-decoration:none}
+.macro-title a:hover{color:var(--accent)}
+.macro-sum{margin:0;font-size:13.2px;line-height:1.46;color:var(--ink-soft)}
+.macro-item .meta-row{margin-top:auto;padding-top:10px}
+
+/* ---------- quick CTA ---------- */
+.quick-cta{display:flex;align-items:center;justify-content:space-between;gap:12px 18px;flex-wrap:wrap;margin-top:22px;
+  padding:14px 18px;border:1px solid var(--rule);border-radius:14px;background:var(--card)}
+.quick-cta strong{font-family:var(--serif);font-size:17px;font-weight:700}
+.quick-cta span{font-size:13.5px;color:var(--ink-soft)}
+.btn-primary{border:0;border-radius:999px;background:var(--accent);color:#fff;font:700 13px var(--sans);padding:9px 16px;cursor:pointer;white-space:nowrap}
+.btn-primary:hover{filter:brightness(1.08)}
+.ghost-btn{border:1px solid var(--rule);background:var(--card);color:var(--ink-soft);border-radius:999px;
+  font:600 12.5px var(--sans);padding:7px 13px;cursor:pointer;white-space:nowrap}
+.ghost-btn:hover{background:var(--rule-2);color:var(--ink)}
+html[data-view="full"] .quick-cta{display:none}
+html[data-view="quick"] .full-edition{display:none}
+
+/* ---------- full edition ---------- */
+.full-edition{margin-top:30px;padding-top:20px;border-top:2px solid var(--ink);scroll-margin-top:76px}
+.full-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 20px;flex-wrap:wrap;margin-bottom:12px}
+.full-title{font-family:var(--serif);font-weight:700;font-size:26px;letter-spacing:-.3px;margin:4px 0 3px}
+.full-sub{margin:0;font-size:13px;color:var(--ink-soft)}
+.desk-map{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.map-chip{display:inline-flex;align-items:center;text-decoration:none;font-size:11.5px;font-weight:700;color:var(--ink-soft);
+  background:var(--card);border:1px solid var(--rule);border-radius:999px;padding:4px 10px}
+.map-chip:hover{border-color:var(--accent);color:var(--ink)}
+.map-chip b{color:var(--muted);margin-left:5px;font-weight:700}
+.desk-sec{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:15px 20px 4px;margin-bottom:13px;scroll-margin-top:76px;box-shadow:var(--shadow)}
+.desk-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--rule-2)}
+.desk-dot{width:9px;height:9px;border-radius:50%;background:var(--dc);flex:none}
+.desk-title{font-family:var(--serif);font-weight:700;font-size:19.5px;letter-spacing:-.2px;margin:0}
+.desk-count{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.desk-desc{font-size:12px;color:var(--muted);margin-left:auto}
+.item{padding:14px 0 13px;border-bottom:1px solid var(--rule-2)}
+.item:last-child{border-bottom:0}
+.item-title{font-family:var(--serif);font-weight:700;font-size:18px;line-height:1.24;letter-spacing:-.15px;margin:0 0 6px}
+.item-title a{text-decoration:none}
+.item-title a:hover{color:var(--accent)}
+.bullets{list-style:none;margin:0 0 9px;padding:0}
+.bullets li{position:relative;padding-left:14px;font-size:13.8px;line-height:1.47;color:var(--ink-soft);margin-bottom:5px}
+.bullets li::before{content:"–";position:absolute;left:0;color:var(--muted)}
+.bullets li.act{margin-top:6px;padding:6px 10px 6px 26px;background:var(--tint-accent);border-radius:8px;color:var(--ink)}
+.bullets li.act::before{content:"→";left:9px;color:var(--accent);font-weight:700}
+.item-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.item-foot .pub{font-size:12px}
+.item-foot .read{font-size:11.5px;font-weight:600;color:var(--muted)}
+.bullets:last-child{margin-bottom:0}
+.macro-desk{background:var(--card)}
+.macro-desk .macro-item{background:transparent;border:0;border-bottom:1px solid var(--rule-2);border-radius:0;padding:14px 0 13px}
+.macro-desk .macro-item:last-child{border-bottom:0}
+.macro-desk .macro-title{font-size:17px}
+.macro-desk .macro-sum{font-size:13.5px}
+.macro-desk .meta-row{margin-top:8px}
+
+/* ---------- footer ---------- */
+.colophon{display:flex;justify-content:space-between;gap:6px 18px;flex-wrap:wrap;margin-top:26px;padding-top:14px;
+  border-top:1px solid var(--rule);font-size:11.5px;color:var(--muted)}
+
+/* ---------- saved drawer ---------- */
+.drawer-backdrop{position:fixed;inset:0;background:rgba(15,12,20,.42);z-index:200;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.drawer-backdrop.open{opacity:1;visibility:visible}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(400px,94vw);z-index:201;background:var(--card);border-left:1px solid var(--rule);
+  box-shadow:-12px 0 40px rgba(0,0,0,.18);transform:translateX(103%);transition:transform .22s ease;display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.drawer-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:18px 18px 12px;border-bottom:1px solid var(--rule)}
+.drawer-title{font-family:var(--serif);font-weight:700;font-size:21px;margin:3px 0 0}
+.drawer-body{flex:1;overflow:auto;padding:12px 14px}
+.drawer-empty{font-size:13.5px;line-height:1.5;color:var(--ink-soft);padding:8px 4px}
+.saved-row{display:flex;gap:8px;align-items:flex-start;padding:10px 6px;border-bottom:1px solid var(--rule-2)}
+.saved-row:last-child{border-bottom:0}
+.saved-row-main{min-width:0;flex:1}
+.saved-title{font-weight:700;font-size:14px;line-height:1.35;text-decoration:none;display:block}
+.saved-title:hover{color:var(--accent)}
+.saved-meta{font-size:11.5px;color:var(--muted);margin-top:3px}
+.saved-remove{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--rule);background:transparent;color:var(--ink-soft);cursor:pointer;font-size:15px;line-height:1}
+.saved-remove:hover{background:var(--rule-2);color:var(--ink)}
+.drawer-foot{padding:12px 18px;border-top:1px solid var(--rule);display:flex;justify-content:flex-end}
+
+/* ---------- library modal ---------- */
+.modal-backdrop{position:fixed;inset:0;background:rgba(15,12,20,.42);z-index:200;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.modal-backdrop.open{opacity:1;visibility:visible}
+.library-modal{position:fixed;z-index:201;left:50%;top:50%;width:min(560px,calc(100vw - 28px));max-height:min(720px,calc(100vh - 40px));overflow:auto;
+  background:var(--card);border:1px solid var(--rule);border-radius:18px;box-shadow:0 24px 70px rgba(0,0,0,.28);padding:20px 22px 18px;
+  transform:translate(-50%,-48%) scale(.98);opacity:0;visibility:hidden;transition:opacity .18s,transform .18s}
+.library-modal.open{transform:translate(-50%,-50%) scale(1);opacity:1;visibility:visible}
+.library-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.library-title{font-family:var(--serif);font-weight:700;font-size:24px;letter-spacing:-.2px;margin:3px 0 0}
+.library-sub{margin:8px 0 4px;font-size:13px;line-height:1.45;color:var(--ink-soft)}
+.lib-group{margin-top:12px}
+.lib-group-label{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 4px 6px}
+.lib-row{display:flex;align-items:center;gap:11px;width:100%;text-align:left;text-decoration:none;color:var(--ink);background:transparent;
+  border:0;border-radius:10px;padding:8px 8px;cursor:pointer;font-family:inherit}
+.lib-row:hover{background:var(--rule-2)}
+.lib-ico{width:32px;height:32px;border-radius:8px;background:var(--tint-accent);color:var(--accent);display:flex;align-items:center;justify-content:center;flex:none}
+.lib-ico.gold{background:var(--tint-gold);color:var(--amber)}
+.lib-main{display:flex;flex-direction:column;min-width:0;flex:1}
+.lib-main strong{font-size:14px;font-weight:700;line-height:1.25}
+.lib-main span{font-size:12px;color:var(--muted);line-height:1.35}
+.lib-arrow{color:var(--muted);font-size:12px;flex:none;margin-left:4px}
+.lib-row .count-badge{margin-left:auto}
+.col-link{color:var(--ink-soft);font-weight:600;text-decoration:none;border-bottom:1px dotted var(--rule)}
+.col-link:hover{color:var(--accent)}
+
+/* ---------- responsive ---------- */
+@media(max-width:920px){
+  .brief-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"lead" "side" "also"}
+  .mkt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .macro-list{grid-template-columns:1fr}
+  .desk-desc{margin-left:0;flex-basis:100%}
+}
+@media(max-width:640px){
+  .topbar-in{padding:7px 12px;gap:6px}
+  .brand-sub{display:none}
+  .brand{gap:8px}
+  .brand-mark{width:26px;height:26px}
+  .brand-name{font-size:16.5px}
+  .top-actions{width:100%;flex-wrap:nowrap;gap:4px;justify-content:space-between}
+  .top-btn > span:not(.count-badge){display:none}
+  .top-btn{padding:0 8px;gap:4px;height:30px}
+  .icon-btn{width:30px;height:30px}
+  .date-arrow{display:none}
+  .date-nav{padding:0 2px}
+  .date-nav select{font-size:11.5px;max-width:88px;padding:4px 0}
+  .view-btn{padding:4px 8px;font-size:11.5px}
+  .page{padding:18px 14px 60px}
+  .lead-card{padding:18px 16px 16px 20px}
+  .edition-head{align-items:flex-start;gap:12px}
+  .mix{min-width:0;width:100%}
+  .also-item{grid-template-columns:24px minmax(0,1fr);padding:12px 13px}
+  .mkt-grid{gap:8px}
+  .mkt-val{font-size:18px}
+  .quick-cta{padding:12px 14px}
+  .full-title{font-size:22px}
+  .library-modal{padding:16px 14px 14px}
+  .desk-sec{padding:13px 14px 3px;scroll-margin-top:112px}
+  .full-edition{scroll-margin-top:112px}
+  #edition-root{scroll-margin-top:112px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<div class="reading-bar" id="reading-bar" aria-hidden="true"></div>
+
+{% macro stars(it) -%}
+<span class="rating" title="Role relevance {{ it.rating }} of 5" aria-label="Role relevance {{ it.rating }} out of 5"><span class="stars">{{ it.stars_filled }}{{ it.stars_empty }}</span><span class="rnum">{{ it.rating }}/5</span></span>
+{%- endmacro %}
+
+{% macro save_btn(it, page_date, category) -%}
+<button class="save-btn" type="button" aria-pressed="false" data-save-url="{{ it.url|e }}" data-save-title="{{ it.title|e }}" data-save-source="{{ it.source|e }}" data-save-category="{{ category|e }}" data-save-rating="{{ it.rating }}" data-save-date="{{ page_date|e }}"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button>
+{%- endmacro %}
+
+{% macro item_pills(it) -%}
+<span class="pill desk"><i class="dot" style="background:{{ it.desk_color }}"></i>{{ it.desk_label|e }}</span><span class="pill">{{ it.beat|e }}</span><span class="pill ghost">{{ it.evidence|e }}</span>{% if it.region %}<span class="pill ghost">{{ it.region|e }}</span>{% endif %}{% if it.paywall %}<span class="pill warn">Paywalled</span>{% endif %}
+{%- endmacro %}
+
+{% macro meta_row(it, page_date, category) -%}
+<div class="meta-row"><a class="src-link" href="{{ it.url|e }}" target="_blank" rel="noopener">{{ it.source|e }} <span class="ext">↗</span></a><span class="sep">·</span><span class="pub">{{ it.pub|e }}</span>{{ save_btn(it, page_date, category) }}</div>
+{%- endmacro %}
+
+{% macro macro_card(m, page_date) -%}
+<article class="macro-item">
+<div class="item-meta"><span class="pill macro"><i class="dot" style="background:var(--gold)"></i>Macro</span><span class="pill ghost">{{ m.evidence|e }}</span>{% if m.paywall %}<span class="pill warn">Paywalled</span>{% endif %}</div>
+<h4 class="macro-title"><a href="{{ m.url|e }}" target="_blank" rel="noopener">{{ m.title|e }}</a></h4>
+<p class="macro-sum">{{ m.summary|e }}</p>
+<div class="meta-row"><a class="src-link" href="{{ m.url|e }}" target="_blank" rel="noopener">{{ m.source|e }} <span class="ext">↗</span></a><span class="sep">·</span><span class="pub">{{ m.pub|e }}</span>{{ save_btn(m, page_date, 'Macro & markets') }}</div>
+</article>
+{%- endmacro %}
+
+<header class="topbar"><div class="topbar-in">
+<a class="brand" href="{{ base }}/index.html" aria-label="Daily Market Brief — latest edition">
+<span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 16.5l5-5 3.5 3 7.5-8" stroke="#f2cd6b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 6.5h5v5" stroke="#f2cd6b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<span class="brand-text"><span class="brand-name">Daily Market Brief</span><span class="brand-sub">Investment AI edition</span></span></a>
+<div class="top-actions">
+<div class="date-nav" role="group" aria-label="Edition date">
+{% if older_url %}<a class="date-arrow" href="{{ older_url|e }}" aria-label="Older edition" title="Older edition">‹</a>{% else %}<span class="date-arrow disabled" aria-label="Older edition" aria-disabled="true">‹</span>{% endif %}
+<select id="date-select" aria-label="Choose edition date">{% for d in dates %}<option value="{{ d.url|e }}"{% if d.date == page_date %} selected{% endif %}>{{ d.label|e }}</option>{% endfor %}</select>
+{% if newer_url %}<a class="date-arrow" href="{{ newer_url|e }}" aria-label="Newer edition" title="Newer edition">›</a>{% else %}<span class="date-arrow disabled" aria-label="Newer edition" aria-disabled="true">›</span>{% endif %}
+</div>
+<div class="view-switch" role="group" aria-label="Reading view">
+<button class="view-btn is-on" data-view="quick" type="button" aria-pressed="true">Quick read</button>
+<button class="view-btn" data-view="full" type="button" aria-pressed="false">Full edition</button>
+</div>
+<button class="top-btn" id="open-library" type="button" aria-label="Open library"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="3" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="14" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="14" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Library</span></button>
+<button class="top-btn" id="open-saved" type="button" aria-label="Open saved stories"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Saved</span><span class="count-badge" id="saved-count-top">0</span></button>
+<button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode"><svg class="theme-icon icon-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0-5v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="theme-icon icon-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.4 5.4 0 0 1-3.77-9.22A8.97 8.97 0 0 0 12 3z" fill="currentColor"/></svg></button>
+</div></div></header>
+
+<main class="page" id="edition-root">
+<header class="edition-head"><div>
+<div class="eyebrow">Investment AI daily · {{ edition.weekday|e }}</div>
+<h1 class="edition-title">{{ edition.long_date|e }}</h1>
+<div class="edition-sub"><span><strong>{{ edition.total }}</strong> stories</span><span class="sep">·</span><span>3-min quick read</span><span class="sep">·</span><span>Generated {{ edition.generated_label|e }}</span></div>
+</div>
+<div class="mix" aria-label="Edition mix: {{ edition.role_pct }}% investment AI, {{ edition.macro_pct }}% macro">
+<div class="mix-label">Edition mix</div>
+<div class="mix-bar"><span class="mix-role" style="width:{{ edition.role_pct }}%"></span><span class="mix-macro" style="width:{{ edition.macro_pct }}%"></span></div>
+<div class="mix-legend"><span><i class="dot" style="background:var(--accent)"></i>{{ edition.role_pct }}% Investment AI</span><span><i class="dot" style="background:var(--gold)"></i>{{ edition.macro_pct }}% Macro</span></div>
+</div></header>
+
+{% if edition.lead %}
+<div class="brief-grid">
+<article class="lead-card" style="--dc:{{ edition.lead.desk_color }}">
+<div class="card-top"><span class="kicker">The one thing today</span>{{ item_pills(edition.lead) }}{{ stars(edition.lead) }}</div>
+<h2 class="lead-title"><a href="{{ edition.lead.url|e }}" target="_blank" rel="noopener">{{ edition.lead.title|e }}</a></h2>
+<p class="lead-body">{{ edition.lead_body|e }}</p>
+{{ meta_row(edition.lead, page_date, edition.lead.desk_label) }}
+</article>
+<div class="side">
+{% if edition.question %}
+<aside class="question-card">
+<div class="kicker">Question to test</div>
+<h3 class="q-title">{{ edition.question.title|e }}</h3>
+<dl class="q-list">
+<div class="qrow"><dt>Input</dt><dd>{{ edition.question.input|e }}</dd></div>
+<div class="qrow"><dt>Check</dt><dd>{{ edition.question.check|e }}</dd></div>
+<div class="qrow"><dt>Fails if</dt><dd>{{ edition.question.fails|e }}</dd></div>
+</dl>
+</aside>
+{% endif %}
+{% if edition.repo %}
+<article class="repo-card" style="--dc:{{ edition.repo.desk_color }}">
+<div class="card-top"><span class="kicker">Repo pick</span><span class="pill ghost">{{ edition.repo.pub.replace("Repo Radar · ", "")|e }}</span>{{ stars(edition.repo) }}</div>
+<h3 class="repo-name"><a href="{{ edition.repo.url|e }}" target="_blank" rel="noopener">{{ edition.repo.title|e }} <span class="ext">↗</span></a></h3>
+<p class="repo-desc">{{ edition.repo.bullets[0]|e }}</p>
+{% if edition.repo.bullets|length > 1 %}<p class="repo-try"><span class="try-label">10-min test</span>{{ edition.repo.bullets[1]|e }}</p>{% endif %}
+<div class="meta-row">{% if edition.repo.repo_meta %}<span class="pill ghost">{{ edition.repo.repo_meta|e }}</span>{% endif %}{{ save_btn(edition.repo, page_date, 'Repo Radar') }}</div>
+</article>
+{% endif %}
+</div>
+{% if edition.also %}
+<section class="also" aria-label="Also worth reading">
+<div class="sec-head"><h2 class="sec-title">Also worth reading</h2><span class="sec-meta">{{ edition.also|length }} stories</span></div>
+{% for a in edition.also %}
+<article class="also-item" style="--dc:{{ a.item.desk_color }}">
+<div class="also-num">{{ "%02d"|format(loop.index) }}</div>
+<div class="also-main">
+<div class="item-meta">{{ item_pills(a.item) }}{{ stars(a.item) }}</div>
+<h3 class="also-title"><a href="{{ a.item.url|e }}" target="_blank" rel="noopener">{{ a.item.title|e }}</a></h3>
+<p class="also-why">{{ a.why|e }}</p>
+{{ meta_row(a.item, page_date, a.item.desk_label) }}
+</div>
+</article>
+{% endfor %}
+</section>
+{% endif %}
+</div>
+{% endif %}
+
+<section class="zone" id="markets" aria-label="Markets and macro">
+<div class="zone-head"><h2 class="zone-title">Markets &amp; macro</h2><span class="share-chip"><i class="dot" style="background:var(--gold)"></i>{{ edition.macro_pct }}% macro</span><span class="zone-sub">Four moves with last-close dates</span></div>
+{% if edition.markets %}
+<div class="mkt-grid">
+{% for m in edition.markets %}
+<article class="mkt-card {{ m.cls }}">
+<div class="mkt-top"><span class="mkt-name">{{ m.label|e }}</span><span class="mkt-asof">{{ m.date|e }} close</span></div>
+<div class="mkt-val">{{ m.value|e }}</div>
+<div class="mkt-chg {{ m.cls }}">{{ m.change|e }}</div>
+<svg class="spark" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,34 {{ m.points }} 100,34"/><polyline points="{{ m.points }}"/></svg>
+</article>
+{% endfor %}
+</div>
+{% endif %}
+{% if edition.market_more %}
+<div class="mkt-more"><span class="mm-label">Also moving</span>{% for x in edition.market_more %}<span class="mm-item"><span class="mm-name">{{ x.label|e }}</span> {{ x.value|e }} <em class="{{ x.cls }}">{{ x.delta|e }}</em></span>{% endfor %}</div>
+{% endif %}
+{% if edition.calendar %}
+<div class="cal-line"><span class="cal-label">On the calendar</span> {{ edition.calendar|join(' · ')|e }}</div>
+{% endif %}
+{% if edition.macro %}
+<div class="macro-block">
+<div class="macro-head"><h3>Macro &amp; policy</h3><span class="sec-meta">{{ edition.macro_count }} stories · {{ edition.macro_pct }}%</span></div>
+<div class="macro-list">{% for m in edition.macro %}{{ macro_card(m, page_date) }}{% endfor %}</div>
+</div>
+{% endif %}
+</section>
+
+{% if edition.lead %}
+<div class="quick-cta">
+<div><strong>That’s the 3-minute read.</strong> <span>{{ edition.quick_remaining }} more role stories sit in the full edition, grouped by desk.</span></div>
+<button class="btn-primary" type="button" data-action="show-full">Open full edition · {{ edition.total }} stories</button>
+</div>
+{% endif %}
+
+<section class="full-edition" id="full-edition" aria-label="Full edition">
+<div class="full-head"><div>
+<div class="kicker">Full edition</div>
+<h2 class="full-title">All {{ edition.total }} stories by desk</h2>
+<p class="full-sub">{{ edition.role_count }} investment-AI stories ({{ edition.role_pct }}%) · {{ edition.macro_count }} macro stories ({{ edition.macro_pct }}%)</p>
+</div><button class="ghost-btn" type="button" data-action="back-quick">↑ Back to 3-minute brief</button></div>
+<nav class="desk-map" aria-label="Jump to desk">
+{% for d in edition.desks %}<a class="map-chip" href="#desk-{{ d.key }}"><i class="dot" style="background:{{ d.color }}"></i>{{ d.label|e }} <b>{{ d.count }}</b></a>{% endfor %}
+{% if edition.macro_count %}<a class="map-chip" href="#desk-macro"><i class="dot" style="background:var(--gold)"></i>Macro &amp; markets <b>{{ edition.macro_count }}</b></a>{% endif %}
+</nav>
+{% for d in edition.desks %}
+<section class="desk-sec" id="desk-{{ d.key }}" style="--dc:{{ d.color }}">
+<div class="desk-head"><span class="desk-dot"></span><h2 class="desk-title">{{ d.label|e }}</h2><span class="desk-count">{{ d.count }} {{ "story" if d.count == 1 else "stories" }}</span><span class="desk-desc">{{ d.desc|e }}</span></div>
+{% for it in d["items"] %}
+<article class="item">
+<div class="item-meta"><span class="pill">{{ it.beat|e }}</span><span class="pill ghost">{{ it.evidence|e }}</span>{% if it.region %}<span class="pill ghost">{{ it.region|e }}</span>{% endif %}{% if it.paywall %}<span class="pill warn">Paywalled</span>{% endif %}{% if it.featured %}<span class="pill pick">Featured above</span>{% endif %}{{ stars(it) }}</div>
+<h3 class="item-title"><a href="{{ it.url|e }}" target="_blank" rel="noopener">{{ it.title|e }}</a></h3>
+<ul class="bullets">{% for b in it.bullets %}<li{% if loop.index > 1 %} class="act"{% endif %}>{{ b|e }}</li>{% endfor %}</ul>
+<div class="item-foot"><a class="src-link" href="{{ it.url|e }}" target="_blank" rel="noopener">{{ it.source|e }} <span class="ext">↗</span></a><span class="pub">{{ it.pub|e }}</span>{% if it.read %}<span class="read">{{ it.read|e }}</span>{% endif %}{{ save_btn(it, page_date, it.desk_label) }}</div>
+</article>
+{% endfor %}
+</section>
+{% endfor %}
+{% if edition.macro_desk["items"] %}
+<section class="desk-sec macro-desk" id="desk-macro" style="--dc:var(--gold)">
+<div class="desk-head"><span class="desk-dot"></span><h2 class="desk-title">Macro &amp; markets</h2><span class="desk-count">{{ edition.macro_count }} stories</span><span class="desk-desc">{{ edition.macro_desk.desc|e }}</span></div>
+{% for m in edition.macro_desk["items"] %}{{ macro_card(m, page_date) }}{% endfor %}
+</section>
+{% endif %}
+</section>
+
+<footer class="colophon">
+<span>Daily Market Brief — generated automatically from public news feeds and market data. For information only; not investment advice.</span>
+<span><a class="col-link" href="{{ base }}/autopilot.html">Outlook Autopilot</a> · Saved stories stay on this device until synced.</span>
+</footer>
+</main>
+
+<div class="modal-backdrop" id="library-backdrop"></div>
+<section class="library-modal" id="library-modal" role="dialog" aria-modal="true" aria-labelledby="library-title" aria-hidden="true">
+<div class="library-head"><div><div class="kicker">Browse everything</div><h2 class="library-title" id="library-title">Library</h2></div><button class="icon-btn" id="library-close" type="button" aria-label="Close library">×</button></div>
+<p class="library-sub">The daily page stays your one read. Browse the collections when you need the full archive or calendar.</p>
+<div class="lib-group"><div class="lib-group-label">Collections</div>
+<a class="lib-row" href="{{ base }}/markets.html"><span class="lib-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span><span class="lib-main"><strong>Markets</strong><span>Indicators, 10-year history and central-bank watch</span></span><span class="lib-arrow">→</span></a>
+<a class="lib-row" href="{{ base }}/analytics.html"><span class="lib-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></svg></span><span class="lib-main"><strong>Research &amp; blogs</strong><span>Daily blog digest and full post archive</span></span><span class="lib-arrow">→</span></a>
+<a class="lib-row" href="{{ base }}/repo-radar.html"><span class="lib-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3a2 2 0 0 0-2 2v6a2 2 0 0 1-2 2 2 2 0 0 1 2 2v6a2 2 0 0 0 2 2M16 3a2 2 0 0 1 2 2v6a2 2 0 0 0 2 2 2 2 0 0 0-2 2v6a2 2 0 0 1-2 2"/></svg></span><span class="lib-main"><strong>Repo Radar</strong><span>Daily GitHub picks with filters and history</span></span><span class="lib-arrow">→</span></a>
+<a class="lib-row" href="{{ base }}/calendar.html"><span class="lib-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2v3M17 2v3M3.5 8.5h17M5 4.5h14a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 19 20.5H5A1.5 1.5 0 0 1 3.5 19V6A1.5 1.5 0 0 1 5 4.5z"/></svg></span><span class="lib-main"><strong>Calendar</strong><span>Economic calendar with central-bank decisions</span></span><span class="lib-arrow">→</span></a>
+<a class="lib-row" href="{{ base }}/search.html"><span class="lib-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M16.5 16.5L21 21"/></svg></span><span class="lib-main"><strong>Search</strong><span>Keyword and semantic search across everything covered</span></span><span class="lib-arrow">→</span></a>
+</div>
+<div class="lib-group"><div class="lib-group-label">Your reading</div>
+<button class="lib-row" id="library-open-saved" type="button"><span class="lib-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z"/></svg></span><span class="lib-main"><strong>Saved stories</strong><span>Bookmarked from the daily editions — stored on this device</span></span><span class="count-badge" id="library-saved-count">0</span></button>
+<a class="lib-row" href="{{ base }}/archive.html"><span class="lib-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v3H3zM5 10v9h14v-9M9 14h6"/></svg></span><span class="lib-main"><strong>Archive on the site</strong><span>Saved stories grouped and synced from the live site</span></span><span class="lib-arrow">→</span></a>
+</div>
+<div class="lib-group"><div class="lib-group-label">Utilities</div>
+<a class="lib-row" href="{{ base }}/autopilot.html"><span class="lib-ico gold"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm8 6.6L5.5 7.5v9h13v-9z"/></svg></span><span class="lib-main"><strong>Outlook Autopilot</strong><span>Email triage rules and token health — kept outside the daily read</span></span><span class="lib-arrow">→</span></a>
+</div>
+</section>
+
+<div class="drawer-backdrop" id="drawer-backdrop"></div>
+<aside class="drawer" id="saved-drawer" aria-hidden="true" aria-label="Saved stories">
+<div class="drawer-head"><div><div class="kicker">Your reading list</div><h2 class="drawer-title">Saved stories <span class="rnum" id="drawer-count">0</span></h2></div><button class="icon-btn" id="drawer-close" type="button" aria-label="Close saved stories">×</button></div>
+<div class="drawer-body" id="saved-list"></div>
+<div class="drawer-foot"><button class="ghost-btn" id="saved-clear" type="button">Clear all</button></div>
+</aside>
+
+<script>
+
+(function () {
+  var STORE_KEY = 'dmb_saved';
+  var THEME_KEY = 'dmb_theme';
+  var VIEW_KEY = 'dmb_view';
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  // ---------- date select ----------
+  var sel = document.getElementById('date-select');
+  if (sel) sel.addEventListener('change', function () {
+    if (sel.value) location.href = sel.value;
+  });
+
+  // ---------- theme (same key as the rest of the site) ----------
+  function applyTheme(dark) { document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light'); }
+  var storedTheme = null;
+  try { storedTheme = localStorage.getItem(THEME_KEY); } catch (e) {}
+  var darkInit = storedTheme === 'dark' || (storedTheme === null && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  applyTheme(darkInit);
+  var themeBtn = document.getElementById('theme-toggle');
+  if (themeBtn) themeBtn.addEventListener('click', function () {
+    var dark = document.documentElement.getAttribute('data-theme') !== 'dark';
+    applyTheme(dark);
+    try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
+  });
+
+  // ---------- quick / full view ----------
+  function setView(v) {
+    document.documentElement.setAttribute('data-view', v);
+    var btns = document.querySelectorAll('.view-btn');
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute('data-view') === v;
+      btns[i].classList.toggle('is-on', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    try { localStorage.setItem(VIEW_KEY, v); } catch (e) {}
+  }
+  var storedView = 'quick';
+  try { storedView = localStorage.getItem(VIEW_KEY) || 'quick'; } catch (e) {}
+  if (storedView !== 'full') storedView = 'quick';
+  setView(storedView);
+  var vbtns = document.querySelectorAll('.view-btn');
+  for (var vi = 0; vi < vbtns.length; vi++) {
+    vbtns[vi].addEventListener('click', function () {
+      setView(this.getAttribute('data-view'));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (t && t.nodeType !== 1) t = t.parentElement;
+    if (!t || !t.closest) return;
+    var act = t.closest('[data-action]');
+    if (!act) return;
+    var a = act.getAttribute('data-action');
+    if (a === 'show-full') {
+      setView('full');
+      var fe = document.getElementById('full-edition');
+      if (fe) fe.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else if (a === 'back-quick') {
+      setView('quick');
+      var r = document.getElementById('edition-root');
+      if (r) r.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+
+  // ---------- reading progress ----------
+  var bar = document.getElementById('reading-bar');
+  function updateProgress() {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    if (bar) bar.style.width = (max > 0 ? Math.min(100, Math.max(0, window.scrollY / max * 100)) : 0) + '%';
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  window.addEventListener('resize', updateProgress);
+  updateProgress();
+
+  // ---------- saved stories (dmb_saved map, shared with Archive page) ----------
+  function loadSaved() {
+    try { var m = JSON.parse(localStorage.getItem(STORE_KEY)); return (m && typeof m === 'object') ? m : {}; }
+    catch (e) { return {}; }
+  }
+  var savedMap = loadSaved();
+  function storeSaved(m) {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(m)); } catch (e) {}
+    try { localStorage.setItem('dmb_saved_rev', String(Date.now())); } catch (e) {}
+    if (window.dispatchEvent) {
+      try { window.dispatchEvent(new CustomEvent('dmb-saved-change')); } catch (e) {}
+    }
+  }
+
+  function syncSavedButtons() {
+    var btns = document.querySelectorAll('.save-btn');
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i];
+      var key = b.getAttribute('data-save-url');
+      var on = !!(key && Object.prototype.hasOwnProperty.call(savedMap, key));
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      var lab = b.querySelector('.save-label');
+      if (lab) lab.textContent = on ? 'Saved' : 'Save';
+      b.title = on ? 'Remove from saved' : 'Save this story';
+    }
+    var count = Object.keys(savedMap).length;
+    var top = document.getElementById('saved-count-top');
+    if (top) top.textContent = String(count);
+    var dc = document.getElementById('drawer-count');
+    if (dc) dc.textContent = String(count);
+    var lc = document.getElementById('library-saved-count');
+    if (lc) lc.textContent = String(count);
+  }
+
+  function renderSaved() {
+    var list = document.getElementById('saved-list');
+    if (!list) return;
+    var keys = Object.keys(savedMap);
+    if (!keys.length) {
+      list.innerHTML = '<p class="drawer-empty">Nothing saved yet. Use Save on any story, repo or macro item — saved items stay on this device until synced.</p>';
+      return;
+    }
+    var out = [];
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i], it = savedMap[k] || {};
+      var meta = [it.source || '', it.category || '', it.pageDate || ''].filter(Boolean).join(' · ');
+      out.push('<div class="saved-row"><div class="saved-row-main">' +
+        '<a class="saved-title" href="' + esc(it.url || k) + '" target="_blank" rel="noopener">' + esc(it.title || k) + '</a>' +
+        '<div class="saved-meta">' + esc(meta) + '</div></div>' +
+        '<button class="saved-remove" type="button" data-remove-key="' + esc(k) + '" aria-label="Remove saved item">×</button></div>');
+    }
+    list.innerHTML = out.join('');
+  }
+
+  function toggleSave(b) {
+    var url = b.getAttribute('data-save-url');
+    if (!url) return;
+    if (Object.prototype.hasOwnProperty.call(savedMap, url)) {
+      delete savedMap[url];
+    } else {
+      savedMap[url] = {
+        title: b.getAttribute('data-save-title') || '',
+        url: url,
+        source: b.getAttribute('data-save-source') || '',
+        category: b.getAttribute('data-save-category') || '',
+        rating: parseInt(b.getAttribute('data-save-rating'), 10) || 0,
+        pageDate: b.getAttribute('data-save-date') || '',
+        savedAt: Date.now()
+      };
+    }
+    storeSaved(savedMap);
+    syncSavedButtons();
+    renderSaved();
+  }
+
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (t && t.nodeType !== 1) t = t.parentElement;
+    if (!t || !t.closest) return;
+    var btn = t.closest('.save-btn');
+    if (btn) { toggleSave(btn); return; }
+    var rm = t.closest('[data-remove-key]');
+    if (rm) {
+      var key = rm.getAttribute('data-remove-key');
+      if (Object.prototype.hasOwnProperty.call(savedMap, key)) delete savedMap[key];
+      storeSaved(savedMap);
+      syncSavedButtons();
+      renderSaved();
+    }
+  });
+
+  // ---------- saved drawer ----------
+  var drawer = document.getElementById('saved-drawer');
+  var backdrop = document.getElementById('drawer-backdrop');
+  function openDrawer(open) {
+    if (!drawer || !backdrop) return;
+    drawer.classList.toggle('open', open);
+    backdrop.classList.toggle('open', open);
+    drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+    if (open) {
+      document.body.style.overflow = 'hidden';
+    } else if (!(typeof libModal !== 'undefined' && libModal && libModal.classList.contains('open'))) {
+      document.body.style.overflow = '';
+    }
+  }
+  var openBtn = document.getElementById('open-saved');
+  if (openBtn) openBtn.addEventListener('click', function () { renderSaved(); openDrawer(true); });
+  var closeBtn = document.getElementById('drawer-close');
+  if (closeBtn) closeBtn.addEventListener('click', function () { openDrawer(false); });
+  if (backdrop) backdrop.addEventListener('click', function () { openDrawer(false); });
+  var clearBtn = document.getElementById('saved-clear');
+  if (clearBtn) clearBtn.addEventListener('click', function () {
+    if (!Object.keys(savedMap).length) return;
+    if (confirm('Remove all saved items?')) {
+      savedMap = {};
+      storeSaved(savedMap);
+      syncSavedButtons();
+      renderSaved();
+    }
+  });
+
+  // ---------- library modal ----------
+  var libModal = document.getElementById('library-modal');
+  var libBackdrop = document.getElementById('library-backdrop');
+  function openLibrary(open) {
+    if (!libModal || !libBackdrop) return;
+    libModal.classList.toggle('open', open);
+    libBackdrop.classList.toggle('open', open);
+    libModal.setAttribute('aria-hidden', open ? 'false' : 'true');
+    if (open) {
+      document.body.style.overflow = 'hidden';
+    } else if (!(drawer && drawer.classList.contains('open'))) {
+      document.body.style.overflow = '';
+    }
+  }
+  var libBtn = document.getElementById('open-library');
+  if (libBtn) libBtn.addEventListener('click', function () { openLibrary(true); });
+  var libClose = document.getElementById('library-close');
+  if (libClose) libClose.addEventListener('click', function () { openLibrary(false); });
+  if (libBackdrop) libBackdrop.addEventListener('click', function () { openLibrary(false); });
+  var libSaved = document.getElementById('library-open-saved');
+  if (libSaved) libSaved.addEventListener('click', function () {
+    openLibrary(false);
+    renderSaved();
+    openDrawer(true);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { openDrawer(false); openLibrary(false); }
+  });
+
+  // keep multiple tabs / archive page changes in sync when visible
+  window.addEventListener('storage', function (e) {
+    if (e.key === STORE_KEY) { savedMap = loadSaved(); syncSavedButtons(); renderSaved(); }
+  });
+
+  syncSavedButtons();
+  renderSaved();
+})();
+
+</script>
+</body>
+</html>

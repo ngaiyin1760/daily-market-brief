@@ -32,6 +32,8 @@ from zoneinfo import ZoneInfo
 import feedparser
 import requests
 
+import brief_v7
+
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s %(levelname)s %(message)s",
@@ -177,45 +179,96 @@ def gemini_json(prompt, temperature=0.2):
         raise ValueError(f"Gemini response is not a JSON object: {text[:200]}")
     return parsed
 
+EDITORIAL_PROMPT = """You are the editor of a daily Investment AI brief for an \
+Investment AI Solution Analyst at a large asset manager. The reader wants one \
+page a day: mostly role-relevant AI intelligence, with a smaller macro slice.
+Write concise, specific, non-promotional copy grounded ONLY in the text below.
+Lead story:
+{lead}
+Also worth reading:
+{also}
+Return STRICT JSON with keys:
+"lead_body": a 2-sentence paragraph (what happened / the evidence, then why it \
+matters for an investment-AI team);
+"question": {{"title": one short question, "input": what to gather or map, \
+"check": what to verify, "fails": what failure looks like}};
+"also_why": an object mapping each also item's URL to one sentence on why it \
+matters.
+"""
+
+
+def gemini_editorial(lead, also_items, page_date):
+    """Optional one-call editorial polish (lead paragraph + question + why)."""
+    if not GEMINI_API_KEY:
+        raise RuntimeError("no GEMINI_API_KEY")
+    lead_txt = (
+        f"URL: {lead.get('url')}\nTitle: {lead.get('title')}\n"
+        f"Desk: {lead.get('desk_label')}\nSource: {lead.get('source')}\n"
+        f"Bullets: {' | '.join(lead.get('bullets') or [])}")
+    also = []
+    for it in also_items or []:
+        also.append(f"URL: {it.get('url')}\nTitle: {it.get('title')}\n"
+                    f"Desk: {it.get('desk_label')}\n"
+                    f"Source: {it.get('source')}\n"
+                    f"Bullets: {' | '.join(it.get('bullets') or [])}")
+    prompt = EDITORIAL_PROMPT.format(lead=lead_txt, also="\n\n".join(also))
+    data = gemini_json(prompt, temperature=0.3)
+    out = {}
+    if isinstance(data.get("lead_body"), str) and data["lead_body"].strip():
+        out["lead_body"] = data["lead_body"].strip()
+    q = data.get("question")
+    if isinstance(q, dict):
+        qq = {k: str(q.get(k) or "").strip()
+              for k in ("title", "input", "check", "fails")}
+        if all(qq.values()):
+            out["question"] = qq
+    aw = data.get("also_why")
+    if isinstance(aw, dict):
+        out["also_why"] = {str(k): str(v).strip()
+                           for k, v in aw.items() if str(v).strip()}
+    return out
+
+
 # ---------------------------------------------------------------------------
 # News categories
 # ---------------------------------------------------------------------------
 
 CATEGORIES = [
-    {"id": "tech", "label": "Global Technology",
-     "query": "big tech OR technology industry", "top_n": 2},
-    {"id": "ai", "label": "Global AI",
-     "query": "artificial intelligence OR OpenAI OR LLM", "top_n": 2},
-    {"id": "china-ai", "label": "China AI",
-     "query": "China AI OR DeepSeek OR Alibaba AI OR Baidu AI OR Huawei AI", "top_n": 2},
-    # "when:" is a Google News recency operator; every query gets one by
-    # default (see DEFAULT_QUERY_WINDOW). The research beat publishes more
-    # slowly than a wire desk, so it overrides the window to 2 days.
-    {"id": "ai-research", "label": "AI Research",
-     "query": "AI research breakthrough OR machine learning research OR "
-              "AI research paper OR AI study when:2d", "top_n": 2},
-    {"id": "semis", "label": "Semiconductors",
-     "query": "semiconductors OR TSMC OR NVIDIA OR chips", "top_n": 2},
-    {"id": "ev", "label": "Electric Vehicles",
-     "query": "electric vehicles OR Tesla OR BYD OR EV sales", "top_n": 2},
-    {"id": "data-center", "label": "Data Centers",
-     "query": "data centers OR hyperscale OR AI infrastructure", "top_n": 2},
-    {"id": "space", "label": "Space & Aerospace",
-     "query": "space industry OR SpaceX OR satellite OR rocket launch", "top_n": 2},
-    {"id": "global-macro", "label": "Global Economy",
-     "query": "global economy OR central bank OR inflation", "top_n": 3},
-    {"id": "equity", "label": "Equity Markets",
-     "query": "stock market OR equities OR earnings", "top_n": 2},
-    {"id": "fixed-income", "label": "Fixed Income",
-     "query": "bond yields OR treasuries OR credit markets", "top_n": 2},
-    {"id": "china", "label": "China Economy",
-     # "China economy" alone is an evergreen phrase — explainers, monitors,
-     # magazine essays — so fresh wire coverage of the desk's actual beats
-     # (growth, stimulus, property, exports) never made the relevance cut.
-     "query": "China economy OR PBoC OR China GDP OR China stimulus OR "
-              "China property OR China exports", "top_n": 2},
-    {"id": "hk", "label": "Hong Kong Economy",
-     "query": "Hong Kong economy OR HKEX OR Hong Kong property", "top_n": 2},
+    {"id": "ai-asset-mgmt", "label": "AI in Asset Management", "kind": "role",
+     "query": '"AI asset management" OR "AI investment research" OR '
+              '"AI wealth management" OR "AI analyst" OR '
+              '"AI governance" OR AlphaSense OR Hebbia OR Rogo',
+     "top_n": 2},
+    {"id": "ai-investments", "label": "AI Investments & Earnings",
+     "kind": "role",
+     "query": '"AI capex" OR "AI infrastructure" credit OR '
+              '"AI earnings" OR "AI bubble" OR "AI financing" OR '
+              '"AI revenue" OR "data center" credit',
+     "top_n": 2},
+    {"id": "ai-research", "label": "AI Research & Evaluation",
+     "kind": "role",
+     "query": '"AI benchmark" OR "LLM evaluation" OR "AI evaluation" OR '
+              '"AI research paper" OR "AI hallucination" OR '
+              '"AI agents" study OR "financial benchmark" AI when:2d',
+     "top_n": 2},
+    {"id": "models-tools", "label": "Models & Developer Tools",
+     "kind": "role",
+     "query": 'OpenAI OR Anthropic OR Claude OR Gemini OR "AI agent" OR '
+              'MCP OR "AI developer tools" OR "LLM pricing"',
+     "top_n": 2},
+    {"id": "chips-infra", "label": "Chips & AI Infrastructure",
+     "kind": "role",
+     "query": '"AI chips" OR semiconductors OR Nvidia OR '
+              '"chip packaging" OR "data center" OR "AI power" OR '
+              'hyperscale',
+     "top_n": 2},
+    # Macro is the 20% slice of the edition (3 stories), separate from the
+    # 12 role items (5 desks x 2 + 1 blog + 1 repo).
+    {"id": "macro", "label": "Macro & markets", "kind": "macro",
+     "query": '"global economy" OR "central bank" OR inflation OR '
+              '"stock market" OR "bond yields" OR "China economy" OR '
+              '"Hong Kong economy"',
+     "top_n": 3},
 ]
 
 DEFAULT_TOP_N = 2
@@ -4038,11 +4091,65 @@ def load_econ_current(months, current):
 # Rendering
 # ---------------------------------------------------------------------------
 
+def _brief_dates_context(dates, page_date, base):
+    entries = []
+    for d in dates:
+        try:
+            dt = datetime.strptime(d, "%Y-%m-%d").date()
+            label = f"{dt.strftime('%a')} {dt.day} {_MONTHS[dt.month - 1]}"
+        except Exception:
+            label = d
+        entries.append({"date": d, "label": label,
+                        "url": f"{base}/days/{d}.html"})
+    try:
+        idx = dates.index(page_date)
+    except ValueError:
+        idx = 0
+    older_url = (f"{base}/days/{dates[idx + 1]}.html"
+                 if idx + 1 < len(dates) else None)
+    newer_url = (f"{base}/days/{dates[idx - 1]}.html"
+                 if idx > 0 else None)
+    return entries, older_url, newer_url
+
+
+def render_brief_page(tpl, page_date, base, edition, dates):
+    entries, older_url, newer_url = _brief_dates_context(dates, page_date,
+                                                         base)
+    return tpl.render(page_date=page_date, base=base, edition=edition,
+                      dates=entries, older_url=older_url,
+                      newer_url=newer_url)
+
+
+def build_live_brief_inputs(news, analytics_blogs, repos, page_date):
+    """Turn today's pipeline output into v7 role desks + macro items."""
+    role_by = {d: [] for d in brief_v7.TOPIC_DESK_KEYS}
+    macro = []
+    for cat in news or []:
+        desk = brief_v7.CATEGORY_DESK.get(cat.get("id"))
+        if desk:
+            for it in cat.get("items") or []:
+                role_by[desk].append(
+                    brief_v7.make_news_item(it, desk, page_date))
+        elif cat.get("id") == "macro":
+            for it in cat.get("items") or []:
+                macro.append(brief_v7.make_macro_item(it, page_date))
+    posts = []
+    for blog in analytics_blogs or []:
+        posts.extend(blog.get("posts") or [])
+    post = brief_v7._top_post(posts)
+    if post:
+        desk = brief_v7.classify_blog_desk(post)
+        role_by[desk].append(brief_v7.make_blog_item(post, page_date, desk))
+    repo = brief_v7.pick_featured_repo(repos or [])
+    repo_item = brief_v7.make_repo_item(repo, page_date) if repo else None
+    return role_by, macro, repo_item
+
+
 def render_pages(template, page_date, generated_at, snapshot, takeaways,
                  news, groups, hero=None, new_count=0, day_importance=None,
                  day_verdict=None, weekly=None, weekly_obj=None,
                  cb_alert=None, cb_upcoming=None, cb_results=None,
-                 run_health=None):
+                 run_health=None, edition=None):
     from jinja2 import Environment, FileSystemLoader, select_autoescape
 
     env = Environment(
@@ -4050,6 +4157,29 @@ def render_pages(template, page_date, generated_at, snapshot, takeaways,
         autoescape=select_autoescape(["html", "j2"]),
     )
     tpl = env.get_template(template)
+
+    DOCS_DIR.mkdir(exist_ok=True)
+    DAYS_DIR.mkdir(exist_ok=True)
+    DATA_DIR.mkdir(exist_ok=True)
+    # Skip GitHub Pages' Jekyll build (static site; the build was timing out).
+    (DOCS_DIR / ".nojekyll").touch(exist_ok=True)
+
+    # Manifest first: it drives the date select and prev/next links.
+    manifest_path = DOCS_DIR / "manifest.json"
+    dates = []
+    if manifest_path.exists():
+        try:
+            dates = json.loads(manifest_path.read_text(encoding="utf-8")).get("dates", [])
+        except Exception as exc:
+            log.warning("Could not read existing manifest (%s); rebuilding", exc)
+            dates = []
+    if page_date in dates:
+        dates.remove(page_date)
+    dates.insert(0, page_date)
+    dates.sort(reverse=True)
+    manifest_path.write_text(json.dumps({"dates": dates}, indent=2),
+                             encoding="utf-8")
+    log.info("Wrote %s (%d dates)", manifest_path, len(dates))
 
     ctx = {
         "page_date": page_date,
@@ -4066,19 +4196,20 @@ def render_pages(template, page_date, generated_at, snapshot, takeaways,
         "cb_alert": cb_alert or [],
         "cb_upcoming": cb_upcoming or [],
         "cb_results": cb_results or [],
+        "edition": edition,
     }
 
-    DOCS_DIR.mkdir(exist_ok=True)
-    DAYS_DIR.mkdir(exist_ok=True)
-    DATA_DIR.mkdir(exist_ok=True)
-    # Skip GitHub Pages' Jekyll build (static site; the build was timing out).
-    (DOCS_DIR / ".nojekyll").touch(exist_ok=True)
-
-    index_html = tpl.render(**ctx, base=".")
+    if edition is not None:
+        index_html = render_brief_page(tpl, page_date, ".", edition, dates)
+    else:
+        index_html = tpl.render(**ctx, base=".")
     (DOCS_DIR / "index.html").write_text(index_html, encoding="utf-8")
     log.info("Wrote %s", DOCS_DIR / "index.html")
 
-    day_html = tpl.render(**ctx, base="..")
+    if edition is not None:
+        day_html = render_brief_page(tpl, page_date, "..", edition, dates)
+    else:
+        day_html = tpl.render(**ctx, base="..")
     day_path = DAYS_DIR / f"{page_date}.html"
     day_path.write_text(day_html, encoding="utf-8")
     log.info("Wrote %s", day_path)
@@ -4098,23 +4229,6 @@ def render_pages(template, page_date, generated_at, snapshot, takeaways,
                                       categories=[], is_markets=True)
     (DOCS_DIR / "markets.html").write_text(markets_html, encoding="utf-8")
     log.info("Wrote %s", DOCS_DIR / "markets.html")
-
-    # Manifest: newest first; rerunning the same day must not duplicate.
-    manifest_path = DOCS_DIR / "manifest.json"
-    dates = []
-    if manifest_path.exists():
-        try:
-            dates = json.loads(manifest_path.read_text(encoding="utf-8")).get("dates", [])
-        except Exception as exc:
-            log.warning("Could not read existing manifest (%s); rebuilding", exc)
-            dates = []
-    if page_date in dates:
-        dates.remove(page_date)
-    dates.insert(0, page_date)
-    dates.sort(reverse=True)
-    manifest_path.write_text(json.dumps({"dates": dates}, indent=2),
-                             encoding="utf-8")
-    log.info("Wrote %s (%d dates)", manifest_path, len(dates))
 
     # Raw structured data for debugging. Indicator series are NOT included
     # (they live in data/indicators.json) so day files stay small.
@@ -4136,6 +4250,8 @@ def render_pages(template, page_date, generated_at, snapshot, takeaways,
         "categories": news,
         "indicator_groups": indicator_summary(groups),
         "run_health": run_health or {},
+        "editorial": (brief_v7.editorial_record(edition)
+                      if edition is not None else None),
     }
     data_path = DATA_DIR / f"{page_date}.json"
     data_path.write_text(json.dumps(raw, indent=2, ensure_ascii=False),
@@ -4143,6 +4259,85 @@ def render_pages(template, page_date, generated_at, snapshot, takeaways,
     log.info("Wrote %s", data_path)
 
     write_indicators_json(groups, generated_at)
+
+
+def _load_history_days(path):
+    try:
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+        return {d.get("date"): d for d in data.get("days", [])
+                if isinstance(d, dict) and d.get("date")}
+    except Exception:
+        return {}
+
+
+def rebuild_briefs(from_date):
+    """Offline rebuild: re-render brief pages >= from_date from archived day
+    JSON + histories (no network, no model calls), then index.html."""
+    from jinja2 import Environment, FileSystemLoader, select_autoescape
+
+    env = Environment(
+        loader=FileSystemLoader(str(TEMPLATE_PATH.parent)),
+        autoescape=select_autoescape(["html", "j2"]),
+    )
+    tpl = env.get_template("brief_v7.html.j2")
+
+    manifest_path = DOCS_DIR / "manifest.json"
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        dates = manifest.get("dates", [])
+    except Exception:
+        dates = []
+    have_data = sorted({p.stem for p in DATA_DIR.glob("????-??-??.json")},
+                       reverse=True)
+    dates = sorted({d for d in dates
+                    if (DATA_DIR / f"{d}.json").exists()},
+                   reverse=True)
+    if not dates:
+        dates = have_data
+    analytics_days = _load_history_days(ANALYTICS_HISTORY_PATH)
+    repo_days = _load_history_days(REPO_RADAR_HISTORY_PATH)
+    try:
+        indicators_doc = json.loads(
+            (DATA_DIR / "indicators.json").read_text(encoding="utf-8"))
+    except Exception:
+        indicators_doc = None
+
+    def build_one(page_date):
+        day_json = json.loads(
+            (DATA_DIR / f"{page_date}.json").read_text(encoding="utf-8"))
+        role_by, macro, repo_item = brief_v7.archive_day_to_inputs(
+            day_json, page_date, analytics_days.get(page_date),
+            repo_days.get(page_date))
+        return brief_v7.build_edition(
+            page_date, day_json.get("generated_at", ""), role_by, macro,
+            repo_item, summary=day_json.get("indicator_groups"),
+            indicators_doc=indicators_doc,
+            cb_upcoming=day_json.get("cb_upcoming"))
+
+    built = 0
+    latest = None
+    for page_date in [d for d in dates if d >= from_date]:
+        try:
+            edition = build_one(page_date)
+        except Exception:
+            log.exception("Rebuild failed for %s", page_date)
+            continue
+        html = render_brief_page(tpl, page_date, "..", edition, dates)
+        (DAYS_DIR / f"{page_date}.html").write_text(html, encoding="utf-8")
+        if latest is None:
+            latest = (page_date, edition)
+        built += 1
+        log.info("Rebuilt %s", page_date)
+
+    if latest is None and dates:
+        latest_date = dates[0]
+        latest = (latest_date, build_one(latest_date))
+    if latest is not None:
+        page_date, edition = latest
+        index_html = render_brief_page(tpl, page_date, ".", edition, dates)
+        (DOCS_DIR / "index.html").write_text(index_html, encoding="utf-8")
+        log.info("Wrote index.html from %s", page_date)
+    return built
 
 
 def render_analytics_page(page_date, generated_at, blogs_meta):
@@ -4271,6 +4466,15 @@ def check_outputs(page_date, generated_at, news, groups):
     for p in required:
         if not p.exists() or p.stat().st_size == 0:
             problems.append(f"missing or empty output: {p.name}")
+
+    # The v7 brief page must be the real layout, not a stale/fallback page.
+    for html_name in ("index.html", f"days/{page_date}.html"):
+        p = DOCS_DIR / html_name
+        if p.exists() and p.stat().st_size:
+            txt = p.read_text(encoding="utf-8", errors="ignore")
+            if 'class="edition-head"' not in txt or 'class="full-edition"' not in txt:
+                problems.append(
+                    f"{html_name} does not contain the v7 brief layout")
 
     # Per-day JSON structure.
     try:
@@ -4537,7 +4741,16 @@ def main():
     parser = argparse.ArgumentParser(description="Generate the Daily Market Brief site.")
     parser.add_argument("--check", action="store_true",
                         help="validate outputs and exit non-zero on problems")
+    parser.add_argument("--rebuild-from", metavar="YYYY-MM-DD", default=None,
+                        help="offline: re-render brief pages from archived "
+                             "data for dates >= this, plus index.html")
     args = parser.parse_args()
+
+    if args.rebuild_from:
+        built = rebuild_briefs(args.rebuild_from)
+        log.info("Rebuilt %d day page(s) and index.html from %s",
+                 built, args.rebuild_from)
+        return 0
 
     now_hk = datetime.now(HK_TZ)
     page_date = now_hk.strftime("%Y-%m-%d")
@@ -4644,6 +4857,7 @@ def main():
         news.append({
             "id": category["id"],
             "label": category["label"],
+            "kind": category.get("kind", "role"),
             "items": items,
         })
 
@@ -4756,12 +4970,32 @@ def main():
     except Exception:
         log.exception("Economic Calendar page render failed; continuing")
 
-    render_pages("dashboard.html.j2", page_date, generated_at, snapshot,
+    # ---- v7 brief edition: 80% role desks / 20% macro ----
+    role_by_desk, macro_items, repo_item = build_live_brief_inputs(
+        news, analytics_blogs, repos, page_date)
+    edition = brief_v7.build_edition(
+        page_date, generated_at, role_by_desk, macro_items, repo_item,
+        groups=groups, cb_upcoming=cb_upcoming)
+    if GEMINI_API_KEY and edition.get("lead"):
+        try:
+            ed = gemini_editorial(edition["lead"],
+                                  [a["item"] for a in edition.get("also", [])],
+                                  page_date)
+            if ed:
+                edition = brief_v7.build_edition(
+                    page_date, generated_at, role_by_desk, macro_items,
+                    repo_item, groups=groups, cb_upcoming=cb_upcoming,
+                    editorial=ed)
+                log.info("Editorial: Gemini copy applied")
+        except Exception as exc:
+            log.warning("Editorial Gemini failed (%s); using heuristic", exc)
+
+    render_pages("brief_v7.html.j2", page_date, generated_at, snapshot,
                  takeaways, news, groups, hero=hero, new_count=new_count,
                  day_importance=day_importance, day_verdict=day_verdict,
                  weekly_obj=weekly, cb_alert=cb_alert,
                  cb_upcoming=cb_upcoming, cb_results=cb_results,
-                 run_health=run_health)
+                 run_health=run_health, edition=edition)
     render_analytics_page(page_date, generated_at, analytics_blogs)
     render_repo_radar_page(page_date, generated_at, repos)
     render_search_page(generated_at)

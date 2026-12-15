@@ -1,83 +1,37 @@
 # Daily Market Brief
 
 A self-contained static dashboard that gives you a daily snapshot of markets and
-news: key indicators (equity indices, bond yields, FX, commodities, VIX, BTC)
-plus the top stories — with bullet summaries and 1–5 importance ratings —
-across 13 finance categories — tech desks first (Global Technology, Global AI,
-China AI, AI Research, semis, EVs, data centers, space & aerospace), then macro
-desks (global macro, equities, fixed income, China, Hong Kong).
-Top 3 for Global Economy, top 2 for each other category, deduplicated across
-categories so a story never appears twice in the same brief — a category runs
-short (or even empty) rather than repeating one. Only stories published within
-the past 24 hours are ever shown — the same rule applies to stale news.
+news for an Investment AI Solution Analyst. The daily edition is organised as
+an **80/20 brief**: 12 role-relevant AI stories (5 role desks x 2, plus one
+featured Research & blogs post and one Repo Radar pick) and 3 Macro & markets
+stories (20%).
 
-Daily pages are all about the news: a snapshot ticker of the day's key moves
-(with 1-month trend arrows), a **Day importance banner** (1–5★ telling you at a
-glance how hard to read today, with a one-line verdict), the takeaways, and —
-on Fridays — **"The Week in 5"** (the 5 things that mattered this week), then
-the stories with color-coded importance chips and an importance filter. A
-**Central Bank Watch** strip ("NEXT · Fed rate decision — Tomorrow 02:00 HKT")
-plus a watch box flag major central-bank decisions (Fed, ECB, BoE, BoJ, PBoC,
-SNB, BoC, RBA) up to a week ahead, and report each decision's numeric outcome
-(actual vs consensus vs prior) for ~5 days after — even when the day's news
-misses it. All
-indicator charts and figures live on a separate **Markets** tab — up to 10
-years of daily history per instrument, per-chart zoom buttons (1M / 3M / 1Y /
-5Y / 10Y), YTD/1M/1Y performance chips, and per-group "as of" freshness
-stamps. Run `python generate.py --check` to validate outputs (used by CI to
-fail loudly on structural problems or a fully-heuristic run).
+The default page is a 3-minute quick read: a lead story, one question to test
+(input / check / what failure looks like), up to three "Also worth reading"
+cards, a compact market strip (S&P 500, Nasdaq, Hang Seng, US 10Y with
+last-close dates and sparklines), "Also moving" metrics, an upcoming
+calendar line and the three macro cards. A Quick read / Full edition toggle
+reveals every story grouped by desk (AI in Asset Management, AI Investments &
+Earnings, AI Research & Evaluation, Models & Developer Tools, Chips & AI
+Infrastructure, Repo Radar, plus Macro & markets). A Library modal links to the
+other collections (Markets, Research & blogs, Repo Radar, Calendar, Search,
+Archive, Saved, Outlook Autopilot), and a Saved drawer bookmarks items using
+the same `dmb_saved` store as the Archive page. Dark mode, reading progress and
+same-day re-run idempotency are preserved.
 
-Two more always-visible tabs sit under **Markets**:
-- **Analytics** — each day it scans every blog in `analytics_sources.md`,
-  captures posts published in the last 24 hours, and shows at most **5 posts
-  per day ranked by importance** (AI-rated). If more than 5 blogs update, only
-  the top 5 are shown and the rest are carried forward in a 7-day backlog that
-  fills in on quiet days (e.g. 3 fresh updates + 2 carried = 5). Can be zero.
-  The page is a **collapsible day history** (today open, older days collapse
-  with the new day on top; a quick "Jump to" menu opens any day). Every post
-  has a bookmark button that saves to the same Archive tab as the news.
-  Grouped by blog, tech & engineering scope, every post links to its source.
-  Every day's shown posts are also appended to a cumulative history
-  (`docs/data/analytics_history.json` — newest first, one entry per date) so
-  nothing is lost for later use (analysis, RAG, etc.).
-- **Calendar** — an interactive **Economic Calendar**: every medium- and
-  high-importance event (rate decisions, CPI, NFP, GDP, PMIs, central-bank
-  meetings) in a **±12-month** window, times in HKT. Month grid with
-  importance dots, click a day to see its events with actual/forecast/previous
-  values, importance filter (All / High / Medium) and a Today button. Data is
-  stored one JSON file per month (`docs/data/econ/YYYY-MM.json`, listed by
-  `docs/data/econ_index.json`) and lazily loaded per month, so the page stays
-  fast on mobile. Low-importance noise (holidays, speeches, regional prints)
-  is excluded.
-- **Repo Radar** — three interesting/trendy GitHub repos picked daily
-  (finance/tech weighted, open to anything), each with an AI summary of what
-  it is / tech structure / purpose / use cases plus repo URL, language, stars,
-  and — when the repo's README has one — an embedded screenshot/diagram/chart
-  (downscaled, stored under `docs/data/repo-radar-img/`). Same collapsible
-  day history + "Jump to" menu, bookmark buttons that save to Archive, and a
-  cumulative history (`docs/data/repo_radar_history.json`). Configure the
-  search topics in `repo_radar.md`.
-- **Search** — a sidebar tab (below the date list) that searches everything
-  we've covered. **Keyword** mode is instant and local (title/body match with
-  recency boost); **Semantic (AI)** mode embeds the query with a
-  referrer-restricted browser key, retrieves the closest matches from the
-  precomputed embeddings, and answers with inline citations. The index lives
-  in `docs/data/search_index.json` (built + embedded daily in CI). Embeddings
-  are 768-dim and stored as base64 int8 (~1.9 KB/item); the file is trimmed
-  oldest-first to `SEARCH_INDEX_MAX_BYTES` (16 MB, ~7 months of history) so it
-  cannot grow without bound — a 3072-dim float index reached 101.64 MB on
-  2026-09-30, past GitHub's 100 MB push limit, which silently blocked every
-  subsequent brief until the format was slimmed down.
+Daily pages are static HTML in `docs/` hosted on GitHub Pages and regenerated
+by GitHub Actions. News summaries use the Google Gemini API (free tier); without
+a key the generator falls back to built-in heuristics. An optional Gemini
+editorial call polishes the lead paragraph and analyst question, falling back
+to deterministic copy.
 
-Both tabs follow the site's non-fatal rule: a source that fails to load just
-runs short or shows an empty note — it never breaks the daily brief.
+Run `python generate.py --check` to validate outputs. To re-render archived
+editions in the new layout offline (no network, no model calls), run
+`python generate.py --rebuild-from 2026-12-01`; it rebuilds `docs/days/` for
+dates >= the given date from archived day JSON + histories and refreshes
+`docs/index.html` from the latest edition.
 
-The site is a set of static HTML files in `docs/`, hosted free on GitHub Pages
-and regenerated daily by GitHub Actions at 7:00 AM Hong Kong time. News
-summaries use the Google Gemini API (free tier); without a key the generator
-falls back to a built-in heuristic so the run never hard-fails.
 
-## Setup
 
 1. **Get a free Gemini API key.** Two kinds work — `generate.py` auto-detects
    from the key format:
@@ -115,9 +69,9 @@ the model (default `gemini-3.1-flash-lite`).
 
 ## How it works
 
-- `generate.py` fetches Google News RSS per category, picks/rates the top N
-  stories (3 for Global Economy, 2 for other categories; Gemini or heuristic
-  fallback per category on any failure; same-day cross-category dedup keyed on
+- `generate.py` fetches Google News RSS per v7 desk/macro category
+  (2 role stories per desk, 3 macro; one featured blog post + one featured
+  repo round out the 12 role items; Gemini or heuristic fallback per category on any failure; same-day cross-category dedup keyed on
   the normalized title and the Google News article token so each story appears
   at most once — repeats from the previous 3 days are only demoted to a last
   resort; a hard 24-hour age cutoff so nothing stale is ever
