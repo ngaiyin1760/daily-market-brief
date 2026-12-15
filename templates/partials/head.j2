@@ -701,6 +701,16 @@
     color: var(--accent);
     border-bottom: 1px solid var(--rule);
     padding-bottom: 4px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .saved-group-count {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0;
+    color: var(--muted);
   }
   .saved-item {
     display: flex;
@@ -1251,6 +1261,8 @@
     .save-btn { min-width: 44px; min-height: 44px; padding: 10px; }
     .saved-item .si-remove { min-width: 44px; min-height: 44px; }
     .saved-header { flex-wrap: wrap; }
+    .saved-item .si-headline a { overflow-wrap: anywhere; }
+    .saved-item .si-meta { overflow-wrap: anywhere; }
     .sync-signin { min-height: 44px; }
     /* Archive entry becomes the first pill of the strip */
     .sidebar .sidebar-top { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }

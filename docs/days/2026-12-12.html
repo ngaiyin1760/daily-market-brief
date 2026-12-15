@@ -267,6 +267,18 @@ html[data-view="quick"] .full-edition{display:none}
 .saved-remove:hover{background:var(--rule-2);color:var(--ink)}
 .drawer-foot{padding:12px 18px;border-top:1px solid var(--rule);display:flex;justify-content:flex-end}
 
+/* ---------- saved drawer: grouped by category ---------- */
+.saved-group{margin:0 0 12px}
+.saved-group-head{display:flex;align-items:center;gap:6px;padding:7px 4px 6px;margin-bottom:2px;border-bottom:1px solid var(--rule);
+  font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);
+  position:sticky;top:0;background:var(--card);z-index:2}
+.sg-dot{width:7px;height:7px;border-radius:50%;background:var(--gc,var(--accent));flex:none}
+.sg-count{margin-left:auto;font-size:10.5px;font-weight:700;letter-spacing:0;color:var(--muted)}
+.saved-group .saved-row{padding:10px 4px}
+.saved-group .saved-row:last-child{border-bottom:0}
+.saved-title,.lead-title a,.also-title a,.item-title a,.macro-title a,.repo-name a,.lib-main strong{overflow-wrap:anywhere;word-break:break-word}
+.src-link{overflow-wrap:anywhere}
+
 /* ---------- library modal ---------- */
 .modal-backdrop{position:fixed;inset:0;background:rgba(15,12,20,.42);z-index:200;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
 .modal-backdrop.open{opacity:1;visibility:visible}
@@ -315,6 +327,19 @@ html[data-view="quick"] .full-edition{display:none}
   .view-btn{padding:4px 8px;font-size:11.5px}
   .page{padding:18px 14px 60px}
   .lead-card{padding:18px 16px 16px 20px}
+  .lead-title{font-size:24px;line-height:1.18}
+  .lead-body{font-size:15.5px;line-height:1.55}
+  .q-title{font-size:19px}
+  .edition-title{font-size:25px}
+  .also-title{font-size:17.5px;line-height:1.24}
+  .item-title{font-size:17px;line-height:1.26}
+  .macro-title{font-size:16px}
+  .macro-sum{font-size:13.5px;line-height:1.5}
+  .save-btn{min-height:32px;padding:5px 10px}
+  .drawer{width:100vw;max-width:100vw;border-left:0}
+  .drawer-head{padding:16px 16px 12px}
+  .drawer-body{padding:10px 14px}
+  .saved-remove{width:34px;height:34px;font-size:17px}
   .edition-head{align-items:flex-start;gap:12px}
   .mix{min-width:0;width:100%}
   .also-item{grid-template-columns:24px minmax(0,1fr);padding:12px 13px}
@@ -326,6 +351,38 @@ html[data-view="quick"] .full-edition{display:none}
   .desk-sec{padding:13px 14px 3px;scroll-margin-top:112px}
   .full-edition{scroll-margin-top:112px}
   #edition-root{scroll-margin-top:112px}
+}
+@media(max-width:380px){
+  .topbar-in{padding:7px 10px}
+  .brand{gap:7px}
+  .brand-mark{width:24px;height:24px}
+  .brand-name{font-size:15.5px}
+  .top-actions{gap:3px}
+  .date-nav{flex:none}
+  .date-nav select{font-size:10.5px;max-width:74px}
+  .view-btn{padding:4px 6px;font-size:10.5px}
+  .top-btn{padding:0 5px;gap:3px}
+  .top-btn svg{width:12px;height:12px}
+  .count-badge{min-width:16px;height:16px;font-size:10px}
+  .icon-btn{width:28px;height:28px;flex:none}
+  .lead-title{font-size:22.5px}
+  .edition-title{font-size:23px}
+  .page{padding:16px 12px 56px}
+  .mkt-grid{gap:7px}
+  .mkt-card{padding:11px 11px 9px}
+  .mkt-val{font-size:17px}
+}
+@media(max-width:340px){
+  .topbar-in{padding:6px 8px}
+  .top-actions{gap:2px}
+  .date-nav select{font-size:10px;max-width:64px;padding:3px 0}
+  .view-btn{padding:3px 5px;font-size:10px}
+  .top-btn{padding:0 4px;height:28px}
+  .count-badge{min-width:15px;height:15px;font-size:9.5px;padding:0 4px}
+  .icon-btn{width:26px;height:26px}
+  .brand-name{font-size:15px}
+  .lead-title{font-size:21px}
+  .also-title{font-size:16.5px}
 }
 @media(prefers-reduced-motion:reduce){
   *{transition:none!important;scroll-behavior:auto!important}
@@ -813,6 +870,21 @@ html[data-view="quick"] .full-edition{display:none}
     if (lc) lc.textContent = String(count);
   }
 
+  var SAVED_ORDER = ['AI in Asset Management', 'AI Investments & Earnings',
+    'AI Research & Evaluation', 'Models & Developer Tools',
+    'Chips & AI Infrastructure', 'Research & blogs', 'Repo Radar',
+    'Macro & markets'];
+  var SAVED_COLORS = {
+    'AI in Asset Management': '#c026d3',
+    'AI Investments & Earnings': '#047857',
+    'AI Research & Evaluation': '#0369a1',
+    'Models & Developer Tools': '#7c3aed',
+    'Chips & AI Infrastructure': '#0e7490',
+    'Research & blogs': '#4338ca',
+    'Repo Radar': '#0f766e',
+    'Macro & markets': '#a16207'
+  };
+
   function renderSaved() {
     var list = document.getElementById('saved-list');
     if (!list) return;
@@ -821,15 +893,40 @@ html[data-view="quick"] .full-edition{display:none}
       list.innerHTML = '<p class="drawer-empty">Nothing saved yet. Use Save on any story, repo or macro item — saved items stay on this device until synced.</p>';
       return;
     }
-    var out = [];
+    var groups = {};
     for (var i = 0; i < keys.length; i++) {
       var k = keys[i], it = savedMap[k] || {};
-      var meta = [it.source || '', it.category || '', it.pageDate || ''].filter(Boolean).join(' · ');
-      out.push('<div class="saved-row"><div class="saved-row-main">' +
-        '<a class="saved-title" href="' + esc(it.url || k) + '" target="_blank" rel="noopener">' + esc(it.title || k) + '</a>' +
-        '<div class="saved-meta">' + esc(meta) + '</div></div>' +
-        '<button class="saved-remove" type="button" data-remove-key="' + esc(k) + '" aria-label="Remove saved item">×</button></div>');
+      var cat = it.category || 'Other';
+      (groups[cat] = groups[cat] || []).push({ key: k, it: it });
     }
+    var names = Object.keys(groups).sort(function (a, b) {
+      var ia = SAVED_ORDER.indexOf(a), ib = SAVED_ORDER.indexOf(b);
+      if (ia !== -1 || ib !== -1) {
+        return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
+      }
+      return a.localeCompare(b);
+    });
+    var out = [];
+    names.forEach(function (name) {
+      var rows = groups[name].slice().sort(function (a, b) {
+        var da = a.it.pageDate || '', db = b.it.pageDate || '';
+        if (da !== db) return da < db ? 1 : -1;
+        return (b.it.savedAt || 0) - (a.it.savedAt || 0);
+      });
+      var color = SAVED_COLORS[name] || '#4338ca';
+      out.push('<div class="saved-group"><div class="saved-group-head" style="--gc:' + esc(color) + '">' +
+        '<span class="sg-dot"></span><span>' + esc(name) + '</span>' +
+        '<span class="sg-count">' + rows.length + '</span></div>');
+      rows.forEach(function (row) {
+        var it = row.it;
+        var meta = [it.source || '', it.pageDate || ''].filter(Boolean).join(' · ');
+        out.push('<div class="saved-row" data-url="' + esc(row.key) + '"><div class="saved-row-main">' +
+          '<a class="saved-title" href="' + esc(it.url || row.key) + '" target="_blank" rel="noopener">' + esc(it.title || row.key) + '</a>' +
+          '<div class="saved-meta">' + esc(meta) + '</div></div>' +
+          '<button class="saved-remove" type="button" data-remove-key="' + esc(row.key) + '" aria-label="Remove saved item">×</button></div>');
+      });
+      out.push('</div>');
+    });
     list.innerHTML = out.join('');
   }
 
