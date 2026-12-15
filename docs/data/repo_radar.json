@@ -1,98 +1,100 @@
 {
- "generated_at": "2026-12-14 20:45 HKT",
+ "generated_at": "2026-12-16 00:00 HKT",
  "repos": [
   {
-   "name": "antoniaci/blackbird",
-   "url": "https://github.com/antoniaci/blackbird",
+   "name": "OpenMontageInc/OpenMontage",
+   "url": "https://github.com/OpenMontageInc/OpenMontage",
    "language": "Python",
-   "description": "An OSINT tool to search for accounts by username and email in social networks.",
-   "keywords": [],
-   "trendshift_pos": 24,
-   "stars": 11155,
-   "fork": false,
-   "parent_name": "",
-   "one_liner": "A powerful OSINT tool designed to search for accounts across a vast array of social networks using usernames and emails.",
-   "bullets": [
-    "Built in Python with a modular architecture for rapid integration of new social platforms.",
-    "Automates the discovery of digital footprints by querying hundreds of websites simultaneously.",
-    "Used by security professionals and investigators for background checks and threat intelligence.",
-    "Features a clean command-line interface with support for proxy configurations."
-   ],
-   "img": "antoniaci_blackbird_0.jpg",
-   "img_alt": "SherlockEyeCover"
-  },
-  {
-   "name": "gary23w/f-ck_data_brokers",
-   "url": "https://github.com/gary23w/f-ck_data_brokers",
-   "language": "Python",
-   "description": "f*ck_data_brokers.py is a free, open-source Python script that sends opt-out and deletion requests to data brokers on your behalf.",
-   "keywords": [],
-   "trendshift_pos": 6,
-   "stars": 6805,
-   "fork": false,
-   "parent_name": "",
-   "one_liner": "An automated Python script that streamlines the process of sending opt-out and data deletion requests to major data brokers.",
-   "bullets": [
-    "Utilizes Python automation to navigate complex opt-out forms and email verification processes.",
-    "Provides a programmatic approach to reclaiming digital privacy and reducing personal data exposure.",
-    "Targeted at privacy-conscious individuals and security professionals managing personal data footprints.",
-    "Includes a structured list of broker endpoints that can be updated as platforms change."
-   ]
-  },
-  {
-   "name": "Ray-lea/Argus",
-   "url": "https://github.com/Ray-lea/Argus",
-   "language": "Rust",
-   "description": "现代 Windows 任务管理器 · A modern task manager for Windows, built with Rust and GPUI Kit.",
-   "keywords": [],
-   "trendshift_pos": 13,
-   "stars": 19247,
-   "fork": false,
-   "parent_name": "",
-   "one_liner": "A high-performance, modern task manager for Windows built with Rust and the GPUI framework.",
-   "bullets": [
-    "Engineered with Rust for memory safety and high-speed execution.",
-    "Leverages the GPUI framework to deliver a fluid, GPU-accelerated user interface.",
-    "Provides deep system monitoring capabilities with significantly lower resource overhead than native tools.",
-    "Ideal for power users and developers requiring real-time performance metrics for system optimization."
-   ]
-  },
-  {
-   "name": "Koimsurai/Arke",
-   "url": "https://github.com/Koimsurai/Arke",
-   "language": "Rust",
-   "description": "A fast, beautiful file explorer for Windows that never makes you wait. Built with Rust and GPUI.",
+   "description": "Create and edit videos with AI agents. OpenMontage is an open-source video production system that turns plain-language prompts into complete videos, from scripting and animation to voiceovers, editing and final rendering.",
    "keywords": [
-    "File manager"
+    "AI agent"
    ],
-   "trendshift_pos": 12,
-   "stars": 13458,
+   "trendshift_pos": 10,
+   "stars": 88455,
    "fork": false,
    "parent_name": "",
-   "one_liner": "A lightning-fast, aesthetically pleasing file explorer for Windows built from the ground up in Rust.",
+   "one_liner": "An open-source AI-driven video production system that automates scripting, animation, and editing via natural language prompts.",
    "bullets": [
-    "Developed using Rust and the GPUI framework for native-level performance and responsiveness.",
-    "Focuses on eliminating latency in file system navigation and metadata indexing.",
-    "Designed to replace legacy Windows file management with a modern, minimalist UX.",
-    "Suitable for developers and power users who handle large volumes of files and require high-speed search."
+    "Built as an agentic framework for end-to-end video generation.",
+    "Integrates LLMs for scriptwriting and automated animation pipelines.",
+    "Designed for rapid content creation and automated media production workflows.",
+    "Supports complex editing tasks through plain-language instruction."
    ]
   },
   {
-   "name": "LewisOrton/tailremote",
-   "url": "https://github.com/LewisOrton/tailremote",
-   "language": "C++",
-   "description": "0.5 MB native remote desktop host for macOS & Windows over Tailscale, LAN, or WireGuard. View in any browser, no client app.",
+   "name": "Gradiated/grad",
+   "url": "https://github.com/Gradiated/grad",
+   "language": "TypeScript",
+   "description": "Open-source post-training stack for developers. Train, evaluate and ship task-specific models.",
+   "keywords": [
+    "LLM training"
+   ],
+   "trendshift_pos": 18,
+   "stars": 919,
+   "fork": false,
+   "parent_name": "",
+   "one_liner": "A comprehensive open-source post-training stack designed for developers to fine-tune, evaluate, and deploy task-specific AI models.",
+   "bullets": [
+    "Provides a modular infrastructure for the model post-training lifecycle.",
+    "Includes built-in evaluation frameworks to ensure model performance.",
+    "Focuses on shipping production-ready, domain-specific AI agents.",
+    "Streamlines the transition from base model to specialized application."
+   ]
+  },
+  {
+   "name": "walidboulanouar/freefall",
+   "url": "https://github.com/walidboulanouar/freefall",
+   "language": "Python",
+   "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
    "keywords": [],
    "trendshift_pos": 1,
-   "stars": 3627,
+   "stars": 3638,
    "fork": false,
    "parent_name": "",
-   "one_liner": "A lightweight, 0.5MB remote desktop host that enables browser-based access via Tailscale, LAN, or WireGuard.",
+   "one_liner": "An open-source macOS agent that enables voice and screen control for any LLM, serving as a functional alternative to OpenAI Skydive.",
    "bullets": [
-    "Written in C++ to achieve a minimal binary footprint and high performance.",
-    "Eliminates the need for client-side software by streaming desktop sessions directly to a web browser.",
-    "Integrates natively with secure mesh VPNs like Tailscale for encrypted, zero-config remote access.",
-    "Useful for IT infrastructure management and secure remote administration of headless or remote machines."
+    "Utilizes multimodal agentic capabilities to interact with the macOS desktop.",
+    "Architecture supports plug-and-play integration with various LLM backends.",
+    "Enables hands-free automation of complex software workflows.",
+    "Focuses on low-latency human-computer interaction via voice and vision."
+   ]
+  },
+  {
+   "name": "sarvarbekabdupattoyev/dictator-win",
+   "url": "https://github.com/sarvarbekabdupattoyev/dictator-win",
+   "language": "Python",
+   "description": "Open-source Hermes AI agent for Windows. Control apps, files and Chrome, run in isolated Docker, send tasks through Telegram, and explore Deep Memory in an interactive graph.",
+   "keywords": [],
+   "trendshift_pos": 15,
+   "stars": 1286,
+   "fork": false,
+   "parent_name": "",
+   "one_liner": "A Windows-based AI agent that executes tasks across apps and browsers within isolated Docker environments.",
+   "bullets": [
+    "Features 'Deep Memory' graph-based context management for long-term task tracking.",
+    "Uses isolated Docker containers to ensure secure and reproducible agent execution.",
+    "Supports remote task orchestration via Telegram integration.",
+    "Designed for autonomous control of local file systems and web browsers."
+   ],
+   "img": "sarvarbekabdupattoyev_dictator-win_0.jpg",
+   "img_alt": "Dictator for Windows, an AI agent for your PC with Telegram and Deep Memory"
+  },
+  {
+   "name": "kingcharleslzy-ai/dsh-purge",
+   "url": "https://github.com/kingcharleslzy-ai/dsh-purge",
+   "language": "JavaScript",
+   "description": "dsh-purge Community · DeepSeek Harness 社区维护版：宿主兼容、状态诊断、提示词管理、更新与本机备份回滚。基于小杨 / YuJunZhiXue 的 dsh-purge。",
+   "keywords": [],
+   "trendshift_pos": 16,
+   "stars": 18611,
+   "fork": false,
+   "parent_name": "",
+   "one_liner": "A community-maintained harness for DeepSeek models, providing robust diagnostic, backup, and prompt management tools.",
+   "bullets": [
+    "Provides critical infrastructure for managing and debugging DeepSeek model deployments.",
+    "Includes automated state diagnostics and version rollback capabilities.",
+    "Optimized for local host compatibility and prompt engineering workflows.",
+    "Essential for developers integrating high-performance LLMs into production environments."
    ]
   }
  ]
