@@ -212,40 +212,40 @@ html[data-view="quick"] .full-edition{display:none}
 
 /* ---------- full edition ---------- */
 .full-edition{margin-top:30px;padding-top:20px;border-top:2px solid var(--ink);scroll-margin-top:76px}
-.full-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 20px;flex-wrap:wrap;margin-bottom:12px}
+.full-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 20px;flex-wrap:wrap;margin-bottom:14px}
 .full-title{font-family:var(--serif);font-weight:700;font-size:26px;letter-spacing:-.3px;margin:4px 0 3px}
 .full-sub{margin:0;font-size:13px;color:var(--ink-soft)}
-.desk-map{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
-.map-chip{display:inline-flex;align-items:center;text-decoration:none;font-size:11.5px;font-weight:700;color:var(--ink-soft);
-  background:var(--card);border:1px solid var(--rule);border-radius:999px;padding:4px 10px}
-.map-chip:hover{border-color:var(--accent);color:var(--ink)}
+.desk-map{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-bottom:22px;padding-bottom:12px;border-bottom:1px solid var(--rule-2)}
+.map-chip{display:inline-flex;align-items:center;text-decoration:none;font-size:12px;font-weight:700;color:var(--ink-soft);white-space:nowrap}
+.map-chip:hover{color:var(--accent)}
 .map-chip b{color:var(--muted);margin-left:5px;font-weight:700}
-.desk-sec{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:15px 20px 4px;margin-bottom:13px;scroll-margin-top:76px;box-shadow:var(--shadow)}
-.desk-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--rule-2)}
-.desk-dot{width:9px;height:9px;border-radius:50%;background:var(--dc);flex:none}
-.desk-title{font-family:var(--serif);font-weight:700;font-size:19.5px;letter-spacing:-.2px;margin:0}
+.desk-sec{margin-bottom:28px;scroll-margin-top:84px}
+.desk-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding-bottom:9px;margin-bottom:12px;border-bottom:1px solid var(--rule)}
+.desk-dot{width:9px;height:9px;border-radius:50%;background:var(--dc);flex:none;align-self:center}
+.desk-title{font-family:var(--serif);font-weight:700;font-size:21px;letter-spacing:-.2px;margin:0}
 .desk-count{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .desk-desc{font-size:12px;color:var(--muted);margin-left:auto}
-.item{padding:14px 0 13px;border-bottom:1px solid var(--rule-2)}
-.item:last-child{border-bottom:0}
-.item-title{font-family:var(--serif);font-weight:700;font-size:18px;line-height:1.24;letter-spacing:-.15px;margin:0 0 6px}
+.story-grid{display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));gap:12px}
+.item{display:flex;flex-direction:column;min-width:0;background:var(--card);border:1px solid var(--rule);border-radius:14px;
+  padding:15px 17px 12px;box-shadow:0 1px 2px rgba(34,31,26,.03)}
+.item-top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:8px;margin-bottom:8px;
+  font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.item-tags{display:flex;align-items:center;gap:4px 9px;flex-wrap:wrap;min-width:0}
+.item-top .pill{margin-right:1px;padding:1px 7px;font-size:10.5px;text-transform:none;letter-spacing:.02em}
+.item-beat{color:var(--dc,var(--accent));font-weight:800}
+.item-paywall{color:var(--amber)}
+.item-top .rating{margin-left:0;letter-spacing:0;text-transform:none}
+.item-title{font-family:var(--serif);font-weight:700;font-size:19px;line-height:1.25;letter-spacing:-.15px;margin:0 0 8px}
 .item-title a{text-decoration:none}
 .item-title a:hover{color:var(--accent)}
-.bullets{list-style:none;margin:0 0 9px;padding:0}
-.bullets li{position:relative;padding-left:14px;font-size:13.8px;line-height:1.47;color:var(--ink-soft);margin-bottom:5px}
-.bullets li::before{content:"–";position:absolute;left:0;color:var(--muted)}
-.bullets li.act{margin-top:6px;padding:6px 10px 6px 26px;background:var(--tint-accent);border-radius:8px;color:var(--ink)}
-.bullets li.act::before{content:"→";left:9px;color:var(--accent);font-weight:700}
-.item-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.item-body{flex:1;margin-bottom:12px}
+.item-sum{margin:0;font-size:14px;line-height:1.5;color:var(--ink-soft)}
+.item-note{margin:10px 0 0;padding:1px 0 1px 11px;border-left:2px solid var(--dc,var(--accent));
+  font-size:13.6px;line-height:1.48;color:var(--ink)}
+.item-foot{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12px;color:var(--muted);
+  padding-top:11px;border-top:1px solid var(--rule-2)}
 .item-foot .pub{font-size:12px}
 .item-foot .read{font-size:11.5px;font-weight:600;color:var(--muted)}
-.bullets:last-child{margin-bottom:0}
-.macro-desk{background:var(--card)}
-.macro-desk .macro-item{background:transparent;border:0;border-bottom:1px solid var(--rule-2);border-radius:0;padding:14px 0 13px}
-.macro-desk .macro-item:last-child{border-bottom:0}
-.macro-desk .macro-title{font-size:17px}
-.macro-desk .macro-sum{font-size:13.5px}
-.macro-desk .meta-row{margin-top:8px}
 
 /* ---------- footer ---------- */
 .colophon{display:flex;justify-content:space-between;gap:6px 18px;flex-wrap:wrap;margin-top:26px;padding-top:14px;
@@ -317,6 +317,7 @@ html[data-view="quick"] .full-edition{display:none}
   .mkt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .macro-list{grid-template-columns:1fr}
   .desk-desc{margin-left:0;flex-basis:100%}
+  .story-grid{grid-template-columns:1fr}
 }
 @media(max-width:640px){
   .topbar-in{padding:7px 12px;gap:6px}
@@ -339,7 +340,7 @@ html[data-view="quick"] .full-edition{display:none}
   .q-title{font-size:19px}
   .edition-title{font-size:25px}
   .also-title{font-size:17.5px;line-height:1.24}
-  .item-title{font-size:17px;line-height:1.26}
+  .item-title{font-size:18px;line-height:1.26}
   .macro-title{font-size:16px}
   .macro-sum{font-size:13.5px;line-height:1.5}
   .save-btn{min-height:32px;padding:5px 10px}
@@ -355,7 +356,9 @@ html[data-view="quick"] .full-edition{display:none}
   .quick-cta{padding:12px 14px}
   .full-title{font-size:22px}
   .library-modal{padding:16px 14px 14px}
-  .desk-sec{padding:13px 14px 3px;scroll-margin-top:112px}
+  .desk-sec{scroll-margin-top:112px}
+  .desk-head{margin-bottom:10px}
+  .item{padding:14px 14px 11px}
   .full-edition{scroll-margin-top:112px}
   #edition-root{scroll-margin-top:112px}
 }
@@ -421,6 +424,15 @@ html[data-view="quick"] .full-edition{display:none}
 <h4 class="macro-title"><a href="{{ m.url|e }}" target="_blank" rel="noopener">{{ m.title|e }}</a></h4>
 <p class="macro-sum">{{ m.summary|e }}</p>
 <div class="meta-row"><a class="src-link" href="{{ m.url|e }}" target="_blank" rel="noopener">{{ m.source|e }} <span class="ext">↗</span></a><span class="sep">·</span><span class="pub">{{ m.pub|e }}</span>{{ save_btn(m, page_date, 'Macro & markets') }}</div>
+</article>
+{%- endmacro %}
+
+{% macro full_story(it, page_date, category, lead_url) -%}
+<article class="item">
+<div class="item-top"><div class="item-tags">{% if it.featured %}<span class="pill pick">{% if lead_url and it.url == lead_url %}Lead{% else %}In quick read{% endif %}</span>{% endif %}<span class="item-beat">{{ it.beat|e }}</span><span>{{ it.evidence|e }}</span>{% if it.region %}<span>{{ it.region|e }}</span>{% endif %}{% if it.paywall %}<span class="item-paywall">Paywalled</span>{% endif %}</div><span class="rating" title="Role relevance {{ it.rating }} of 5" aria-label="Role relevance {{ it.rating }} out of 5"><span class="stars">★</span><span class="rnum">{{ it.rating }}/5</span></span></div>
+<h3 class="item-title"><a href="{{ it.url|e }}" target="_blank" rel="noopener">{{ it.title|e }}</a></h3>
+<div class="item-body">{% if it.bullets %}<p class="item-sum">{{ it.bullets[0]|e }}</p>{% endif %}{% if it.bullets|length > 1 %}<p class="item-note">{{ it.bullets[1:]|join(' ')|e }}</p>{% endif %}</div>
+<div class="item-foot"><a class="src-link" href="{{ it.url|e }}" target="_blank" rel="noopener">{{ it.source|e }} <span class="ext">↗</span></a><span class="pub">{{ it.pub|e }}</span>{% if it.read %}<span class="read">{{ it.read|e }}</span>{% endif %}{{ save_btn(it, page_date, category) }}</div>
 </article>
 {%- endmacro %}
 
@@ -549,23 +561,21 @@ html[data-view="quick"] .full-edition{display:none}
 {% for d in edition.desks %}<a class="map-chip" href="#desk-{{ d.key }}"><i class="dot" style="background:{{ d.color }}"></i>{{ d.label|e }} <b>{{ d.count }}</b></a>{% endfor %}
 {% if edition.macro_count %}<a class="map-chip" href="#desk-macro"><i class="dot" style="background:var(--gold)"></i>Macro &amp; markets <b>{{ edition.macro_count }}</b></a>{% endif %}
 </nav>
+{% set lead_url = edition.lead.url if edition.lead else '' %}
 {% for d in edition.desks %}
 <section class="desk-sec" id="desk-{{ d.key }}" style="--dc:{{ d.color }}">
 <div class="desk-head"><span class="desk-dot"></span><h2 class="desk-title">{{ d.label|e }}</h2><span class="desk-count">{{ d.count }} {{ "story" if d.count == 1 else "stories" }}</span><span class="desk-desc">{{ d.desc|e }}</span></div>
-{% for it in d["items"] %}
-<article class="item">
-<div class="item-meta"><span class="pill">{{ it.beat|e }}</span><span class="pill ghost">{{ it.evidence|e }}</span>{% if it.region %}<span class="pill ghost">{{ it.region|e }}</span>{% endif %}{% if it.paywall %}<span class="pill warn">Paywalled</span>{% endif %}{% if it.featured %}<span class="pill pick">Featured above</span>{% endif %}{{ stars(it) }}</div>
-<h3 class="item-title"><a href="{{ it.url|e }}" target="_blank" rel="noopener">{{ it.title|e }}</a></h3>
-<ul class="bullets">{% for b in it.bullets %}<li{% if loop.index > 1 %} class="act"{% endif %}>{{ b|e }}</li>{% endfor %}</ul>
-<div class="item-foot"><a class="src-link" href="{{ it.url|e }}" target="_blank" rel="noopener">{{ it.source|e }} <span class="ext">↗</span></a><span class="pub">{{ it.pub|e }}</span>{% if it.read %}<span class="read">{{ it.read|e }}</span>{% endif %}{{ save_btn(it, page_date, it.desk_label) }}</div>
-</article>
-{% endfor %}
+<div class="story-grid" style="--cols:{{ d.count if d.count > 2 else 2 }}">
+{% for it in d["items"] %}{{ full_story(it, page_date, it.desk_label, lead_url) }}{% endfor %}
+</div>
 </section>
 {% endfor %}
 {% if edition.macro_desk["items"] %}
 <section class="desk-sec macro-desk" id="desk-macro" style="--dc:var(--gold)">
 <div class="desk-head"><span class="desk-dot"></span><h2 class="desk-title">Macro &amp; markets</h2><span class="desk-count">{{ edition.macro_count }} stories</span><span class="desk-desc">{{ edition.macro_desk.desc|e }}</span></div>
-{% for m in edition.macro_desk["items"] %}{{ macro_card(m, page_date) }}{% endfor %}
+<div class="story-grid" style="--cols:{{ edition.macro_count if edition.macro_count > 2 else 2 }}">
+{% for m in edition.macro_desk["items"] %}{{ full_story(m, page_date, 'Macro & markets', lead_url) }}{% endfor %}
+</div>
 </section>
 {% endif %}
 </section>

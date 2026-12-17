@@ -4308,11 +4308,21 @@ def rebuild_briefs(from_date):
         role_by, macro, repo_item = brief_v7.archive_day_to_inputs(
             day_json, page_date, analytics_days.get(page_date),
             repo_days.get(page_date))
+        editorial = day_json.get("editorial")
+        if isinstance(editorial, dict) and editorial:
+            editorial = dict(editorial)
+            if not editorial.get("also_why"):
+                editorial["also_why"] = {
+                    a["url"]: a["why"]
+                    for a in editorial.get("also") or []
+                    if isinstance(a, dict) and a.get("url") and a.get("why")
+                }
         return brief_v7.build_edition(
             page_date, day_json.get("generated_at", ""), role_by, macro,
             repo_item, summary=day_json.get("indicator_groups"),
             indicators_doc=indicators_doc,
-            cb_upcoming=day_json.get("cb_upcoming"))
+            cb_upcoming=day_json.get("cb_upcoming"),
+            editorial=editorial if isinstance(editorial, dict) else None)
 
     built = 0
     latest = None

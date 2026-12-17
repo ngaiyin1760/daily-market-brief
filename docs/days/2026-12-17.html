@@ -212,40 +212,40 @@ html[data-view="quick"] .full-edition{display:none}
 
 /* ---------- full edition ---------- */
 .full-edition{margin-top:30px;padding-top:20px;border-top:2px solid var(--ink);scroll-margin-top:76px}
-.full-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 20px;flex-wrap:wrap;margin-bottom:12px}
+.full-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 20px;flex-wrap:wrap;margin-bottom:14px}
 .full-title{font-family:var(--serif);font-weight:700;font-size:26px;letter-spacing:-.3px;margin:4px 0 3px}
 .full-sub{margin:0;font-size:13px;color:var(--ink-soft)}
-.desk-map{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
-.map-chip{display:inline-flex;align-items:center;text-decoration:none;font-size:11.5px;font-weight:700;color:var(--ink-soft);
-  background:var(--card);border:1px solid var(--rule);border-radius:999px;padding:4px 10px}
-.map-chip:hover{border-color:var(--accent);color:var(--ink)}
+.desk-map{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-bottom:22px;padding-bottom:12px;border-bottom:1px solid var(--rule-2)}
+.map-chip{display:inline-flex;align-items:center;text-decoration:none;font-size:12px;font-weight:700;color:var(--ink-soft);white-space:nowrap}
+.map-chip:hover{color:var(--accent)}
 .map-chip b{color:var(--muted);margin-left:5px;font-weight:700}
-.desk-sec{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:15px 20px 4px;margin-bottom:13px;scroll-margin-top:76px;box-shadow:var(--shadow)}
-.desk-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--rule-2)}
-.desk-dot{width:9px;height:9px;border-radius:50%;background:var(--dc);flex:none}
-.desk-title{font-family:var(--serif);font-weight:700;font-size:19.5px;letter-spacing:-.2px;margin:0}
+.desk-sec{margin-bottom:28px;scroll-margin-top:84px}
+.desk-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding-bottom:9px;margin-bottom:12px;border-bottom:1px solid var(--rule)}
+.desk-dot{width:9px;height:9px;border-radius:50%;background:var(--dc);flex:none;align-self:center}
+.desk-title{font-family:var(--serif);font-weight:700;font-size:21px;letter-spacing:-.2px;margin:0}
 .desk-count{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .desk-desc{font-size:12px;color:var(--muted);margin-left:auto}
-.item{padding:14px 0 13px;border-bottom:1px solid var(--rule-2)}
-.item:last-child{border-bottom:0}
-.item-title{font-family:var(--serif);font-weight:700;font-size:18px;line-height:1.24;letter-spacing:-.15px;margin:0 0 6px}
+.story-grid{display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));gap:12px}
+.item{display:flex;flex-direction:column;min-width:0;background:var(--card);border:1px solid var(--rule);border-radius:14px;
+  padding:15px 17px 12px;box-shadow:0 1px 2px rgba(34,31,26,.03)}
+.item-top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:8px;margin-bottom:8px;
+  font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.item-tags{display:flex;align-items:center;gap:4px 9px;flex-wrap:wrap;min-width:0}
+.item-top .pill{margin-right:1px;padding:1px 7px;font-size:10.5px;text-transform:none;letter-spacing:.02em}
+.item-beat{color:var(--dc,var(--accent));font-weight:800}
+.item-paywall{color:var(--amber)}
+.item-top .rating{margin-left:0;letter-spacing:0;text-transform:none}
+.item-title{font-family:var(--serif);font-weight:700;font-size:19px;line-height:1.25;letter-spacing:-.15px;margin:0 0 8px}
 .item-title a{text-decoration:none}
 .item-title a:hover{color:var(--accent)}
-.bullets{list-style:none;margin:0 0 9px;padding:0}
-.bullets li{position:relative;padding-left:14px;font-size:13.8px;line-height:1.47;color:var(--ink-soft);margin-bottom:5px}
-.bullets li::before{content:"–";position:absolute;left:0;color:var(--muted)}
-.bullets li.act{margin-top:6px;padding:6px 10px 6px 26px;background:var(--tint-accent);border-radius:8px;color:var(--ink)}
-.bullets li.act::before{content:"→";left:9px;color:var(--accent);font-weight:700}
-.item-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.item-body{flex:1;margin-bottom:12px}
+.item-sum{margin:0;font-size:14px;line-height:1.5;color:var(--ink-soft)}
+.item-note{margin:10px 0 0;padding:1px 0 1px 11px;border-left:2px solid var(--dc,var(--accent));
+  font-size:13.6px;line-height:1.48;color:var(--ink)}
+.item-foot{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12px;color:var(--muted);
+  padding-top:11px;border-top:1px solid var(--rule-2)}
 .item-foot .pub{font-size:12px}
 .item-foot .read{font-size:11.5px;font-weight:600;color:var(--muted)}
-.bullets:last-child{margin-bottom:0}
-.macro-desk{background:var(--card)}
-.macro-desk .macro-item{background:transparent;border:0;border-bottom:1px solid var(--rule-2);border-radius:0;padding:14px 0 13px}
-.macro-desk .macro-item:last-child{border-bottom:0}
-.macro-desk .macro-title{font-size:17px}
-.macro-desk .macro-sum{font-size:13.5px}
-.macro-desk .meta-row{margin-top:8px}
 
 /* ---------- footer ---------- */
 .colophon{display:flex;justify-content:space-between;gap:6px 18px;flex-wrap:wrap;margin-top:26px;padding-top:14px;
@@ -317,6 +317,7 @@ html[data-view="quick"] .full-edition{display:none}
   .mkt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .macro-list{grid-template-columns:1fr}
   .desk-desc{margin-left:0;flex-basis:100%}
+  .story-grid{grid-template-columns:1fr}
 }
 @media(max-width:640px){
   .topbar-in{padding:7px 12px;gap:6px}
@@ -339,7 +340,7 @@ html[data-view="quick"] .full-edition{display:none}
   .q-title{font-size:19px}
   .edition-title{font-size:25px}
   .also-title{font-size:17.5px;line-height:1.24}
-  .item-title{font-size:17px;line-height:1.26}
+  .item-title{font-size:18px;line-height:1.26}
   .macro-title{font-size:16px}
   .macro-sum{font-size:13.5px;line-height:1.5}
   .save-btn{min-height:32px;padding:5px 10px}
@@ -355,7 +356,9 @@ html[data-view="quick"] .full-edition{display:none}
   .quick-cta{padding:12px 14px}
   .full-title{font-size:22px}
   .library-modal{padding:16px 14px 14px}
-  .desk-sec{padding:13px 14px 3px;scroll-margin-top:112px}
+  .desk-sec{scroll-margin-top:112px}
+  .desk-head{margin-bottom:10px}
+  .item{padding:14px 14px 11px}
   .full-edition{scroll-margin-top:112px}
   #edition-root{scroll-margin-top:112px}
 }
@@ -398,6 +401,8 @@ html[data-view="quick"] .full-edition{display:none}
 </head>
 <body>
 <div class="reading-bar" id="reading-bar" aria-hidden="true"></div>
+
+
 
 
 
@@ -591,139 +596,130 @@ html[data-view="quick"] .full-edition{display:none}
 <a class="map-chip" href="#desk-macro"><i class="dot" style="background:var(--gold)"></i>Macro &amp; markets <b>3</b></a>
 </nav>
 
+
 <section class="desk-sec" id="desk-am" style="--dc:#c026d3">
 <div class="desk-head"><span class="desk-dot"></span><h2 class="desk-title">AI in Asset Management</h2><span class="desk-count">2 stories</span><span class="desk-desc">Adoption, workflow, vendor and governance moves</span></div>
-
+<div class="story-grid" style="--cols:2">
 <article class="item">
-<div class="item-meta"><span class="pill">Vendor &amp; platform</span><span class="pill ghost">Reporting</span><span class="rating" title="Role relevance 4 of 5" aria-label="Role relevance 4 out of 5"><span class="stars">★★★★☆</span><span class="rnum">4/5</span></span></div>
+<div class="item-top"><div class="item-tags"><span class="item-beat">Vendor &amp; platform</span><span>Reporting</span></div><span class="rating" title="Role relevance 4 of 5" aria-label="Role relevance 4 out of 5"><span class="stars">★</span><span class="rnum">4/5</span></span></div>
 <h3 class="item-title"><a href="https://securitybrief.asia/story/palo-alto-networks-sets-out-seven-step-ai-governance-roadmap" target="_blank" rel="noopener">Palo Alto Networks sets out seven-step AI governance roadmap</a></h3>
-<ul class="bullets"><li>Enterprise agentic AI traffic surged ninefold between November 2025 and October 2026, with over 40% of deployed agents now accessing sensitive corporate data.</li><li class="act">The framework mandates critical security controls including a living inventory of agents, adversarial testing for new tool access, and human-in-the-loop approval for high-impact financial or data-deletion actions.</li></ul>
+<div class="item-body"><p class="item-sum">Enterprise agentic AI traffic surged ninefold between November 2025 and October 2026, with over 40% of deployed agents now accessing sensitive corporate data.</p><p class="item-note">The framework mandates critical security controls including a living inventory of agents, adversarial testing for new tool access, and human-in-the-loop approval for high-impact financial or data-deletion actions.</p></div>
 <div class="item-foot"><a class="src-link" href="https://securitybrief.asia/story/palo-alto-networks-sets-out-seven-step-ai-governance-roadmap" target="_blank" rel="noopener">SecurityBrief Asia <span class="ext">↗</span></a><span class="pub">17 Dec, 01:00 UTC</span><span class="read">4 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://securitybrief.asia/story/palo-alto-networks-sets-out-seven-step-ai-governance-roadmap" data-save-title="Palo Alto Networks sets out seven-step AI governance roadmap" data-save-source="SecurityBrief Asia" data-save-category="AI in Asset Management" data-save-rating="4" data-save-date="2026-12-17"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
-</article>
-
-<article class="item">
-<div class="item-meta"><span class="pill">Vendor &amp; platform</span><span class="pill ghost">Reporting</span><span class="rating" title="Role relevance 4 of 5" aria-label="Role relevance 4 out of 5"><span class="stars">★★★★☆</span><span class="rnum">4/5</span></span></div>
+</article><article class="item">
+<div class="item-top"><div class="item-tags"><span class="item-beat">Vendor &amp; platform</span><span>Reporting</span></div><span class="rating" title="Role relevance 4 of 5" aria-label="Role relevance 4 out of 5"><span class="stars">★</span><span class="rnum">4/5</span></span></div>
 <h3 class="item-title"><a href="https://www.marketscreener.com/news/morningstar-inc-integrates-morningstar-credit-analytics-data-into-hebbia-inc-ai-platform-ce7850dcdb8df42c" target="_blank" rel="noopener">Morningstar, Inc. Integrates Morningstar Credit Analytics Data into Hebbia, Inc. Ai Platform</a></h3>
-<ul class="bullets"><li>Morningstar is integrating its proprietary credit analytics data into Hebbia’s AI platform, signaling a shift toward AI-driven, data-intensive financial analysis for institutional investors.</li><li class="act">This partnership enhances the capability of AI agents to perform complex credit research and real estate analysis, directly impacting how asset managers automate due diligence and risk assessment workflows.</li></ul>
+<div class="item-body"><p class="item-sum">Morningstar is integrating its proprietary credit analytics data into Hebbia’s AI platform, signaling a shift toward AI-driven, data-intensive financial analysis for institutional investors.</p><p class="item-note">This partnership enhances the capability of AI agents to perform complex credit research and real estate analysis, directly impacting how asset managers automate due diligence and risk assessment workflows.</p></div>
 <div class="item-foot"><a class="src-link" href="https://www.marketscreener.com/news/morningstar-inc-integrates-morningstar-credit-analytics-data-into-hebbia-inc-ai-platform-ce7850dcdb8df42c" target="_blank" rel="noopener">marketscreener.com <span class="ext">↗</span></a><span class="pub">16 Dec, 15:37 UTC</span><span class="read">1 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://www.marketscreener.com/news/morningstar-inc-integrates-morningstar-credit-analytics-data-into-hebbia-inc-ai-platform-ce7850dcdb8df42c" data-save-title="Morningstar, Inc. Integrates Morningstar Credit Analytics Data into Hebbia, Inc. Ai Platform" data-save-source="marketscreener.com" data-save-category="AI in Asset Management" data-save-rating="4" data-save-date="2026-12-17"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
 </article>
-
+</div>
 </section>
 
 <section class="desk-sec" id="desk-invest" style="--dc:#047857">
 <div class="desk-head"><span class="desk-dot"></span><h2 class="desk-title">AI Investments &amp; Earnings</h2><span class="desk-count">3 stories</span><span class="desk-desc">AI economics, credit exposure and earnings</span></div>
-
+<div class="story-grid" style="--cols:3">
 <article class="item">
-<div class="item-meta"><span class="pill">Policy &amp; export</span><span class="pill ghost">Reporting</span><span class="pill pick">Featured above</span><span class="rating" title="Role relevance 5 of 5" aria-label="Role relevance 5 out of 5"><span class="stars">★★★★★</span><span class="rnum">5/5</span></span></div>
+<div class="item-top"><div class="item-tags"><span class="pill pick">In quick read</span><span class="item-beat">Policy &amp; export</span><span>Reporting</span></div><span class="rating" title="Role relevance 5 of 5" aria-label="Role relevance 5 out of 5"><span class="stars">★</span><span class="rnum">5/5</span></span></div>
 <h3 class="item-title"><a href="https://tippinsights.com/banks-resist-openais-bid-to-expand-credit-facility-ahead-of-potential-ipo/" target="_blank" rel="noopener">Banks Resist OpenAI&#39;s Bid To Expand Credit Facility Ahead Of Potential IPO</a></h3>
-<ul class="bullets"><li>Major financial institutions are reportedly pushing back against OpenAI&#39;s request to expand its existing credit facility, signaling growing institutional caution regarding the capital-intensive nature of AI development.</li><li class="act">The resistance from lenders highlights potential liquidity concerns for pre-IPO AI giants as they face increasing scrutiny over the long-term profitability and return on investment of their massive infrastructure spending.</li></ul>
+<div class="item-body"><p class="item-sum">Major financial institutions are reportedly pushing back against OpenAI&#39;s request to expand its existing credit facility, signaling growing institutional caution regarding the capital-intensive nature of AI development.</p><p class="item-note">The resistance from lenders highlights potential liquidity concerns for pre-IPO AI giants as they face increasing scrutiny over the long-term profitability and return on investment of their massive infrastructure spending.</p></div>
 <div class="item-foot"><a class="src-link" href="https://tippinsights.com/banks-resist-openais-bid-to-expand-credit-facility-ahead-of-potential-ipo/" target="_blank" rel="noopener">tippinsights <span class="ext">↗</span></a><span class="pub">16 Dec, 20:38 UTC</span><span class="read">1 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://tippinsights.com/banks-resist-openais-bid-to-expand-credit-facility-ahead-of-potential-ipo/" data-save-title="Banks Resist OpenAI&#39;s Bid To Expand Credit Facility Ahead Of Potential IPO" data-save-source="tippinsights" data-save-category="AI Investments &amp; Earnings" data-save-rating="5" data-save-date="2026-12-17"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
-</article>
-
-<article class="item">
-<div class="item-meta"><span class="pill">Vendor &amp; platform</span><span class="pill ghost">Reporting</span><span class="rating" title="Role relevance 4 of 5" aria-label="Role relevance 4 out of 5"><span class="stars">★★★★☆</span><span class="rnum">4/5</span></span></div>
+</article><article class="item">
+<div class="item-top"><div class="item-tags"><span class="item-beat">Vendor &amp; platform</span><span>Reporting</span></div><span class="rating" title="Role relevance 4 of 5" aria-label="Role relevance 4 out of 5"><span class="stars">★</span><span class="rnum">4/5</span></span></div>
 <h3 class="item-title"><a href="https://finance.yahoo.com/markets/stocks/articles/lam-research-corporation-lrcx-lagged-145212189.html" target="_blank" rel="noopener">Lam Research Corporation (LRCX) Lagged in Q3 as Investors Question Pace of AI CapEx Returns</a></h3>
-<ul class="bullets"><li>Janus Henderson&#39;s Q3 investor letter highlights that Lam Research, despite strong early-year performance, became a performance detractor as market sentiment shifted toward skepticism regarding the immediate ROI of AI capital expenditures.</li><li class="act">The stock experienced a 19.09% decline over the past month, reflecting broader investor anxiety that the massive infrastructure spending by semiconductor manufacturers may not translate into sustained earnings growth as quickly as previously anticipated.</li></ul>
+<div class="item-body"><p class="item-sum">Janus Henderson&#39;s Q3 investor letter highlights that Lam Research, despite strong early-year performance, became a performance detractor as market sentiment shifted toward skepticism regarding the immediate ROI of AI capital expenditures.</p><p class="item-note">The stock experienced a 19.09% decline over the past month, reflecting broader investor anxiety that the massive infrastructure spending by semiconductor manufacturers may not translate into sustained earnings growth as quickly as previously anticipated.</p></div>
 <div class="item-foot"><a class="src-link" href="https://finance.yahoo.com/markets/stocks/articles/lam-research-corporation-lrcx-lagged-145212189.html" target="_blank" rel="noopener">Yahoo Finance <span class="ext">↗</span></a><span class="pub">16 Dec, 14:52 UTC</span><span class="read">2 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://finance.yahoo.com/markets/stocks/articles/lam-research-corporation-lrcx-lagged-145212189.html" data-save-title="Lam Research Corporation (LRCX) Lagged in Q3 as Investors Question Pace of AI CapEx Returns" data-save-source="Yahoo Finance" data-save-category="AI Investments &amp; Earnings" data-save-rating="4" data-save-date="2026-12-17"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
-</article>
-
-<article class="item">
-<div class="item-meta"><span class="pill">Research &amp; blogs</span><span class="pill ghost">Analysis</span><span class="pill ghost">China</span><span class="rating" title="Role relevance 5 of 5" aria-label="Role relevance 5 out of 5"><span class="stars">★★★★★</span><span class="rnum">5/5</span></span></div>
+</article><article class="item">
+<div class="item-top"><div class="item-tags"><span class="item-beat">Research &amp; blogs</span><span>Analysis</span><span>China</span></div><span class="rating" title="Role relevance 5 of 5" aria-label="Role relevance 5 out of 5"><span class="stars">★</span><span class="rnum">5/5</span></span></div>
 <h3 class="item-title"><a href="https://cnevpost.com/2026/12/17/us-senate-passes-chinese-car-ban/" target="_blank" rel="noopener">US Senate passes bill to ban Chinese cars for at least 15 years</a></h3>
-<ul class="bullets"><li>The US Senate passed the Connected Vehicle Security Act of 2026, which mandates a 15-year ban on the import, production, and sale of Chinese vehicles in the United States.</li><li class="act">The legislation includes provisions allowing the Commerce Department to extend the ban in five-year increments based on national security concerns regarding data transmission.</li></ul>
+<div class="item-body"><p class="item-sum">The US Senate passed the Connected Vehicle Security Act of 2026, which mandates a 15-year ban on the import, production, and sale of Chinese vehicles in the United States.</p><p class="item-note">The legislation includes provisions allowing the Commerce Department to extend the ban in five-year increments based on national security concerns regarding data transmission.</p></div>
 <div class="item-foot"><a class="src-link" href="https://cnevpost.com/2026/12/17/us-senate-passes-chinese-car-ban/" target="_blank" rel="noopener">CNEVPOST <span class="ext">↗</span></a><span class="pub">17 Dec, 00:46 UTC</span><span class="read">3 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://cnevpost.com/2026/12/17/us-senate-passes-chinese-car-ban/" data-save-title="US Senate passes bill to ban Chinese cars for at least 15 years" data-save-source="CNEVPOST" data-save-category="AI Investments &amp; Earnings" data-save-rating="5" data-save-date="2026-12-17"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
 </article>
-
+</div>
 </section>
 
 <section class="desk-sec" id="desk-research" style="--dc:#0369a1">
 <div class="desk-head"><span class="desk-dot"></span><h2 class="desk-title">AI Research &amp; Evaluation</h2><span class="desk-count">2 stories</span><span class="desk-desc">Applied research, benchmarks and evaluation design</span></div>
-
+<div class="story-grid" style="--cols:2">
 <article class="item">
-<div class="item-meta"><span class="pill">Policy &amp; export</span><span class="pill ghost">Reporting</span><span class="rating" title="Role relevance 4 of 5" aria-label="Role relevance 4 out of 5"><span class="stars">★★★★☆</span><span class="rnum">4/5</span></span></div>
+<div class="item-top"><div class="item-tags"><span class="item-beat">Policy &amp; export</span><span>Reporting</span></div><span class="rating" title="Role relevance 4 of 5" aria-label="Role relevance 4 out of 5"><span class="stars">★</span><span class="rnum">4/5</span></span></div>
 <h3 class="item-title"><a href="https://federalnewsnetwork.com/commentary/2026/12/agencies-are-deploying-ai-agents-faster-than-they-can-account-for-them/" target="_blank" rel="noopener">Agencies are deploying AI agents faster than they can account for them</a></h3>
-<ul class="bullets"><li>Federal agencies are rapidly deploying AI agents, yet fewer than 33% have established oversight frameworks and only 8% have defined incident response protocols, creating significant operational and accountability risks.</li><li class="act">New NIST, NSA, and CISA guidance emphasizes the necessity of tamper-resistant logging for agentic reasoning and tool calls, highlighting that current vendor-managed logs often leave agencies without the evidence required for regulatory compliance.</li></ul>
+<div class="item-body"><p class="item-sum">Federal agencies are rapidly deploying AI agents, yet fewer than 33% have established oversight frameworks and only 8% have defined incident response protocols, creating significant operational and accountability risks.</p><p class="item-note">New NIST, NSA, and CISA guidance emphasizes the necessity of tamper-resistant logging for agentic reasoning and tool calls, highlighting that current vendor-managed logs often leave agencies without the evidence required for regulatory compliance.</p></div>
 <div class="item-foot"><a class="src-link" href="https://federalnewsnetwork.com/commentary/2026/12/agencies-are-deploying-ai-agents-faster-than-they-can-account-for-them/" target="_blank" rel="noopener">Federal News Network <span class="ext">↗</span></a><span class="pub">16 Dec, 21:51 UTC</span><span class="read">10 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://federalnewsnetwork.com/commentary/2026/12/agencies-are-deploying-ai-agents-faster-than-they-can-account-for-them/" data-save-title="Agencies are deploying AI agents faster than they can account for them" data-save-source="Federal News Network" data-save-category="AI Research &amp; Evaluation" data-save-rating="4" data-save-date="2026-12-17"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
-</article>
-
-<article class="item">
-<div class="item-meta"><span class="pill">Research</span><span class="pill ghost">Paper coverage</span><span class="pill pick">Featured above</span><span class="rating" title="Role relevance 5 of 5" aria-label="Role relevance 5 out of 5"><span class="stars">★★★★★</span><span class="rnum">5/5</span></span></div>
+</article><article class="item">
+<div class="item-top"><div class="item-tags"><span class="pill pick">Lead</span><span class="item-beat">Research</span><span>Paper coverage</span></div><span class="rating" title="Role relevance 5 of 5" aria-label="Role relevance 5 out of 5"><span class="stars">★</span><span class="rnum">5/5</span></span></div>
 <h3 class="item-title"><a href="https://www.cbc.ca/news/world/ai-agents-private-investigators-dossiers-9.7463245" target="_blank" rel="noopener">AI agents can now dig up everything from your home address to your secret affair, researchers say</a></h3>
-<ul class="bullets"><li>Researchers from ETH Zürich and METR demonstrated that AI agents can compile sensitive personal dossiers using only public data for as little as $16 per subject, significantly outperforming human private investigators in speed and efficiency.</li><li class="act">The study reveals that agents can successfully de-anonymize social media activity and reverse-engineer private information like home addresses from fragmented digital clues, posing substantial privacy and security risks for individuals and corporate executives.</li></ul>
+<div class="item-body"><p class="item-sum">Researchers from ETH Zürich and METR demonstrated that AI agents can compile sensitive personal dossiers using only public data for as little as $16 per subject, significantly outperforming human private investigators in speed and efficiency.</p><p class="item-note">The study reveals that agents can successfully de-anonymize social media activity and reverse-engineer private information like home addresses from fragmented digital clues, posing substantial privacy and security risks for individuals and corporate executives.</p></div>
 <div class="item-foot"><a class="src-link" href="https://www.cbc.ca/news/world/ai-agents-private-investigators-dossiers-9.7463245" target="_blank" rel="noopener">CBC <span class="ext">↗</span></a><span class="pub">16 Dec, 19:33 UTC</span><span class="read">5 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://www.cbc.ca/news/world/ai-agents-private-investigators-dossiers-9.7463245" data-save-title="AI agents can now dig up everything from your home address to your secret affair, researchers say" data-save-source="CBC" data-save-category="AI Research &amp; Evaluation" data-save-rating="5" data-save-date="2026-12-17"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
 </article>
-
+</div>
 </section>
 
 <section class="desk-sec" id="desk-tools" style="--dc:#7c3aed">
 <div class="desk-head"><span class="desk-dot"></span><h2 class="desk-title">Models &amp; Developer Tools</h2><span class="desk-count">2 stories</span><span class="desk-desc">Models, developer tooling and platform choices</span></div>
-
+<div class="story-grid" style="--cols:2">
 <article class="item">
-<div class="item-meta"><span class="pill">Policy &amp; export</span><span class="pill ghost">Reporting</span><span class="pill pick">Featured above</span><span class="rating" title="Role relevance 5 of 5" aria-label="Role relevance 5 out of 5"><span class="stars">★★★★★</span><span class="rnum">5/5</span></span></div>
+<div class="item-top"><div class="item-tags"><span class="pill pick">In quick read</span><span class="item-beat">Policy &amp; export</span><span>Reporting</span></div><span class="rating" title="Role relevance 5 of 5" aria-label="Role relevance 5 out of 5"><span class="stars">★</span><span class="rnum">5/5</span></span></div>
 <h3 class="item-title"><a href="https://fortune.com/2026/12/16/openai-struggles-to-close-funding-round-investors-anthropic-ipo/" target="_blank" rel="noopener">OpenAI’s latest round remains unfilled as investors see Anthropic as a safer bet</a></h3>
-<ul class="bullets"><li>OpenAI is struggling to complete its latest funding round, having secured only $11 billion of a targeted $20 billion, while simultaneously lowering its valuation target from $1.4 trillion to $1.25 trillion.</li><li class="act">Investor sentiment is shifting toward the recently public Anthropic, which is perceived as having a more sustainable business model and offering a less complex entry point for institutional capital compared to OpenAI&#39;s private equity structure.</li></ul>
+<div class="item-body"><p class="item-sum">OpenAI is struggling to complete its latest funding round, having secured only $11 billion of a targeted $20 billion, while simultaneously lowering its valuation target from $1.4 trillion to $1.25 trillion.</p><p class="item-note">Investor sentiment is shifting toward the recently public Anthropic, which is perceived as having a more sustainable business model and offering a less complex entry point for institutional capital compared to OpenAI&#39;s private equity structure.</p></div>
 <div class="item-foot"><a class="src-link" href="https://fortune.com/2026/12/16/openai-struggles-to-close-funding-round-investors-anthropic-ipo/" target="_blank" rel="noopener">Fortune <span class="ext">↗</span></a><span class="pub">16 Dec, 20:25 UTC</span><span class="read">7 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://fortune.com/2026/12/16/openai-struggles-to-close-funding-round-investors-anthropic-ipo/" data-save-title="OpenAI’s latest round remains unfilled as investors see Anthropic as a safer bet" data-save-source="Fortune" data-save-category="Models &amp; Developer Tools" data-save-rating="5" data-save-date="2026-12-17"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
-</article>
-
-<article class="item">
-<div class="item-meta"><span class="pill">Evaluation</span><span class="pill ghost">Reporting</span><span class="rating" title="Role relevance 4 of 5" aria-label="Role relevance 4 out of 5"><span class="stars">★★★★☆</span><span class="rnum">4/5</span></span></div>
+</article><article class="item">
+<div class="item-top"><div class="item-tags"><span class="item-beat">Evaluation</span><span>Reporting</span></div><span class="rating" title="Role relevance 4 of 5" aria-label="Role relevance 4 out of 5"><span class="stars">★</span><span class="rnum">4/5</span></span></div>
 <h3 class="item-title"><a href="https://www.reuters.com/legal/transactional/goldman-apollo-talks-anthropics-17-billion-chip-financing-bloomberg-news-reports-2026-12-16/" target="_blank" rel="noopener">Anthropic in talks for $17 billion financing to buy Nvidia chips, source says</a></h3>
-<ul class="bullets"><li>Anthropic is reportedly seeking $17 billion in new financing specifically earmarked for the acquisition of Nvidia hardware, highlighting the massive capital intensity required to maintain competitive frontier AI infrastructure.</li><li class="act">This massive capital requirement underscores the &#39;AI cash crunch&#39; facing the industry, as lenders evaluate the long-term viability of funding hardware-heavy business models against the backdrop of slowing revenue growth at major competitors.</li></ul>
+<div class="item-body"><p class="item-sum">Anthropic is reportedly seeking $17 billion in new financing specifically earmarked for the acquisition of Nvidia hardware, highlighting the massive capital intensity required to maintain competitive frontier AI infrastructure.</p><p class="item-note">This massive capital requirement underscores the &#39;AI cash crunch&#39; facing the industry, as lenders evaluate the long-term viability of funding hardware-heavy business models against the backdrop of slowing revenue growth at major competitors.</p></div>
 <div class="item-foot"><a class="src-link" href="https://www.reuters.com/legal/transactional/goldman-apollo-talks-anthropics-17-billion-chip-financing-bloomberg-news-reports-2026-12-16/" target="_blank" rel="noopener">Reuters <span class="ext">↗</span></a><span class="pub">16 Dec, 22:58 UTC</span><span class="read">1 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://www.reuters.com/legal/transactional/goldman-apollo-talks-anthropics-17-billion-chip-financing-bloomberg-news-reports-2026-12-16/" data-save-title="Anthropic in talks for $17 billion financing to buy Nvidia chips, source says" data-save-source="Reuters" data-save-category="Models &amp; Developer Tools" data-save-rating="4" data-save-date="2026-12-17"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
 </article>
-
+</div>
 </section>
 
 <section class="desk-sec" id="desk-infra" style="--dc:#0e7490">
 <div class="desk-head"><span class="desk-dot"></span><h2 class="desk-title">Chips &amp; AI Infrastructure</h2><span class="desk-count">2 stories</span><span class="desk-desc">Chips, supply chain and data-center buildout</span></div>
-
+<div class="story-grid" style="--cols:2">
 <article class="item">
-<div class="item-meta"><span class="pill">Policy &amp; export</span><span class="pill ghost">Reporting</span><span class="pill ghost">China</span><span class="pill pick">Featured above</span><span class="rating" title="Role relevance 5 of 5" aria-label="Role relevance 5 out of 5"><span class="stars">★★★★★</span><span class="rnum">5/5</span></span></div>
+<div class="item-top"><div class="item-tags"><span class="pill pick">In quick read</span><span class="item-beat">Policy &amp; export</span><span>Reporting</span><span>China</span></div><span class="rating" title="Role relevance 5 of 5" aria-label="Role relevance 5 out of 5"><span class="stars">★</span><span class="rnum">5/5</span></span></div>
 <h3 class="item-title"><a href="https://www.cbsnews.com/news/state-department-warning-nvidia-chips-industrial-scale-diversion/" target="_blank" rel="noopener">State Dept. cable revealed &#34;systemic, industrial-scale diversion&#34; of Nvidia chips to China</a></h3>
-<ul class="bullets"><li>A June 2026 State Department cable alleges that at least $1.2 billion in sensitive Nvidia chips were smuggled into China via Taiwan-based networks over an 18-month period.</li><li class="act">The report directly challenges Commerce Secretary Howard Lutnick’s claims of effective export enforcement, suggesting a systemic failure that could lead to tighter regulatory scrutiny and potential supply chain disruptions.</li></ul>
+<div class="item-body"><p class="item-sum">A June 2026 State Department cable alleges that at least $1.2 billion in sensitive Nvidia chips were smuggled into China via Taiwan-based networks over an 18-month period.</p><p class="item-note">The report directly challenges Commerce Secretary Howard Lutnick’s claims of effective export enforcement, suggesting a systemic failure that could lead to tighter regulatory scrutiny and potential supply chain disruptions.</p></div>
 <div class="item-foot"><a class="src-link" href="https://www.cbsnews.com/news/state-department-warning-nvidia-chips-industrial-scale-diversion/" target="_blank" rel="noopener">CBS News <span class="ext">↗</span></a><span class="pub">16 Dec, 22:05 UTC</span><span class="read">7 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://www.cbsnews.com/news/state-department-warning-nvidia-chips-industrial-scale-diversion/" data-save-title="State Dept. cable revealed &#34;systemic, industrial-scale diversion&#34; of Nvidia chips to China" data-save-source="CBS News" data-save-category="Chips &amp; AI Infrastructure" data-save-rating="5" data-save-date="2026-12-17"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
-</article>
-
-<article class="item">
-<div class="item-meta"><span class="pill">AI economics</span><span class="pill ghost">Reporting</span><span class="rating" title="Role relevance 4 of 5" aria-label="Role relevance 4 out of 5"><span class="stars">★★★★☆</span><span class="rnum">4/5</span></span></div>
+</article><article class="item">
+<div class="item-top"><div class="item-tags"><span class="item-beat">AI economics</span><span>Reporting</span></div><span class="rating" title="Role relevance 4 of 5" aria-label="Role relevance 4 out of 5"><span class="stars">★</span><span class="rnum">4/5</span></span></div>
 <h3 class="item-title"><a href="https://www.nytimes.com/2026/12/16/nyregion/nvidia-investigation-jensen-huang-ai-attorney-general.html" target="_blank" rel="noopener">Letitia James, NY Attorney General, Opens Nvidia Investigation</a></h3>
-<ul class="bullets"><li>The New York Attorney General has launched an investigation into Nvidia, specifically focusing on the board&#39;s oversight regarding CEO Jensen Huang&#39;s undisclosed personal conduct and potential conflicts of interest.</li><li class="act">This legal development adds a layer of corporate governance risk to the company, potentially impacting investor confidence and board stability during an already volatile period for the stock.</li></ul>
+<div class="item-body"><p class="item-sum">The New York Attorney General has launched an investigation into Nvidia, specifically focusing on the board&#39;s oversight regarding CEO Jensen Huang&#39;s undisclosed personal conduct and potential conflicts of interest.</p><p class="item-note">This legal development adds a layer of corporate governance risk to the company, potentially impacting investor confidence and board stability during an already volatile period for the stock.</p></div>
 <div class="item-foot"><a class="src-link" href="https://www.nytimes.com/2026/12/16/nyregion/nvidia-investigation-jensen-huang-ai-attorney-general.html" target="_blank" rel="noopener">The New York Times <span class="ext">↗</span></a><span class="pub">16 Dec, 21:30 UTC</span><span class="read">1 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://www.nytimes.com/2026/12/16/nyregion/nvidia-investigation-jensen-huang-ai-attorney-general.html" data-save-title="Letitia James, NY Attorney General, Opens Nvidia Investigation" data-save-source="The New York Times" data-save-category="Chips &amp; AI Infrastructure" data-save-rating="4" data-save-date="2026-12-17"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
 </article>
-
+</div>
 </section>
 
 <section class="desk-sec" id="desk-repo" style="--dc:#0f766e">
 <div class="desk-head"><span class="desk-dot"></span><h2 class="desk-title">Repo Radar</h2><span class="desk-count">1 story</span><span class="desk-desc">Open-source tools to evaluate</span></div>
-
+<div class="story-grid" style="--cols:2">
 <article class="item">
-<div class="item-meta"><span class="pill">Tooling</span><span class="pill ghost">Open source</span><span class="pill pick">Featured above</span><span class="rating" title="Role relevance 4 of 5" aria-label="Role relevance 4 out of 5"><span class="stars">★★★★☆</span><span class="rnum">4/5</span></span></div>
+<div class="item-top"><div class="item-tags"><span class="pill pick">In quick read</span><span class="item-beat">Tooling</span><span>Open source</span></div><span class="rating" title="Role relevance 4 of 5" aria-label="Role relevance 4 out of 5"><span class="stars">★</span><span class="rnum">4/5</span></span></div>
 <h3 class="item-title"><a href="https://github.com/Linus-Ma/CryptoPerpML" target="_blank" rel="noopener">Linus-Ma/CryptoPerpML</a></h3>
-<ul class="bullets"><li>A quantitative research and systematic trading framework for cryptocurrency perpetual futures.</li><li class="act">Run its core workflow on one public filing or dataset; note setup time, dependencies and whether the output can be reproduced.</li></ul>
+<div class="item-body"><p class="item-sum">A quantitative research and systematic trading framework for cryptocurrency perpetual futures.</p><p class="item-note">Run its core workflow on one public filing or dataset; note setup time, dependencies and whether the output can be reproduced.</p></div>
 <div class="item-foot"><a class="src-link" href="https://github.com/Linus-Ma/CryptoPerpML" target="_blank" rel="noopener">GitHub <span class="ext">↗</span></a><span class="pub">Repo Radar · 17 Dec 2026</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://github.com/Linus-Ma/CryptoPerpML" data-save-title="Linus-Ma/CryptoPerpML" data-save-source="GitHub" data-save-category="Repo Radar" data-save-rating="4" data-save-date="2026-12-17"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
 </article>
-
+</div>
 </section>
 
 
 <section class="desk-sec macro-desk" id="desk-macro" style="--dc:var(--gold)">
 <div class="desk-head"><span class="desk-dot"></span><h2 class="desk-title">Macro &amp; markets</h2><span class="desk-count">3 stories</span><span class="desk-desc">Macro context — 20% of today&#39;s edition</span></div>
-<article class="macro-item">
-<div class="item-meta"><span class="pill macro"><i class="dot" style="background:var(--gold)"></i>Macro</span><span class="pill ghost">Reporting</span></div>
-<h4 class="macro-title"><a href="https://www.dw.com/en/eu-appoints-de-cos-new-head-of-european-central-bank/a-80246297" target="_blank" rel="noopener">EU appoints Spainard de Cos new head of European Central Bank</a></h4>
-<p class="macro-sum">Pablo Hernández de Cos has been officially appointed as the new President of the European Central Bank, marking a significant leadership transition for the Eurozone&#39;s monetary authority. Investors are closely monitoring this appointment for potential shifts in the ECB&#39;s hawkish or dovish stance regarding interest rate trajectories and inflation management in the coming year.</p>
-<div class="meta-row"><a class="src-link" href="https://www.dw.com/en/eu-appoints-de-cos-new-head-of-european-central-bank/a-80246297" target="_blank" rel="noopener">DW.com <span class="ext">↗</span></a><span class="sep">·</span><span class="pub">17 Dec, 00:40 UTC</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://www.dw.com/en/eu-appoints-de-cos-new-head-of-european-central-bank/a-80246297" data-save-title="EU appoints Spainard de Cos new head of European Central Bank" data-save-source="DW.com" data-save-category="Macro &amp; markets" data-save-rating="5" data-save-date="2026-12-17"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
-</article><article class="macro-item">
-<div class="item-meta"><span class="pill macro"><i class="dot" style="background:var(--gold)"></i>Macro</span><span class="pill ghost">Analyst estimate</span><span class="pill warn">Paywalled</span></div>
-<h4 class="macro-title"><a href="https://www.wsj.com/world/europe/ifo-cuts-german-growth-forecasts-as-iran-war-fuels-inflation-d5c2bf1c" target="_blank" rel="noopener">Ifo Cuts German Growth Forecasts as Iran War Fuels Inflation</a></h4>
-<p class="macro-sum">The Ifo Institute has downgraded its economic growth forecasts for Germany, citing the ongoing conflict in Iran as a primary driver of renewed inflationary pressures. This downward revision signals potential stagnation for Europe&#39;s largest economy, complicating the ECB&#39;s ability to balance growth support with the need to curb rising energy-linked inflation.</p>
-<div class="meta-row"><a class="src-link" href="https://www.wsj.com/world/europe/ifo-cuts-german-growth-forecasts-as-iran-war-fuels-inflation-d5c2bf1c" target="_blank" rel="noopener">WSJ <span class="ext">↗</span></a><span class="sep">·</span><span class="pub">16 Dec, 23:24 UTC</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://www.wsj.com/world/europe/ifo-cuts-german-growth-forecasts-as-iran-war-fuels-inflation-d5c2bf1c" data-save-title="Ifo Cuts German Growth Forecasts as Iran War Fuels Inflation" data-save-source="WSJ" data-save-category="Macro &amp; markets" data-save-rating="4" data-save-date="2026-12-17"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
-</article><article class="macro-item">
-<div class="item-meta"><span class="pill macro"><i class="dot" style="background:var(--gold)"></i>Macro</span><span class="pill ghost">Reporting</span><span class="pill warn">Paywalled</span></div>
-<h4 class="macro-title"><a href="https://www.bloomberg.com/news/articles/2026-12-16/philippines-set-to-hike-rate-to-tame-inflation-despite-weak-growth-uncertainty" target="_blank" rel="noopener">Philippines Set to Hike Rate as Inflation Outweighs Weak Growth</a></h4>
-<p class="macro-sum">The Philippine central bank is signaling an imminent interest rate hike, prioritizing the containment of persistent inflation over concerns regarding the country&#39;s sluggish economic growth. This move highlights the difficult trade-offs facing emerging market central banks as they attempt to stabilize currencies and prices despite a fragile domestic recovery environment.</p>
-<div class="meta-row"><a class="src-link" href="https://www.bloomberg.com/news/articles/2026-12-16/philippines-set-to-hike-rate-to-tame-inflation-despite-weak-growth-uncertainty" target="_blank" rel="noopener">Bloomberg <span class="ext">↗</span></a><span class="sep">·</span><span class="pub">16 Dec, 23:00 UTC</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://www.bloomberg.com/news/articles/2026-12-16/philippines-set-to-hike-rate-to-tame-inflation-despite-weak-growth-uncertainty" data-save-title="Philippines Set to Hike Rate as Inflation Outweighs Weak Growth" data-save-source="Bloomberg" data-save-category="Macro &amp; markets" data-save-rating="4" data-save-date="2026-12-17"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
+<div class="story-grid" style="--cols:3">
+<article class="item">
+<div class="item-top"><div class="item-tags"><span class="item-beat">Macro</span><span>Reporting</span></div><span class="rating" title="Role relevance 5 of 5" aria-label="Role relevance 5 out of 5"><span class="stars">★</span><span class="rnum">5/5</span></span></div>
+<h3 class="item-title"><a href="https://www.dw.com/en/eu-appoints-de-cos-new-head-of-european-central-bank/a-80246297" target="_blank" rel="noopener">EU appoints Spainard de Cos new head of European Central Bank</a></h3>
+<div class="item-body"><p class="item-sum">Pablo Hernández de Cos has been officially appointed as the new President of the European Central Bank, marking a significant leadership transition for the Eurozone&#39;s monetary authority.</p><p class="item-note">Investors are closely monitoring this appointment for potential shifts in the ECB&#39;s hawkish or dovish stance regarding interest rate trajectories and inflation management in the coming year.</p></div>
+<div class="item-foot"><a class="src-link" href="https://www.dw.com/en/eu-appoints-de-cos-new-head-of-european-central-bank/a-80246297" target="_blank" rel="noopener">DW.com <span class="ext">↗</span></a><span class="pub">17 Dec, 00:40 UTC</span><span class="read">1 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://www.dw.com/en/eu-appoints-de-cos-new-head-of-european-central-bank/a-80246297" data-save-title="EU appoints Spainard de Cos new head of European Central Bank" data-save-source="DW.com" data-save-category="Macro &amp; markets" data-save-rating="5" data-save-date="2026-12-17"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
+</article><article class="item">
+<div class="item-top"><div class="item-tags"><span class="item-beat">Macro</span><span>Analyst estimate</span><span class="item-paywall">Paywalled</span></div><span class="rating" title="Role relevance 4 of 5" aria-label="Role relevance 4 out of 5"><span class="stars">★</span><span class="rnum">4/5</span></span></div>
+<h3 class="item-title"><a href="https://www.wsj.com/world/europe/ifo-cuts-german-growth-forecasts-as-iran-war-fuels-inflation-d5c2bf1c" target="_blank" rel="noopener">Ifo Cuts German Growth Forecasts as Iran War Fuels Inflation</a></h3>
+<div class="item-body"><p class="item-sum">The Ifo Institute has downgraded its economic growth forecasts for Germany, citing the ongoing conflict in Iran as a primary driver of renewed inflationary pressures.</p><p class="item-note">This downward revision signals potential stagnation for Europe&#39;s largest economy, complicating the ECB&#39;s ability to balance growth support with the need to curb rising energy-linked inflation.</p></div>
+<div class="item-foot"><a class="src-link" href="https://www.wsj.com/world/europe/ifo-cuts-german-growth-forecasts-as-iran-war-fuels-inflation-d5c2bf1c" target="_blank" rel="noopener">WSJ <span class="ext">↗</span></a><span class="pub">16 Dec, 23:24 UTC</span><span class="read">1 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://www.wsj.com/world/europe/ifo-cuts-german-growth-forecasts-as-iran-war-fuels-inflation-d5c2bf1c" data-save-title="Ifo Cuts German Growth Forecasts as Iran War Fuels Inflation" data-save-source="WSJ" data-save-category="Macro &amp; markets" data-save-rating="4" data-save-date="2026-12-17"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
+</article><article class="item">
+<div class="item-top"><div class="item-tags"><span class="item-beat">Macro</span><span>Reporting</span><span class="item-paywall">Paywalled</span></div><span class="rating" title="Role relevance 4 of 5" aria-label="Role relevance 4 out of 5"><span class="stars">★</span><span class="rnum">4/5</span></span></div>
+<h3 class="item-title"><a href="https://www.bloomberg.com/news/articles/2026-12-16/philippines-set-to-hike-rate-to-tame-inflation-despite-weak-growth-uncertainty" target="_blank" rel="noopener">Philippines Set to Hike Rate as Inflation Outweighs Weak Growth</a></h3>
+<div class="item-body"><p class="item-sum">The Philippine central bank is signaling an imminent interest rate hike, prioritizing the containment of persistent inflation over concerns regarding the country&#39;s sluggish economic growth.</p><p class="item-note">This move highlights the difficult trade-offs facing emerging market central banks as they attempt to stabilize currencies and prices despite a fragile domestic recovery environment.</p></div>
+<div class="item-foot"><a class="src-link" href="https://www.bloomberg.com/news/articles/2026-12-16/philippines-set-to-hike-rate-to-tame-inflation-despite-weak-growth-uncertainty" target="_blank" rel="noopener">Bloomberg <span class="ext">↗</span></a><span class="pub">16 Dec, 23:00 UTC</span><span class="read">1 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://www.bloomberg.com/news/articles/2026-12-16/philippines-set-to-hike-rate-to-tame-inflation-despite-weak-growth-uncertainty" data-save-title="Philippines Set to Hike Rate as Inflation Outweighs Weak Growth" data-save-source="Bloomberg" data-save-category="Macro &amp; markets" data-save-rating="4" data-save-date="2026-12-17"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
 </article>
+</div>
 </section>
 
 </section>

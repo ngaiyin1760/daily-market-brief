@@ -212,40 +212,40 @@ html[data-view="quick"] .full-edition{display:none}
 
 /* ---------- full edition ---------- */
 .full-edition{margin-top:30px;padding-top:20px;border-top:2px solid var(--ink);scroll-margin-top:76px}
-.full-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 20px;flex-wrap:wrap;margin-bottom:12px}
+.full-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 20px;flex-wrap:wrap;margin-bottom:14px}
 .full-title{font-family:var(--serif);font-weight:700;font-size:26px;letter-spacing:-.3px;margin:4px 0 3px}
 .full-sub{margin:0;font-size:13px;color:var(--ink-soft)}
-.desk-map{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
-.map-chip{display:inline-flex;align-items:center;text-decoration:none;font-size:11.5px;font-weight:700;color:var(--ink-soft);
-  background:var(--card);border:1px solid var(--rule);border-radius:999px;padding:4px 10px}
-.map-chip:hover{border-color:var(--accent);color:var(--ink)}
+.desk-map{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-bottom:22px;padding-bottom:12px;border-bottom:1px solid var(--rule-2)}
+.map-chip{display:inline-flex;align-items:center;text-decoration:none;font-size:12px;font-weight:700;color:var(--ink-soft);white-space:nowrap}
+.map-chip:hover{color:var(--accent)}
 .map-chip b{color:var(--muted);margin-left:5px;font-weight:700}
-.desk-sec{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:15px 20px 4px;margin-bottom:13px;scroll-margin-top:76px;box-shadow:var(--shadow)}
-.desk-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--rule-2)}
-.desk-dot{width:9px;height:9px;border-radius:50%;background:var(--dc);flex:none}
-.desk-title{font-family:var(--serif);font-weight:700;font-size:19.5px;letter-spacing:-.2px;margin:0}
+.desk-sec{margin-bottom:28px;scroll-margin-top:84px}
+.desk-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding-bottom:9px;margin-bottom:12px;border-bottom:1px solid var(--rule)}
+.desk-dot{width:9px;height:9px;border-radius:50%;background:var(--dc);flex:none;align-self:center}
+.desk-title{font-family:var(--serif);font-weight:700;font-size:21px;letter-spacing:-.2px;margin:0}
 .desk-count{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .desk-desc{font-size:12px;color:var(--muted);margin-left:auto}
-.item{padding:14px 0 13px;border-bottom:1px solid var(--rule-2)}
-.item:last-child{border-bottom:0}
-.item-title{font-family:var(--serif);font-weight:700;font-size:18px;line-height:1.24;letter-spacing:-.15px;margin:0 0 6px}
+.story-grid{display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));gap:12px}
+.item{display:flex;flex-direction:column;min-width:0;background:var(--card);border:1px solid var(--rule);border-radius:14px;
+  padding:15px 17px 12px;box-shadow:0 1px 2px rgba(34,31,26,.03)}
+.item-top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:8px;margin-bottom:8px;
+  font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.item-tags{display:flex;align-items:center;gap:4px 9px;flex-wrap:wrap;min-width:0}
+.item-top .pill{margin-right:1px;padding:1px 7px;font-size:10.5px;text-transform:none;letter-spacing:.02em}
+.item-beat{color:var(--dc,var(--accent));font-weight:800}
+.item-paywall{color:var(--amber)}
+.item-top .rating{margin-left:0;letter-spacing:0;text-transform:none}
+.item-title{font-family:var(--serif);font-weight:700;font-size:19px;line-height:1.25;letter-spacing:-.15px;margin:0 0 8px}
 .item-title a{text-decoration:none}
 .item-title a:hover{color:var(--accent)}
-.bullets{list-style:none;margin:0 0 9px;padding:0}
-.bullets li{position:relative;padding-left:14px;font-size:13.8px;line-height:1.47;color:var(--ink-soft);margin-bottom:5px}
-.bullets li::before{content:"–";position:absolute;left:0;color:var(--muted)}
-.bullets li.act{margin-top:6px;padding:6px 10px 6px 26px;background:var(--tint-accent);border-radius:8px;color:var(--ink)}
-.bullets li.act::before{content:"→";left:9px;color:var(--accent);font-weight:700}
-.item-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.item-body{flex:1;margin-bottom:12px}
+.item-sum{margin:0;font-size:14px;line-height:1.5;color:var(--ink-soft)}
+.item-note{margin:10px 0 0;padding:1px 0 1px 11px;border-left:2px solid var(--dc,var(--accent));
+  font-size:13.6px;line-height:1.48;color:var(--ink)}
+.item-foot{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12px;color:var(--muted);
+  padding-top:11px;border-top:1px solid var(--rule-2)}
 .item-foot .pub{font-size:12px}
 .item-foot .read{font-size:11.5px;font-weight:600;color:var(--muted)}
-.bullets:last-child{margin-bottom:0}
-.macro-desk{background:var(--card)}
-.macro-desk .macro-item{background:transparent;border:0;border-bottom:1px solid var(--rule-2);border-radius:0;padding:14px 0 13px}
-.macro-desk .macro-item:last-child{border-bottom:0}
-.macro-desk .macro-title{font-size:17px}
-.macro-desk .macro-sum{font-size:13.5px}
-.macro-desk .meta-row{margin-top:8px}
 
 /* ---------- footer ---------- */
 .colophon{display:flex;justify-content:space-between;gap:6px 18px;flex-wrap:wrap;margin-top:26px;padding-top:14px;
@@ -317,6 +317,7 @@ html[data-view="quick"] .full-edition{display:none}
   .mkt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .macro-list{grid-template-columns:1fr}
   .desk-desc{margin-left:0;flex-basis:100%}
+  .story-grid{grid-template-columns:1fr}
 }
 @media(max-width:640px){
   .topbar-in{padding:7px 12px;gap:6px}
@@ -339,7 +340,7 @@ html[data-view="quick"] .full-edition{display:none}
   .q-title{font-size:19px}
   .edition-title{font-size:25px}
   .also-title{font-size:17.5px;line-height:1.24}
-  .item-title{font-size:17px;line-height:1.26}
+  .item-title{font-size:18px;line-height:1.26}
   .macro-title{font-size:16px}
   .macro-sum{font-size:13.5px;line-height:1.5}
   .save-btn{min-height:32px;padding:5px 10px}
@@ -355,7 +356,9 @@ html[data-view="quick"] .full-edition{display:none}
   .quick-cta{padding:12px 14px}
   .full-title{font-size:22px}
   .library-modal{padding:16px 14px 14px}
-  .desk-sec{padding:13px 14px 3px;scroll-margin-top:112px}
+  .desk-sec{scroll-margin-top:112px}
+  .desk-head{margin-bottom:10px}
+  .item{padding:14px 14px 11px}
   .full-edition{scroll-margin-top:112px}
   #edition-root{scroll-margin-top:112px}
 }
@@ -409,6 +412,8 @@ html[data-view="quick"] .full-edition{display:none}
 
 
 
+
+
 <header class="topbar"><div class="topbar-in">
 <a class="brand" href="../index.html" aria-label="Daily Market Brief — latest edition">
 <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 16.5l5-5 3.5 3 7.5-8" stroke="#f2cd6b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 6.5h5v5" stroke="#f2cd6b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -416,7 +421,7 @@ html[data-view="quick"] .full-edition{display:none}
 <div class="top-actions">
 <div class="date-nav" role="group" aria-label="Edition date">
 <a class="date-arrow" href="../days/2026-12-02.html" aria-label="Older edition" title="Older edition">‹</a>
-<select id="date-select" aria-label="Choose edition date"><option value="../days/2026-12-16.html">Wed 16 Dec</option><option value="../days/2026-12-14.html">Mon 14 Dec</option><option value="../days/2026-12-13.html">Sun 13 Dec</option><option value="../days/2026-12-12.html">Sat 12 Dec</option><option value="../days/2026-12-11.html">Fri 11 Dec</option><option value="../days/2026-12-10.html">Thu 10 Dec</option><option value="../days/2026-12-09.html">Wed 9 Dec</option><option value="../days/2026-12-08.html">Tue 8 Dec</option><option value="../days/2026-12-07.html">Mon 7 Dec</option><option value="../days/2026-12-06.html">Sun 6 Dec</option><option value="../days/2026-12-05.html">Sat 5 Dec</option><option value="../days/2026-12-04.html">Fri 4 Dec</option><option value="../days/2026-12-03.html" selected>Thu 3 Dec</option><option value="../days/2026-12-02.html">Wed 2 Dec</option><option value="../days/2026-12-01.html">Tue 1 Dec</option><option value="../days/2026-11-30.html">Mon 30 Nov</option><option value="../days/2026-11-29.html">Sun 29 Nov</option><option value="../days/2026-11-28.html">Sat 28 Nov</option><option value="../days/2026-11-27.html">Fri 27 Nov</option><option value="../days/2026-11-26.html">Thu 26 Nov</option><option value="../days/2026-11-25.html">Wed 25 Nov</option><option value="../days/2026-11-24.html">Tue 24 Nov</option><option value="../days/2026-11-23.html">Mon 23 Nov</option><option value="../days/2026-11-22.html">Sun 22 Nov</option><option value="../days/2026-11-21.html">Sat 21 Nov</option><option value="../days/2026-11-20.html">Fri 20 Nov</option><option value="../days/2026-11-19.html">Thu 19 Nov</option><option value="../days/2026-11-18.html">Wed 18 Nov</option><option value="../days/2026-11-17.html">Tue 17 Nov</option><option value="../days/2026-11-16.html">Mon 16 Nov</option><option value="../days/2026-11-15.html">Sun 15 Nov</option><option value="../days/2026-11-14.html">Sat 14 Nov</option><option value="../days/2026-11-13.html">Fri 13 Nov</option><option value="../days/2026-11-12.html">Thu 12 Nov</option><option value="../days/2026-11-11.html">Wed 11 Nov</option><option value="../days/2026-11-10.html">Tue 10 Nov</option><option value="../days/2026-11-09.html">Mon 9 Nov</option><option value="../days/2026-11-08.html">Sun 8 Nov</option><option value="../days/2026-11-07.html">Sat 7 Nov</option><option value="../days/2026-11-06.html">Fri 6 Nov</option><option value="../days/2026-11-05.html">Thu 5 Nov</option><option value="../days/2026-11-04.html">Wed 4 Nov</option><option value="../days/2026-11-03.html">Tue 3 Nov</option><option value="../days/2026-11-02.html">Mon 2 Nov</option><option value="../days/2026-11-01.html">Sun 1 Nov</option><option value="../days/2026-10-31.html">Sat 31 Oct</option><option value="../days/2026-10-30.html">Fri 30 Oct</option><option value="../days/2026-10-29.html">Thu 29 Oct</option><option value="../days/2026-10-28.html">Wed 28 Oct</option><option value="../days/2026-10-27.html">Tue 27 Oct</option><option value="../days/2026-10-26.html">Mon 26 Oct</option><option value="../days/2026-10-25.html">Sun 25 Oct</option><option value="../days/2026-10-24.html">Sat 24 Oct</option><option value="../days/2026-10-23.html">Fri 23 Oct</option><option value="../days/2026-10-22.html">Thu 22 Oct</option><option value="../days/2026-10-21.html">Wed 21 Oct</option><option value="../days/2026-10-20.html">Tue 20 Oct</option><option value="../days/2026-10-19.html">Mon 19 Oct</option><option value="../days/2026-10-18.html">Sun 18 Oct</option><option value="../days/2026-10-17.html">Sat 17 Oct</option><option value="../days/2026-10-16.html">Fri 16 Oct</option><option value="../days/2026-10-15.html">Thu 15 Oct</option><option value="../days/2026-10-14.html">Wed 14 Oct</option><option value="../days/2026-10-13.html">Tue 13 Oct</option><option value="../days/2026-10-12.html">Mon 12 Oct</option><option value="../days/2026-10-11.html">Sun 11 Oct</option><option value="../days/2026-10-10.html">Sat 10 Oct</option><option value="../days/2026-10-09.html">Fri 9 Oct</option><option value="../days/2026-10-08.html">Thu 8 Oct</option><option value="../days/2026-10-07.html">Wed 7 Oct</option><option value="../days/2026-10-06.html">Tue 6 Oct</option><option value="../days/2026-10-05.html">Mon 5 Oct</option><option value="../days/2026-10-04.html">Sun 4 Oct</option><option value="../days/2026-10-03.html">Sat 3 Oct</option><option value="../days/2026-10-02.html">Fri 2 Oct</option><option value="../days/2026-10-01.html">Thu 1 Oct</option><option value="../days/2026-09-29.html">Tue 29 Sep</option><option value="../days/2026-09-28.html">Mon 28 Sep</option><option value="../days/2026-09-27.html">Sun 27 Sep</option><option value="../days/2026-09-26.html">Sat 26 Sep</option><option value="../days/2026-09-25.html">Fri 25 Sep</option><option value="../days/2026-09-24.html">Thu 24 Sep</option><option value="../days/2026-09-23.html">Wed 23 Sep</option><option value="../days/2026-09-22.html">Tue 22 Sep</option><option value="../days/2026-09-21.html">Mon 21 Sep</option><option value="../days/2026-09-20.html">Sun 20 Sep</option><option value="../days/2026-09-19.html">Sat 19 Sep</option><option value="../days/2026-09-18.html">Fri 18 Sep</option><option value="../days/2026-09-17.html">Thu 17 Sep</option><option value="../days/2026-09-16.html">Wed 16 Sep</option><option value="../days/2026-09-15.html">Tue 15 Sep</option><option value="../days/2026-09-14.html">Mon 14 Sep</option><option value="../days/2026-09-13.html">Sun 13 Sep</option><option value="../days/2026-09-12.html">Sat 12 Sep</option><option value="../days/2026-09-11.html">Fri 11 Sep</option><option value="../days/2026-09-10.html">Thu 10 Sep</option><option value="../days/2026-09-09.html">Wed 9 Sep</option><option value="../days/2026-09-08.html">Tue 8 Sep</option><option value="../days/2026-09-07.html">Mon 7 Sep</option><option value="../days/2026-09-06.html">Sun 6 Sep</option><option value="../days/2026-09-05.html">Sat 5 Sep</option><option value="../days/2026-09-04.html">Fri 4 Sep</option><option value="../days/2026-09-03.html">Thu 3 Sep</option><option value="../days/2026-09-02.html">Wed 2 Sep</option><option value="../days/2026-09-01.html">Tue 1 Sep</option><option value="../days/2026-08-31.html">Mon 31 Aug</option><option value="../days/2026-08-30.html">Sun 30 Aug</option><option value="../days/2026-08-29.html">Sat 29 Aug</option><option value="../days/2026-08-28.html">Fri 28 Aug</option><option value="../days/2026-08-27.html">Thu 27 Aug</option><option value="../days/2026-08-26.html">Wed 26 Aug</option><option value="../days/2026-08-25.html">Tue 25 Aug</option><option value="../days/2026-08-24.html">Mon 24 Aug</option><option value="../days/2026-08-23.html">Sun 23 Aug</option><option value="../days/2026-08-22.html">Sat 22 Aug</option><option value="../days/2026-08-21.html">Fri 21 Aug</option><option value="../days/2026-08-20.html">Thu 20 Aug</option><option value="../days/2026-08-19.html">Wed 19 Aug</option><option value="../days/2026-08-18.html">Tue 18 Aug</option><option value="../days/2026-08-17.html">Mon 17 Aug</option><option value="../days/2026-08-16.html">Sun 16 Aug</option><option value="../days/2026-08-15.html">Sat 15 Aug</option><option value="../days/2026-08-14.html">Fri 14 Aug</option><option value="../days/2026-08-13.html">Thu 13 Aug</option><option value="../days/2026-08-12.html">Wed 12 Aug</option><option value="../days/2026-08-11.html">Tue 11 Aug</option><option value="../days/2026-08-10.html">Mon 10 Aug</option><option value="../days/2026-08-09.html">Sun 9 Aug</option><option value="../days/2026-08-08.html">Sat 8 Aug</option><option value="../days/2026-08-07.html">Fri 7 Aug</option><option value="../days/2026-08-06.html">Thu 6 Aug</option><option value="../days/2026-08-05.html">Wed 5 Aug</option><option value="../days/2026-08-04.html">Tue 4 Aug</option><option value="../days/2026-08-03.html">Mon 3 Aug</option><option value="../days/2026-08-02.html">Sun 2 Aug</option><option value="../days/2026-08-01.html">Sat 1 Aug</option></select>
+<select id="date-select" aria-label="Choose edition date"><option value="../days/2026-12-17.html">Thu 17 Dec</option><option value="../days/2026-12-16.html">Wed 16 Dec</option><option value="../days/2026-12-14.html">Mon 14 Dec</option><option value="../days/2026-12-13.html">Sun 13 Dec</option><option value="../days/2026-12-12.html">Sat 12 Dec</option><option value="../days/2026-12-11.html">Fri 11 Dec</option><option value="../days/2026-12-10.html">Thu 10 Dec</option><option value="../days/2026-12-09.html">Wed 9 Dec</option><option value="../days/2026-12-08.html">Tue 8 Dec</option><option value="../days/2026-12-07.html">Mon 7 Dec</option><option value="../days/2026-12-06.html">Sun 6 Dec</option><option value="../days/2026-12-05.html">Sat 5 Dec</option><option value="../days/2026-12-04.html">Fri 4 Dec</option><option value="../days/2026-12-03.html" selected>Thu 3 Dec</option><option value="../days/2026-12-02.html">Wed 2 Dec</option><option value="../days/2026-12-01.html">Tue 1 Dec</option><option value="../days/2026-11-30.html">Mon 30 Nov</option><option value="../days/2026-11-29.html">Sun 29 Nov</option><option value="../days/2026-11-28.html">Sat 28 Nov</option><option value="../days/2026-11-27.html">Fri 27 Nov</option><option value="../days/2026-11-26.html">Thu 26 Nov</option><option value="../days/2026-11-25.html">Wed 25 Nov</option><option value="../days/2026-11-24.html">Tue 24 Nov</option><option value="../days/2026-11-23.html">Mon 23 Nov</option><option value="../days/2026-11-22.html">Sun 22 Nov</option><option value="../days/2026-11-21.html">Sat 21 Nov</option><option value="../days/2026-11-20.html">Fri 20 Nov</option><option value="../days/2026-11-19.html">Thu 19 Nov</option><option value="../days/2026-11-18.html">Wed 18 Nov</option><option value="../days/2026-11-17.html">Tue 17 Nov</option><option value="../days/2026-11-16.html">Mon 16 Nov</option><option value="../days/2026-11-15.html">Sun 15 Nov</option><option value="../days/2026-11-14.html">Sat 14 Nov</option><option value="../days/2026-11-13.html">Fri 13 Nov</option><option value="../days/2026-11-12.html">Thu 12 Nov</option><option value="../days/2026-11-11.html">Wed 11 Nov</option><option value="../days/2026-11-10.html">Tue 10 Nov</option><option value="../days/2026-11-09.html">Mon 9 Nov</option><option value="../days/2026-11-08.html">Sun 8 Nov</option><option value="../days/2026-11-07.html">Sat 7 Nov</option><option value="../days/2026-11-06.html">Fri 6 Nov</option><option value="../days/2026-11-05.html">Thu 5 Nov</option><option value="../days/2026-11-04.html">Wed 4 Nov</option><option value="../days/2026-11-03.html">Tue 3 Nov</option><option value="../days/2026-11-02.html">Mon 2 Nov</option><option value="../days/2026-11-01.html">Sun 1 Nov</option><option value="../days/2026-10-31.html">Sat 31 Oct</option><option value="../days/2026-10-30.html">Fri 30 Oct</option><option value="../days/2026-10-29.html">Thu 29 Oct</option><option value="../days/2026-10-28.html">Wed 28 Oct</option><option value="../days/2026-10-27.html">Tue 27 Oct</option><option value="../days/2026-10-26.html">Mon 26 Oct</option><option value="../days/2026-10-25.html">Sun 25 Oct</option><option value="../days/2026-10-24.html">Sat 24 Oct</option><option value="../days/2026-10-23.html">Fri 23 Oct</option><option value="../days/2026-10-22.html">Thu 22 Oct</option><option value="../days/2026-10-21.html">Wed 21 Oct</option><option value="../days/2026-10-20.html">Tue 20 Oct</option><option value="../days/2026-10-19.html">Mon 19 Oct</option><option value="../days/2026-10-18.html">Sun 18 Oct</option><option value="../days/2026-10-17.html">Sat 17 Oct</option><option value="../days/2026-10-16.html">Fri 16 Oct</option><option value="../days/2026-10-15.html">Thu 15 Oct</option><option value="../days/2026-10-14.html">Wed 14 Oct</option><option value="../days/2026-10-13.html">Tue 13 Oct</option><option value="../days/2026-10-12.html">Mon 12 Oct</option><option value="../days/2026-10-11.html">Sun 11 Oct</option><option value="../days/2026-10-10.html">Sat 10 Oct</option><option value="../days/2026-10-09.html">Fri 9 Oct</option><option value="../days/2026-10-08.html">Thu 8 Oct</option><option value="../days/2026-10-07.html">Wed 7 Oct</option><option value="../days/2026-10-06.html">Tue 6 Oct</option><option value="../days/2026-10-05.html">Mon 5 Oct</option><option value="../days/2026-10-04.html">Sun 4 Oct</option><option value="../days/2026-10-03.html">Sat 3 Oct</option><option value="../days/2026-10-02.html">Fri 2 Oct</option><option value="../days/2026-10-01.html">Thu 1 Oct</option><option value="../days/2026-09-29.html">Tue 29 Sep</option><option value="../days/2026-09-28.html">Mon 28 Sep</option><option value="../days/2026-09-27.html">Sun 27 Sep</option><option value="../days/2026-09-26.html">Sat 26 Sep</option><option value="../days/2026-09-25.html">Fri 25 Sep</option><option value="../days/2026-09-24.html">Thu 24 Sep</option><option value="../days/2026-09-23.html">Wed 23 Sep</option><option value="../days/2026-09-22.html">Tue 22 Sep</option><option value="../days/2026-09-21.html">Mon 21 Sep</option><option value="../days/2026-09-20.html">Sun 20 Sep</option><option value="../days/2026-09-19.html">Sat 19 Sep</option><option value="../days/2026-09-18.html">Fri 18 Sep</option><option value="../days/2026-09-17.html">Thu 17 Sep</option><option value="../days/2026-09-16.html">Wed 16 Sep</option><option value="../days/2026-09-15.html">Tue 15 Sep</option><option value="../days/2026-09-14.html">Mon 14 Sep</option><option value="../days/2026-09-13.html">Sun 13 Sep</option><option value="../days/2026-09-12.html">Sat 12 Sep</option><option value="../days/2026-09-11.html">Fri 11 Sep</option><option value="../days/2026-09-10.html">Thu 10 Sep</option><option value="../days/2026-09-09.html">Wed 9 Sep</option><option value="../days/2026-09-08.html">Tue 8 Sep</option><option value="../days/2026-09-07.html">Mon 7 Sep</option><option value="../days/2026-09-06.html">Sun 6 Sep</option><option value="../days/2026-09-05.html">Sat 5 Sep</option><option value="../days/2026-09-04.html">Fri 4 Sep</option><option value="../days/2026-09-03.html">Thu 3 Sep</option><option value="../days/2026-09-02.html">Wed 2 Sep</option><option value="../days/2026-09-01.html">Tue 1 Sep</option><option value="../days/2026-08-31.html">Mon 31 Aug</option><option value="../days/2026-08-30.html">Sun 30 Aug</option><option value="../days/2026-08-29.html">Sat 29 Aug</option><option value="../days/2026-08-28.html">Fri 28 Aug</option><option value="../days/2026-08-27.html">Thu 27 Aug</option><option value="../days/2026-08-26.html">Wed 26 Aug</option><option value="../days/2026-08-25.html">Tue 25 Aug</option><option value="../days/2026-08-24.html">Mon 24 Aug</option><option value="../days/2026-08-23.html">Sun 23 Aug</option><option value="../days/2026-08-22.html">Sat 22 Aug</option><option value="../days/2026-08-21.html">Fri 21 Aug</option><option value="../days/2026-08-20.html">Thu 20 Aug</option><option value="../days/2026-08-19.html">Wed 19 Aug</option><option value="../days/2026-08-18.html">Tue 18 Aug</option><option value="../days/2026-08-17.html">Mon 17 Aug</option><option value="../days/2026-08-16.html">Sun 16 Aug</option><option value="../days/2026-08-15.html">Sat 15 Aug</option><option value="../days/2026-08-14.html">Fri 14 Aug</option><option value="../days/2026-08-13.html">Thu 13 Aug</option><option value="../days/2026-08-12.html">Wed 12 Aug</option><option value="../days/2026-08-11.html">Tue 11 Aug</option><option value="../days/2026-08-10.html">Mon 10 Aug</option><option value="../days/2026-08-09.html">Sun 9 Aug</option><option value="../days/2026-08-08.html">Sat 8 Aug</option><option value="../days/2026-08-07.html">Fri 7 Aug</option><option value="../days/2026-08-06.html">Thu 6 Aug</option><option value="../days/2026-08-05.html">Wed 5 Aug</option><option value="../days/2026-08-04.html">Tue 4 Aug</option><option value="../days/2026-08-03.html">Mon 3 Aug</option><option value="../days/2026-08-02.html">Sun 2 Aug</option><option value="../days/2026-08-01.html">Sat 1 Aug</option></select>
 <a class="date-arrow" href="../days/2026-12-04.html" aria-label="Newer edition" title="Newer edition">›</a>
 </div>
 <div class="view-switch" role="group" aria-label="Reading view">
@@ -598,150 +603,141 @@ China’s...</p>
 <a class="map-chip" href="#desk-macro"><i class="dot" style="background:var(--gold)"></i>Macro &amp; markets <b>3</b></a>
 </nav>
 
+
 <section class="desk-sec" id="desk-am" style="--dc:#c026d3">
 <div class="desk-head"><span class="desk-dot"></span><h2 class="desk-title">AI in Asset Management</h2><span class="desk-count">2 stories</span><span class="desk-desc">Adoption, workflow, vendor and governance moves</span></div>
-
+<div class="story-grid" style="--cols:2">
 <article class="item">
-<div class="item-meta"><span class="pill">Policy &amp; export</span><span class="pill ghost">Reporting</span><span class="pill ghost">China</span><span class="pill pick">Featured above</span><span class="rating" title="Role relevance 5 of 5" aria-label="Role relevance 5 out of 5"><span class="stars">★★★★★</span><span class="rnum">5/5</span></span></div>
+<div class="item-top"><div class="item-tags"><span class="pill pick">Lead</span><span class="item-beat">Policy &amp; export</span><span>Reporting</span><span>China</span></div><span class="rating" title="Role relevance 5 of 5" aria-label="Role relevance 5 out of 5"><span class="stars">★</span><span class="rnum">5/5</span></span></div>
 <h3 class="item-title"><a href="https://www.nbcnews.com/business/corporations/justice-huang-nvidia-subpoenas-megaspeed-rcna612280" target="_blank" rel="noopener">Justice Dept. served Nvidia subpoenas related to Megaspeed, formerly run by Alice Huang</a></h3>
-<ul class="bullets"><li>The U.S. Department of Justice has issued subpoenas to Nvidia as part of an investigation into the potential smuggling of AI chips into China via Megaspeed, a firm previously led by Alice Huang.</li><li class="act">This legal escalation follows testimony where CEO Jensen Huang admitted under oath that some Nvidia chips reached China, significantly increasing regulatory risk and potential liability for the company.</li></ul>
+<div class="item-body"><p class="item-sum">The U.S. Department of Justice has issued subpoenas to Nvidia as part of an investigation into the potential smuggling of AI chips into China via Megaspeed, a firm previously led by Alice Huang.</p><p class="item-note">This legal escalation follows testimony where CEO Jensen Huang admitted under oath that some Nvidia chips reached China, significantly increasing regulatory risk and potential liability for the company.</p></div>
 <div class="item-foot"><a class="src-link" href="https://www.nbcnews.com/business/corporations/justice-huang-nvidia-subpoenas-megaspeed-rcna612280" target="_blank" rel="noopener">NBC News <span class="ext">↗</span></a><span class="pub">2 Dec, 16:37 UTC</span><span class="read">1 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://www.nbcnews.com/business/corporations/justice-huang-nvidia-subpoenas-megaspeed-rcna612280" data-save-title="Justice Dept. served Nvidia subpoenas related to Megaspeed, formerly run by Alice Huang" data-save-source="NBC News" data-save-category="AI in Asset Management" data-save-rating="5" data-save-date="2026-12-03"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
-</article>
-
-<article class="item">
-<div class="item-meta"><span class="pill">Policy &amp; export</span><span class="pill ghost">Reporting</span><span class="rating" title="Role relevance 3 of 5" aria-label="Role relevance 3 out of 5"><span class="stars">★★★☆☆</span><span class="rnum">3/5</span></span></div>
+</article><article class="item">
+<div class="item-top"><div class="item-tags"><span class="item-beat">Policy &amp; export</span><span>Reporting</span></div><span class="rating" title="Role relevance 3 of 5" aria-label="Role relevance 3 out of 5"><span class="stars">★</span><span class="rnum">3/5</span></span></div>
 <h3 class="item-title"><a href="https://www.cnbc.com/2026/12/01/baaja-permitting-bill-house-vote-trump.html" target="_blank" rel="noopener">House passes BAAJA permitting bill sought by energy, tech sectors - CNBC</a></h3>
-<ul class="bullets"><li>The House of Representatives on Tuesday passed a long-sought bill to overhaul the nation&#39;s environmental permitting laws as Congress attempts to speed the buildout of energy and other critical infrastructure. The...</li></ul>
+<div class="item-body"><p class="item-sum">The House of Representatives on Tuesday passed a long-sought bill to overhaul the nation&#39;s environmental permitting laws as Congress attempts to speed the buildout of energy and other critical infrastructure. The...</p></div>
 <div class="item-foot"><a class="src-link" href="https://www.cnbc.com/2026/12/01/baaja-permitting-bill-house-vote-trump.html" target="_blank" rel="noopener">CNBC <span class="ext">↗</span></a><span class="pub">1 Dec, 21:43 UTC</span><span class="read">2 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://www.cnbc.com/2026/12/01/baaja-permitting-bill-house-vote-trump.html" data-save-title="House passes BAAJA permitting bill sought by energy, tech sectors - CNBC" data-save-source="CNBC" data-save-category="AI in Asset Management" data-save-rating="3" data-save-date="2026-12-03"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
 </article>
-
+</div>
 </section>
 
 <section class="desk-sec" id="desk-invest" style="--dc:#047857">
 <div class="desk-head"><span class="desk-dot"></span><h2 class="desk-title">AI Investments &amp; Earnings</h2><span class="desk-count">2 stories</span><span class="desk-desc">AI economics, credit exposure and earnings</span></div>
-
+<div class="story-grid" style="--cols:2">
 <article class="item">
-<div class="item-meta"><span class="pill">AI economics</span><span class="pill ghost">Reporting</span><span class="pill warn">Paywalled</span><span class="pill pick">Featured above</span><span class="rating" title="Role relevance 2 of 5" aria-label="Role relevance 2 out of 5"><span class="stars">★★☆☆☆</span><span class="rnum">2/5</span></span></div>
+<div class="item-top"><div class="item-tags"><span class="pill pick">In quick read</span><span class="item-beat">AI economics</span><span>Reporting</span><span class="item-paywall">Paywalled</span></div><span class="rating" title="Role relevance 2 of 5" aria-label="Role relevance 2 out of 5"><span class="stars">★</span><span class="rnum">2/5</span></span></div>
 <h3 class="item-title"><a href="https://www.bloomberg.com/news/articles/2026-12-02/indonesia-bonds-draw-most-foreign-demand-in-18-months-on-yields" target="_blank" rel="noopener">Indonesia Bonds Draw Most Foreign Demand in 18 Months on Yields - Bloomberg.com</a></h3>
-<ul class="bullets"><li>Indonesia Bonds Draw Most Foreign Demand in 18 Months on Yields  Bloomberg.com</li></ul>
+<div class="item-body"><p class="item-sum">Indonesia Bonds Draw Most Foreign Demand in 18 Months on Yields  Bloomberg.com</p></div>
 <div class="item-foot"><a class="src-link" href="https://www.bloomberg.com/news/articles/2026-12-02/indonesia-bonds-draw-most-foreign-demand-in-18-months-on-yields" target="_blank" rel="noopener">Bloomberg.com <span class="ext">↗</span></a><span class="pub">2 Dec, 03:01 UTC</span><span class="read">1 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://www.bloomberg.com/news/articles/2026-12-02/indonesia-bonds-draw-most-foreign-demand-in-18-months-on-yields" data-save-title="Indonesia Bonds Draw Most Foreign Demand in 18 Months on Yields - Bloomberg.com" data-save-source="Bloomberg.com" data-save-category="AI Investments &amp; Earnings" data-save-rating="2" data-save-date="2026-12-03"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
-</article>
-
-<article class="item">
-<div class="item-meta"><span class="pill">AI economics</span><span class="pill ghost">Reporting</span><span class="pill warn">Paywalled</span><span class="rating" title="Role relevance 2 of 5" aria-label="Role relevance 2 out of 5"><span class="stars">★★☆☆☆</span><span class="rnum">2/5</span></span></div>
+</article><article class="item">
+<div class="item-top"><div class="item-tags"><span class="item-beat">AI economics</span><span>Reporting</span><span class="item-paywall">Paywalled</span></div><span class="rating" title="Role relevance 2 of 5" aria-label="Role relevance 2 out of 5"><span class="stars">★</span><span class="rnum">2/5</span></span></div>
 <h3 class="item-title"><a href="https://www.barrons.com/articles/snowflake-stock-earnings-breakout-69f87eef" target="_blank" rel="noopener">Snowflake Stock Is Primed for a Breakout After Earnings, Analysts Say - Barron&#39;s</a></h3>
-<ul class="bullets"><li>Snowflake Stock Is Primed for a Breakout After Earnings, Analysts Say  Barron&#39;s</li></ul>
+<div class="item-body"><p class="item-sum">Snowflake Stock Is Primed for a Breakout After Earnings, Analysts Say  Barron&#39;s</p></div>
 <div class="item-foot"><a class="src-link" href="https://www.barrons.com/articles/snowflake-stock-earnings-breakout-69f87eef" target="_blank" rel="noopener">Barron&#39;s <span class="ext">↗</span></a><span class="pub">2 Dec, 17:08 UTC</span><span class="read">1 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://www.barrons.com/articles/snowflake-stock-earnings-breakout-69f87eef" data-save-title="Snowflake Stock Is Primed for a Breakout After Earnings, Analysts Say - Barron&#39;s" data-save-source="Barron&#39;s" data-save-category="AI Investments &amp; Earnings" data-save-rating="2" data-save-date="2026-12-03"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
 </article>
-
+</div>
 </section>
 
 <section class="desk-sec" id="desk-research" style="--dc:#0369a1">
 <div class="desk-head"><span class="desk-dot"></span><h2 class="desk-title">AI Research &amp; Evaluation</h2><span class="desk-count">2 stories</span><span class="desk-desc">Applied research, benchmarks and evaluation design</span></div>
-
+<div class="story-grid" style="--cols:2">
 <article class="item">
-<div class="item-meta"><span class="pill">Vendor &amp; platform</span><span class="pill ghost">Paper</span><span class="pill pick">Featured above</span><span class="rating" title="Role relevance 5 of 5" aria-label="Role relevance 5 out of 5"><span class="stars">★★★★★</span><span class="rnum">5/5</span></span></div>
+<div class="item-top"><div class="item-tags"><span class="pill pick">In quick read</span><span class="item-beat">Vendor &amp; platform</span><span>Paper</span></div><span class="rating" title="Role relevance 5 of 5" aria-label="Role relevance 5 out of 5"><span class="stars">★</span><span class="rnum">5/5</span></span></div>
 <h3 class="item-title"><a href="https://www.nature.com/articles/s41586-026-11396-5" target="_blank" rel="noopener">Artificial intelligence and the future of public opinion research - Nature</a></h3>
-<ul class="bullets"><li>Abstract
-Artificial intelligence (AI) is rapidly transforming survey research, the primary means of measuring public opinion. Although survey research has continually adapted to technological change, generative AI...</li></ul>
+<div class="item-body"><p class="item-sum">Abstract
+Artificial intelligence (AI) is rapidly transforming survey research, the primary means of measuring public opinion. Although survey research has continually adapted to technological change, generative AI...</p></div>
 <div class="item-foot"><a class="src-link" href="https://www.nature.com/articles/s41586-026-11396-5" target="_blank" rel="noopener">Nature <span class="ext">↗</span></a><span class="pub">2 Dec, 16:15 UTC</span><span class="read">13 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://www.nature.com/articles/s41586-026-11396-5" data-save-title="Artificial intelligence and the future of public opinion research - Nature" data-save-source="Nature" data-save-category="AI Research &amp; Evaluation" data-save-rating="5" data-save-date="2026-12-03"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
-</article>
-
-<article class="item">
-<div class="item-meta"><span class="pill">Policy &amp; export</span><span class="pill ghost">Reporting</span><span class="rating" title="Role relevance 2 of 5" aria-label="Role relevance 2 out of 5"><span class="stars">★★☆☆☆</span><span class="rnum">2/5</span></span></div>
+</article><article class="item">
+<div class="item-top"><div class="item-tags"><span class="item-beat">Policy &amp; export</span><span>Reporting</span></div><span class="rating" title="Role relevance 2 of 5" aria-label="Role relevance 2 out of 5"><span class="stars">★</span><span class="rnum">2/5</span></span></div>
 <h3 class="item-title"><a href="https://www.unite.ai/discovery-loop-raises-1-2b-seed-to-automate-science-and-engineering/" target="_blank" rel="noopener">Discovery Loop Raises $1.2B Seed to Automate Science and Engineering - Unite.AI</a></h3>
-<ul class="bullets"><li>Funding
+<div class="item-body"><p class="item-sum">Funding
 Discovery Loop Raises $1.2B Seed to Automate Science and Engineering
 Add Unite.AI to your preferred sources on Google
-Key PointsDiscovery Loop raised a $1.2 billion seed round to build AI systems that...</li></ul>
+Key PointsDiscovery Loop raised a $1.2 billion seed round to build AI systems that...</p></div>
 <div class="item-foot"><a class="src-link" href="https://www.unite.ai/discovery-loop-raises-1-2b-seed-to-automate-science-and-engineering/" target="_blank" rel="noopener">Unite.AI <span class="ext">↗</span></a><span class="pub">2 Dec, 15:50 UTC</span><span class="read">3 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://www.unite.ai/discovery-loop-raises-1-2b-seed-to-automate-science-and-engineering/" data-save-title="Discovery Loop Raises $1.2B Seed to Automate Science and Engineering - Unite.AI" data-save-source="Unite.AI" data-save-category="AI Research &amp; Evaluation" data-save-rating="2" data-save-date="2026-12-03"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
 </article>
-
+</div>
 </section>
 
 <section class="desk-sec" id="desk-tools" style="--dc:#7c3aed">
 <div class="desk-head"><span class="desk-dot"></span><h2 class="desk-title">Models &amp; Developer Tools</h2><span class="desk-count">2 stories</span><span class="desk-desc">Models, developer tooling and platform choices</span></div>
-
+<div class="story-grid" style="--cols:2">
 <article class="item">
-<div class="item-meta"><span class="pill">Vendor &amp; platform</span><span class="pill ghost">Reporting</span><span class="pill warn">Paywalled</span><span class="rating" title="Role relevance 2 of 5" aria-label="Role relevance 2 out of 5"><span class="stars">★★☆☆☆</span><span class="rnum">2/5</span></span></div>
+<div class="item-top"><div class="item-tags"><span class="item-beat">Vendor &amp; platform</span><span>Reporting</span><span class="item-paywall">Paywalled</span></div><span class="rating" title="Role relevance 2 of 5" aria-label="Role relevance 2 out of 5"><span class="stars">★</span><span class="rnum">2/5</span></span></div>
 <h3 class="item-title"><a href="https://www.bloomberg.com/news/articles/2026-12-02/openai-rolls-out-its-always-on-agent-dots-to-more-users" target="_blank" rel="noopener">OpenAI Rolls Out Its Always-On Agent, Dots, to More Users - Bloomberg.com</a></h3>
-<ul class="bullets"><li>OpenAI Rolls Out Its Always-On Agent, Dots, to More Users  Bloomberg.com</li></ul>
+<div class="item-body"><p class="item-sum">OpenAI Rolls Out Its Always-On Agent, Dots, to More Users  Bloomberg.com</p></div>
 <div class="item-foot"><a class="src-link" href="https://www.bloomberg.com/news/articles/2026-12-02/openai-rolls-out-its-always-on-agent-dots-to-more-users" target="_blank" rel="noopener">Bloomberg.com <span class="ext">↗</span></a><span class="pub">2 Dec, 14:30 UTC</span><span class="read">1 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://www.bloomberg.com/news/articles/2026-12-02/openai-rolls-out-its-always-on-agent-dots-to-more-users" data-save-title="OpenAI Rolls Out Its Always-On Agent, Dots, to More Users - Bloomberg.com" data-save-source="Bloomberg.com" data-save-category="Models &amp; Developer Tools" data-save-rating="2" data-save-date="2026-12-03"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
-</article>
-
-<article class="item">
-<div class="item-meta"><span class="pill">Tooling</span><span class="pill ghost">Reporting</span><span class="pill warn">Paywalled</span><span class="rating" title="Role relevance 2 of 5" aria-label="Role relevance 2 out of 5"><span class="stars">★★☆☆☆</span><span class="rnum">2/5</span></span></div>
+</article><article class="item">
+<div class="item-top"><div class="item-tags"><span class="item-beat">Tooling</span><span>Reporting</span><span class="item-paywall">Paywalled</span></div><span class="rating" title="Role relevance 2 of 5" aria-label="Role relevance 2 out of 5"><span class="stars">★</span><span class="rnum">2/5</span></span></div>
 <h3 class="item-title"><a href="https://www.bloomberg.com/news/articles/2026-12-01/meta-muse-charm-review-299-ai-gadget-is-poised-to-rival-smartphone" target="_blank" rel="noopener">Meta’s Muse Charm Shows That AI Devices Are Poised to Rival Phones - Bloomberg.com</a></h3>
-<ul class="bullets"><li>Meta’s Muse Charm Shows That AI Devices Are Poised to Rival Phones  Bloomberg.com</li></ul>
+<div class="item-body"><p class="item-sum">Meta’s Muse Charm Shows That AI Devices Are Poised to Rival Phones  Bloomberg.com</p></div>
 <div class="item-foot"><a class="src-link" href="https://www.bloomberg.com/news/articles/2026-12-01/meta-muse-charm-review-299-ai-gadget-is-poised-to-rival-smartphone" target="_blank" rel="noopener">Bloomberg.com <span class="ext">↗</span></a><span class="pub">1 Dec, 17:31 UTC</span><span class="read">1 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://www.bloomberg.com/news/articles/2026-12-01/meta-muse-charm-review-299-ai-gadget-is-poised-to-rival-smartphone" data-save-title="Meta’s Muse Charm Shows That AI Devices Are Poised to Rival Phones - Bloomberg.com" data-save-source="Bloomberg.com" data-save-category="Models &amp; Developer Tools" data-save-rating="2" data-save-date="2026-12-03"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
 </article>
-
+</div>
 </section>
 
 <section class="desk-sec" id="desk-infra" style="--dc:#0e7490">
 <div class="desk-head"><span class="desk-dot"></span><h2 class="desk-title">Chips &amp; AI Infrastructure</h2><span class="desk-count">3 stories</span><span class="desk-desc">Chips, supply chain and data-center buildout</span></div>
-
+<div class="story-grid" style="--cols:3">
 <article class="item">
-<div class="item-meta"><span class="pill">Policy &amp; export</span><span class="pill ghost">Reporting</span><span class="pill ghost">China</span><span class="rating" title="Role relevance 4 of 5" aria-label="Role relevance 4 out of 5"><span class="stars">★★★★☆</span><span class="rnum">4/5</span></span></div>
+<div class="item-top"><div class="item-tags"><span class="item-beat">Policy &amp; export</span><span>Reporting</span><span>China</span></div><span class="rating" title="Role relevance 4 of 5" aria-label="Role relevance 4 out of 5"><span class="stars">★</span><span class="rnum">4/5</span></span></div>
 <h3 class="item-title"><a href="https://fortune.com/2026/12/02/government-warn-nvidia-jensen-huang-hearings-testimony-congress/" target="_blank" rel="noopener">‘Troubling and potentially telling’: After 11 hours, Jensen Huang admits some Nvidia chips ended up in China, putting Howard Lutnick on the spot</a></h3>
-<ul class="bullets"><li>Following an 11-hour closed-door hearing, lawmakers are questioning why the Commerce Department failed to formally notify Nvidia of national security concerns regarding specific customers, potentially complicating the government&#39;s enforcement narrative.</li><li class="act">Senate Banking Committee Chairman Tim Scott has ordered the Commerce Department to preserve all records related to Nvidia and Megaspeed, signaling a broader congressional probe into export control oversight and potential administrative failures.</li></ul>
+<div class="item-body"><p class="item-sum">Following an 11-hour closed-door hearing, lawmakers are questioning why the Commerce Department failed to formally notify Nvidia of national security concerns regarding specific customers, potentially complicating the government&#39;s enforcement narrative.</p><p class="item-note">Senate Banking Committee Chairman Tim Scott has ordered the Commerce Department to preserve all records related to Nvidia and Megaspeed, signaling a broader congressional probe into export control oversight and potential administrative failures.</p></div>
 <div class="item-foot"><a class="src-link" href="https://fortune.com/2026/12/02/government-warn-nvidia-jensen-huang-hearings-testimony-congress/" target="_blank" rel="noopener">Fortune <span class="ext">↗</span></a><span class="pub">2 Dec, 16:43 UTC</span><span class="read">5 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://fortune.com/2026/12/02/government-warn-nvidia-jensen-huang-hearings-testimony-congress/" data-save-title="‘Troubling and potentially telling’: After 11 hours, Jensen Huang admits some Nvidia chips ended up in China, putting Howard Lutnick on the spot" data-save-source="Fortune" data-save-category="Chips &amp; AI Infrastructure" data-save-rating="4" data-save-date="2026-12-03"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
-</article>
-
-<article class="item">
-<div class="item-meta"><span class="pill">Chips &amp; supply</span><span class="pill ghost">Reporting</span><span class="pill pick">Featured above</span><span class="rating" title="Role relevance 5 of 5" aria-label="Role relevance 5 out of 5"><span class="stars">★★★★★</span><span class="rnum">5/5</span></span></div>
+</article><article class="item">
+<div class="item-top"><div class="item-tags"><span class="pill pick">In quick read</span><span class="item-beat">Chips &amp; supply</span><span>Reporting</span></div><span class="rating" title="Role relevance 5 of 5" aria-label="Role relevance 5 out of 5"><span class="stars">★</span><span class="rnum">5/5</span></span></div>
 <h3 class="item-title"><a href="https://www.datacenterknowledge.com/build-design/data-center-world-canada-2026-ai-ambitions-hinge-on-who-gets-data-center-capacity" target="_blank" rel="noopener">Canada&#39;s AI Ambitions Hinge on Who Gets Data Center Capacity - Data Center Knowledge</a></h3>
-<ul class="bullets"><li>Data Center World Canada 2026: AI Ambitions Hinge on Data Center Capacity
-Equinix, EllisDon and WZMH executives warn that foreign AI demand, permitting hurdles and construction constraints could complicate Canada&#39;s...</li></ul>
+<div class="item-body"><p class="item-sum">Data Center World Canada 2026: AI Ambitions Hinge on Data Center Capacity
+Equinix, EllisDon and WZMH executives warn that foreign AI demand, permitting hurdles and construction constraints could complicate Canada&#39;s...</p></div>
 <div class="item-foot"><a class="src-link" href="https://www.datacenterknowledge.com/build-design/data-center-world-canada-2026-ai-ambitions-hinge-on-who-gets-data-center-capacity" target="_blank" rel="noopener">Data Center Knowledge <span class="ext">↗</span></a><span class="pub">2 Dec, 17:17 UTC</span><span class="read">6 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://www.datacenterknowledge.com/build-design/data-center-world-canada-2026-ai-ambitions-hinge-on-who-gets-data-center-capacity" data-save-title="Canada&#39;s AI Ambitions Hinge on Who Gets Data Center Capacity - Data Center Knowledge" data-save-source="Data Center Knowledge" data-save-category="Chips &amp; AI Infrastructure" data-save-rating="5" data-save-date="2026-12-03"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
-</article>
-
-<article class="item">
-<div class="item-meta"><span class="pill">Research &amp; blogs</span><span class="pill ghost">Analysis</span><span class="rating" title="Role relevance 5 of 5" aria-label="Role relevance 5 out of 5"><span class="stars">★★★★★</span><span class="rnum">5/5</span></span></div>
+</article><article class="item">
+<div class="item-top"><div class="item-tags"><span class="item-beat">Research &amp; blogs</span><span>Analysis</span></div><span class="rating" title="Role relevance 5 of 5" aria-label="Role relevance 5 out of 5"><span class="stars">★</span><span class="rnum">5/5</span></span></div>
 <h3 class="item-title"><a href="https://www.technologyreview.com/2026/12/02/1150424/the-download-nvidia-chip-smuggling-noise-pollution/" target="_blank" rel="noopener">The Download: Nvidia’s chip smuggling admission and the noise hurting animals</a></h3>
-<ul class="bullets"><li>The Download: Nvidia’s chip smuggling admission and the noise hurting animals
-Plus: Jensen Huang has denied sharing secrets with a suspected spy.</li><li class="act">This is today&#39;s edition of The Download, our weekday newsletter that provides a daily dose of what&#39;s going on in the world of technology.</li></ul>
+<div class="item-body"><p class="item-sum">The Download: Nvidia’s chip smuggling admission and the noise hurting animals
+Plus: Jensen Huang has denied sharing secrets with a suspected spy.</p><p class="item-note">This is today&#39;s edition of The Download, our weekday newsletter that provides a daily dose of what&#39;s going on in the world of technology.</p></div>
 <div class="item-foot"><a class="src-link" href="https://www.technologyreview.com/2026/12/02/1150424/the-download-nvidia-chip-smuggling-noise-pollution/" target="_blank" rel="noopener">MIT Technology Review <span class="ext">↗</span></a><span class="pub">2 Dec, 13:10 UTC</span><span class="read">6 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://www.technologyreview.com/2026/12/02/1150424/the-download-nvidia-chip-smuggling-noise-pollution/" data-save-title="The Download: Nvidia’s chip smuggling admission and the noise hurting animals" data-save-source="MIT Technology Review" data-save-category="Chips &amp; AI Infrastructure" data-save-rating="5" data-save-date="2026-12-03"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
 </article>
-
+</div>
 </section>
 
 <section class="desk-sec" id="desk-repo" style="--dc:#0f766e">
 <div class="desk-head"><span class="desk-dot"></span><h2 class="desk-title">Repo Radar</h2><span class="desk-count">1 story</span><span class="desk-desc">Open-source tools to evaluate</span></div>
-
+<div class="story-grid" style="--cols:2">
 <article class="item">
-<div class="item-meta"><span class="pill">Tooling</span><span class="pill ghost">Open source</span><span class="pill pick">Featured above</span><span class="rating" title="Role relevance 4 of 5" aria-label="Role relevance 4 out of 5"><span class="stars">★★★★☆</span><span class="rnum">4/5</span></span></div>
+<div class="item-top"><div class="item-tags"><span class="pill pick">In quick read</span><span class="item-beat">Tooling</span><span>Open source</span></div><span class="rating" title="Role relevance 4 of 5" aria-label="Role relevance 4 out of 5"><span class="stars">★</span><span class="rnum">4/5</span></span></div>
 <h3 class="item-title"><a href="https://github.com/yiyihuohuo/WMPFWorkbench-go" target="_blank" rel="noopener">yiyihuohuo/WMPFWorkbench-go</a></h3>
-<ul class="bullets"><li>A Go-based workbench for running WeChat mini-programs independently with MCP support.</li><li class="act">Run its core workflow on one public filing or dataset; note setup time, dependencies and whether the output can be reproduced.</li></ul>
+<div class="item-body"><p class="item-sum">A Go-based workbench for running WeChat mini-programs independently with MCP support.</p><p class="item-note">Run its core workflow on one public filing or dataset; note setup time, dependencies and whether the output can be reproduced.</p></div>
 <div class="item-foot"><a class="src-link" href="https://github.com/yiyihuohuo/WMPFWorkbench-go" target="_blank" rel="noopener">GitHub <span class="ext">↗</span></a><span class="pub">Repo Radar · 3 Dec 2026</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://github.com/yiyihuohuo/WMPFWorkbench-go" data-save-title="yiyihuohuo/WMPFWorkbench-go" data-save-source="GitHub" data-save-category="Repo Radar" data-save-rating="4" data-save-date="2026-12-03"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
 </article>
-
+</div>
 </section>
 
 
 <section class="desk-sec macro-desk" id="desk-macro" style="--dc:var(--gold)">
 <div class="desk-head"><span class="desk-dot"></span><h2 class="desk-title">Macro &amp; markets</h2><span class="desk-count">3 stories</span><span class="desk-desc">Macro context — 20% of today&#39;s edition</span></div>
-<article class="macro-item">
-<div class="item-meta"><span class="pill macro"><i class="dot" style="background:var(--gold)"></i>Macro</span><span class="pill ghost">Reporting</span></div>
-<h4 class="macro-title"><a href="https://www.taipeitimes.com/News/biz/archives/2026/12/03/2003868769" target="_blank" rel="noopener">Two central bank rate hikes expected - Taipei Times</a></h4>
-<p class="macro-sum">The central bank is expected to raise its key interest rates twice by the end of the first quarter next year as major central banks move toward tighter monetary policies to curb inflationary pressures, Fubon...</p>
-<div class="meta-row"><a class="src-link" href="https://www.taipeitimes.com/News/biz/archives/2026/12/03/2003868769" target="_blank" rel="noopener">Taipei Times <span class="ext">↗</span></a><span class="sep">·</span><span class="pub">2 Dec, 16:00 UTC</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://www.taipeitimes.com/News/biz/archives/2026/12/03/2003868769" data-save-title="Two central bank rate hikes expected - Taipei Times" data-save-source="Taipei Times" data-save-category="Macro &amp; markets" data-save-rating="5" data-save-date="2026-12-03"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
-</article><article class="macro-item">
-<div class="item-meta"><span class="pill macro"><i class="dot" style="background:var(--gold)"></i>Macro</span><span class="pill ghost">Reporting</span></div>
-<h4 class="macro-title"><a href="https://www.scmp.com/business/article/3376528/despite-slowing-market-number-estate-agents-hong-kong-grows-4th-month-row" target="_blank" rel="noopener">Number of licensed property agents in Hong Kong grows for fourth month in a row - South China Morning Post</a></h4>
-<p class="macro-sum">Advertisement
+<div class="story-grid" style="--cols:3">
+<article class="item">
+<div class="item-top"><div class="item-tags"><span class="item-beat">Macro</span><span>Reporting</span></div><span class="rating" title="Role relevance 5 of 5" aria-label="Role relevance 5 out of 5"><span class="stars">★</span><span class="rnum">5/5</span></span></div>
+<h3 class="item-title"><a href="https://www.taipeitimes.com/News/biz/archives/2026/12/03/2003868769" target="_blank" rel="noopener">Two central bank rate hikes expected - Taipei Times</a></h3>
+<div class="item-body"><p class="item-sum">The central bank is expected to raise its key interest rates twice by the end of the first quarter next year as major central banks move toward tighter monetary policies to curb inflationary pressures, Fubon...</p></div>
+<div class="item-foot"><a class="src-link" href="https://www.taipeitimes.com/News/biz/archives/2026/12/03/2003868769" target="_blank" rel="noopener">Taipei Times <span class="ext">↗</span></a><span class="pub">2 Dec, 16:00 UTC</span><span class="read">4 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://www.taipeitimes.com/News/biz/archives/2026/12/03/2003868769" data-save-title="Two central bank rate hikes expected - Taipei Times" data-save-source="Taipei Times" data-save-category="Macro &amp; markets" data-save-rating="5" data-save-date="2026-12-03"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
+</article><article class="item">
+<div class="item-top"><div class="item-tags"><span class="item-beat">Macro</span><span>Reporting</span></div><span class="rating" title="Role relevance 5 of 5" aria-label="Role relevance 5 out of 5"><span class="stars">★</span><span class="rnum">5/5</span></span></div>
+<h3 class="item-title"><a href="https://www.scmp.com/business/article/3376528/despite-slowing-market-number-estate-agents-hong-kong-grows-4th-month-row" target="_blank" rel="noopener">Number of licensed property agents in Hong Kong grows for fourth month in a row - South China Morning Post</a></h3>
+<div class="item-body"><p class="item-sum">Advertisement
 Despite slowing market, number of estate agents in Hong Kong grows for fourth month in a row
 With just over 6,000 transactions recorded last month, an average of 6.3 agents competed for each deal
-2-MIN...</p>
-<div class="meta-row"><a class="src-link" href="https://www.scmp.com/business/article/3376528/despite-slowing-market-number-estate-agents-hong-kong-grows-4th-month-row" target="_blank" rel="noopener">South China Morning Post <span class="ext">↗</span></a><span class="sep">·</span><span class="pub">2 Dec, 10:00 UTC</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://www.scmp.com/business/article/3376528/despite-slowing-market-number-estate-agents-hong-kong-grows-4th-month-row" data-save-title="Number of licensed property agents in Hong Kong grows for fourth month in a row - South China Morning Post" data-save-source="South China Morning Post" data-save-category="Macro &amp; markets" data-save-rating="5" data-save-date="2026-12-03"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
-</article><article class="macro-item">
-<div class="item-meta"><span class="pill macro"><i class="dot" style="background:var(--gold)"></i>Macro</span><span class="pill ghost">Reporting</span></div>
-<h4 class="macro-title"><a href="https://amp.scmp.com/economy/china-economy/article/3376583/china-shock-20-fears-grow-li-qiang-touts-super-buyer-and-seller-role" target="_blank" rel="noopener">As ‘China shock 2.0’ fears grow, Li Qiang touts ‘super’ buyer and seller role - South China Morning Post</a></h4>
-<p class="macro-sum">As ‘China shock 2.0’ fears grow, Li Qiang touts ‘super’ buyer and seller role
+2-MIN...</p></div>
+<div class="item-foot"><a class="src-link" href="https://www.scmp.com/business/article/3376528/despite-slowing-market-number-estate-agents-hong-kong-grows-4th-month-row" target="_blank" rel="noopener">South China Morning Post <span class="ext">↗</span></a><span class="pub">2 Dec, 10:00 UTC</span><span class="read">1 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://www.scmp.com/business/article/3376528/despite-slowing-market-number-estate-agents-hong-kong-grows-4th-month-row" data-save-title="Number of licensed property agents in Hong Kong grows for fourth month in a row - South China Morning Post" data-save-source="South China Morning Post" data-save-category="Macro &amp; markets" data-save-rating="5" data-save-date="2026-12-03"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
+</article><article class="item">
+<div class="item-top"><div class="item-tags"><span class="item-beat">Macro</span><span>Reporting</span></div><span class="rating" title="Role relevance 4 of 5" aria-label="Role relevance 4 out of 5"><span class="stars">★</span><span class="rnum">4/5</span></span></div>
+<h3 class="item-title"><a href="https://amp.scmp.com/economy/china-economy/article/3376583/china-shock-20-fears-grow-li-qiang-touts-super-buyer-and-seller-role" target="_blank" rel="noopener">As ‘China shock 2.0’ fears grow, Li Qiang touts ‘super’ buyer and seller role - South China Morning Post</a></h3>
+<div class="item-body"><p class="item-sum">As ‘China shock 2.0’ fears grow, Li Qiang touts ‘super’ buyer and seller role
 Chinese premier says country’s imports and exports support global demand and help developing economies upgrade their industries
-China’s...</p>
-<div class="meta-row"><a class="src-link" href="https://amp.scmp.com/economy/china-economy/article/3376583/china-shock-20-fears-grow-li-qiang-touts-super-buyer-and-seller-role" target="_blank" rel="noopener">South China Morning Post <span class="ext">↗</span></a><span class="sep">·</span><span class="pub">2 Dec, 09:31 UTC</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://amp.scmp.com/economy/china-economy/article/3376583/china-shock-20-fears-grow-li-qiang-touts-super-buyer-and-seller-role" data-save-title="As ‘China shock 2.0’ fears grow, Li Qiang touts ‘super’ buyer and seller role - South China Morning Post" data-save-source="South China Morning Post" data-save-category="Macro &amp; markets" data-save-rating="4" data-save-date="2026-12-03"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
+China’s...</p></div>
+<div class="item-foot"><a class="src-link" href="https://amp.scmp.com/economy/china-economy/article/3376583/china-shock-20-fears-grow-li-qiang-touts-super-buyer-and-seller-role" target="_blank" rel="noopener">South China Morning Post <span class="ext">↗</span></a><span class="pub">2 Dec, 09:31 UTC</span><span class="read">1 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://amp.scmp.com/economy/china-economy/article/3376583/china-shock-20-fears-grow-li-qiang-touts-super-buyer-and-seller-role" data-save-title="As ‘China shock 2.0’ fears grow, Li Qiang touts ‘super’ buyer and seller role - South China Morning Post" data-save-source="South China Morning Post" data-save-category="Macro &amp; markets" data-save-rating="4" data-save-date="2026-12-03"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
 </article>
+</div>
 </section>
 
 </section>
