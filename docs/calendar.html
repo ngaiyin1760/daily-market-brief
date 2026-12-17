@@ -707,6 +707,16 @@
     color: var(--accent);
     border-bottom: 1px solid var(--rule);
     padding-bottom: 4px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .saved-group-count {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0;
+    color: var(--muted);
   }
   .saved-item {
     display: flex;
@@ -1257,6 +1267,8 @@
     .save-btn { min-width: 44px; min-height: 44px; padding: 10px; }
     .saved-item .si-remove { min-width: 44px; min-height: 44px; }
     .saved-header { flex-wrap: wrap; }
+    .saved-item .si-headline a { overflow-wrap: anywhere; }
+    .saved-item .si-meta { overflow-wrap: anywhere; }
     .sync-signin { min-height: 44px; }
     /* Archive entry becomes the first pill of the strip */
     .sidebar .sidebar-top { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
@@ -1863,7 +1875,7 @@
   <header class="masthead">
     <div class="kicker">Daily Market Brief</div>
     <h1>Economic Calendar</h1>
-    <div class="generated">Medium &amp; high importance events · times in HKT · updated 2026-12-16 00:00 HKT</div>
+    <div class="generated">Medium &amp; high importance events · times in HKT · updated 2026-12-17 10:21 HKT</div>
   </header>
 
   <div class="econ-toolbar">
@@ -3778,7 +3790,7 @@
             <span class="chip">USD · US</span>
             <span class="econ-ns-title">ADP Employment Change Weekly</span>
             <span class="econ-vals">
-              <span class="econ-val">Act 9000</span><span class="econ-val">Prev 16500</span>
+              <span class="econ-val">Act 12000</span><span class="econ-val">Prev 16500</span>
             </span>
           </li>
           
@@ -4378,24 +4390,6 @@
             <span class="econ-ns-title">SNB Interest Rate Decision</span>
             <span class="econ-vals">
               <span class="econ-val">Act 0</span><span class="econ-val">Est 0</span><span class="econ-val">Prev 0</span>
-            </span>
-          </li>
-          
-          <li>
-            <span class="econ-time">18:00</span>
-            <span class="chip">AED · AE</span>
-            <span class="econ-ns-title">Inflation Rate MoM</span>
-            <span class="econ-vals">
-              <span class="econ-val">Prev 0.41</span>
-            </span>
-          </li>
-          
-          <li>
-            <span class="econ-time">18:00</span>
-            <span class="chip">AED · AE</span>
-            <span class="econ-ns-title">Inflation Rate YoY</span>
-            <span class="econ-vals">
-              <span class="econ-val">Prev 6.51</span>
             </span>
           </li>
           
@@ -5240,7 +5234,7 @@
             <span class="chip">AUD · AU</span>
             <span class="econ-ns-title">Composite Leading Index MoM</span>
             <span class="econ-vals">
-              <span class="econ-val">Prev -0.03</span>
+              <span class="econ-val">Act -0.07</span><span class="econ-val">Prev -0.07</span>
             </span>
           </li>
           
@@ -5267,16 +5261,7 @@
             <span class="chip">JPY · JP</span>
             <span class="econ-ns-title">Tertiary Industry Index YoY NSA</span>
             <span class="econ-vals">
-              <span class="econ-val">Prev 3.5</span>
-            </span>
-          </li>
-          
-          <li>
-            <span class="econ-time">13:00</span>
-            <span class="chip">JPY · JP</span>
-            <span class="econ-ns-title">Chain Store Sales YoY</span>
-            <span class="econ-vals">
-              
+              <span class="econ-val">Act -0.4</span><span class="econ-val">Prev 3.5</span>
             </span>
           </li>
           
@@ -5285,7 +5270,7 @@
             <span class="chip">INR · IN</span>
             <span class="econ-ns-title">HSBC Composite PMI Flash</span>
             <span class="econ-vals">
-              
+              <span class="econ-val">Est 56.5</span>
             </span>
           </li>
           
@@ -5294,7 +5279,7 @@
             <span class="chip">INR · IN</span>
             <span class="econ-ns-title">HSBC Manufacturing PMI Flash</span>
             <span class="econ-vals">
-              
+              <span class="econ-val">Est 55.9</span>
             </span>
           </li>
           
@@ -5303,7 +5288,7 @@
             <span class="chip">INR · IN</span>
             <span class="econ-ns-title">HSBC Services PMI Flash</span>
             <span class="econ-vals">
-              
+              <span class="econ-val">Est 55.8</span>
             </span>
           </li>
           
@@ -5312,7 +5297,7 @@
             <span class="chip">GBP · GB</span>
             <span class="econ-ns-title">Consumer Price Index</span>
             <span class="econ-vals">
-              <span class="econ-val">Prev 144.9</span>
+              <span class="econ-val">Act 144.5</span><span class="econ-val">Prev 144.9</span>
             </span>
           </li>
           
@@ -5321,7 +5306,7 @@
             <span class="chip">GBP · GB</span>
             <span class="econ-ns-title">Services Inflation MoM</span>
             <span class="econ-vals">
-              <span class="econ-val">Est -0.1</span><span class="econ-val">Prev 0.2</span>
+              <span class="econ-val">Act -0.3</span><span class="econ-val">Est -0.1</span><span class="econ-val">Prev 0.2</span>
             </span>
           </li>
           
@@ -5330,7 +5315,7 @@
             <span class="chip">GBP · GB</span>
             <span class="econ-ns-title">Core Inflation Rate MoM</span>
             <span class="econ-vals">
-              <span class="econ-val">Est -0.1</span><span class="econ-val">Prev 0.3</span>
+              <span class="econ-val">Act -0.2</span><span class="econ-val">Est -0.1</span><span class="econ-val">Prev 0.3</span>
             </span>
           </li>
           
@@ -5339,7 +5324,7 @@
             <span class="chip">GBP · GB</span>
             <span class="econ-ns-title">Core Inflation Rate YoY</span>
             <span class="econ-vals">
-              <span class="econ-val">Est 2.9</span><span class="econ-val">Prev 2.8</span>
+              <span class="econ-val">Act 2.8</span><span class="econ-val">Est 2.9</span><span class="econ-val">Prev 2.8</span>
             </span>
           </li>
           
@@ -5348,7 +5333,7 @@
             <span class="chip">GBP · GB</span>
             <span class="econ-ns-title">Inflation Rate MoM</span>
             <span class="econ-vals">
-              <span class="econ-val">Est -0.1</span><span class="econ-val">Prev 0.5</span>
+              <span class="econ-val">Act -0.3</span><span class="econ-val">Est -0.1</span><span class="econ-val">Prev 0.5</span>
             </span>
           </li>
           
@@ -5357,7 +5342,7 @@
             <span class="chip">GBP · GB</span>
             <span class="econ-ns-title">Inflation Rate YoY</span>
             <span class="econ-vals">
-              <span class="econ-val">Est 3.7</span><span class="econ-val">Prev 3.6</span>
+              <span class="econ-val">Act 3.6</span><span class="econ-val">Est 3.7</span><span class="econ-val">Prev 3.6</span>
             </span>
           </li>
           
@@ -5366,7 +5351,7 @@
             <span class="chip">GBP · GB</span>
             <span class="econ-ns-title">RPIX MoM</span>
             <span class="econ-vals">
-              <span class="econ-val">Prev 0.5</span>
+              <span class="econ-val">Act -0.2</span><span class="econ-val">Prev 0.5</span>
             </span>
           </li>
           
@@ -5375,7 +5360,7 @@
             <span class="chip">GBP · GB</span>
             <span class="econ-ns-title">RPIX YoY</span>
             <span class="econ-vals">
-              <span class="econ-val">Prev 4.1</span>
+              <span class="econ-val">Act 4.4</span><span class="econ-val">Prev 4.1</span>
             </span>
           </li>
           
@@ -5384,7 +5369,7 @@
             <span class="chip">IDR · ID</span>
             <span class="econ-ns-title">Interest Rate Decision</span>
             <span class="econ-vals">
-              <span class="econ-val">Est 6</span><span class="econ-val">Prev 6</span>
+              <span class="econ-val">Act 6.25</span><span class="econ-val">Est 6</span><span class="econ-val">Prev 6</span>
             </span>
           </li>
           
@@ -5393,7 +5378,7 @@
             <span class="chip">EUR · FR</span>
             <span class="econ-ns-title">S&amp;P Global Composite PMI Flash</span>
             <span class="econ-vals">
-              
+              <span class="econ-val">Est 47.7</span>
             </span>
           </li>
           
@@ -5402,7 +5387,7 @@
             <span class="chip">EUR · FR</span>
             <span class="econ-ns-title">S&amp;P Global Manufacturing PMI Flash</span>
             <span class="econ-vals">
-              <span class="econ-val">Est 47.5</span>
+              <span class="econ-val">Est 48</span>
             </span>
           </li>
           
@@ -5411,7 +5396,7 @@
             <span class="chip">EUR · FR</span>
             <span class="econ-ns-title">S&amp;P Global Services PMI Flash</span>
             <span class="econ-vals">
-              <span class="econ-val">Est 47.7</span>
+              <span class="econ-val">Est 48</span>
             </span>
           </li>
           
@@ -5420,7 +5405,7 @@
             <span class="chip">SEK · SE</span>
             <span class="econ-ns-title">Riksbank Rate Decision</span>
             <span class="econ-vals">
-              
+              <span class="econ-val">Act 2</span><span class="econ-val">Prev 2</span>
             </span>
           </li>
           
@@ -5429,7 +5414,7 @@
             <span class="chip">EUR · DE</span>
             <span class="econ-ns-title">S&amp;P Global Composite PMI Flash</span>
             <span class="econ-vals">
-              <span class="econ-val">Est 55.3</span>
+              <span class="econ-val">Est 55.4</span>
             </span>
           </li>
           
@@ -5438,7 +5423,7 @@
             <span class="chip">EUR · DE</span>
             <span class="econ-ns-title">S&amp;P Global Manufacturing PMI Flash</span>
             <span class="econ-vals">
-              <span class="econ-val">Est 54.8</span>
+              <span class="econ-val">Est 54.6</span>
             </span>
           </li>
           
@@ -5483,7 +5468,7 @@
             <span class="chip">EUR · IT</span>
             <span class="econ-ns-title">Inflation Rate ex Tobacco MoM</span>
             <span class="econ-vals">
-              <span class="econ-val">Prev 5.4</span>
+              <span class="econ-val">Act 5.2</span><span class="econ-val">Prev 5.4</span>
             </span>
           </li>
           
@@ -5492,7 +5477,7 @@
             <span class="chip">EUR · IT</span>
             <span class="econ-ns-title">CPI ex Tobacco</span>
             <span class="econ-vals">
-              <span class="econ-val">Prev 105.4</span>
+              <span class="econ-val">Act 105.1</span><span class="econ-val">Prev 105.4</span>
             </span>
           </li>
           
@@ -5501,7 +5486,7 @@
             <span class="chip">GBP · GB</span>
             <span class="econ-ns-title">S&amp;P Global Manufacturing PMI Flash</span>
             <span class="econ-vals">
-              <span class="econ-val">Est 52.9</span>
+              <span class="econ-val">Est 52.8</span>
             </span>
           </li>
           
@@ -5510,7 +5495,7 @@
             <span class="chip">GBP · GB</span>
             <span class="econ-ns-title">S&amp;P Global Services PMI Flash</span>
             <span class="econ-vals">
-              <span class="econ-val">Est 53</span>
+              <span class="econ-val">Est 52.9</span>
             </span>
           </li>
           
@@ -5519,7 +5504,16 @@
             <span class="chip">EUR · EU</span>
             <span class="econ-ns-title">Balance of Trade</span>
             <span class="econ-vals">
-              <span class="econ-val">Prev -10.3</span>
+              <span class="econ-val">Act -18.3</span><span class="econ-val">Prev -10.9</span>
+            </span>
+          </li>
+          
+          <li>
+            <span class="econ-time">18:00</span>
+            <span class="chip">EUR · EU</span>
+            <span class="econ-ns-title">Balance of Trade s.a</span>
+            <span class="econ-vals">
+              <span class="econ-val">Act -20.6</span><span class="econ-val">Prev -10.5</span>
             </span>
           </li>
           
@@ -5528,7 +5522,7 @@
             <span class="chip">EUR · IT</span>
             <span class="econ-ns-title">Balance of Trade EU</span>
             <span class="econ-vals">
-              <span class="econ-val">Prev -0.784</span>
+              <span class="econ-val">Act -1.544</span><span class="econ-val">Prev -1.179</span>
             </span>
           </li>
           
@@ -5537,16 +5531,7 @@
             <span class="chip">EUR · IT</span>
             <span class="econ-ns-title">Balance of Trade</span>
             <span class="econ-vals">
-              <span class="econ-val">Prev 2.083</span>
-            </span>
-          </li>
-          
-          <li>
-            <span class="econ-time">19:00</span>
-            <span class="chip">ILS · IL</span>
-            <span class="econ-ns-title">GDP Growth Annualized</span>
-            <span class="econ-vals">
-              <span class="econ-val">Prev 17.2</span>
+              <span class="econ-val">Act 0.913</span><span class="econ-val">Prev 1.688</span>
             </span>
           </li>
           
@@ -5555,7 +5540,7 @@
             <span class="chip">USD · US</span>
             <span class="econ-ns-title">MBA 5/1 ARM Contract Rate</span>
             <span class="econ-vals">
-              <span class="econ-val">Prev 6.4</span>
+              <span class="econ-val">Act 6.15</span><span class="econ-val">Prev 6.4</span>
             </span>
           </li>
           
@@ -5564,7 +5549,7 @@
             <span class="chip">USD · US</span>
             <span class="econ-ns-title">MBA 5/1 ARM Effective Rate</span>
             <span class="econ-vals">
-              <span class="econ-val">Prev 6.74</span>
+              <span class="econ-val">Act 6.56</span><span class="econ-val">Prev 6.74</span>
             </span>
           </li>
           
@@ -5573,7 +5558,7 @@
             <span class="chip">USD · US</span>
             <span class="econ-ns-title">MBA 15-Year Mortgage Contract Rate</span>
             <span class="econ-vals">
-              <span class="econ-val">Prev 6.73</span>
+              <span class="econ-val">Act 6.59</span><span class="econ-val">Prev 6.73</span>
             </span>
           </li>
           
@@ -5582,7 +5567,7 @@
             <span class="chip">USD · US</span>
             <span class="econ-ns-title">MBA 15-Year Mortgage Effective Rate</span>
             <span class="econ-vals">
-              <span class="econ-val">Prev 6.95</span>
+              <span class="econ-val">Act 6.83</span><span class="econ-val">Prev 6.95</span>
             </span>
           </li>
           
@@ -5591,7 +5576,7 @@
             <span class="chip">USD · US</span>
             <span class="econ-ns-title">MBA 15-Year Mortgage Points</span>
             <span class="econ-vals">
-              <span class="econ-val">Prev 0.9</span>
+              <span class="econ-val">Act 0.97</span><span class="econ-val">Prev 0.9</span>
             </span>
           </li>
           
@@ -5600,7 +5585,7 @@
             <span class="chip">USD · US</span>
             <span class="econ-ns-title">MBA 30-Year Mortgage Rate</span>
             <span class="econ-vals">
-              <span class="econ-val">Prev 7.35</span>
+              <span class="econ-val">Act 7.32</span><span class="econ-val">Prev 7.35</span>
             </span>
           </li>
           
@@ -5609,7 +5594,16 @@
             <span class="chip">USD · US</span>
             <span class="econ-ns-title">MBA 5/1 ARM Points</span>
             <span class="econ-vals">
-              <span class="econ-val">Prev 0.93</span>
+              <span class="econ-val">Act 1.1</span><span class="econ-val">Prev 0.93</span>
+            </span>
+          </li>
+          
+          <li>
+            <span class="econ-time">20:00</span>
+            <span class="chip">EUR · SK</span>
+            <span class="econ-ns-title">CPI</span>
+            <span class="econ-vals">
+              <span class="econ-val">Act 103.4</span><span class="econ-val">Prev 103.8</span>
             </span>
           </li>
           
@@ -5618,7 +5612,7 @@
             <span class="chip">USD · US</span>
             <span class="econ-ns-title">Retail Sales Ex Autos MoM</span>
             <span class="econ-vals">
-              <span class="econ-val">Est -0.1</span><span class="econ-val">Prev 0.6</span>
+              <span class="econ-val">Act 0</span><span class="econ-val">Est -0.1</span><span class="econ-val">Prev 0.6</span>
             </span>
           </li>
           
@@ -5627,7 +5621,7 @@
             <span class="chip">USD · US</span>
             <span class="econ-ns-title">Retail Sales MoM</span>
             <span class="econ-vals">
-              <span class="econ-val">Est 0</span><span class="econ-val">Prev 0.2</span>
+              <span class="econ-val">Act 0</span><span class="econ-val">Est 0</span><span class="econ-val">Prev 0.3</span>
             </span>
           </li>
           
@@ -5636,7 +5630,7 @@
             <span class="chip">USD · US</span>
             <span class="econ-ns-title">Industrial Production MoM</span>
             <span class="econ-vals">
-              <span class="econ-val">Est 0.1</span><span class="econ-val">Prev -0.4</span>
+              <span class="econ-val">Act -0.1</span><span class="econ-val">Est 0.1</span><span class="econ-val">Prev -0.4</span>
             </span>
           </li>
           
@@ -5645,7 +5639,7 @@
             <span class="chip">USD · US</span>
             <span class="econ-ns-title">S&amp;P Global Services PMI Flash</span>
             <span class="econ-vals">
-              <span class="econ-val">Est 54.5</span>
+              <span class="econ-val">Est 54.4</span>
             </span>
           </li>
           
@@ -5672,7 +5666,7 @@
             <span class="chip">USD · US</span>
             <span class="econ-ns-title">Business Inventories MoM</span>
             <span class="econ-vals">
-              <span class="econ-val">Est 0.7</span><span class="econ-val">Prev 0.5</span>
+              <span class="econ-val">Act 0.7</span><span class="econ-val">Est 0.7</span><span class="econ-val">Prev 0.7</span>
             </span>
           </li>
           
@@ -5681,7 +5675,7 @@
             <span class="chip">USD · US</span>
             <span class="econ-ns-title">NAHB Housing Market Index</span>
             <span class="econ-vals">
-              <span class="econ-val">Est 26</span><span class="econ-val">Prev 25</span>
+              <span class="econ-val">Act 24</span><span class="econ-val">Est 25</span><span class="econ-val">Prev 25</span>
             </span>
           </li>
           
@@ -5690,7 +5684,7 @@
             <span class="chip">USD · US</span>
             <span class="econ-ns-title">EIA Ethanol Production</span>
             <span class="econ-vals">
-              <span class="econ-val">Act 1170</span><span class="econ-val">Prev 1170</span>
+              <span class="econ-val">Act 1205</span><span class="econ-val">Prev 1170</span>
             </span>
           </li>
           
@@ -5699,7 +5693,7 @@
             <span class="chip">USD · US</span>
             <span class="econ-ns-title">EIA Ethanol Stocks</span>
             <span class="econ-vals">
-              <span class="econ-val">Act 23992</span><span class="econ-val">Prev 23992</span>
+              <span class="econ-val">Act 24121</span><span class="econ-val">Prev 23992</span>
             </span>
           </li>
           
@@ -5708,7 +5702,7 @@
             <span class="chip">USD · US</span>
             <span class="econ-ns-title">EIA Crude Oil Stocks Change</span>
             <span class="econ-vals">
-              <span class="econ-val">Prev 2.36</span>
+              <span class="econ-val">Act -2.074</span><span class="econ-val">Est 0.8</span><span class="econ-val">Prev 2.36</span>
             </span>
           </li>
           
@@ -5717,7 +5711,7 @@
             <span class="chip">USD · US</span>
             <span class="econ-ns-title">EIA Gasoline Stocks Change</span>
             <span class="econ-vals">
-              <span class="econ-val">Prev 4.42</span>
+              <span class="econ-val">Act 3.109</span><span class="econ-val">Est 2</span><span class="econ-val">Prev 4.42</span>
             </span>
           </li>
           
@@ -5726,7 +5720,7 @@
             <span class="chip">USD · US</span>
             <span class="econ-ns-title">EIA Crude Oil Exports Change</span>
             <span class="econ-vals">
-              <span class="econ-val">Prev -0.18</span>
+              <span class="econ-val">Act 0.746</span><span class="econ-val">Prev -0.18</span>
             </span>
           </li>
           
@@ -5738,11 +5732,29 @@
         <ul class="econ-ns-list">
           
           <li>
+            <span class="econ-time">00:00</span>
+            <span class="chip">RUB · RU</span>
+            <span class="econ-ns-title">Inflation Rate MoM</span>
+            <span class="econ-vals">
+              <span class="econ-val">Act 0.81</span><span class="econ-val">Est 0.8</span><span class="econ-val">Prev 0.99</span>
+            </span>
+          </li>
+          
+          <li>
+            <span class="econ-time">00:00</span>
+            <span class="chip">RUB · RU</span>
+            <span class="econ-ns-title">Inflation Rate YoY</span>
+            <span class="econ-vals">
+              <span class="econ-val">Act 7.29</span><span class="econ-val">Est 7.2</span><span class="econ-val">Prev 6.87</span>
+            </span>
+          </li>
+          
+          <li>
             <span class="econ-time">03:00</span>
             <span class="chip">ARS · AR</span>
             <span class="econ-ns-title">Wage Index</span>
             <span class="econ-vals">
-              <span class="econ-val">Prev 9647.4</span>
+              <span class="econ-val">Act 9850.43</span><span class="econ-val">Prev 9647.4</span>
             </span>
           </li>
           
@@ -5751,7 +5763,7 @@
             <span class="chip">NZD · NZ</span>
             <span class="econ-ns-title">GDP Growth Rate YoY</span>
             <span class="econ-vals">
-              <span class="econ-val">Est 2.1</span><span class="econ-val">Prev 2.6</span>
+              <span class="econ-val">Act 1.7</span><span class="econ-val">Est 2.1</span><span class="econ-val">Prev 2.3</span>
             </span>
           </li>
           
@@ -5760,7 +5772,25 @@
             <span class="chip">NZD · NZ</span>
             <span class="econ-ns-title">GDP Growth Rate QoQ</span>
             <span class="econ-vals">
-              <span class="econ-val">Est 0.5</span><span class="econ-val">Prev 0.2</span>
+              <span class="econ-val">Act 0.3</span><span class="econ-val">Est 0.5</span><span class="econ-val">Prev 0</span>
+            </span>
+          </li>
+          
+          <li>
+            <span class="econ-time">05:45</span>
+            <span class="chip">NZD · NZ</span>
+            <span class="econ-ns-title">Current Account</span>
+            <span class="econ-vals">
+              <span class="econ-val">Est -9.5</span><span class="econ-val">Prev -9.33</span>
+            </span>
+          </li>
+          
+          <li>
+            <span class="econ-time">05:45</span>
+            <span class="chip">NZD · NZ</span>
+            <span class="econ-ns-title">Current Account Annual</span>
+            <span class="econ-vals">
+              <span class="econ-val">Est -17.3</span><span class="econ-val">Prev -17.1</span>
             </span>
           </li>
           
@@ -5769,7 +5799,7 @@
             <span class="chip">JPY · JP</span>
             <span class="econ-ns-title">Bond Investment by Foreigners</span>
             <span class="econ-vals">
-              <span class="econ-val">Prev 1940.3</span>
+              <span class="econ-val">Act 728</span><span class="econ-val">Prev 1940.3</span>
             </span>
           </li>
           
@@ -5778,7 +5808,7 @@
             <span class="chip">JPY · JP</span>
             <span class="econ-ns-title">Foreign Stock Investment</span>
             <span class="econ-vals">
-              <span class="econ-val">Prev 682.6</span>
+              <span class="econ-val">Act 793.9</span><span class="econ-val">Prev 682.5</span>
             </span>
           </li>
           
@@ -5787,7 +5817,7 @@
             <span class="chip">AUD · AU</span>
             <span class="econ-ns-title">Foreign Currency Liquidity</span>
             <span class="econ-vals">
-              <span class="econ-val">Prev 117.42</span>
+              <span class="econ-val">Act 117.42</span><span class="econ-val">Prev 117.42</span>
             </span>
           </li>
           
@@ -5796,7 +5826,7 @@
             <span class="chip">AUD · AU</span>
             <span class="econ-ns-title">Employment Change</span>
             <span class="econ-vals">
-              <span class="econ-val">Est 25</span><span class="econ-val">Prev -43.5</span>
+              <span class="econ-val">Act 17.9</span><span class="econ-val">Est 25</span><span class="econ-val">Prev -43.9</span>
             </span>
           </li>
           
@@ -5805,7 +5835,7 @@
             <span class="chip">AUD · AU</span>
             <span class="econ-ns-title">Full Time Employment Chg</span>
             <span class="econ-vals">
-              <span class="econ-val">Prev -2.9</span>
+              <span class="econ-val">Act -41.8</span><span class="econ-val">Prev -9.2</span>
             </span>
           </li>
           
@@ -5814,7 +5844,7 @@
             <span class="chip">AUD · AU</span>
             <span class="econ-ns-title">Unemployment Rate</span>
             <span class="econ-vals">
-              <span class="econ-val">Est 4.9</span><span class="econ-val">Prev 4.9</span>
+              <span class="econ-val">Act 4.8</span><span class="econ-val">Est 4.9</span><span class="econ-val">Prev 4.9</span>
             </span>
           </li>
           
@@ -5904,7 +5934,7 @@
             <span class="chip">NOK · NO</span>
             <span class="econ-ns-title">Interest Rate</span>
             <span class="econ-vals">
-              
+              <span class="econ-val">Est 4.5</span>
             </span>
           </li>
           
@@ -6021,7 +6051,7 @@
             <span class="chip">USD · US</span>
             <span class="econ-ns-title">Housing Starts</span>
             <span class="econ-vals">
-              <span class="econ-val">Est 1.253</span><span class="econ-val">Prev 1.309</span>
+              <span class="econ-val">Est 1.254</span><span class="econ-val">Prev 1.309</span>
             </span>
           </li>
           
@@ -6039,7 +6069,7 @@
             <span class="chip">USD · US</span>
             <span class="econ-ns-title">Building Permits Prel</span>
             <span class="econ-vals">
-              <span class="econ-val">Est 1.315</span><span class="econ-val">Prev 1.295</span>
+              <span class="econ-val">Est 1.31</span><span class="econ-val">Prev 1.295</span>
             </span>
           </li>
           
@@ -6093,7 +6123,7 @@
             <span class="chip">USD · US</span>
             <span class="econ-ns-title">Initial Jobless Claims</span>
             <span class="econ-vals">
-              <span class="econ-val">Est 194</span><span class="econ-val">Prev 193</span>
+              <span class="econ-val">Est 195</span><span class="econ-val">Prev 193</span>
             </span>
           </li>
           
@@ -6129,7 +6159,7 @@
             <span class="chip">USD · US</span>
             <span class="econ-ns-title">Pending Home Sales MoM</span>
             <span class="econ-vals">
-              <span class="econ-val">Est 0.3</span><span class="econ-val">Prev -4.7</span>
+              <span class="econ-val">Est -0.1</span><span class="econ-val">Prev -4.7</span>
             </span>
           </li>
           
@@ -6343,7 +6373,7 @@
             <span class="chip">SEK · SE</span>
             <span class="econ-ns-title">Unemployment Rate s.a</span>
             <span class="econ-vals">
-              <span class="econ-val">Prev 8.2</span>
+              <span class="econ-val">Est 8.5</span><span class="econ-val">Prev 8.2</span>
             </span>
           </li>
           
@@ -6352,7 +6382,7 @@
             <span class="chip">GBP · GB</span>
             <span class="econ-ns-title">Retail Sales MoM</span>
             <span class="econ-vals">
-              <span class="econ-val">Est -0.3</span><span class="econ-val">Prev 0.7</span>
+              <span class="econ-val">Est -0.2</span><span class="econ-val">Prev 0.7</span>
             </span>
           </li>
           
@@ -6370,7 +6400,7 @@
             <span class="chip">EUR · DE</span>
             <span class="econ-ns-title">PPI YoY</span>
             <span class="econ-vals">
-              <span class="econ-val">Est 8.1</span><span class="econ-val">Prev 8.1</span>
+              <span class="econ-val">Est 8</span><span class="econ-val">Prev 8.1</span>
             </span>
           </li>
           
@@ -6388,7 +6418,7 @@
             <span class="chip">EUR · DE</span>
             <span class="econ-ns-title">GfK Consumer Confidence</span>
             <span class="econ-vals">
-              <span class="econ-val">Est -29.3</span><span class="econ-val">Prev -30.2</span>
+              <span class="econ-val">Est -29.6</span><span class="econ-val">Prev -30.2</span>
             </span>
           </li>
           
@@ -6442,7 +6472,7 @@
             <span class="chip">USD · US</span>
             <span class="econ-ns-title">Current Account</span>
             <span class="econ-vals">
-              <span class="econ-val">Est -325</span><span class="econ-val">Prev -246</span>
+              <span class="econ-val">Est -320</span><span class="econ-val">Prev -246</span>
             </span>
           </li>
           
@@ -6451,7 +6481,7 @@
             <span class="chip">USD · US</span>
             <span class="econ-ns-title">Michigan Consumer Sentiment Final</span>
             <span class="econ-vals">
-              <span class="econ-val">Est 55.8</span><span class="econ-val">Prev 51.5</span>
+              <span class="econ-val">Est 55.7</span><span class="econ-val">Prev 51.5</span>
             </span>
           </li>
           
@@ -6895,7 +6925,7 @@
             <span class="chip">USD · US</span>
             <span class="econ-ns-title">CB Consumer Confidence</span>
             <span class="econ-vals">
-              <span class="econ-val">Prev 103.3</span>
+              <span class="econ-val">Est 98.2</span><span class="econ-val">Prev 103.3</span>
             </span>
           </li>
           
@@ -7001,7 +7031,7 @@
             <span class="chip">USD · US</span>
             <span class="econ-ns-title">API Crude Oil Stock Change</span>
             <span class="econ-vals">
-              
+              <span class="econ-val">Prev -1.432</span>
             </span>
           </li>
           
@@ -7073,7 +7103,7 @@
             <span class="chip">USD · US</span>
             <span class="econ-ns-title">MBA 5/1 ARM Contract Rate</span>
             <span class="econ-vals">
-              
+              <span class="econ-val">Prev 6.15</span>
             </span>
           </li>
           
@@ -7082,7 +7112,7 @@
             <span class="chip">USD · US</span>
             <span class="econ-ns-title">MBA 5/1 ARM Effective Rate</span>
             <span class="econ-vals">
-              
+              <span class="econ-val">Prev 6.56</span>
             </span>
           </li>
           
@@ -7091,7 +7121,7 @@
             <span class="chip">USD · US</span>
             <span class="econ-ns-title">MBA 15-Year Mortgage Contract Rate</span>
             <span class="econ-vals">
-              
+              <span class="econ-val">Prev 6.59</span>
             </span>
           </li>
           
@@ -7100,7 +7130,7 @@
             <span class="chip">USD · US</span>
             <span class="econ-ns-title">MBA 15-Year Mortgage Effective Rate</span>
             <span class="econ-vals">
-              
+              <span class="econ-val">Prev 6.83</span>
             </span>
           </li>
           
@@ -7109,7 +7139,7 @@
             <span class="chip">USD · US</span>
             <span class="econ-ns-title">MBA 15-Year Mortgage Points</span>
             <span class="econ-vals">
-              
+              <span class="econ-val">Prev 0.97</span>
             </span>
           </li>
           
@@ -7118,7 +7148,7 @@
             <span class="chip">USD · US</span>
             <span class="econ-ns-title">MBA 30-Year Mortgage Rate</span>
             <span class="econ-vals">
-              
+              <span class="econ-val">Prev 7.32</span>
             </span>
           </li>
           
@@ -7127,7 +7157,7 @@
             <span class="chip">USD · US</span>
             <span class="econ-ns-title">MBA 5/1 ARM Points</span>
             <span class="econ-vals">
-              
+              <span class="econ-val">Prev 1.1</span>
             </span>
           </li>
           
@@ -7190,7 +7220,7 @@
             <span class="chip">USD · US</span>
             <span class="econ-ns-title">PCE Price Index MoM</span>
             <span class="econ-vals">
-              <span class="econ-val">Est 0</span><span class="econ-val">Prev 0.3</span>
+              <span class="econ-val">Est 0.1</span><span class="econ-val">Prev 0.3</span>
             </span>
           </li>
           
@@ -7244,7 +7274,7 @@
             <span class="chip">USD · US</span>
             <span class="econ-ns-title">GDP Growth Rate QoQ Final</span>
             <span class="econ-vals">
-              <span class="econ-val">Prev 2.2</span>
+              <span class="econ-val">Est 4.3</span><span class="econ-val">Prev 2.2</span>
             </span>
           </li>
           
@@ -7271,7 +7301,7 @@
             <span class="chip">USD · US</span>
             <span class="econ-ns-title">Durable Goods Orders MoM</span>
             <span class="econ-vals">
-              <span class="econ-val">Prev 0.2</span>
+              <span class="econ-val">Est -0.3</span><span class="econ-val">Prev 0.2</span>
             </span>
           </li>
           
@@ -7280,7 +7310,7 @@
             <span class="chip">USD · US</span>
             <span class="econ-ns-title">Durable Goods Orders Ex Transp MoM</span>
             <span class="econ-vals">
-              <span class="econ-val">Prev 0.5</span>
+              <span class="econ-val">Est 0.5</span><span class="econ-val">Prev 0.5</span>
             </span>
           </li>
           
@@ -7305,27 +7335,9 @@
           <li>
             <span class="econ-time">23:30</span>
             <span class="chip">USD · US</span>
-            <span class="econ-ns-title">EIA Ethanol Production</span>
-            <span class="econ-vals">
-              <span class="econ-val">Prev 1170</span>
-            </span>
-          </li>
-          
-          <li>
-            <span class="econ-time">23:30</span>
-            <span class="chip">USD · US</span>
-            <span class="econ-ns-title">EIA Ethanol Stocks</span>
-            <span class="econ-vals">
-              <span class="econ-val">Prev 23992</span>
-            </span>
-          </li>
-          
-          <li>
-            <span class="econ-time">23:30</span>
-            <span class="chip">USD · US</span>
             <span class="econ-ns-title">EIA Crude Oil Stocks Change</span>
             <span class="econ-vals">
-              
+              <span class="econ-val">Prev -2.074</span>
             </span>
           </li>
           
@@ -7334,7 +7346,7 @@
             <span class="chip">USD · US</span>
             <span class="econ-ns-title">EIA Gasoline Stocks Change</span>
             <span class="econ-vals">
-              
+              <span class="econ-val">Prev 3.109</span>
             </span>
           </li>
           
@@ -7343,7 +7355,7 @@
             <span class="chip">USD · US</span>
             <span class="econ-ns-title">EIA Crude Oil Exports Change</span>
             <span class="econ-vals">
-              
+              <span class="econ-val">Prev 0.746</span>
             </span>
           </li>
           
@@ -7413,7 +7425,7 @@
             <span class="chip">JPY · JP</span>
             <span class="econ-ns-title">Bond Investment by Foreigners</span>
             <span class="econ-vals">
-              
+              <span class="econ-val">Prev 728</span>
             </span>
           </li>
           
@@ -7422,7 +7434,7 @@
             <span class="chip">JPY · JP</span>
             <span class="econ-ns-title">Foreign Stock Investment</span>
             <span class="econ-vals">
-              
+              <span class="econ-val">Prev 793.9</span>
             </span>
           </li>
           
@@ -7432,6 +7444,15 @@
             <span class="econ-ns-title">Leading Economic Index Final</span>
             <span class="econ-vals">
               <span class="econ-val">Prev -1.5</span>
+            </span>
+          </li>
+          
+          <li>
+            <span class="econ-time">13:00</span>
+            <span class="chip">JPY · JP</span>
+            <span class="econ-ns-title">Chain Store Sales YoY</span>
+            <span class="econ-vals">
+              <span class="econ-val">Prev 1.4</span>
             </span>
           </li>
           
@@ -7976,7 +7997,7 @@
 
   // Cache-buster: every generated page embeds its own generation timestamp,
   // so the data files never serve stale from the CDN's 10-minute cache.
-  var dataTS = encodeURIComponent("2026-12-16 00:00 HKT");
+  var dataTS = encodeURIComponent("2026-12-17 10:21 HKT");
   // Dashboard pages set current_date_js to the page date; the archive page
   // leaves it null (no per-day read tracking there).
   var currentDate = null;
@@ -8337,7 +8358,17 @@
     if (!urls.length) return;
 
     // Group by category, ordered like the daily brief's category order.
-    var EXTRA_CAT_COLORS = { "Analytics": "#7c3aed", "Repo Radar": "#0e7490" };
+    var EXTRA_CAT_COLORS = {
+      "Analytics": "#7c3aed", "Repo Radar": "#0f766e",
+      "Research & blogs": "#4338ca", "Macro & markets": "#a16207",
+      "Global Technology": "#7c3aed", "Global AI": "#c026d3",
+      "China AI": "#be185d", "AI Research": "#0369a1",
+      "Semiconductors": "#0e7490", "Electric Vehicles": "#65a30d",
+      "Data Centers": "#b45309", "Space & Aerospace": "#581c87",
+      "Global Economy": "#4338ca", "Equity Markets": "#047857",
+      "Fixed Income": "#92400e", "China Economy": "#be123c",
+      "Hong Kong Economy": "#1d4ed8"
+    };
     var groups = {};
     urls.forEach(function (u) {
       var it = map[u];
@@ -8359,7 +8390,7 @@
       var g = document.createElement("div");
       g.className = "saved-group";
       var html = '<h4 style="color:' + color + ';border-bottom-color:' + color + '">'
-        + esc(name) + "</h4>";
+        + esc(name) + '<span class="saved-group-count">' + items.length + "</span></h4>";
       items.forEach(function (it) {
         var rating = Math.max(0, Math.min(5, parseInt(it.rating, 10) || 0));
         // rating 0 (e.g. repos) shows no stars instead of an empty row.
@@ -8892,15 +8923,26 @@
       // On sign-in: last-writer-wins by savedRev, then write the result back.
       // Union-merge alone resurrects deletions (a removed key is simply absent
       // from the union), so the newer revision is adopted wholesale instead.
+      function needsReconcile() {
+        try { return localStorage.getItem("dmb_sync_merge_v2") !== "1"; } catch (e) { return true; }
+      }
+      function markReconciled() {
+        try { localStorage.setItem("dmb_sync_merge_v2", "1"); } catch (e) {}
+      }
       function initialSync() {
-        userDoc().get().then(function (snap) {
+        return userDoc().get().then(function (snap) {
           var remote = snap.exists ? (snap.data() || {}) : {};
           var remoteSaved = decodeSavedFromRemote(remote.saved);
           var remoteRev = remote.savedRev || 0;
           var localRev = getSavedRev();
           var localSaved = loadSaved();
           var mergedSaved;
-          if (remoteRev > localRev) {
+          if (needsReconcile()) {
+            // One-time reconciliation after sync was restored on the v7 page:
+            // union by URL so items saved offline on either device survive.
+            mergedSaved = mergeSavedMaps(localSaved, remoteSaved);
+            markReconciled();
+          } else if (remoteRev > localRev) {
             // Remote newer: adopt it (deletions stick). A never-synced device
             // (rev 0) may hold pre-sync local items — fold those in.
             mergedSaved = (localRev === 0)
@@ -8910,7 +8952,7 @@
           } else {
             mergedSaved = localSaved;  // local newer: already reflects local deletions
           }
-          var newRev = Date.now();
+          var newRev = Math.max(Date.now(), remoteRev + 1, localRev + 1);
           setSavedRev(newRev);
           var mergedRead = mergeReadMaps(loadRead(), remote.read || {});
           applySyncedState(mergedSaved, mergedRead);
@@ -9037,8 +9079,9 @@
         if (user) {
           syncPush.saved = writeSaved;
           syncPush.read = scheduleReadWrite;
-          initialSync();
-          subscribeRemote();
+          initialSync().then(function () {
+            if (syncUser) subscribeRemote();
+          });
         } else {
           syncPush.saved = function () {};
           syncPush.read = function () {};
@@ -9062,8 +9105,8 @@
 <script>
 (function () {
   var base = ".";
-  var GENERATED_AT = "2026-12-16 00:00 HKT";
-  var TODAY = "2026-12-16";
+  var GENERATED_AT = "2026-12-17 10:21 HKT";
+  var TODAY = "2026-12-17";
   var MONTHS = ["2025-12", "2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12", "2027-01", "2027-02", "2027-03", "2027-04", "2027-05", "2027-06", "2027-07", "2027-08", "2027-09", "2027-10", "2027-11", "2027-12"];
   var START_MONTH = "2026-12";
 

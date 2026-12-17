@@ -707,6 +707,16 @@
     color: var(--accent);
     border-bottom: 1px solid var(--rule);
     padding-bottom: 4px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .saved-group-count {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0;
+    color: var(--muted);
   }
   .saved-item {
     display: flex;
@@ -1257,6 +1267,8 @@
     .save-btn { min-width: 44px; min-height: 44px; padding: 10px; }
     .saved-item .si-remove { min-width: 44px; min-height: 44px; }
     .saved-header { flex-wrap: wrap; }
+    .saved-item .si-headline a { overflow-wrap: anywhere; }
+    .saved-item .si-meta { overflow-wrap: anywhere; }
     .sync-signin { min-height: 44px; }
     /* Archive entry becomes the first pill of the strip */
     .sidebar .sidebar-top { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
@@ -1863,7 +1875,7 @@
   <header class="masthead">
     <div class="kicker">Daily Market Brief</div>
     <h1>Repo Radar</h1>
-    <div class="generated">5 trending GitHub repos · finance/tech weighted · never repeated across days · updated 2026-12-16 00:00 HKT</div>
+    <div class="generated">5 trending GitHub repos · finance/tech weighted · never repeated across days · updated 2026-12-17 10:21 HKT</div>
   </header>
 
   
@@ -1871,28 +1883,28 @@
     <div class="day-jump-wrap">
       <label for="facet-category">Category</label>
       <select id="facet-category" class="day-jump" data-facet="category" data-any-label="All categories">
-        <option value="">All categories (610)</option>
-        <option value="Uncategorised">Uncategorised (237)</option><option value="AI agent">AI agent (166)</option><option value="AI skills">AI skills (29)</option><option value="AI coding assistant">AI coding assistant (17)</option><option value="AI infrastructure">AI infrastructure (14)</option><option value="Learning resources">Learning resources (12)</option><option value="Curated list">Curated list (9)</option><option value="MCP">MCP (8)</option><option value="Self-hosted">Self-hosted (8)</option><option value="Fintech">Fintech (7)</option><option value="Static analysis">Static analysis (6)</option><option value="Document processing">Document processing (5)</option><option value="Local LLM">Local LLM (5)</option><option value="Proxy">Proxy (5)</option><option value="UI components">UI components (5)</option><option value="Video editing">Video editing (5)</option><option value="AI video generation">AI video generation (4)</option><option value="AI memory">AI memory (3)</option><option value="Browser automation">Browser automation (3)</option><option value="Data visualization">Data visualization (3)</option><option value="LLM evaluation">LLM evaluation (3)</option><option value="LLM gateway">LLM gateway (3)</option><option value="LLM inference">LLM inference (3)</option><option value="NLP">NLP (3)</option><option value="RAG">RAG (3)</option><option value="Robotics">Robotics (3)</option><option value="Workflow automation">Workflow automation (3)</option><option value="AI chat">AI chat (2)</option><option value="AI image generation">AI image generation (2)</option><option value="AI workflow">AI workflow (2)</option><option value="Agent sandbox">Agent sandbox (2)</option><option value="Authentication">Authentication (2)</option><option value="Computer vision">Computer vision (2)</option><option value="Emulator">Emulator (2)</option><option value="File manager">File manager (2)</option><option value="Headless browser">Headless browser (2)</option><option value="Image editing">Image editing (2)</option><option value="Speech to text">Speech to text (2)</option><option value="Web scraping">Web scraping (2)</option><option value="AI translation">AI translation (1)</option><option value="AI voice">AI voice (1)</option><option value="Audio production">Audio production (1)</option><option value="Cloud native">Cloud native (1)</option><option value="Crypto trading">Crypto trading (1)</option><option value="File management">File management (1)</option><option value="Kubernetes">Kubernetes (1)</option><option value="LLM training">LLM training (1)</option><option value="Messaging bot">Messaging bot (1)</option><option value="Monitoring">Monitoring (1)</option><option value="Pentesting">Pentesting (1)</option><option value="Resume building">Resume building (1)</option><option value="Search">Search (1)</option><option value="Synthetic data">Synthetic data (1)</option>
+        <option value="">All categories (615)</option>
+        <option value="Uncategorised">Uncategorised (238)</option><option value="AI agent">AI agent (168)</option><option value="AI skills">AI skills (29)</option><option value="AI coding assistant">AI coding assistant (17)</option><option value="AI infrastructure">AI infrastructure (14)</option><option value="Learning resources">Learning resources (12)</option><option value="Curated list">Curated list (9)</option><option value="MCP">MCP (8)</option><option value="Self-hosted">Self-hosted (8)</option><option value="Fintech">Fintech (7)</option><option value="Static analysis">Static analysis (6)</option><option value="Document processing">Document processing (5)</option><option value="Local LLM">Local LLM (5)</option><option value="Proxy">Proxy (5)</option><option value="UI components">UI components (5)</option><option value="Video editing">Video editing (5)</option><option value="AI video generation">AI video generation (4)</option><option value="AI memory">AI memory (3)</option><option value="Browser automation">Browser automation (3)</option><option value="Data visualization">Data visualization (3)</option><option value="LLM evaluation">LLM evaluation (3)</option><option value="LLM gateway">LLM gateway (3)</option><option value="LLM inference">LLM inference (3)</option><option value="NLP">NLP (3)</option><option value="RAG">RAG (3)</option><option value="Robotics">Robotics (3)</option><option value="Workflow automation">Workflow automation (3)</option><option value="AI chat">AI chat (2)</option><option value="AI image generation">AI image generation (2)</option><option value="AI workflow">AI workflow (2)</option><option value="Agent sandbox">Agent sandbox (2)</option><option value="Authentication">Authentication (2)</option><option value="Computer vision">Computer vision (2)</option><option value="Emulator">Emulator (2)</option><option value="File manager">File manager (2)</option><option value="Headless browser">Headless browser (2)</option><option value="Image editing">Image editing (2)</option><option value="Kubernetes">Kubernetes (2)</option><option value="Speech to text">Speech to text (2)</option><option value="Web scraping">Web scraping (2)</option><option value="AI translation">AI translation (1)</option><option value="AI voice">AI voice (1)</option><option value="Audio production">Audio production (1)</option><option value="Cloud native">Cloud native (1)</option><option value="Crypto trading">Crypto trading (1)</option><option value="File management">File management (1)</option><option value="LLM training">LLM training (1)</option><option value="Messaging bot">Messaging bot (1)</option><option value="Monitoring">Monitoring (1)</option><option value="Pentesting">Pentesting (1)</option><option value="Resume building">Resume building (1)</option><option value="Search">Search (1)</option><option value="Synthetic data">Synthetic data (1)</option><option value="Trading bot">Trading bot (1)</option>
       </select>
     </div>
     <div class="day-jump-wrap">
       <label for="facet-language">Language</label>
       <select id="facet-language" class="day-jump" data-facet="language" data-any-label="All languages">
-        <option value="">All languages (610)</option>
-        <option value="Python">Python (208)</option><option value="TypeScript">TypeScript (135)</option><option value="Rust">Rust (87)</option><option value="Go">Go (39)</option><option value="JavaScript">JavaScript (38)</option><option value="—">— (19)</option><option value="C++">C++ (13)</option><option value="HTML">HTML (12)</option><option value="Swift">Swift (11)</option><option value="Shell">Shell (8)</option><option value="Jupyter Notebook">Jupyter Notebook (6)</option><option value="Java">Java (5)</option><option value="C#">C# (4)</option><option value="CSS">CSS (4)</option><option value="Kotlin">Kotlin (4)</option><option value="C">C (3)</option><option value="Lean">Lean (2)</option><option value="Objective-C">Objective-C (2)</option><option value="Assembly">Assembly (1)</option><option value="Astro">Astro (1)</option><option value="Cuda">Cuda (1)</option><option value="Dart">Dart (1)</option><option value="Mojo">Mojo (1)</option><option value="PHP">PHP (1)</option><option value="PowerShell">PowerShell (1)</option><option value="Ruby">Ruby (1)</option><option value="TeX">TeX (1)</option><option value="Zig">Zig (1)</option>
+        <option value="">All languages (615)</option>
+        <option value="Python">Python (209)</option><option value="TypeScript">TypeScript (135)</option><option value="Rust">Rust (89)</option><option value="Go">Go (41)</option><option value="JavaScript">JavaScript (38)</option><option value="—">— (19)</option><option value="C++">C++ (13)</option><option value="HTML">HTML (12)</option><option value="Swift">Swift (11)</option><option value="Shell">Shell (8)</option><option value="Jupyter Notebook">Jupyter Notebook (6)</option><option value="Java">Java (5)</option><option value="C#">C# (4)</option><option value="CSS">CSS (4)</option><option value="Kotlin">Kotlin (4)</option><option value="C">C (3)</option><option value="Lean">Lean (2)</option><option value="Objective-C">Objective-C (2)</option><option value="Assembly">Assembly (1)</option><option value="Astro">Astro (1)</option><option value="Cuda">Cuda (1)</option><option value="Dart">Dart (1)</option><option value="Mojo">Mojo (1)</option><option value="PHP">PHP (1)</option><option value="PowerShell">PowerShell (1)</option><option value="Ruby">Ruby (1)</option><option value="TeX">TeX (1)</option><option value="Zig">Zig (1)</option>
       </select>
     </div>
     <div class="day-jump-wrap">
       <label for="facet-stars">Stars</label>
       <select id="facet-stars" class="day-jump" data-facet="stars" data-any-label="Any stars">
-        <option value="">Any stars (610)</option>
-        <option value="20k+">20k+ (131)</option><option value="10k-20k">10k-20k (48)</option><option value="5k-10k">5k-10k (55)</option><option value="1k-5k">1k-5k (196)</option><option value="under-1k">under-1k (180)</option>
+        <option value="">Any stars (615)</option>
+        <option value="20k+">20k+ (131)</option><option value="10k-20k">10k-20k (48)</option><option value="5k-10k">5k-10k (56)</option><option value="1k-5k">1k-5k (197)</option><option value="under-1k">under-1k (183)</option>
       </select>
     </div>
     <div class="day-jump-wrap">
       <label for="day-jump">Jump to</label>
       <select id="day-jump" class="day-jump">
-        <option value="2026-12-16">2026-12-16 (latest)</option><option value="2026-12-14">2026-12-14</option><option value="2026-12-13">2026-12-13</option><option value="2026-12-12">2026-12-12</option><option value="2026-12-11">2026-12-11</option><option value="2026-12-10">2026-12-10</option><option value="2026-12-09">2026-12-09</option><option value="2026-12-08">2026-12-08</option><option value="2026-12-07">2026-12-07</option><option value="2026-12-06">2026-12-06</option><option value="2026-12-05">2026-12-05</option><option value="2026-12-04">2026-12-04</option><option value="2026-12-03">2026-12-03</option><option value="2026-12-02">2026-12-02</option><option value="2026-12-01">2026-12-01</option><option value="2026-11-30">2026-11-30</option><option value="2026-11-29">2026-11-29</option><option value="2026-11-28">2026-11-28</option><option value="2026-11-27">2026-11-27</option><option value="2026-11-26">2026-11-26</option><option value="2026-11-25">2026-11-25</option><option value="2026-11-24">2026-11-24</option><option value="2026-11-23">2026-11-23</option><option value="2026-11-22">2026-11-22</option><option value="2026-11-21">2026-11-21</option><option value="2026-11-20">2026-11-20</option><option value="2026-11-19">2026-11-19</option><option value="2026-11-18">2026-11-18</option><option value="2026-11-17">2026-11-17</option><option value="2026-11-16">2026-11-16</option><option value="2026-11-15">2026-11-15</option><option value="2026-11-14">2026-11-14</option><option value="2026-11-13">2026-11-13</option><option value="2026-11-12">2026-11-12</option><option value="2026-11-11">2026-11-11</option><option value="2026-11-10">2026-11-10</option><option value="2026-11-09">2026-11-09</option><option value="2026-11-08">2026-11-08</option><option value="2026-11-07">2026-11-07</option><option value="2026-11-06">2026-11-06</option><option value="2026-11-05">2026-11-05</option><option value="2026-11-04">2026-11-04</option><option value="2026-11-03">2026-11-03</option><option value="2026-11-02">2026-11-02</option><option value="2026-11-01">2026-11-01</option><option value="2026-10-31">2026-10-31</option><option value="2026-10-30">2026-10-30</option><option value="2026-10-29">2026-10-29</option><option value="2026-10-28">2026-10-28</option><option value="2026-10-27">2026-10-27</option><option value="2026-10-26">2026-10-26</option><option value="2026-10-25">2026-10-25</option><option value="2026-10-24">2026-10-24</option><option value="2026-10-23">2026-10-23</option><option value="2026-10-22">2026-10-22</option><option value="2026-10-21">2026-10-21</option><option value="2026-10-20">2026-10-20</option><option value="2026-10-19">2026-10-19</option><option value="2026-10-18">2026-10-18</option><option value="2026-10-17">2026-10-17</option><option value="2026-10-16">2026-10-16</option><option value="2026-10-15">2026-10-15</option><option value="2026-10-14">2026-10-14</option><option value="2026-10-13">2026-10-13</option><option value="2026-10-12">2026-10-12</option><option value="2026-10-11">2026-10-11</option><option value="2026-10-10">2026-10-10</option><option value="2026-10-09">2026-10-09</option><option value="2026-10-08">2026-10-08</option><option value="2026-10-07">2026-10-07</option><option value="2026-10-06">2026-10-06</option><option value="2026-10-05">2026-10-05</option><option value="2026-10-04">2026-10-04</option><option value="2026-10-03">2026-10-03</option><option value="2026-10-02">2026-10-02</option><option value="2026-10-01">2026-10-01</option><option value="2026-09-29">2026-09-29</option><option value="2026-09-28">2026-09-28</option><option value="2026-09-27">2026-09-27</option><option value="2026-09-26">2026-09-26</option><option value="2026-09-25">2026-09-25</option><option value="2026-09-24">2026-09-24</option><option value="2026-09-23">2026-09-23</option><option value="2026-09-22">2026-09-22</option><option value="2026-09-21">2026-09-21</option><option value="2026-09-20">2026-09-20</option><option value="2026-09-19">2026-09-19</option><option value="2026-09-18">2026-09-18</option><option value="2026-09-17">2026-09-17</option><option value="2026-09-16">2026-09-16</option><option value="2026-09-15">2026-09-15</option><option value="2026-09-14">2026-09-14</option><option value="2026-09-13">2026-09-13</option><option value="2026-09-12">2026-09-12</option><option value="2026-09-11">2026-09-11</option><option value="2026-09-10">2026-09-10</option><option value="2026-09-09">2026-09-09</option><option value="2026-09-08">2026-09-08</option><option value="2026-09-07">2026-09-07</option><option value="2026-09-06">2026-09-06</option><option value="2026-09-05">2026-09-05</option><option value="2026-09-04">2026-09-04</option><option value="2026-09-03">2026-09-03</option><option value="2026-09-02">2026-09-02</option><option value="2026-09-01">2026-09-01</option><option value="2026-08-31">2026-08-31</option><option value="2026-08-30">2026-08-30</option><option value="2026-08-29">2026-08-29</option><option value="2026-08-28">2026-08-28</option><option value="2026-08-27">2026-08-27</option><option value="2026-08-26">2026-08-26</option><option value="2026-08-25">2026-08-25</option><option value="2026-08-24">2026-08-24</option><option value="2026-08-23">2026-08-23</option><option value="2026-08-22">2026-08-22</option><option value="2026-08-21">2026-08-21</option><option value="2026-08-20">2026-08-20</option><option value="2026-08-19">2026-08-19</option><option value="2026-08-18">2026-08-18</option><option value="2026-08-17">2026-08-17</option><option value="2026-08-16">2026-08-16</option><option value="2026-08-15">2026-08-15</option><option value="2026-08-14">2026-08-14</option><option value="2026-08-13">2026-08-13</option>
+        <option value="2026-12-17">2026-12-17 (latest)</option><option value="2026-12-16">2026-12-16</option><option value="2026-12-14">2026-12-14</option><option value="2026-12-13">2026-12-13</option><option value="2026-12-12">2026-12-12</option><option value="2026-12-11">2026-12-11</option><option value="2026-12-10">2026-12-10</option><option value="2026-12-09">2026-12-09</option><option value="2026-12-08">2026-12-08</option><option value="2026-12-07">2026-12-07</option><option value="2026-12-06">2026-12-06</option><option value="2026-12-05">2026-12-05</option><option value="2026-12-04">2026-12-04</option><option value="2026-12-03">2026-12-03</option><option value="2026-12-02">2026-12-02</option><option value="2026-12-01">2026-12-01</option><option value="2026-11-30">2026-11-30</option><option value="2026-11-29">2026-11-29</option><option value="2026-11-28">2026-11-28</option><option value="2026-11-27">2026-11-27</option><option value="2026-11-26">2026-11-26</option><option value="2026-11-25">2026-11-25</option><option value="2026-11-24">2026-11-24</option><option value="2026-11-23">2026-11-23</option><option value="2026-11-22">2026-11-22</option><option value="2026-11-21">2026-11-21</option><option value="2026-11-20">2026-11-20</option><option value="2026-11-19">2026-11-19</option><option value="2026-11-18">2026-11-18</option><option value="2026-11-17">2026-11-17</option><option value="2026-11-16">2026-11-16</option><option value="2026-11-15">2026-11-15</option><option value="2026-11-14">2026-11-14</option><option value="2026-11-13">2026-11-13</option><option value="2026-11-12">2026-11-12</option><option value="2026-11-11">2026-11-11</option><option value="2026-11-10">2026-11-10</option><option value="2026-11-09">2026-11-09</option><option value="2026-11-08">2026-11-08</option><option value="2026-11-07">2026-11-07</option><option value="2026-11-06">2026-11-06</option><option value="2026-11-05">2026-11-05</option><option value="2026-11-04">2026-11-04</option><option value="2026-11-03">2026-11-03</option><option value="2026-11-02">2026-11-02</option><option value="2026-11-01">2026-11-01</option><option value="2026-10-31">2026-10-31</option><option value="2026-10-30">2026-10-30</option><option value="2026-10-29">2026-10-29</option><option value="2026-10-28">2026-10-28</option><option value="2026-10-27">2026-10-27</option><option value="2026-10-26">2026-10-26</option><option value="2026-10-25">2026-10-25</option><option value="2026-10-24">2026-10-24</option><option value="2026-10-23">2026-10-23</option><option value="2026-10-22">2026-10-22</option><option value="2026-10-21">2026-10-21</option><option value="2026-10-20">2026-10-20</option><option value="2026-10-19">2026-10-19</option><option value="2026-10-18">2026-10-18</option><option value="2026-10-17">2026-10-17</option><option value="2026-10-16">2026-10-16</option><option value="2026-10-15">2026-10-15</option><option value="2026-10-14">2026-10-14</option><option value="2026-10-13">2026-10-13</option><option value="2026-10-12">2026-10-12</option><option value="2026-10-11">2026-10-11</option><option value="2026-10-10">2026-10-10</option><option value="2026-10-09">2026-10-09</option><option value="2026-10-08">2026-10-08</option><option value="2026-10-07">2026-10-07</option><option value="2026-10-06">2026-10-06</option><option value="2026-10-05">2026-10-05</option><option value="2026-10-04">2026-10-04</option><option value="2026-10-03">2026-10-03</option><option value="2026-10-02">2026-10-02</option><option value="2026-10-01">2026-10-01</option><option value="2026-09-29">2026-09-29</option><option value="2026-09-28">2026-09-28</option><option value="2026-09-27">2026-09-27</option><option value="2026-09-26">2026-09-26</option><option value="2026-09-25">2026-09-25</option><option value="2026-09-24">2026-09-24</option><option value="2026-09-23">2026-09-23</option><option value="2026-09-22">2026-09-22</option><option value="2026-09-21">2026-09-21</option><option value="2026-09-20">2026-09-20</option><option value="2026-09-19">2026-09-19</option><option value="2026-09-18">2026-09-18</option><option value="2026-09-17">2026-09-17</option><option value="2026-09-16">2026-09-16</option><option value="2026-09-15">2026-09-15</option><option value="2026-09-14">2026-09-14</option><option value="2026-09-13">2026-09-13</option><option value="2026-09-12">2026-09-12</option><option value="2026-09-11">2026-09-11</option><option value="2026-09-10">2026-09-10</option><option value="2026-09-09">2026-09-09</option><option value="2026-09-08">2026-09-08</option><option value="2026-09-07">2026-09-07</option><option value="2026-09-06">2026-09-06</option><option value="2026-09-05">2026-09-05</option><option value="2026-09-04">2026-09-04</option><option value="2026-09-03">2026-09-03</option><option value="2026-09-02">2026-09-02</option><option value="2026-09-01">2026-09-01</option><option value="2026-08-31">2026-08-31</option><option value="2026-08-30">2026-08-30</option><option value="2026-08-29">2026-08-29</option><option value="2026-08-28">2026-08-28</option><option value="2026-08-27">2026-08-27</option><option value="2026-08-26">2026-08-26</option><option value="2026-08-25">2026-08-25</option><option value="2026-08-24">2026-08-24</option><option value="2026-08-23">2026-08-23</option><option value="2026-08-22">2026-08-22</option><option value="2026-08-21">2026-08-21</option><option value="2026-08-20">2026-08-20</option><option value="2026-08-19">2026-08-19</option><option value="2026-08-18">2026-08-18</option><option value="2026-08-17">2026-08-17</option><option value="2026-08-16">2026-08-16</option><option value="2026-08-15">2026-08-15</option><option value="2026-08-14">2026-08-14</option><option value="2026-08-13">2026-08-13</option>
       </select>
     </div>
     <button type="button" id="filter-reset" class="filter-btn" hidden>Reset</button>
@@ -1901,11 +1913,198 @@
   <p class="empty-note" id="filter-empty" hidden>No repos match these filters.</p>
 
   
-  <details class="day-group" id="day-2026-12-16" data-day="2026-12-16" open>
+  <details class="day-group" id="day-2026-12-17" data-day="2026-12-17" open>
+    <summary class="day-bar">
+      <svg class="day-chevron" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="day-date">2026-12-17</span>
+      <span class="day-tag">Today</span>
+      <span class="day-meta">5 repo(s) · 4 category(s)</span>
+    </summary>
+    <div class="day-body">
+      
+      <section class="desk" data-facet-group data-category="AI agent">
+        <h2>AI agent</h2>
+        
+        <article class="repo-card" data-facet-item data-facet-category="AI agent" data-facet-language="Go" data-facet-stars="under-1k">
+          <div class="rc-head">
+            <span class="chip">Go</span>
+            <span class="chip stars">765★</span>
+          </div>
+          <h3><a href="https://github.com/StaysUp/agentbus" target="_blank" rel="noopener">StaysUp/agentbus</a></h3>
+          <p class="rc-oneliner">A cross-vendor middleware gateway for managing and monitoring coding agent interactions.</p>
+          <img class="repo-img" src="./data/repo-radar-img/2026-12-17/StaysUp_agentbus_0.jpg" alt="AgentBus 0.6.16: a founder agent hires a team from one brief, Claude and Gemini build at the same time, Codex checks the work until it finds nothing, and the map shows who asked whom and what it cost. Click to watch the 90-second demo." loading="lazy">
+          
+          
+          <ul class="rc-bullets">
+            <li>Acts as a centralized proxy for model API calls, tracking costs and conversation history.</li><li>Provides a unified interface for multiple LLM providers, simplifying agentic infrastructure.</li><li>Essential for observability and cost governance in enterprise agentic workflows.</li><li>Supports standardized logging and auditing of agent-to-model communication.</li>
+          </ul>
+          
+          <div class="bc-footer">
+            <div class="bc-url"><a href="https://github.com/StaysUp/agentbus" target="_blank" rel="noopener">https://github.com/StaysUp/agentbus</a></div>
+            <button type="button" class="save-btn" aria-label="Save this repo" title="Save this repo"
+                    data-save-url="https://github.com/StaysUp/agentbus"
+                    data-save-title="StaysUp/agentbus"
+                    data-save-source="Go"
+                    data-save-category="Repo Radar"
+                    data-save-rating="0"
+                    data-save-date="2026-12-17">
+              <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+                <path d="M6.5 2.5h11a1 1 0 0 1 1 1v18l-6.5-4.2-6.5 4.2v-18a1 1 0 0 1 1-1z"
+                      fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </article>
+        
+        <article class="repo-card" data-facet-item data-facet-category="AI agent" data-facet-language="Rust" data-facet-stars="1k-5k">
+          <div class="rc-head">
+            <span class="chip">Rust</span>
+            <span class="chip stars">1243★</span>
+          </div>
+          <h3><a href="https://github.com/lymvista/DeskDive" target="_blank" rel="noopener">lymvista/DeskDive</a></h3>
+          <p class="rc-oneliner">A high-performance, lightweight Rust-based desktop automation tool for LLM-driven workflows.</p>
+          <img class="repo-img" src="./data/repo-radar-img/2026-12-17/lymvista_DeskDive_0.jpg" alt="DeskDive four-step capture, planner/router, safety gate, and local executor loop" loading="lazy">
+          <img class="repo-img" src="./data/repo-radar-img/2026-12-17/lymvista_DeskDive_1.jpg" alt="DeskDive compared with OpenAI Skydive as of December 2026" loading="lazy">
+          
+          <ul class="rc-bullets">
+            <li>Written in Rust, achieving &lt;6ms capture latency with a 16MB footprint.</li><li>Supports cross-platform desktop control via DeepSeek, Gemini, Ollama, and MCP.</li><li>Enables agentic control of local desktop environments through voice or text inputs.</li><li>Provides a low-latency infrastructure layer for building autonomous desktop agents.</li>
+          </ul>
+          
+          <div class="bc-footer">
+            <div class="bc-url"><a href="https://github.com/lymvista/DeskDive" target="_blank" rel="noopener">https://github.com/lymvista/DeskDive</a></div>
+            <button type="button" class="save-btn" aria-label="Save this repo" title="Save this repo"
+                    data-save-url="https://github.com/lymvista/DeskDive"
+                    data-save-title="lymvista/DeskDive"
+                    data-save-source="Rust"
+                    data-save-category="Repo Radar"
+                    data-save-rating="0"
+                    data-save-date="2026-12-17">
+              <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+                <path d="M6.5 2.5h11a1 1 0 0 1 1 1v18l-6.5-4.2-6.5 4.2v-18a1 1 0 0 1 1-1z"
+                      fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </article>
+        
+      </section>
+      
+      <section class="desk" data-facet-group data-category="Kubernetes">
+        <h2>Kubernetes</h2>
+        
+        <article class="repo-card" data-facet-item data-facet-category="Kubernetes" data-facet-language="Go" data-facet-stars="5k-10k">
+          <div class="rc-head">
+            <span class="chip">Go</span>
+            <span class="chip stars">5505★</span>
+          </div>
+          <h3><a href="https://github.com/Project-HAMi/HAMi" target="_blank" rel="noopener">Project-HAMi/HAMi</a></h3>
+          <p class="rc-oneliner">A Kubernetes-native solution for heterogeneous GPU sharing to optimize resource utilization.</p>
+          
+          
+          
+          <ul class="rc-bullets">
+            <li>Built in Go, leveraging Kubernetes device plugins and custom resource definitions.</li><li>Enables fine-grained GPU memory and compute sharing across multiple containers.</li><li>Reduces infrastructure costs for AI/ML workloads by maximizing GPU utilization.</li><li>Ideal for high-density LLM inference and training environments in cloud-native stacks.</li>
+          </ul>
+          
+          <div class="bc-footer">
+            <div class="bc-url"><a href="https://github.com/Project-HAMi/HAMi" target="_blank" rel="noopener">https://github.com/Project-HAMi/HAMi</a></div>
+            <button type="button" class="save-btn" aria-label="Save this repo" title="Save this repo"
+                    data-save-url="https://github.com/Project-HAMi/HAMi"
+                    data-save-title="Project-HAMi/HAMi"
+                    data-save-source="Go"
+                    data-save-category="Repo Radar"
+                    data-save-rating="0"
+                    data-save-date="2026-12-17">
+              <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+                <path d="M6.5 2.5h11a1 1 0 0 1 1 1v18l-6.5-4.2-6.5 4.2v-18a1 1 0 0 1 1-1z"
+                      fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </article>
+        
+      </section>
+      
+      <section class="desk" data-facet-group data-category="Trading bot">
+        <h2>Trading bot</h2>
+        
+        <article class="repo-card" data-facet-item data-facet-category="Trading bot" data-facet-language="Python" data-facet-stars="under-1k">
+          <div class="rc-head">
+            <span class="chip">Python</span>
+            <span class="chip stars">250★</span>
+          </div>
+          <h3><a href="https://github.com/Linus-Ma/CryptoPerpML" target="_blank" rel="noopener">Linus-Ma/CryptoPerpML</a></h3>
+          <p class="rc-oneliner">A quantitative research and systematic trading framework for cryptocurrency perpetual futures.</p>
+          
+          
+          
+          <ul class="rc-bullets">
+            <li>Developed in Python using PyTorch for deep learning-based CTA strategies.</li><li>Includes an event-driven backtesting engine and walk-forward validation modules.</li><li>Features built-in portfolio risk management and systematic execution controls.</li><li>Designed for quant researchers building automated trading systems for crypto markets.</li>
+          </ul>
+          
+          <div class="bc-footer">
+            <div class="bc-url"><a href="https://github.com/Linus-Ma/CryptoPerpML" target="_blank" rel="noopener">https://github.com/Linus-Ma/CryptoPerpML</a></div>
+            <button type="button" class="save-btn" aria-label="Save this repo" title="Save this repo"
+                    data-save-url="https://github.com/Linus-Ma/CryptoPerpML"
+                    data-save-title="Linus-Ma/CryptoPerpML"
+                    data-save-source="Python"
+                    data-save-category="Repo Radar"
+                    data-save-rating="0"
+                    data-save-date="2026-12-17">
+              <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+                <path d="M6.5 2.5h11a1 1 0 0 1 1 1v18l-6.5-4.2-6.5 4.2v-18a1 1 0 0 1 1-1z"
+                      fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </article>
+        
+      </section>
+      
+      <section class="desk" data-facet-group data-category="Uncategorised">
+        <h2>Uncategorised</h2>
+        
+        <article class="repo-card" data-facet-item data-facet-category="Uncategorised" data-facet-language="Rust" data-facet-stars="under-1k">
+          <div class="rc-head">
+            <span class="chip">Rust</span>
+            <span class="chip stars">359★</span>
+          </div>
+          <h3><a href="https://github.com/PostHog/tastelab" target="_blank" rel="noopener">PostHog/tastelab</a></h3>
+          <p class="rc-oneliner">An interactive server for calibrating UI, motion, and copy between humans and AI coding agents.</p>
+          
+          
+          
+          <ul class="rc-bullets">
+            <li>Built in Rust to provide high-performance feedback loops for design systems.</li><li>Facilitates real-time synchronization between AI-generated code and human design intent.</li><li>Optimizes the &#39;vibe coding&#39; workflow by ensuring AI outputs adhere to strict UI/UX constraints.</li><li>Useful for engineering teams integrating agentic workflows into their frontend development lifecycle.</li>
+          </ul>
+          
+          <div class="bc-footer">
+            <div class="bc-url"><a href="https://github.com/PostHog/tastelab" target="_blank" rel="noopener">https://github.com/PostHog/tastelab</a></div>
+            <button type="button" class="save-btn" aria-label="Save this repo" title="Save this repo"
+                    data-save-url="https://github.com/PostHog/tastelab"
+                    data-save-title="PostHog/tastelab"
+                    data-save-source="Rust"
+                    data-save-category="Repo Radar"
+                    data-save-rating="0"
+                    data-save-date="2026-12-17">
+              <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+                <path d="M6.5 2.5h11a1 1 0 0 1 1 1v18l-6.5-4.2-6.5 4.2v-18a1 1 0 0 1 1-1z"
+                      fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </article>
+        
+      </section>
+      
+    </div>
+  </details>
+  
+  <details class="day-group" id="day-2026-12-16" data-day="2026-12-16">
     <summary class="day-bar">
       <svg class="day-chevron" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span class="day-date">2026-12-16</span>
-      <span class="day-tag">Today</span>
+      
       <span class="day-meta">5 repo(s) · 3 category(s)</span>
     </summary>
     <div class="day-body">
@@ -24185,7 +24384,7 @@
 
   // Cache-buster: every generated page embeds its own generation timestamp,
   // so the data files never serve stale from the CDN's 10-minute cache.
-  var dataTS = encodeURIComponent("2026-12-16 00:00 HKT");
+  var dataTS = encodeURIComponent("2026-12-17 10:21 HKT");
   // Dashboard pages set current_date_js to the page date; the archive page
   // leaves it null (no per-day read tracking there).
   var currentDate = null;
@@ -24546,7 +24745,17 @@
     if (!urls.length) return;
 
     // Group by category, ordered like the daily brief's category order.
-    var EXTRA_CAT_COLORS = { "Analytics": "#7c3aed", "Repo Radar": "#0e7490" };
+    var EXTRA_CAT_COLORS = {
+      "Analytics": "#7c3aed", "Repo Radar": "#0f766e",
+      "Research & blogs": "#4338ca", "Macro & markets": "#a16207",
+      "Global Technology": "#7c3aed", "Global AI": "#c026d3",
+      "China AI": "#be185d", "AI Research": "#0369a1",
+      "Semiconductors": "#0e7490", "Electric Vehicles": "#65a30d",
+      "Data Centers": "#b45309", "Space & Aerospace": "#581c87",
+      "Global Economy": "#4338ca", "Equity Markets": "#047857",
+      "Fixed Income": "#92400e", "China Economy": "#be123c",
+      "Hong Kong Economy": "#1d4ed8"
+    };
     var groups = {};
     urls.forEach(function (u) {
       var it = map[u];
@@ -24568,7 +24777,7 @@
       var g = document.createElement("div");
       g.className = "saved-group";
       var html = '<h4 style="color:' + color + ';border-bottom-color:' + color + '">'
-        + esc(name) + "</h4>";
+        + esc(name) + '<span class="saved-group-count">' + items.length + "</span></h4>";
       items.forEach(function (it) {
         var rating = Math.max(0, Math.min(5, parseInt(it.rating, 10) || 0));
         // rating 0 (e.g. repos) shows no stars instead of an empty row.
@@ -25101,15 +25310,26 @@
       // On sign-in: last-writer-wins by savedRev, then write the result back.
       // Union-merge alone resurrects deletions (a removed key is simply absent
       // from the union), so the newer revision is adopted wholesale instead.
+      function needsReconcile() {
+        try { return localStorage.getItem("dmb_sync_merge_v2") !== "1"; } catch (e) { return true; }
+      }
+      function markReconciled() {
+        try { localStorage.setItem("dmb_sync_merge_v2", "1"); } catch (e) {}
+      }
       function initialSync() {
-        userDoc().get().then(function (snap) {
+        return userDoc().get().then(function (snap) {
           var remote = snap.exists ? (snap.data() || {}) : {};
           var remoteSaved = decodeSavedFromRemote(remote.saved);
           var remoteRev = remote.savedRev || 0;
           var localRev = getSavedRev();
           var localSaved = loadSaved();
           var mergedSaved;
-          if (remoteRev > localRev) {
+          if (needsReconcile()) {
+            // One-time reconciliation after sync was restored on the v7 page:
+            // union by URL so items saved offline on either device survive.
+            mergedSaved = mergeSavedMaps(localSaved, remoteSaved);
+            markReconciled();
+          } else if (remoteRev > localRev) {
             // Remote newer: adopt it (deletions stick). A never-synced device
             // (rev 0) may hold pre-sync local items — fold those in.
             mergedSaved = (localRev === 0)
@@ -25119,7 +25339,7 @@
           } else {
             mergedSaved = localSaved;  // local newer: already reflects local deletions
           }
-          var newRev = Date.now();
+          var newRev = Math.max(Date.now(), remoteRev + 1, localRev + 1);
           setSavedRev(newRev);
           var mergedRead = mergeReadMaps(loadRead(), remote.read || {});
           applySyncedState(mergedSaved, mergedRead);
@@ -25246,8 +25466,9 @@
         if (user) {
           syncPush.saved = writeSaved;
           syncPush.read = scheduleReadWrite;
-          initialSync();
-          subscribeRemote();
+          initialSync().then(function () {
+            if (syncUser) subscribeRemote();
+          });
         } else {
           syncPush.saved = function () {};
           syncPush.read = function () {};

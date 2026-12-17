@@ -707,6 +707,16 @@
     color: var(--accent);
     border-bottom: 1px solid var(--rule);
     padding-bottom: 4px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .saved-group-count {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0;
+    color: var(--muted);
   }
   .saved-item {
     display: flex;
@@ -1257,6 +1267,8 @@
     .save-btn { min-width: 44px; min-height: 44px; padding: 10px; }
     .saved-item .si-remove { min-width: 44px; min-height: 44px; }
     .saved-header { flex-wrap: wrap; }
+    .saved-item .si-headline a { overflow-wrap: anywhere; }
+    .saved-item .si-meta { overflow-wrap: anywhere; }
     .sync-signin { min-height: 44px; }
     /* Archive entry becomes the first pill of the strip */
     .sidebar .sidebar-top { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
@@ -1918,7 +1930,7 @@
 
   // Cache-buster: every generated page embeds its own generation timestamp,
   // so the data files never serve stale from the CDN's 10-minute cache.
-  var dataTS = encodeURIComponent("2026-12-16 00:00 HKT");
+  var dataTS = encodeURIComponent("2026-12-17 10:21 HKT");
   // Dashboard pages set current_date_js to the page date; the archive page
   // leaves it null (no per-day read tracking there).
   var currentDate = null;
@@ -2279,7 +2291,17 @@
     if (!urls.length) return;
 
     // Group by category, ordered like the daily brief's category order.
-    var EXTRA_CAT_COLORS = { "Analytics": "#7c3aed", "Repo Radar": "#0e7490" };
+    var EXTRA_CAT_COLORS = {
+      "Analytics": "#7c3aed", "Repo Radar": "#0f766e",
+      "Research & blogs": "#4338ca", "Macro & markets": "#a16207",
+      "Global Technology": "#7c3aed", "Global AI": "#c026d3",
+      "China AI": "#be185d", "AI Research": "#0369a1",
+      "Semiconductors": "#0e7490", "Electric Vehicles": "#65a30d",
+      "Data Centers": "#b45309", "Space & Aerospace": "#581c87",
+      "Global Economy": "#4338ca", "Equity Markets": "#047857",
+      "Fixed Income": "#92400e", "China Economy": "#be123c",
+      "Hong Kong Economy": "#1d4ed8"
+    };
     var groups = {};
     urls.forEach(function (u) {
       var it = map[u];
@@ -2301,7 +2323,7 @@
       var g = document.createElement("div");
       g.className = "saved-group";
       var html = '<h4 style="color:' + color + ';border-bottom-color:' + color + '">'
-        + esc(name) + "</h4>";
+        + esc(name) + '<span class="saved-group-count">' + items.length + "</span></h4>";
       items.forEach(function (it) {
         var rating = Math.max(0, Math.min(5, parseInt(it.rating, 10) || 0));
         // rating 0 (e.g. repos) shows no stars instead of an empty row.
@@ -2834,15 +2856,26 @@
       // On sign-in: last-writer-wins by savedRev, then write the result back.
       // Union-merge alone resurrects deletions (a removed key is simply absent
       // from the union), so the newer revision is adopted wholesale instead.
+      function needsReconcile() {
+        try { return localStorage.getItem("dmb_sync_merge_v2") !== "1"; } catch (e) { return true; }
+      }
+      function markReconciled() {
+        try { localStorage.setItem("dmb_sync_merge_v2", "1"); } catch (e) {}
+      }
       function initialSync() {
-        userDoc().get().then(function (snap) {
+        return userDoc().get().then(function (snap) {
           var remote = snap.exists ? (snap.data() || {}) : {};
           var remoteSaved = decodeSavedFromRemote(remote.saved);
           var remoteRev = remote.savedRev || 0;
           var localRev = getSavedRev();
           var localSaved = loadSaved();
           var mergedSaved;
-          if (remoteRev > localRev) {
+          if (needsReconcile()) {
+            // One-time reconciliation after sync was restored on the v7 page:
+            // union by URL so items saved offline on either device survive.
+            mergedSaved = mergeSavedMaps(localSaved, remoteSaved);
+            markReconciled();
+          } else if (remoteRev > localRev) {
             // Remote newer: adopt it (deletions stick). A never-synced device
             // (rev 0) may hold pre-sync local items — fold those in.
             mergedSaved = (localRev === 0)
@@ -2852,7 +2885,7 @@
           } else {
             mergedSaved = localSaved;  // local newer: already reflects local deletions
           }
-          var newRev = Date.now();
+          var newRev = Math.max(Date.now(), remoteRev + 1, localRev + 1);
           setSavedRev(newRev);
           var mergedRead = mergeReadMaps(loadRead(), remote.read || {});
           applySyncedState(mergedSaved, mergedRead);
@@ -2979,8 +3012,9 @@
         if (user) {
           syncPush.saved = writeSaved;
           syncPush.read = scheduleReadWrite;
-          initialSync();
-          subscribeRemote();
+          initialSync().then(function () {
+            if (syncUser) subscribeRemote();
+          });
         } else {
           syncPush.saved = function () {};
           syncPush.read = function () {};

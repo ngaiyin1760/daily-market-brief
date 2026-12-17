@@ -1,100 +1,109 @@
 {
- "generated_at": "2026-12-16 00:00 HKT",
+ "generated_at": "2026-12-17 10:21 HKT",
  "repos": [
   {
-   "name": "OpenMontageInc/OpenMontage",
-   "url": "https://github.com/OpenMontageInc/OpenMontage",
+   "name": "Project-HAMi/HAMi",
+   "url": "https://github.com/Project-HAMi/HAMi",
+   "language": "Go",
+   "description": "Heterogeneous GPU Sharing on Kubernetes",
+   "keywords": [
+    "Kubernetes"
+   ],
+   "trendshift_pos": 21,
+   "stars": 5505,
+   "fork": false,
+   "parent_name": "",
+   "one_liner": "A Kubernetes-native solution for heterogeneous GPU sharing to optimize resource utilization.",
+   "bullets": [
+    "Built in Go, leveraging Kubernetes device plugins and custom resource definitions.",
+    "Enables fine-grained GPU memory and compute sharing across multiple containers.",
+    "Reduces infrastructure costs for AI/ML workloads by maximizing GPU utilization.",
+    "Ideal for high-density LLM inference and training environments in cloud-native stacks."
+   ]
+  },
+  {
+   "name": "StaysUp/agentbus",
+   "url": "https://github.com/StaysUp/agentbus",
+   "language": "Go",
+   "description": "Cross-vendor middleware for coding agents: every model call, its cost and the full conversation, through one gateway.",
+   "keywords": [
+    "AI agent",
+    "AI coding assistant"
+   ],
+   "trendshift_pos": 2,
+   "stars": 765,
+   "fork": false,
+   "parent_name": "",
+   "one_liner": "A cross-vendor middleware gateway for managing and monitoring coding agent interactions.",
+   "bullets": [
+    "Acts as a centralized proxy for model API calls, tracking costs and conversation history.",
+    "Provides a unified interface for multiple LLM providers, simplifying agentic infrastructure.",
+    "Essential for observability and cost governance in enterprise agentic workflows.",
+    "Supports standardized logging and auditing of agent-to-model communication."
+   ],
+   "img": "StaysUp_agentbus_0.jpg",
+   "img_alt": "AgentBus 0.6.16: a founder agent hires a team from one brief, Claude and Gemini build at the same time, Codex checks the work until it finds nothing, and the map shows who asked whom and what it cost. Click to watch the 90-second demo."
+  },
+  {
+   "name": "Linus-Ma/CryptoPerpML",
+   "url": "https://github.com/Linus-Ma/CryptoPerpML",
    "language": "Python",
-   "description": "Create and edit videos with AI agents. OpenMontage is an open-source video production system that turns plain-language prompts into complete videos, from scripting and animation to voiceovers, editing and final rendering.",
+   "description": "Deep learning CTA system for cryptocurrency perpetual futures. Quantitative research and systematic trading with PyTorch, walk-forward validation, event-driven backtesting, portfolio risk controls and autonomous cloud paper trading. Includes an offline replay.",
+   "keywords": [
+    "Trading bot"
+   ],
+   "trendshift_pos": 7,
+   "stars": 250,
+   "fork": false,
+   "parent_name": "",
+   "one_liner": "A quantitative research and systematic trading framework for cryptocurrency perpetual futures.",
+   "bullets": [
+    "Developed in Python using PyTorch for deep learning-based CTA strategies.",
+    "Includes an event-driven backtesting engine and walk-forward validation modules.",
+    "Features built-in portfolio risk management and systematic execution controls.",
+    "Designed for quant researchers building automated trading systems for crypto markets."
+   ]
+  },
+  {
+   "name": "lymvista/DeskDive",
+   "url": "https://github.com/lymvista/DeskDive",
+   "language": "Rust",
+   "description": "Open-source 16 MB Rust alternative to OpenAI Skydive for Linux, Windows & macOS. <6 ms capture, DeepSeek / Gemini Live / Ollama / any model + stdio MCP.",
    "keywords": [
     "AI agent"
    ],
-   "trendshift_pos": 10,
-   "stars": 88455,
+   "trendshift_pos": 14,
+   "stars": 1243,
    "fork": false,
    "parent_name": "",
-   "one_liner": "An open-source AI-driven video production system that automates scripting, animation, and editing via natural language prompts.",
+   "one_liner": "A high-performance, lightweight Rust-based desktop automation tool for LLM-driven workflows.",
    "bullets": [
-    "Built as an agentic framework for end-to-end video generation.",
-    "Integrates LLMs for scriptwriting and automated animation pipelines.",
-    "Designed for rapid content creation and automated media production workflows.",
-    "Supports complex editing tasks through plain-language instruction."
-   ]
-  },
-  {
-   "name": "Gradiated/grad",
-   "url": "https://github.com/Gradiated/grad",
-   "language": "TypeScript",
-   "description": "Open-source post-training stack for developers. Train, evaluate and ship task-specific models.",
-   "keywords": [
-    "LLM training"
+    "Written in Rust, achieving <6ms capture latency with a 16MB footprint.",
+    "Supports cross-platform desktop control via DeepSeek, Gemini, Ollama, and MCP.",
+    "Enables agentic control of local desktop environments through voice or text inputs.",
+    "Provides a low-latency infrastructure layer for building autonomous desktop agents."
    ],
-   "trendshift_pos": 18,
-   "stars": 919,
-   "fork": false,
-   "parent_name": "",
-   "one_liner": "A comprehensive open-source post-training stack designed for developers to fine-tune, evaluate, and deploy task-specific AI models.",
-   "bullets": [
-    "Provides a modular infrastructure for the model post-training lifecycle.",
-    "Includes built-in evaluation frameworks to ensure model performance.",
-    "Focuses on shipping production-ready, domain-specific AI agents.",
-    "Streamlines the transition from base model to specialized application."
-   ]
+   "img": "lymvista_DeskDive_0.jpg",
+   "img_alt": "DeskDive four-step capture, planner/router, safety gate, and local executor loop",
+   "img2": "lymvista_DeskDive_1.jpg",
+   "img2_alt": "DeskDive compared with OpenAI Skydive as of December 2026"
   },
   {
-   "name": "walidboulanouar/freefall",
-   "url": "https://github.com/walidboulanouar/freefall",
-   "language": "Python",
-   "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
+   "name": "PostHog/tastelab",
+   "url": "https://github.com/PostHog/tastelab",
+   "language": "Rust",
+   "description": "Interactive design, motion, and UI copy calibration server for humans and AI coding agents",
    "keywords": [],
-   "trendshift_pos": 1,
-   "stars": 3638,
+   "trendshift_pos": 22,
+   "stars": 359,
    "fork": false,
    "parent_name": "",
-   "one_liner": "An open-source macOS agent that enables voice and screen control for any LLM, serving as a functional alternative to OpenAI Skydive.",
+   "one_liner": "An interactive server for calibrating UI, motion, and copy between humans and AI coding agents.",
    "bullets": [
-    "Utilizes multimodal agentic capabilities to interact with the macOS desktop.",
-    "Architecture supports plug-and-play integration with various LLM backends.",
-    "Enables hands-free automation of complex software workflows.",
-    "Focuses on low-latency human-computer interaction via voice and vision."
-   ]
-  },
-  {
-   "name": "sarvarbekabdupattoyev/dictator-win",
-   "url": "https://github.com/sarvarbekabdupattoyev/dictator-win",
-   "language": "Python",
-   "description": "Open-source Hermes AI agent for Windows. Control apps, files and Chrome, run in isolated Docker, send tasks through Telegram, and explore Deep Memory in an interactive graph.",
-   "keywords": [],
-   "trendshift_pos": 15,
-   "stars": 1286,
-   "fork": false,
-   "parent_name": "",
-   "one_liner": "A Windows-based AI agent that executes tasks across apps and browsers within isolated Docker environments.",
-   "bullets": [
-    "Features 'Deep Memory' graph-based context management for long-term task tracking.",
-    "Uses isolated Docker containers to ensure secure and reproducible agent execution.",
-    "Supports remote task orchestration via Telegram integration.",
-    "Designed for autonomous control of local file systems and web browsers."
-   ],
-   "img": "sarvarbekabdupattoyev_dictator-win_0.jpg",
-   "img_alt": "Dictator for Windows, an AI agent for your PC with Telegram and Deep Memory"
-  },
-  {
-   "name": "kingcharleslzy-ai/dsh-purge",
-   "url": "https://github.com/kingcharleslzy-ai/dsh-purge",
-   "language": "JavaScript",
-   "description": "dsh-purge Community · DeepSeek Harness 社区维护版：宿主兼容、状态诊断、提示词管理、更新与本机备份回滚。基于小杨 / YuJunZhiXue 的 dsh-purge。",
-   "keywords": [],
-   "trendshift_pos": 16,
-   "stars": 18611,
-   "fork": false,
-   "parent_name": "",
-   "one_liner": "A community-maintained harness for DeepSeek models, providing robust diagnostic, backup, and prompt management tools.",
-   "bullets": [
-    "Provides critical infrastructure for managing and debugging DeepSeek model deployments.",
-    "Includes automated state diagnostics and version rollback capabilities.",
-    "Optimized for local host compatibility and prompt engineering workflows.",
-    "Essential for developers integrating high-performance LLMs into production environments."
+    "Built in Rust to provide high-performance feedback loops for design systems.",
+    "Facilitates real-time synchronization between AI-generated code and human design intent.",
+    "Optimizes the 'vibe coding' workflow by ensuring AI outputs adhere to strict UI/UX constraints.",
+    "Useful for engineering teams integrating agentic workflows into their frontend development lifecycle."
    ]
   }
  ]
