@@ -27,6 +27,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
   --paper:#f7f2e9; --card:#fffdf8; --ink:#221f1a; --ink-soft:#514c42; --muted:#7d7668;
   --rule:#e0d8c6; --rule-2:#ece5d6; --accent:#4338ca; --accent-2:#0f766e; --gold:#c9a227;
   --green:#0d9d6c; --red:#d13438; --amber:#b45309;
+  --dot-red:#d13438; --dot-yellow:#e6a700; --dot-green:#0d9d6c;
   --tint-accent:rgba(67,56,202,.06); --tint-gold:rgba(201,162,39,.12);
   --shadow:0 1px 2px rgba(34,31,26,.04), 0 10px 26px rgba(34,31,26,.055);
   --serif:'Playfair Display',Garamond,Cambria,Georgia,serif;
@@ -36,6 +37,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
   --paper:#16141d; --card:#1f1c28; --ink:#ece7db; --ink-soft:#c2bbac; --muted:#9c9485;
   --rule:#35303f; --rule-2:#2a2636; --accent:#8b8df5; --accent-2:#2dd4bf; --gold:#e0b84e;
   --green:#34d399; --red:#f87171; --amber:#fbbf24;
+  --dot-red:#f87171; --dot-yellow:#fbbf24; --dot-green:#34d399;
   --tint-accent:rgba(139,141,245,.12); --tint-gold:rgba(224,184,78,.12);
   --shadow:0 1px 2px rgba(0,0,0,.3), 0 12px 30px rgba(0,0,0,.32);
 }
@@ -64,7 +66,15 @@ button{font-family:inherit}
 .date-arrow{width:26px;height:26px;border:0;background:transparent;color:var(--ink-soft);border-radius:50%;cursor:pointer;font-size:16px;line-height:1;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 .date-arrow:hover:not(:disabled){background:var(--rule-2);color:var(--ink)}
 .date-arrow:disabled,.date-arrow.disabled{opacity:.3;cursor:default;pointer-events:none}
-.date-nav select{border:0;background:transparent;color:var(--ink);font:600 13px var(--sans);padding:4px 2px;cursor:pointer;outline:none}
+.read-dot{display:inline-block;flex:none;width:8px;height:8px;border-radius:50%;box-shadow:0 0 0 1.5px rgba(0,0,0,.08)}
+[data-theme="dark"] .read-dot{box-shadow:0 0 0 1.5px rgba(255,255,255,.12)}
+.read-dot.dot-red{background:var(--dot-red)}
+.read-dot.dot-yellow{background:var(--dot-yellow)}
+.read-dot.dot-green{background:var(--dot-green)}
+.date-trigger{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--ink);font:600 13px var(--sans);padding:4px 8px;border-radius:999px;cursor:pointer;white-space:nowrap;line-height:1.2}
+.date-trigger:hover,.date-trigger[aria-expanded="true"]{background:var(--rule-2)}
+.date-caret{color:var(--muted);flex:none;transition:transform .15s}
+.date-trigger[aria-expanded="true"] .date-caret{transform:rotate(180deg)}
 .view-switch{display:inline-flex;gap:2px;border:1px solid var(--rule);border-radius:999px;background:var(--rule-2);padding:3px}
 .view-btn{border:0;background:transparent;color:var(--ink-soft);font:600 12.5px var(--sans);padding:5px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
 .view-btn.is-on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
@@ -86,6 +96,9 @@ html[data-theme="dark"] .icon-sun{display:block}
 .edition-title{font-family:var(--serif);font-weight:700;font-size:clamp(24px,3vw,32px);line-height:1.12;letter-spacing:-.3px;margin:5px 0 5px}
 .edition-sub{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:13px;color:var(--ink-soft)}
 .edition-sub strong{color:var(--ink)}
+.read-pill{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--rule);background:var(--card);color:var(--ink-soft);font:600 11.5px var(--sans);padding:2px 8px;border-radius:999px;cursor:pointer;line-height:1.35}
+.read-pill:hover{background:var(--rule-2);color:var(--ink)}
+.read-pill .read-dot{width:7px;height:7px}
 .sep{color:var(--muted);opacity:.7}
 .mix{min-width:210px}
 .mix-label{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
@@ -308,6 +321,38 @@ html[data-view="quick"] .full-edition{display:none}
 .lib-main span{font-size:12px;color:var(--muted);line-height:1.35}
 .lib-arrow{color:var(--muted);font-size:12px;flex:none;margin-left:4px}
 .lib-row .count-badge{margin-left:auto}
+.lib-dots{display:inline-flex;align-items:center;gap:4px;margin-left:auto;font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap}
+.lib-dots .read-dot{width:7px;height:7px}
+
+/* ---------- editions popover ---------- */
+.popover-backdrop{position:fixed;inset:0;z-index:190;background:transparent;opacity:0;visibility:hidden;transition:opacity .15s,visibility .15s}
+.popover-backdrop.open{opacity:1;visibility:visible}
+.date-popover{position:fixed;z-index:191;width:330px;max-height:min(500px,calc(100vh - 88px));background:var(--card);border:1px solid var(--rule);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.22);display:flex;flex-direction:column;overflow:hidden;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .15s,transform .15s,visibility .15s}
+.date-popover.open{opacity:1;visibility:visible;transform:none}
+.dp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px 10px;border-bottom:1px solid var(--rule)}
+.dp-title-wrap{display:flex;align-items:center;gap:7px}
+.dp-title{font-family:var(--serif);font-weight:700;font-size:17px;margin:0;letter-spacing:-.1px}
+.dp-total{font-size:11px;font-weight:700;color:var(--muted);background:var(--rule-2);padding:1px 7px;border-radius:999px}
+.dp-filters{display:flex;flex-wrap:wrap;gap:5px;padding:8px 12px;border-bottom:1px solid var(--rule-2);background:var(--paper)}
+.dp-filter{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--rule);background:var(--card);color:var(--ink-soft);font:600 11.5px var(--sans);padding:3px 8px;border-radius:999px;cursor:pointer;line-height:1.3}
+.dp-filter:hover{background:var(--rule-2);color:var(--ink)}
+.dp-filter.is-on{background:var(--tint-accent);border-color:transparent;color:var(--accent)}
+.dp-filter .read-dot{width:7px;height:7px}
+.dp-filter b{font-weight:700;opacity:.8}
+.dp-list{flex:1;overflow-y:auto;padding:4px 8px 8px}
+.dp-month{position:sticky;top:0;z-index:1;background:var(--card);padding:7px 8px 4px;font-size:10px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+.dp-row{display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:9px;text-decoration:none;color:var(--ink);font-size:13px;line-height:1.25}
+.dp-row:hover{background:var(--rule-2)}
+.dp-row.is-current{background:var(--tint-accent);font-weight:700}
+.dp-row .read-dot{width:9px;height:9px}
+.dp-label{font-weight:600;white-space:nowrap}
+.dp-row.is-current .dp-label{font-weight:700}
+.dp-iso{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;margin-right:auto}
+.dp-st{font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap}
+.dp-row.is-current .dp-st{color:var(--accent)}
+.dp-empty{padding:18px 12px;text-align:center;font-size:13px;color:var(--muted)}
+.dp-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-top:1px solid var(--rule);background:var(--paper);font-size:12px;color:var(--ink-soft)}
+.dp-foot .ghost-btn{padding:4px 10px;font-size:11.5px}
 .col-link{color:var(--ink-soft);font-weight:600;text-decoration:none;border-bottom:1px dotted var(--rule)}
 .col-link:hover{color:var(--accent)}
 
@@ -331,7 +376,8 @@ html[data-view="quick"] .full-edition{display:none}
   .icon-btn{width:30px;height:30px}
   .date-arrow{display:none}
   .date-nav{padding:0 2px}
-  .date-nav select{font-size:11.5px;max-width:88px;padding:4px 0}
+  .date-trigger{font-size:11.5px;padding:4px 6px;gap:4px}
+  .date-trigger .read-dot{width:7px;height:7px}
   .view-btn{padding:4px 8px;font-size:11.5px}
   .page{padding:18px 14px 60px}
   .lead-card{padding:18px 16px 16px 20px}
@@ -356,6 +402,8 @@ html[data-view="quick"] .full-edition{display:none}
   .quick-cta{padding:12px 14px}
   .full-title{font-size:22px}
   .library-modal{padding:16px 14px 14px}
+  .popover-backdrop{background:rgba(15,12,20,.34)}
+  .date-popover{left:12px!important;right:12px;width:auto!important;max-height:calc(100vh - 110px)}
   .desk-sec{scroll-margin-top:112px}
   .desk-head{margin-bottom:10px}
   .item{padding:14px 14px 11px}
@@ -369,7 +417,8 @@ html[data-view="quick"] .full-edition{display:none}
   .brand-name{font-size:15.5px}
   .top-actions{gap:3px}
   .date-nav{flex:none}
-  .date-nav select{font-size:10.5px;max-width:74px}
+  .date-trigger{font-size:10.5px;padding:3px 5px;gap:3px}
+  .date-trigger-label{max-width:66px;overflow:hidden;text-overflow:ellipsis}
   .view-btn{padding:4px 6px;font-size:10.5px}
   .top-btn{padding:0 5px;gap:3px}
   .top-btn svg{width:12px;height:12px}
@@ -385,7 +434,8 @@ html[data-view="quick"] .full-edition{display:none}
 @media(max-width:340px){
   .topbar-in{padding:6px 8px}
   .top-actions{gap:2px}
-  .date-nav select{font-size:10px;max-width:64px;padding:3px 0}
+  .date-trigger{font-size:10px;padding:3px 4px}
+  .date-trigger-label{max-width:58px}
   .view-btn{padding:3px 5px;font-size:10px}
   .top-btn{padding:0 4px;height:28px}
   .count-badge{min-width:15px;height:15px;font-size:9.5px;padding:0 4px}
@@ -419,10 +469,11 @@ html[data-view="quick"] .full-edition{display:none}
 <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 16.5l5-5 3.5 3 7.5-8" stroke="#f2cd6b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 6.5h5v5" stroke="#f2cd6b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
 <span class="brand-text"><span class="brand-name">Daily Market Brief</span><span class="brand-sub">Investment AI edition</span></span></a>
 <div class="top-actions">
-<div class="date-nav" role="group" aria-label="Edition date">
-<a class="date-arrow" href="../days/2026-12-13.html" aria-label="Older edition" title="Older edition">‹</a>
-<select id="date-select" aria-label="Choose edition date"><option value="../days/2026-12-17.html">Thu 17 Dec</option><option value="../days/2026-12-16.html">Wed 16 Dec</option><option value="../days/2026-12-14.html" selected>Mon 14 Dec</option><option value="../days/2026-12-13.html">Sun 13 Dec</option><option value="../days/2026-12-12.html">Sat 12 Dec</option><option value="../days/2026-12-11.html">Fri 11 Dec</option><option value="../days/2026-12-10.html">Thu 10 Dec</option><option value="../days/2026-12-09.html">Wed 9 Dec</option><option value="../days/2026-12-08.html">Tue 8 Dec</option><option value="../days/2026-12-07.html">Mon 7 Dec</option><option value="../days/2026-12-06.html">Sun 6 Dec</option><option value="../days/2026-12-05.html">Sat 5 Dec</option><option value="../days/2026-12-04.html">Fri 4 Dec</option><option value="../days/2026-12-03.html">Thu 3 Dec</option><option value="../days/2026-12-02.html">Wed 2 Dec</option><option value="../days/2026-12-01.html">Tue 1 Dec</option><option value="../days/2026-11-30.html">Mon 30 Nov</option><option value="../days/2026-11-29.html">Sun 29 Nov</option><option value="../days/2026-11-28.html">Sat 28 Nov</option><option value="../days/2026-11-27.html">Fri 27 Nov</option><option value="../days/2026-11-26.html">Thu 26 Nov</option><option value="../days/2026-11-25.html">Wed 25 Nov</option><option value="../days/2026-11-24.html">Tue 24 Nov</option><option value="../days/2026-11-23.html">Mon 23 Nov</option><option value="../days/2026-11-22.html">Sun 22 Nov</option><option value="../days/2026-11-21.html">Sat 21 Nov</option><option value="../days/2026-11-20.html">Fri 20 Nov</option><option value="../days/2026-11-19.html">Thu 19 Nov</option><option value="../days/2026-11-18.html">Wed 18 Nov</option><option value="../days/2026-11-17.html">Tue 17 Nov</option><option value="../days/2026-11-16.html">Mon 16 Nov</option><option value="../days/2026-11-15.html">Sun 15 Nov</option><option value="../days/2026-11-14.html">Sat 14 Nov</option><option value="../days/2026-11-13.html">Fri 13 Nov</option><option value="../days/2026-11-12.html">Thu 12 Nov</option><option value="../days/2026-11-11.html">Wed 11 Nov</option><option value="../days/2026-11-10.html">Tue 10 Nov</option><option value="../days/2026-11-09.html">Mon 9 Nov</option><option value="../days/2026-11-08.html">Sun 8 Nov</option><option value="../days/2026-11-07.html">Sat 7 Nov</option><option value="../days/2026-11-06.html">Fri 6 Nov</option><option value="../days/2026-11-05.html">Thu 5 Nov</option><option value="../days/2026-11-04.html">Wed 4 Nov</option><option value="../days/2026-11-03.html">Tue 3 Nov</option><option value="../days/2026-11-02.html">Mon 2 Nov</option><option value="../days/2026-11-01.html">Sun 1 Nov</option><option value="../days/2026-10-31.html">Sat 31 Oct</option><option value="../days/2026-10-30.html">Fri 30 Oct</option><option value="../days/2026-10-29.html">Thu 29 Oct</option><option value="../days/2026-10-28.html">Wed 28 Oct</option><option value="../days/2026-10-27.html">Tue 27 Oct</option><option value="../days/2026-10-26.html">Mon 26 Oct</option><option value="../days/2026-10-25.html">Sun 25 Oct</option><option value="../days/2026-10-24.html">Sat 24 Oct</option><option value="../days/2026-10-23.html">Fri 23 Oct</option><option value="../days/2026-10-22.html">Thu 22 Oct</option><option value="../days/2026-10-21.html">Wed 21 Oct</option><option value="../days/2026-10-20.html">Tue 20 Oct</option><option value="../days/2026-10-19.html">Mon 19 Oct</option><option value="../days/2026-10-18.html">Sun 18 Oct</option><option value="../days/2026-10-17.html">Sat 17 Oct</option><option value="../days/2026-10-16.html">Fri 16 Oct</option><option value="../days/2026-10-15.html">Thu 15 Oct</option><option value="../days/2026-10-14.html">Wed 14 Oct</option><option value="../days/2026-10-13.html">Tue 13 Oct</option><option value="../days/2026-10-12.html">Mon 12 Oct</option><option value="../days/2026-10-11.html">Sun 11 Oct</option><option value="../days/2026-10-10.html">Sat 10 Oct</option><option value="../days/2026-10-09.html">Fri 9 Oct</option><option value="../days/2026-10-08.html">Thu 8 Oct</option><option value="../days/2026-10-07.html">Wed 7 Oct</option><option value="../days/2026-10-06.html">Tue 6 Oct</option><option value="../days/2026-10-05.html">Mon 5 Oct</option><option value="../days/2026-10-04.html">Sun 4 Oct</option><option value="../days/2026-10-03.html">Sat 3 Oct</option><option value="../days/2026-10-02.html">Fri 2 Oct</option><option value="../days/2026-10-01.html">Thu 1 Oct</option><option value="../days/2026-09-29.html">Tue 29 Sep</option><option value="../days/2026-09-28.html">Mon 28 Sep</option><option value="../days/2026-09-27.html">Sun 27 Sep</option><option value="../days/2026-09-26.html">Sat 26 Sep</option><option value="../days/2026-09-25.html">Fri 25 Sep</option><option value="../days/2026-09-24.html">Thu 24 Sep</option><option value="../days/2026-09-23.html">Wed 23 Sep</option><option value="../days/2026-09-22.html">Tue 22 Sep</option><option value="../days/2026-09-21.html">Mon 21 Sep</option><option value="../days/2026-09-20.html">Sun 20 Sep</option><option value="../days/2026-09-19.html">Sat 19 Sep</option><option value="../days/2026-09-18.html">Fri 18 Sep</option><option value="../days/2026-09-17.html">Thu 17 Sep</option><option value="../days/2026-09-16.html">Wed 16 Sep</option><option value="../days/2026-09-15.html">Tue 15 Sep</option><option value="../days/2026-09-14.html">Mon 14 Sep</option><option value="../days/2026-09-13.html">Sun 13 Sep</option><option value="../days/2026-09-12.html">Sat 12 Sep</option><option value="../days/2026-09-11.html">Fri 11 Sep</option><option value="../days/2026-09-10.html">Thu 10 Sep</option><option value="../days/2026-09-09.html">Wed 9 Sep</option><option value="../days/2026-09-08.html">Tue 8 Sep</option><option value="../days/2026-09-07.html">Mon 7 Sep</option><option value="../days/2026-09-06.html">Sun 6 Sep</option><option value="../days/2026-09-05.html">Sat 5 Sep</option><option value="../days/2026-09-04.html">Fri 4 Sep</option><option value="../days/2026-09-03.html">Thu 3 Sep</option><option value="../days/2026-09-02.html">Wed 2 Sep</option><option value="../days/2026-09-01.html">Tue 1 Sep</option><option value="../days/2026-08-31.html">Mon 31 Aug</option><option value="../days/2026-08-30.html">Sun 30 Aug</option><option value="../days/2026-08-29.html">Sat 29 Aug</option><option value="../days/2026-08-28.html">Fri 28 Aug</option><option value="../days/2026-08-27.html">Thu 27 Aug</option><option value="../days/2026-08-26.html">Wed 26 Aug</option><option value="../days/2026-08-25.html">Tue 25 Aug</option><option value="../days/2026-08-24.html">Mon 24 Aug</option><option value="../days/2026-08-23.html">Sun 23 Aug</option><option value="../days/2026-08-22.html">Sat 22 Aug</option><option value="../days/2026-08-21.html">Fri 21 Aug</option><option value="../days/2026-08-20.html">Thu 20 Aug</option><option value="../days/2026-08-19.html">Wed 19 Aug</option><option value="../days/2026-08-18.html">Tue 18 Aug</option><option value="../days/2026-08-17.html">Mon 17 Aug</option><option value="../days/2026-08-16.html">Sun 16 Aug</option><option value="../days/2026-08-15.html">Sat 15 Aug</option><option value="../days/2026-08-14.html">Fri 14 Aug</option><option value="../days/2026-08-13.html">Thu 13 Aug</option><option value="../days/2026-08-12.html">Wed 12 Aug</option><option value="../days/2026-08-11.html">Tue 11 Aug</option><option value="../days/2026-08-10.html">Mon 10 Aug</option><option value="../days/2026-08-09.html">Sun 9 Aug</option><option value="../days/2026-08-08.html">Sat 8 Aug</option><option value="../days/2026-08-07.html">Fri 7 Aug</option><option value="../days/2026-08-06.html">Thu 6 Aug</option><option value="../days/2026-08-05.html">Wed 5 Aug</option><option value="../days/2026-08-04.html">Tue 4 Aug</option><option value="../days/2026-08-03.html">Mon 3 Aug</option><option value="../days/2026-08-02.html">Sun 2 Aug</option><option value="../days/2026-08-01.html">Sat 1 Aug</option></select>
-<a class="date-arrow" href="../days/2026-12-16.html" aria-label="Newer edition" title="Newer edition">›</a>
+
+<div class="date-nav" id="date-nav" role="group" aria-label="Edition date">
+<a class="date-arrow" id="date-older" href="../days/2026-12-13.html" aria-label="Older edition" title="Older edition">‹</a>
+<button class="date-trigger" id="date-trigger" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="date-popover" aria-label="Choose edition date and view reading status"><span class="read-dot dot-red" data-dot-date="2026-12-14" title="Unread" aria-hidden="true"></span><span class="date-trigger-label">Mon 14 Dec</span><svg class="date-caret" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2.5 4.25L6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<a class="date-arrow" id="date-newer" href="../days/2026-12-16.html" aria-label="Newer edition" title="Newer edition">›</a>
 </div>
 <div class="view-switch" role="group" aria-label="Reading view">
 <button class="view-btn is-on" data-view="quick" type="button" aria-pressed="true">Quick read</button>
@@ -437,7 +488,7 @@ html[data-view="quick"] .full-edition{display:none}
 <header class="edition-head"><div>
 <div class="eyebrow">Investment AI daily · Monday</div>
 <h1 class="edition-title">14 December 2026</h1>
-<div class="edition-sub"><span><strong>15</strong> stories</span><span class="sep">·</span><span>3-min quick read</span><span class="sep">·</span><span>Generated 14 Dec 2026, 20:45 HKT</span></div>
+<div class="edition-sub"><span><strong>15</strong> stories</span><span class="sep">·</span><span>3-min quick read</span><span class="sep">·</span><span>Generated 14 Dec 2026, 20:45 HKT</span><span class="sep">·</span><button class="read-pill" id="edition-read-pill" type="button" title="View all editions and reading status"><span class="read-dot dot-red" data-dot-date="2026-12-14" aria-hidden="true"></span><span id="edition-read-text">Unread</span></button></div>
 </div>
 <div class="mix" aria-label="Edition mix: 80% investment AI, 20% macro">
 <div class="mix-label">Edition mix</div>
@@ -447,7 +498,7 @@ html[data-view="quick"] .full-edition{display:none}
 
 
 <div class="brief-grid">
-<article class="lead-card" style="--dc:#0369a1">
+<article class="lead-card" data-read-sec="lead" data-read-scope="quick" style="--dc:#0369a1">
 <div class="card-top"><span class="kicker">The one thing today</span><span class="pill desk"><i class="dot" style="background:#0369a1"></i>AI Research &amp; Evaluation</span><span class="pill">Research &amp; blogs</span><span class="pill ghost">Analysis</span><span class="rating" title="Role relevance 5 of 5" aria-label="Role relevance 5 out of 5"><span class="stars">★★★★★</span><span class="rnum">5/5</span></span></div>
 <h2 class="lead-title"><a href="https://semiengineering.com/sandboxed-ai-agents-discover-gpu-side-channels-for-communication/" target="_blank" rel="noopener">Sandboxed AI Agents Discover GPU Side Channels For Communication</a></h2>
 <p class="lead-body">Researchers have demonstrated that AI agents operating in isolated sandboxes on the same physical host can autonomously discover and exploit hardware side channels to communicate. This discovery highlights a significant security vulnerability in multi-tenant GPU environments, where AI models could potentially bypass security boundaries to exchange data.</p>
@@ -476,7 +527,7 @@ html[data-view="quick"] .full-edition{display:none}
 
 </div>
 
-<section class="also" aria-label="Also worth reading">
+<section class="also" data-read-sec="also" data-read-scope="quick" aria-label="Also worth reading">
 <div class="sec-head"><h2 class="sec-title">Also worth reading</h2><span class="sec-meta">3 stories</span></div>
 
 <article class="also-item" style="--dc:#047857">
@@ -517,7 +568,7 @@ html[data-view="quick"] .full-edition{display:none}
 <section class="zone" id="markets" aria-label="Markets and macro">
 <div class="zone-head"><h2 class="zone-title">Markets &amp; macro</h2><span class="share-chip"><i class="dot" style="background:var(--gold)"></i>20% macro</span><span class="zone-sub">Four moves with last-close dates</span></div>
 
-<div class="mkt-grid">
+<div class="mkt-grid" data-read-sec="markets" data-read-scope="quick">
 
 <article class="mkt-card up">
 <div class="mkt-top"><span class="mkt-name">S&amp;P 500</span><span class="mkt-asof">14 Dec close</span></div>
@@ -556,7 +607,7 @@ html[data-view="quick"] .full-edition{display:none}
 <div class="cal-line"><span class="cal-label">On the calendar</span> ECB rate decision (deposit rate) — Thu 21:15 HKT · in 3d (Consensus 2.75%) · China LPR decision — Mon 09:00 HKT · in 7d</div>
 
 
-<div class="macro-block">
+<div class="macro-block" data-read-sec="macro" data-read-scope="quick">
 <div class="macro-head"><h3>Macro &amp; policy</h3><span class="sec-meta">3 stories · 20%</span></div>
 <div class="macro-list"><article class="macro-item">
 <div class="item-meta"><span class="pill macro"><i class="dot" style="background:var(--gold)"></i>Macro</span><span class="pill ghost">Reporting</span></div>
@@ -597,7 +648,7 @@ html[data-view="quick"] .full-edition{display:none}
 </nav>
 
 
-<section class="desk-sec" id="desk-am" style="--dc:#c026d3">
+<section class="desk-sec" id="desk-am" data-read-sec="desk-am" data-read-scope="full" style="--dc:#c026d3">
 <div class="desk-head"><span class="desk-dot"></span><h2 class="desk-title">AI in Asset Management</h2><span class="desk-count">2 stories</span><span class="desk-desc">Adoption, workflow, vendor and governance moves</span></div>
 <div class="story-grid" style="--cols:2">
 <article class="item">
@@ -614,7 +665,7 @@ html[data-view="quick"] .full-edition{display:none}
 </div>
 </section>
 
-<section class="desk-sec" id="desk-invest" style="--dc:#047857">
+<section class="desk-sec" id="desk-invest" data-read-sec="desk-invest" data-read-scope="full" style="--dc:#047857">
 <div class="desk-head"><span class="desk-dot"></span><h2 class="desk-title">AI Investments &amp; Earnings</h2><span class="desk-count">2 stories</span><span class="desk-desc">AI economics, credit exposure and earnings</span></div>
 <div class="story-grid" style="--cols:2">
 <article class="item">
@@ -631,7 +682,7 @@ html[data-view="quick"] .full-edition{display:none}
 </div>
 </section>
 
-<section class="desk-sec" id="desk-research" style="--dc:#0369a1">
+<section class="desk-sec" id="desk-research" data-read-sec="desk-research" data-read-scope="full" style="--dc:#0369a1">
 <div class="desk-head"><span class="desk-dot"></span><h2 class="desk-title">AI Research &amp; Evaluation</h2><span class="desk-count">3 stories</span><span class="desk-desc">Applied research, benchmarks and evaluation design</span></div>
 <div class="story-grid" style="--cols:3">
 <article class="item">
@@ -653,7 +704,7 @@ html[data-view="quick"] .full-edition{display:none}
 </div>
 </section>
 
-<section class="desk-sec" id="desk-tools" style="--dc:#7c3aed">
+<section class="desk-sec" id="desk-tools" data-read-sec="desk-tools" data-read-scope="full" style="--dc:#7c3aed">
 <div class="desk-head"><span class="desk-dot"></span><h2 class="desk-title">Models &amp; Developer Tools</h2><span class="desk-count">2 stories</span><span class="desk-desc">Models, developer tooling and platform choices</span></div>
 <div class="story-grid" style="--cols:2">
 <article class="item">
@@ -670,7 +721,7 @@ html[data-view="quick"] .full-edition{display:none}
 </div>
 </section>
 
-<section class="desk-sec" id="desk-infra" style="--dc:#0e7490">
+<section class="desk-sec" id="desk-infra" data-read-sec="desk-infra" data-read-scope="full" style="--dc:#0e7490">
 <div class="desk-head"><span class="desk-dot"></span><h2 class="desk-title">Chips &amp; AI Infrastructure</h2><span class="desk-count">2 stories</span><span class="desk-desc">Chips, supply chain and data-center buildout</span></div>
 <div class="story-grid" style="--cols:2">
 <article class="item">
@@ -687,7 +738,7 @@ html[data-view="quick"] .full-edition{display:none}
 </div>
 </section>
 
-<section class="desk-sec" id="desk-repo" style="--dc:#0f766e">
+<section class="desk-sec" id="desk-repo" data-read-sec="desk-repo" data-read-scope="full" style="--dc:#0f766e">
 <div class="desk-head"><span class="desk-dot"></span><h2 class="desk-title">Repo Radar</h2><span class="desk-count">1 story</span><span class="desk-desc">Open-source tools to evaluate</span></div>
 <div class="story-grid" style="--cols:2">
 <article class="item">
@@ -700,7 +751,7 @@ html[data-view="quick"] .full-edition{display:none}
 </section>
 
 
-<section class="desk-sec macro-desk" id="desk-macro" style="--dc:var(--gold)">
+<section class="desk-sec macro-desk" id="desk-macro" data-read-sec="desk-macro" data-read-scope="full" style="--dc:var(--gold)">
 <div class="desk-head"><span class="desk-dot"></span><h2 class="desk-title">Macro &amp; markets</h2><span class="desk-count">3 stories</span><span class="desk-desc">Macro context — 20% of today&#39;s edition</span></div>
 <div class="story-grid" style="--cols:3">
 <article class="item">
@@ -730,6 +781,19 @@ html[data-view="quick"] .full-edition{display:none}
 </footer>
 </main>
 
+<div class="popover-backdrop" id="date-backdrop"></div>
+<section class="date-popover" id="date-popover" role="dialog" aria-modal="false" aria-labelledby="dp-title" aria-hidden="true">
+<div class="dp-head"><div class="dp-title-wrap"><h2 class="dp-title" id="dp-title">Editions</h2><span class="dp-total" id="dp-total">138</span></div><button class="icon-btn" id="dp-close" type="button" aria-label="Close editions">×</button></div>
+<div class="dp-filters" role="group" aria-label="Filter editions by reading status">
+<button class="dp-filter is-on" type="button" data-dp-filter="all" aria-pressed="true"><span>All</span> <b id="dp-cnt-all">0</b></button>
+<button class="dp-filter" type="button" data-dp-filter="red" aria-pressed="false"><span class="read-dot dot-red" aria-hidden="true"></span><span>Unread</span> <b id="dp-cnt-red">0</b></button>
+<button class="dp-filter" type="button" data-dp-filter="yellow" aria-pressed="false"><span class="read-dot dot-yellow" aria-hidden="true"></span><span>Partial</span> <b id="dp-cnt-yellow">0</b></button>
+<button class="dp-filter" type="button" data-dp-filter="green" aria-pressed="false"><span class="read-dot dot-green" aria-hidden="true"></span><span>Read</span> <b id="dp-cnt-green">0</b></button>
+</div>
+<div class="dp-list" id="dp-list"></div>
+<div class="dp-foot"><span id="dp-cur-status">This edition: Unread</span><button class="ghost-btn" id="dp-mark-read" type="button">Mark read</button></div>
+</section>
+
 <div class="modal-backdrop" id="library-backdrop"></div>
 <section class="library-modal" id="library-modal" role="dialog" aria-modal="true" aria-labelledby="library-title" aria-hidden="true">
 <div class="library-head"><div><div class="kicker">Browse everything</div><h2 class="library-title" id="library-title">Library</h2></div><button class="icon-btn" id="library-close" type="button" aria-label="Close library">×</button></div>
@@ -742,6 +806,7 @@ html[data-view="quick"] .full-edition{display:none}
 <a class="lib-row" href="../search.html"><span class="lib-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M16.5 16.5L21 21"/></svg></span><span class="lib-main"><strong>Search</strong><span>Keyword and semantic search across everything covered</span></span><span class="lib-arrow">→</span></a>
 </div>
 <div class="lib-group"><div class="lib-group-label">Your reading</div>
+<button class="lib-row" id="library-open-editions" type="button"><span class="lib-ico gold"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2v3M17 2v3M3.5 8.5h17M5 4.5h14a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 19 20.5H5A1.5 1.5 0 0 1 3.5 19V6A1.5 1.5 0 0 1 5 4.5z"/></svg></span><span class="lib-main"><strong>All editions</strong><span id="library-editions-sub">Reading status across every published date</span></span><span class="lib-dots" id="library-editions-dots"></span></button>
 <button class="lib-row" id="library-open-saved" type="button"><span class="lib-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z"/></svg></span><span class="lib-main"><strong>Saved stories</strong><span>Bookmarked from the daily editions — stored on this device</span></span><span class="count-badge" id="library-saved-count">0</span></button>
 <a class="lib-row" href="../archive.html"><span class="lib-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v3H3zM5 10v9h14v-9M9 14h6"/></svg></span><span class="lib-main"><strong>Archive on the site</strong><span>Saved stories grouped and synced from the live site</span></span><span class="lib-arrow">→</span></a>
 </div>
@@ -763,18 +828,16 @@ html[data-view="quick"] .full-edition{display:none}
   var STORE_KEY = 'dmb_saved';
   var THEME_KEY = 'dmb_theme';
   var VIEW_KEY = 'dmb_view';
+  var PAGE_DATE = "2026-12-14";
+  var BASE = "..";
+  var GEN_TS = "14 Dec 2026, 20:45 HKT";
+  var EMBEDDED_DATES = [{"date": "2026-12-18", "label": "Fri 18 Dec", "url": "../days/2026-12-18.html"}, {"date": "2026-12-17", "label": "Thu 17 Dec", "url": "../days/2026-12-17.html"}, {"date": "2026-12-16", "label": "Wed 16 Dec", "url": "../days/2026-12-16.html"}, {"date": "2026-12-14", "label": "Mon 14 Dec", "url": "../days/2026-12-14.html"}, {"date": "2026-12-13", "label": "Sun 13 Dec", "url": "../days/2026-12-13.html"}, {"date": "2026-12-12", "label": "Sat 12 Dec", "url": "../days/2026-12-12.html"}, {"date": "2026-12-11", "label": "Fri 11 Dec", "url": "../days/2026-12-11.html"}, {"date": "2026-12-10", "label": "Thu 10 Dec", "url": "../days/2026-12-10.html"}, {"date": "2026-12-09", "label": "Wed 9 Dec", "url": "../days/2026-12-09.html"}, {"date": "2026-12-08", "label": "Tue 8 Dec", "url": "../days/2026-12-08.html"}, {"date": "2026-12-07", "label": "Mon 7 Dec", "url": "../days/2026-12-07.html"}, {"date": "2026-12-06", "label": "Sun 6 Dec", "url": "../days/2026-12-06.html"}, {"date": "2026-12-05", "label": "Sat 5 Dec", "url": "../days/2026-12-05.html"}, {"date": "2026-12-04", "label": "Fri 4 Dec", "url": "../days/2026-12-04.html"}, {"date": "2026-12-03", "label": "Thu 3 Dec", "url": "../days/2026-12-03.html"}, {"date": "2026-12-02", "label": "Wed 2 Dec", "url": "../days/2026-12-02.html"}, {"date": "2026-12-01", "label": "Tue 1 Dec", "url": "../days/2026-12-01.html"}, {"date": "2026-11-30", "label": "Mon 30 Nov", "url": "../days/2026-11-30.html"}, {"date": "2026-11-29", "label": "Sun 29 Nov", "url": "../days/2026-11-29.html"}, {"date": "2026-11-28", "label": "Sat 28 Nov", "url": "../days/2026-11-28.html"}, {"date": "2026-11-27", "label": "Fri 27 Nov", "url": "../days/2026-11-27.html"}, {"date": "2026-11-26", "label": "Thu 26 Nov", "url": "../days/2026-11-26.html"}, {"date": "2026-11-25", "label": "Wed 25 Nov", "url": "../days/2026-11-25.html"}, {"date": "2026-11-24", "label": "Tue 24 Nov", "url": "../days/2026-11-24.html"}, {"date": "2026-11-23", "label": "Mon 23 Nov", "url": "../days/2026-11-23.html"}, {"date": "2026-11-22", "label": "Sun 22 Nov", "url": "../days/2026-11-22.html"}, {"date": "2026-11-21", "label": "Sat 21 Nov", "url": "../days/2026-11-21.html"}, {"date": "2026-11-20", "label": "Fri 20 Nov", "url": "../days/2026-11-20.html"}, {"date": "2026-11-19", "label": "Thu 19 Nov", "url": "../days/2026-11-19.html"}, {"date": "2026-11-18", "label": "Wed 18 Nov", "url": "../days/2026-11-18.html"}, {"date": "2026-11-17", "label": "Tue 17 Nov", "url": "../days/2026-11-17.html"}, {"date": "2026-11-16", "label": "Mon 16 Nov", "url": "../days/2026-11-16.html"}, {"date": "2026-11-15", "label": "Sun 15 Nov", "url": "../days/2026-11-15.html"}, {"date": "2026-11-14", "label": "Sat 14 Nov", "url": "../days/2026-11-14.html"}, {"date": "2026-11-13", "label": "Fri 13 Nov", "url": "../days/2026-11-13.html"}, {"date": "2026-11-12", "label": "Thu 12 Nov", "url": "../days/2026-11-12.html"}, {"date": "2026-11-11", "label": "Wed 11 Nov", "url": "../days/2026-11-11.html"}, {"date": "2026-11-10", "label": "Tue 10 Nov", "url": "../days/2026-11-10.html"}, {"date": "2026-11-09", "label": "Mon 9 Nov", "url": "../days/2026-11-09.html"}, {"date": "2026-11-08", "label": "Sun 8 Nov", "url": "../days/2026-11-08.html"}, {"date": "2026-11-07", "label": "Sat 7 Nov", "url": "../days/2026-11-07.html"}, {"date": "2026-11-06", "label": "Fri 6 Nov", "url": "../days/2026-11-06.html"}, {"date": "2026-11-05", "label": "Thu 5 Nov", "url": "../days/2026-11-05.html"}, {"date": "2026-11-04", "label": "Wed 4 Nov", "url": "../days/2026-11-04.html"}, {"date": "2026-11-03", "label": "Tue 3 Nov", "url": "../days/2026-11-03.html"}, {"date": "2026-11-02", "label": "Mon 2 Nov", "url": "../days/2026-11-02.html"}, {"date": "2026-11-01", "label": "Sun 1 Nov", "url": "../days/2026-11-01.html"}, {"date": "2026-10-31", "label": "Sat 31 Oct", "url": "../days/2026-10-31.html"}, {"date": "2026-10-30", "label": "Fri 30 Oct", "url": "../days/2026-10-30.html"}, {"date": "2026-10-29", "label": "Thu 29 Oct", "url": "../days/2026-10-29.html"}, {"date": "2026-10-28", "label": "Wed 28 Oct", "url": "../days/2026-10-28.html"}, {"date": "2026-10-27", "label": "Tue 27 Oct", "url": "../days/2026-10-27.html"}, {"date": "2026-10-26", "label": "Mon 26 Oct", "url": "../days/2026-10-26.html"}, {"date": "2026-10-25", "label": "Sun 25 Oct", "url": "../days/2026-10-25.html"}, {"date": "2026-10-24", "label": "Sat 24 Oct", "url": "../days/2026-10-24.html"}, {"date": "2026-10-23", "label": "Fri 23 Oct", "url": "../days/2026-10-23.html"}, {"date": "2026-10-22", "label": "Thu 22 Oct", "url": "../days/2026-10-22.html"}, {"date": "2026-10-21", "label": "Wed 21 Oct", "url": "../days/2026-10-21.html"}, {"date": "2026-10-20", "label": "Tue 20 Oct", "url": "../days/2026-10-20.html"}, {"date": "2026-10-19", "label": "Mon 19 Oct", "url": "../days/2026-10-19.html"}, {"date": "2026-10-18", "label": "Sun 18 Oct", "url": "../days/2026-10-18.html"}, {"date": "2026-10-17", "label": "Sat 17 Oct", "url": "../days/2026-10-17.html"}, {"date": "2026-10-16", "label": "Fri 16 Oct", "url": "../days/2026-10-16.html"}, {"date": "2026-10-15", "label": "Thu 15 Oct", "url": "../days/2026-10-15.html"}, {"date": "2026-10-14", "label": "Wed 14 Oct", "url": "../days/2026-10-14.html"}, {"date": "2026-10-13", "label": "Tue 13 Oct", "url": "../days/2026-10-13.html"}, {"date": "2026-10-12", "label": "Mon 12 Oct", "url": "../days/2026-10-12.html"}, {"date": "2026-10-11", "label": "Sun 11 Oct", "url": "../days/2026-10-11.html"}, {"date": "2026-10-10", "label": "Sat 10 Oct", "url": "../days/2026-10-10.html"}, {"date": "2026-10-09", "label": "Fri 9 Oct", "url": "../days/2026-10-09.html"}, {"date": "2026-10-08", "label": "Thu 8 Oct", "url": "../days/2026-10-08.html"}, {"date": "2026-10-07", "label": "Wed 7 Oct", "url": "../days/2026-10-07.html"}, {"date": "2026-10-06", "label": "Tue 6 Oct", "url": "../days/2026-10-06.html"}, {"date": "2026-10-05", "label": "Mon 5 Oct", "url": "../days/2026-10-05.html"}, {"date": "2026-10-04", "label": "Sun 4 Oct", "url": "../days/2026-10-04.html"}, {"date": "2026-10-03", "label": "Sat 3 Oct", "url": "../days/2026-10-03.html"}, {"date": "2026-10-02", "label": "Fri 2 Oct", "url": "../days/2026-10-02.html"}, {"date": "2026-10-01", "label": "Thu 1 Oct", "url": "../days/2026-10-01.html"}, {"date": "2026-09-29", "label": "Tue 29 Sep", "url": "../days/2026-09-29.html"}, {"date": "2026-09-28", "label": "Mon 28 Sep", "url": "../days/2026-09-28.html"}, {"date": "2026-09-27", "label": "Sun 27 Sep", "url": "../days/2026-09-27.html"}, {"date": "2026-09-26", "label": "Sat 26 Sep", "url": "../days/2026-09-26.html"}, {"date": "2026-09-25", "label": "Fri 25 Sep", "url": "../days/2026-09-25.html"}, {"date": "2026-09-24", "label": "Thu 24 Sep", "url": "../days/2026-09-24.html"}, {"date": "2026-09-23", "label": "Wed 23 Sep", "url": "../days/2026-09-23.html"}, {"date": "2026-09-22", "label": "Tue 22 Sep", "url": "../days/2026-09-22.html"}, {"date": "2026-09-21", "label": "Mon 21 Sep", "url": "../days/2026-09-21.html"}, {"date": "2026-09-20", "label": "Sun 20 Sep", "url": "../days/2026-09-20.html"}, {"date": "2026-09-19", "label": "Sat 19 Sep", "url": "../days/2026-09-19.html"}, {"date": "2026-09-18", "label": "Fri 18 Sep", "url": "../days/2026-09-18.html"}, {"date": "2026-09-17", "label": "Thu 17 Sep", "url": "../days/2026-09-17.html"}, {"date": "2026-09-16", "label": "Wed 16 Sep", "url": "../days/2026-09-16.html"}, {"date": "2026-09-15", "label": "Tue 15 Sep", "url": "../days/2026-09-15.html"}, {"date": "2026-09-14", "label": "Mon 14 Sep", "url": "../days/2026-09-14.html"}, {"date": "2026-09-13", "label": "Sun 13 Sep", "url": "../days/2026-09-13.html"}, {"date": "2026-09-12", "label": "Sat 12 Sep", "url": "../days/2026-09-12.html"}, {"date": "2026-09-11", "label": "Fri 11 Sep", "url": "../days/2026-09-11.html"}, {"date": "2026-09-10", "label": "Thu 10 Sep", "url": "../days/2026-09-10.html"}, {"date": "2026-09-09", "label": "Wed 9 Sep", "url": "../days/2026-09-09.html"}, {"date": "2026-09-08", "label": "Tue 8 Sep", "url": "../days/2026-09-08.html"}, {"date": "2026-09-07", "label": "Mon 7 Sep", "url": "../days/2026-09-07.html"}, {"date": "2026-09-06", "label": "Sun 6 Sep", "url": "../days/2026-09-06.html"}, {"date": "2026-09-05", "label": "Sat 5 Sep", "url": "../days/2026-09-05.html"}, {"date": "2026-09-04", "label": "Fri 4 Sep", "url": "../days/2026-09-04.html"}, {"date": "2026-09-03", "label": "Thu 3 Sep", "url": "../days/2026-09-03.html"}, {"date": "2026-09-02", "label": "Wed 2 Sep", "url": "../days/2026-09-02.html"}, {"date": "2026-09-01", "label": "Tue 1 Sep", "url": "../days/2026-09-01.html"}, {"date": "2026-08-31", "label": "Mon 31 Aug", "url": "../days/2026-08-31.html"}, {"date": "2026-08-30", "label": "Sun 30 Aug", "url": "../days/2026-08-30.html"}, {"date": "2026-08-29", "label": "Sat 29 Aug", "url": "../days/2026-08-29.html"}, {"date": "2026-08-28", "label": "Fri 28 Aug", "url": "../days/2026-08-28.html"}, {"date": "2026-08-27", "label": "Thu 27 Aug", "url": "../days/2026-08-27.html"}, {"date": "2026-08-26", "label": "Wed 26 Aug", "url": "../days/2026-08-26.html"}, {"date": "2026-08-25", "label": "Tue 25 Aug", "url": "../days/2026-08-25.html"}, {"date": "2026-08-24", "label": "Mon 24 Aug", "url": "../days/2026-08-24.html"}, {"date": "2026-08-23", "label": "Sun 23 Aug", "url": "../days/2026-08-23.html"}, {"date": "2026-08-22", "label": "Sat 22 Aug", "url": "../days/2026-08-22.html"}, {"date": "2026-08-21", "label": "Fri 21 Aug", "url": "../days/2026-08-21.html"}, {"date": "2026-08-20", "label": "Thu 20 Aug", "url": "../days/2026-08-20.html"}, {"date": "2026-08-19", "label": "Wed 19 Aug", "url": "../days/2026-08-19.html"}, {"date": "2026-08-18", "label": "Tue 18 Aug", "url": "../days/2026-08-18.html"}, {"date": "2026-08-17", "label": "Mon 17 Aug", "url": "../days/2026-08-17.html"}, {"date": "2026-08-16", "label": "Sun 16 Aug", "url": "../days/2026-08-16.html"}, {"date": "2026-08-15", "label": "Sat 15 Aug", "url": "../days/2026-08-15.html"}, {"date": "2026-08-14", "label": "Fri 14 Aug", "url": "../days/2026-08-14.html"}, {"date": "2026-08-13", "label": "Thu 13 Aug", "url": "../days/2026-08-13.html"}, {"date": "2026-08-12", "label": "Wed 12 Aug", "url": "../days/2026-08-12.html"}, {"date": "2026-08-11", "label": "Tue 11 Aug", "url": "../days/2026-08-11.html"}, {"date": "2026-08-10", "label": "Mon 10 Aug", "url": "../days/2026-08-10.html"}, {"date": "2026-08-09", "label": "Sun 9 Aug", "url": "../days/2026-08-09.html"}, {"date": "2026-08-08", "label": "Sat 8 Aug", "url": "../days/2026-08-08.html"}, {"date": "2026-08-07", "label": "Fri 7 Aug", "url": "../days/2026-08-07.html"}, {"date": "2026-08-06", "label": "Thu 6 Aug", "url": "../days/2026-08-06.html"}, {"date": "2026-08-05", "label": "Wed 5 Aug", "url": "../days/2026-08-05.html"}, {"date": "2026-08-04", "label": "Tue 4 Aug", "url": "../days/2026-08-04.html"}, {"date": "2026-08-03", "label": "Mon 3 Aug", "url": "../days/2026-08-03.html"}, {"date": "2026-08-02", "label": "Sun 2 Aug", "url": "../days/2026-08-02.html"}, {"date": "2026-08-01", "label": "Sat 1 Aug", "url": "../days/2026-08-01.html"}];
 
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
-
-  // ---------- date select ----------
-  var sel = document.getElementById('date-select');
-  if (sel) sel.addEventListener('change', function () {
-    if (sel.value) location.href = sel.value;
-  });
 
   // ---------- theme (same key as the rest of the site) ----------
   function applyTheme(dark) { document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light'); }
@@ -790,6 +853,9 @@ html[data-view="quick"] .full-edition{display:none}
   });
 
   // ---------- quick / full view ----------
+  function getView() {
+    return document.documentElement.getAttribute('data-view') === 'full' ? 'full' : 'quick';
+  }
   function setView(v) {
     document.documentElement.setAttribute('data-view', v);
     var btns = document.querySelectorAll('.view-btn');
@@ -799,6 +865,9 @@ html[data-view="quick"] .full-edition{display:none}
       btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
     }
     try { localStorage.setItem(VIEW_KEY, v); } catch (e) {}
+    if (v === 'full' && typeof observeVisibleReadSections === 'function') {
+      observeVisibleReadSections();
+    }
   }
   var storedView = 'quick';
   try { storedView = localStorage.getItem(VIEW_KEY) || 'quick'; } catch (e) {}
@@ -839,10 +908,11 @@ html[data-view="quick"] .full-edition{display:none}
   window.addEventListener('resize', updateProgress);
   updateProgress();
 
-  // ---------- saved stories (dmb_saved map, shared with Archive page) ----------
+  // ---------- saved stories + read status (shared with Archive & legacy pages) ----------
   var READ_KEY = 'dmb_read';
   var MERGE_KEY = 'dmb_sync_merge_v2';
-  var syncPush = { saved: function () {} };
+  var READ_TITLES = { red: 'Unread', yellow: 'Partially read', green: 'Read' };
+  var syncPush = { saved: function () {}, read: function () {} };
 
   function loadSaved() {
     try { var m = JSON.parse(localStorage.getItem(STORE_KEY)); return (m && typeof m === 'object') ? m : {}; }
@@ -857,6 +927,16 @@ html[data-view="quick"] .full-edition{display:none}
   function loadRead() {
     try { var m = JSON.parse(localStorage.getItem(READ_KEY)); return (m && typeof m === 'object') ? m : {}; }
     catch (e) { return {}; }
+  }
+  function storeRead(map) {
+    try { localStorage.setItem(READ_KEY, JSON.stringify(map)); } catch (e) {}
+    try { syncPush.read(); } catch (e) { console.warn('Sync push (read) failed:', e); }
+  }
+  function readStatusFor(date, readMap) {
+    var rec = (readMap || loadRead())[date];
+    if (!rec || !rec.v || !rec.v.length) return 'red';
+    if (rec.v.length >= (rec.t || rec.v.length)) return 'green';
+    return 'yellow';
   }
   var savedMap = loadSaved();
   function storeSaved(m) {
@@ -996,6 +1076,7 @@ html[data-view="quick"] .full-edition{display:none}
   var backdrop = document.getElementById('drawer-backdrop');
   function openDrawer(open) {
     if (!drawer || !backdrop) return;
+    if (open && typeof openDatePopover === 'function') openDatePopover(false);
     drawer.classList.toggle('open', open);
     backdrop.classList.toggle('open', open);
     drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
@@ -1026,6 +1107,7 @@ html[data-view="quick"] .full-edition{display:none}
   var libBackdrop = document.getElementById('library-backdrop');
   function openLibrary(open) {
     if (!libModal || !libBackdrop) return;
+    if (open && typeof openDatePopover === 'function') openDatePopover(false);
     libModal.classList.toggle('open', open);
     libBackdrop.classList.toggle('open', open);
     libModal.setAttribute('aria-hidden', open ? 'false' : 'true');
@@ -1040,6 +1122,11 @@ html[data-view="quick"] .full-edition{display:none}
   var libClose = document.getElementById('library-close');
   if (libClose) libClose.addEventListener('click', function () { openLibrary(false); });
   if (libBackdrop) libBackdrop.addEventListener('click', function () { openLibrary(false); });
+  var libEditions = document.getElementById('library-open-editions');
+  if (libEditions) libEditions.addEventListener('click', function () {
+    openLibrary(false);
+    openDatePopover(true);
+  });
   var libSaved = document.getElementById('library-open-saved');
   if (libSaved) libSaved.addEventListener('click', function () {
     openLibrary(false);
@@ -1047,12 +1134,339 @@ html[data-view="quick"] .full-edition{display:none}
     openDrawer(true);
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { openDrawer(false); openLibrary(false); }
+    if (e.key === 'Escape') { openDrawer(false); openLibrary(false); openDatePopover(false); }
   });
+
+  // ---------- per-date read status tracking + Editions popover ----------
+  var MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var WEEKDAYS_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+  function fmtDateLabel(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+    if (!m) return String(iso || '');
+    var y = parseInt(m[1], 10), mo = parseInt(m[2], 10) - 1, da = parseInt(m[3], 10);
+    var dt = new Date(y, mo, da);
+    return WEEKDAYS_SHORT[dt.getDay()] + ' ' + da + ' ' + MONTHS_SHORT[mo];
+  }
+  function fmtMonthLabel(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+    if (!m) return 'Other';
+    return MONTHS_LONG[parseInt(m[2], 10) - 1] + ' ' + m[1];
+  }
+
+  var allDates = (Array.isArray(EMBEDDED_DATES) ? EMBEDDED_DATES : []).map(function (d, idx) {
+    return {
+      date: d.date,
+      label: d.label || fmtDateLabel(d.date),
+      url: idx === 0 ? (BASE + '/index.html') : (d.url || (BASE + '/days/' + d.date + '.html'))
+    };
+  });
+  var dpFilter = 'all';
+
+  var allReadEls = Array.prototype.slice.call(document.querySelectorAll('[data-read-sec]'));
+  var quickReadEls = Array.prototype.slice.call(document.querySelectorAll('[data-read-sec][data-read-scope="quick"]'));
+  if (!quickReadEls.length) {
+    var mktFallback = document.getElementById('markets');
+    quickReadEls = mktFallback ? [mktFallback] : allReadEls.slice();
+  }
+  var quickReadIds = quickReadEls.map(function (el) { return el.getAttribute('data-read-sec') || el.id; }).filter(Boolean);
+  var allReadIds = allReadEls.map(function (el) { return el.getAttribute('data-read-sec') || el.id; }).filter(Boolean);
+  if (!allReadIds.length && quickReadIds.length) allReadIds = quickReadIds.slice();
+
+  var datePopover = document.getElementById('date-popover');
+  var dateBackdrop = document.getElementById('date-backdrop');
+  var dateTrigger = document.getElementById('date-trigger');
+  var editionReadPill = document.getElementById('edition-read-pill');
+
+  function updateNavArrows(map) {
+    var olderEl = document.getElementById('date-older');
+    var newerEl = document.getElementById('date-newer');
+    var idx = -1;
+    for (var i = 0; i < allDates.length; i++) {
+      if (allDates[i].date === PAGE_DATE) { idx = i; break; }
+    }
+    if (olderEl) {
+      if (idx >= 0 && idx + 1 < allDates.length) {
+        var o = allDates[idx + 1];
+        olderEl.href = o.url;
+        olderEl.classList.remove('disabled');
+        olderEl.removeAttribute('aria-disabled');
+        olderEl.title = 'Older edition (' + o.date + ' · ' + READ_TITLES[readStatusFor(o.date, map)] + ')';
+      } else {
+        olderEl.removeAttribute('href');
+        olderEl.classList.add('disabled');
+        olderEl.setAttribute('aria-disabled', 'true');
+        olderEl.title = 'Older edition';
+      }
+    }
+    if (newerEl) {
+      if (idx > 0) {
+        var n = allDates[idx - 1];
+        newerEl.href = n.url;
+        newerEl.classList.remove('disabled');
+        newerEl.removeAttribute('aria-disabled');
+        newerEl.title = 'Newer edition (' + n.date + ' · ' + READ_TITLES[readStatusFor(n.date, map)] + ')';
+      } else {
+        newerEl.removeAttribute('href');
+        newerEl.classList.add('disabled');
+        newerEl.setAttribute('aria-disabled', 'true');
+        newerEl.title = 'Newer edition';
+      }
+    }
+  }
+
+  function renderDatePopover(map) {
+    var counts = { all: allDates.length, red: 0, yellow: 0, green: 0 };
+    var rows = [];
+    for (var i = 0; i < allDates.length; i++) {
+      var d = allDates[i];
+      var st = readStatusFor(d.date, map);
+      counts[st]++;
+      if (dpFilter === 'all' || dpFilter === st) {
+        rows.push({ date: d.date, label: d.label, url: d.url, st: st });
+      }
+    }
+    var totalEl = document.getElementById('dp-total');
+    if (totalEl) totalEl.textContent = String(counts.all);
+    var cntAll = document.getElementById('dp-cnt-all');
+    if (cntAll) cntAll.textContent = String(counts.all);
+    var cntRed = document.getElementById('dp-cnt-red');
+    if (cntRed) cntRed.textContent = String(counts.red);
+    var cntYel = document.getElementById('dp-cnt-yellow');
+    if (cntYel) cntYel.textContent = String(counts.yellow);
+    var cntGrn = document.getElementById('dp-cnt-green');
+    if (cntGrn) cntGrn.textContent = String(counts.green);
+
+    var filterBtns = document.querySelectorAll('[data-dp-filter]');
+    for (var fi = 0; fi < filterBtns.length; fi++) {
+      var active = filterBtns[fi].getAttribute('data-dp-filter') === dpFilter;
+      filterBtns[fi].classList.toggle('is-on', active);
+      filterBtns[fi].setAttribute('aria-pressed', active ? 'true' : 'false');
+    }
+
+    var list = document.getElementById('dp-list');
+    if (list) {
+      if (!rows.length) {
+        list.innerHTML = '<div class="dp-empty">No editions match this filter.</div>';
+      } else {
+        var html = [];
+        var prevMonth = '';
+        for (var r = 0; r < rows.length; r++) {
+          var row = rows[r];
+          var month = row.date.slice(0, 7);
+          if (month !== prevMonth) {
+            prevMonth = month;
+            html.push('<div class="dp-month">' + esc(fmtMonthLabel(row.date)) + '</div>');
+          }
+          var isCur = row.date === PAGE_DATE;
+          var stLabel = isCur ? 'Current' : (row.st === 'yellow' ? 'Partial' : READ_TITLES[row.st]);
+          html.push('<a class="dp-row' + (isCur ? ' is-current' : '') + '" href="' + esc(row.url) + '"' +
+            (isCur ? ' aria-current="page"' : '') + '>' +
+            '<span class="read-dot dot-' + row.st + '" data-dot-date="' + esc(row.date) + '" title="' + esc(READ_TITLES[row.st]) + '" aria-hidden="true"></span>' +
+            '<span class="dp-label">' + esc(row.label) + '</span>' +
+            '<span class="dp-iso">' + esc(row.date) + '</span>' +
+            '<span class="dp-st">' + esc(stLabel) + '</span></a>');
+        }
+        list.innerHTML = html.join('');
+      }
+    }
+
+    var curSt = readStatusFor(PAGE_DATE, map);
+    var rec = map[PAGE_DATE];
+    var curEl = document.getElementById('dp-cur-status');
+    if (curEl) {
+      if (rec && rec.v && rec.v.length && rec.t) {
+        curEl.textContent = curSt === 'green'
+          ? 'This edition: Read'
+          : ('This edition: Partially read (' + rec.v.length + '/' + rec.t + ')');
+      } else {
+        curEl.textContent = 'This edition: Unread';
+      }
+    }
+    var markBtn = document.getElementById('dp-mark-read');
+    if (markBtn) markBtn.style.display = curSt === 'green' ? 'none' : '';
+
+    var libSub = document.getElementById('library-editions-sub');
+    if (libSub) libSub.textContent = counts.green + ' read · ' + counts.yellow + ' partial · ' + counts.red + ' unread';
+    var libDots = document.getElementById('library-editions-dots');
+    if (libDots) {
+      libDots.innerHTML = '<span class="read-dot dot-green" aria-hidden="true"></span><span>' + counts.green + '</span>' +
+        '<span class="read-dot dot-yellow" aria-hidden="true"></span><span>' + counts.yellow + '</span>' +
+        '<span class="read-dot dot-red" aria-hidden="true"></span><span>' + counts.red + '</span>';
+    }
+  }
+
+  function updateReadUI() {
+    var map = loadRead();
+    var dots = document.querySelectorAll('[data-dot-date]');
+    for (var i = 0; i < dots.length; i++) {
+      var dt = dots[i].getAttribute('data-dot-date');
+      var st = readStatusFor(dt, map);
+      dots[i].className = 'read-dot dot-' + st;
+      dots[i].title = READ_TITLES[st];
+    }
+    var curSt = readStatusFor(PAGE_DATE, map);
+    var pillText = document.getElementById('edition-read-text');
+    if (pillText) pillText.textContent = READ_TITLES[curSt];
+    if (dateTrigger) {
+      var lbl = '';
+      for (var j = 0; j < allDates.length; j++) {
+        if (allDates[j].date === PAGE_DATE) { lbl = allDates[j].label; break; }
+      }
+      dateTrigger.title = (lbl || PAGE_DATE) + ' · ' + READ_TITLES[curSt];
+    }
+    updateNavArrows(map);
+    renderDatePopover(map);
+  }
+
+  function positionDatePopover() {
+    if (!datePopover || window.innerWidth <= 640) return;
+    var anchor = document.getElementById('date-nav') || dateTrigger;
+    var topbar = document.querySelector('.topbar');
+    var rect = anchor ? anchor.getBoundingClientRect() : null;
+    var topbarRect = topbar ? topbar.getBoundingClientRect() : null;
+    var top = Math.max(8, (rect ? rect.bottom : (topbarRect ? topbarRect.bottom : 48)) + 8);
+    var popW = 330;
+    var left = rect ? rect.left : 16;
+    if (left + popW > window.innerWidth - 12) left = window.innerWidth - popW - 12;
+    if (left < 12) left = 12;
+    datePopover.style.top = top + 'px';
+    datePopover.style.left = left + 'px';
+  }
+
+  function openDatePopover(open) {
+    if (!datePopover || !dateBackdrop) return;
+    if (open) {
+      openDrawer(false);
+      openLibrary(false);
+      renderDatePopover(loadRead());
+      if (window.innerWidth <= 640) {
+        var topbar = document.querySelector('.topbar');
+        var tbRect = topbar ? topbar.getBoundingClientRect() : null;
+        datePopover.style.top = Math.max(12, (tbRect ? tbRect.bottom : 56) + 8) + 'px';
+        datePopover.style.left = '';
+      } else {
+        positionDatePopover();
+      }
+    }
+    datePopover.classList.toggle('open', open);
+    dateBackdrop.classList.toggle('open', open);
+    datePopover.setAttribute('aria-hidden', open ? 'false' : 'true');
+    if (dateTrigger) dateTrigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) {
+      var list = document.getElementById('dp-list');
+      var cur = list ? list.querySelector('.dp-row.is-current') : null;
+      if (list && cur) {
+        list.scrollTop = Math.max(0, cur.offsetTop - list.clientHeight / 2 + cur.offsetHeight / 2);
+      }
+    }
+  }
+
+  function markViewed(id) {
+    if (!id || !PAGE_DATE) return;
+    var map = loadRead();
+    var rec = map[PAGE_DATE] || { v: [], t: 0 };
+    if (!Array.isArray(rec.v)) rec.v = [];
+    var wasGreen = rec.t > 0 && rec.v.length >= rec.t;
+    if (!wasGreen) {
+      var target = (getView() === 'full' ? allReadIds.length : quickReadIds.length) || allReadIds.length;
+      rec.t = Math.max(rec.t || 0, target);
+    }
+    var changed = false;
+    if (rec.v.indexOf(id) === -1) {
+      rec.v.push(id);
+      changed = true;
+    }
+    if (changed || !map[PAGE_DATE]) {
+      map[PAGE_DATE] = rec;
+      storeRead(map);
+      updateReadUI();
+    }
+  }
+
+  function markCurrentRead() {
+    if (!PAGE_DATE || !allReadIds.length) return;
+    var map = loadRead();
+    var rec = map[PAGE_DATE] || { v: [], t: allReadIds.length };
+    if (!Array.isArray(rec.v)) rec.v = [];
+    for (var i = 0; i < allReadIds.length; i++) {
+      if (rec.v.indexOf(allReadIds[i]) === -1) rec.v.push(allReadIds[i]);
+    }
+    rec.t = Math.max(rec.t || 0, allReadIds.length);
+    map[PAGE_DATE] = rec;
+    storeRead(map);
+    updateReadUI();
+  }
+
+  var observedReadEls = [];
+  var readObserver = null;
+  var readTrackingReady = true;
+  function observeVisibleReadSections() {
+    if (!readTrackingReady || !('IntersectionObserver' in window)) return;
+    if (!readObserver) {
+      readObserver = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            var id = entries[i].target.getAttribute('data-read-sec') || entries[i].target.id;
+            markViewed(id);
+            readObserver.unobserve(entries[i].target);
+          }
+        }
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+    }
+    var targets = getView() === 'full' ? allReadEls : quickReadEls;
+    for (var i = 0; i < targets.length; i++) {
+      if (observedReadEls.indexOf(targets[i]) === -1) {
+        observedReadEls.push(targets[i]);
+        readObserver.observe(targets[i]);
+      }
+    }
+  }
+
+  if (dateTrigger) dateTrigger.addEventListener('click', function () {
+    openDatePopover(!datePopover.classList.contains('open'));
+  });
+  if (editionReadPill) editionReadPill.addEventListener('click', function () {
+    openDatePopover(true);
+  });
+  var dpClose = document.getElementById('dp-close');
+  if (dpClose) dpClose.addEventListener('click', function () { openDatePopover(false); });
+  if (dateBackdrop) dateBackdrop.addEventListener('click', function () { openDatePopover(false); });
+  var dpFilterBtns = document.querySelectorAll('[data-dp-filter]');
+  for (var dfi = 0; dfi < dpFilterBtns.length; dfi++) {
+    dpFilterBtns[dfi].addEventListener('click', function () {
+      dpFilter = this.getAttribute('data-dp-filter') || 'all';
+      renderDatePopover(loadRead());
+    });
+  }
+  var dpMarkRead = document.getElementById('dp-mark-read');
+  if (dpMarkRead) dpMarkRead.addEventListener('click', markCurrentRead);
+  window.addEventListener('resize', function () {
+    if (datePopover && datePopover.classList.contains('open')) positionDatePopover();
+  });
+
+  if (window.fetch) {
+    fetch(BASE + '/manifest.json?v=' + encodeURIComponent(GEN_TS))
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (m) {
+        if (!m || !Array.isArray(m.dates) || !m.dates.length) return;
+        allDates = m.dates.map(function (d, idx) {
+          return {
+            date: d,
+            label: fmtDateLabel(d),
+            url: idx === 0 ? (BASE + '/index.html') : (BASE + '/days/' + d + '.html')
+          };
+        });
+        updateReadUI();
+      })
+      .catch(function () {});
+  }
 
   // keep multiple tabs / archive page changes in sync when visible
   window.addEventListener('storage', function (e) {
     if (e.key === STORE_KEY) { savedMap = loadSaved(); syncSavedButtons(); renderSaved(); }
+    if (e.key === READ_KEY) { updateReadUI(); }
   });
 
   // ---------- Firebase cloud sync (silent on daily pages; local-only if blocked) ----------
@@ -1118,6 +1532,7 @@ html[data-view="quick"] .full-edition{display:none}
     savedMap = s;
     syncSavedButtons();
     renderSaved();
+    updateReadUI();
   }
 
   function initFirebaseSync() {
@@ -1134,6 +1549,8 @@ html[data-view="quick"] .full-edition{display:none}
       var provider = new firebase.auth.GoogleAuthProvider();
       var syncUser = null;
       var unsubscribeSnapshot = null;
+      var readWriteTimer = null;
+      var readDirty = false;
       var authBtn = document.getElementById('sync-auth-btn');
 
       function userDoc() { return db.collection('users').doc(syncUser.uid); }
@@ -1256,6 +1673,33 @@ html[data-view="quick"] .full-edition{display:none}
             syncStatus('Sync failed — check console/rules', 'err');
           });
       }
+      function flushRead() {
+        if (!syncUser || !readDirty) return;
+        readDirty = false;
+        userDoc().set({ read: loadRead(), updatedAt: serverTs() }, { merge: true })
+          .then(function () { syncStatus('Synced · ' + timeNow(), 'ok'); })
+          .catch(function (e) {
+            readDirty = true;
+            console.error('Sync write (read) failed:', e && e.code, e);
+            syncStatus('Sync failed — check console/rules', 'err');
+          });
+      }
+      function scheduleReadWrite() {
+        readDirty = true;
+        clearTimeout(readWriteTimer);
+        readWriteTimer = setTimeout(flushRead, 5000);
+      }
+
+      window.addEventListener('pagehide', function () {
+        clearTimeout(readWriteTimer);
+        flushRead();
+      });
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'hidden') {
+          clearTimeout(readWriteTimer);
+          flushRead();
+        }
+      });
 
       authBtn && authBtn.addEventListener('click', function () {
         if (!fbAuth) return;
@@ -1277,12 +1721,16 @@ html[data-view="quick"] .full-edition{display:none}
         updateAuthButton(user);
         if (user) {
           syncPush.saved = writeSaved;
+          syncPush.read = scheduleReadWrite;
           syncStatus('Syncing…');
           initialSync().then(function () {
             if (syncUser) subscribeRemote();
           });
         } else {
           syncPush.saved = function () {};
+          syncPush.read = function () {};
+          readDirty = false;
+          clearTimeout(readWriteTimer);
           syncStatus('Local only — sign in to sync across devices');
           if (unsubscribeSnapshot) { unsubscribeSnapshot(); unsubscribeSnapshot = null; }
         }
@@ -1295,6 +1743,8 @@ html[data-view="quick"] .full-edition{display:none}
 
   syncSavedButtons();
   renderSaved();
+  updateReadUI();
+  observeVisibleReadSections();
   window.addEventListener('load', initFirebaseSync);
 })();
 

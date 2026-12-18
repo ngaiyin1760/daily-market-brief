@@ -27,6 +27,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
   --paper:#f7f2e9; --card:#fffdf8; --ink:#221f1a; --ink-soft:#514c42; --muted:#7d7668;
   --rule:#e0d8c6; --rule-2:#ece5d6; --accent:#4338ca; --accent-2:#0f766e; --gold:#c9a227;
   --green:#0d9d6c; --red:#d13438; --amber:#b45309;
+  --dot-red:#d13438; --dot-yellow:#e6a700; --dot-green:#0d9d6c;
   --tint-accent:rgba(67,56,202,.06); --tint-gold:rgba(201,162,39,.12);
   --shadow:0 1px 2px rgba(34,31,26,.04), 0 10px 26px rgba(34,31,26,.055);
   --serif:'Playfair Display',Garamond,Cambria,Georgia,serif;
@@ -36,6 +37,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
   --paper:#16141d; --card:#1f1c28; --ink:#ece7db; --ink-soft:#c2bbac; --muted:#9c9485;
   --rule:#35303f; --rule-2:#2a2636; --accent:#8b8df5; --accent-2:#2dd4bf; --gold:#e0b84e;
   --green:#34d399; --red:#f87171; --amber:#fbbf24;
+  --dot-red:#f87171; --dot-yellow:#fbbf24; --dot-green:#34d399;
   --tint-accent:rgba(139,141,245,.12); --tint-gold:rgba(224,184,78,.12);
   --shadow:0 1px 2px rgba(0,0,0,.3), 0 12px 30px rgba(0,0,0,.32);
 }
@@ -64,7 +66,15 @@ button{font-family:inherit}
 .date-arrow{width:26px;height:26px;border:0;background:transparent;color:var(--ink-soft);border-radius:50%;cursor:pointer;font-size:16px;line-height:1;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 .date-arrow:hover:not(:disabled){background:var(--rule-2);color:var(--ink)}
 .date-arrow:disabled,.date-arrow.disabled{opacity:.3;cursor:default;pointer-events:none}
-.date-nav select{border:0;background:transparent;color:var(--ink);font:600 13px var(--sans);padding:4px 2px;cursor:pointer;outline:none}
+.read-dot{display:inline-block;flex:none;width:8px;height:8px;border-radius:50%;box-shadow:0 0 0 1.5px rgba(0,0,0,.08)}
+[data-theme="dark"] .read-dot{box-shadow:0 0 0 1.5px rgba(255,255,255,.12)}
+.read-dot.dot-red{background:var(--dot-red)}
+.read-dot.dot-yellow{background:var(--dot-yellow)}
+.read-dot.dot-green{background:var(--dot-green)}
+.date-trigger{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--ink);font:600 13px var(--sans);padding:4px 8px;border-radius:999px;cursor:pointer;white-space:nowrap;line-height:1.2}
+.date-trigger:hover,.date-trigger[aria-expanded="true"]{background:var(--rule-2)}
+.date-caret{color:var(--muted);flex:none;transition:transform .15s}
+.date-trigger[aria-expanded="true"] .date-caret{transform:rotate(180deg)}
 .view-switch{display:inline-flex;gap:2px;border:1px solid var(--rule);border-radius:999px;background:var(--rule-2);padding:3px}
 .view-btn{border:0;background:transparent;color:var(--ink-soft);font:600 12.5px var(--sans);padding:5px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
 .view-btn.is-on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
@@ -86,6 +96,9 @@ html[data-theme="dark"] .icon-sun{display:block}
 .edition-title{font-family:var(--serif);font-weight:700;font-size:clamp(24px,3vw,32px);line-height:1.12;letter-spacing:-.3px;margin:5px 0 5px}
 .edition-sub{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:13px;color:var(--ink-soft)}
 .edition-sub strong{color:var(--ink)}
+.read-pill{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--rule);background:var(--card);color:var(--ink-soft);font:600 11.5px var(--sans);padding:2px 8px;border-radius:999px;cursor:pointer;line-height:1.35}
+.read-pill:hover{background:var(--rule-2);color:var(--ink)}
+.read-pill .read-dot{width:7px;height:7px}
 .sep{color:var(--muted);opacity:.7}
 .mix{min-width:210px}
 .mix-label{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
@@ -308,6 +321,38 @@ html[data-view="quick"] .full-edition{display:none}
 .lib-main span{font-size:12px;color:var(--muted);line-height:1.35}
 .lib-arrow{color:var(--muted);font-size:12px;flex:none;margin-left:4px}
 .lib-row .count-badge{margin-left:auto}
+.lib-dots{display:inline-flex;align-items:center;gap:4px;margin-left:auto;font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap}
+.lib-dots .read-dot{width:7px;height:7px}
+
+/* ---------- editions popover ---------- */
+.popover-backdrop{position:fixed;inset:0;z-index:190;background:transparent;opacity:0;visibility:hidden;transition:opacity .15s,visibility .15s}
+.popover-backdrop.open{opacity:1;visibility:visible}
+.date-popover{position:fixed;z-index:191;width:330px;max-height:min(500px,calc(100vh - 88px));background:var(--card);border:1px solid var(--rule);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.22);display:flex;flex-direction:column;overflow:hidden;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .15s,transform .15s,visibility .15s}
+.date-popover.open{opacity:1;visibility:visible;transform:none}
+.dp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px 10px;border-bottom:1px solid var(--rule)}
+.dp-title-wrap{display:flex;align-items:center;gap:7px}
+.dp-title{font-family:var(--serif);font-weight:700;font-size:17px;margin:0;letter-spacing:-.1px}
+.dp-total{font-size:11px;font-weight:700;color:var(--muted);background:var(--rule-2);padding:1px 7px;border-radius:999px}
+.dp-filters{display:flex;flex-wrap:wrap;gap:5px;padding:8px 12px;border-bottom:1px solid var(--rule-2);background:var(--paper)}
+.dp-filter{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--rule);background:var(--card);color:var(--ink-soft);font:600 11.5px var(--sans);padding:3px 8px;border-radius:999px;cursor:pointer;line-height:1.3}
+.dp-filter:hover{background:var(--rule-2);color:var(--ink)}
+.dp-filter.is-on{background:var(--tint-accent);border-color:transparent;color:var(--accent)}
+.dp-filter .read-dot{width:7px;height:7px}
+.dp-filter b{font-weight:700;opacity:.8}
+.dp-list{flex:1;overflow-y:auto;padding:4px 8px 8px}
+.dp-month{position:sticky;top:0;z-index:1;background:var(--card);padding:7px 8px 4px;font-size:10px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+.dp-row{display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:9px;text-decoration:none;color:var(--ink);font-size:13px;line-height:1.25}
+.dp-row:hover{background:var(--rule-2)}
+.dp-row.is-current{background:var(--tint-accent);font-weight:700}
+.dp-row .read-dot{width:9px;height:9px}
+.dp-label{font-weight:600;white-space:nowrap}
+.dp-row.is-current .dp-label{font-weight:700}
+.dp-iso{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;margin-right:auto}
+.dp-st{font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap}
+.dp-row.is-current .dp-st{color:var(--accent)}
+.dp-empty{padding:18px 12px;text-align:center;font-size:13px;color:var(--muted)}
+.dp-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-top:1px solid var(--rule);background:var(--paper);font-size:12px;color:var(--ink-soft)}
+.dp-foot .ghost-btn{padding:4px 10px;font-size:11.5px}
 .col-link{color:var(--ink-soft);font-weight:600;text-decoration:none;border-bottom:1px dotted var(--rule)}
 .col-link:hover{color:var(--accent)}
 
@@ -331,7 +376,8 @@ html[data-view="quick"] .full-edition{display:none}
   .icon-btn{width:30px;height:30px}
   .date-arrow{display:none}
   .date-nav{padding:0 2px}
-  .date-nav select{font-size:11.5px;max-width:88px;padding:4px 0}
+  .date-trigger{font-size:11.5px;padding:4px 6px;gap:4px}
+  .date-trigger .read-dot{width:7px;height:7px}
   .view-btn{padding:4px 8px;font-size:11.5px}
   .page{padding:18px 14px 60px}
   .lead-card{padding:18px 16px 16px 20px}
@@ -356,6 +402,8 @@ html[data-view="quick"] .full-edition{display:none}
   .quick-cta{padding:12px 14px}
   .full-title{font-size:22px}
   .library-modal{padding:16px 14px 14px}
+  .popover-backdrop{background:rgba(15,12,20,.34)}
+  .date-popover{left:12px!important;right:12px;width:auto!important;max-height:calc(100vh - 110px)}
   .desk-sec{scroll-margin-top:112px}
   .desk-head{margin-bottom:10px}
   .item{padding:14px 14px 11px}
@@ -369,7 +417,8 @@ html[data-view="quick"] .full-edition{display:none}
   .brand-name{font-size:15.5px}
   .top-actions{gap:3px}
   .date-nav{flex:none}
-  .date-nav select{font-size:10.5px;max-width:74px}
+  .date-trigger{font-size:10.5px;padding:3px 5px;gap:3px}
+  .date-trigger-label{max-width:66px;overflow:hidden;text-overflow:ellipsis}
   .view-btn{padding:4px 6px;font-size:10.5px}
   .top-btn{padding:0 5px;gap:3px}
   .top-btn svg{width:12px;height:12px}
@@ -385,7 +434,8 @@ html[data-view="quick"] .full-edition{display:none}
 @media(max-width:340px){
   .topbar-in{padding:6px 8px}
   .top-actions{gap:2px}
-  .date-nav select{font-size:10px;max-width:64px;padding:3px 0}
+  .date-trigger{font-size:10px;padding:3px 4px}
+  .date-trigger-label{max-width:58px}
   .view-btn{padding:3px 5px;font-size:10px}
   .top-btn{padding:0 4px;height:28px}
   .count-badge{min-width:15px;height:15px;font-size:9.5px;padding:0 4px}
@@ -441,10 +491,11 @@ html[data-view="quick"] .full-edition{display:none}
 <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 16.5l5-5 3.5 3 7.5-8" stroke="#f2cd6b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 6.5h5v5" stroke="#f2cd6b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
 <span class="brand-text"><span class="brand-name">Daily Market Brief</span><span class="brand-sub">Investment AI edition</span></span></a>
 <div class="top-actions">
-<div class="date-nav" role="group" aria-label="Edition date">
-{% if older_url %}<a class="date-arrow" href="{{ older_url|e }}" aria-label="Older edition" title="Older edition">‹</a>{% else %}<span class="date-arrow disabled" aria-label="Older edition" aria-disabled="true">‹</span>{% endif %}
-<select id="date-select" aria-label="Choose edition date">{% for d in dates %}<option value="{{ d.url|e }}"{% if d.date == page_date %} selected{% endif %}>{{ d.label|e }}</option>{% endfor %}</select>
-{% if newer_url %}<a class="date-arrow" href="{{ newer_url|e }}" aria-label="Newer edition" title="Newer edition">›</a>{% else %}<span class="date-arrow disabled" aria-label="Newer edition" aria-disabled="true">›</span>{% endif %}
+{% set cur_date_label = (dates | selectattr('date', 'equalto', page_date) | map(attribute='label') | list | first) or page_date %}
+<div class="date-nav" id="date-nav" role="group" aria-label="Edition date">
+{% if older_url %}<a class="date-arrow" id="date-older" href="{{ older_url|e }}" aria-label="Older edition" title="Older edition">‹</a>{% else %}<a class="date-arrow disabled" id="date-older" aria-label="Older edition" aria-disabled="true">‹</a>{% endif %}
+<button class="date-trigger" id="date-trigger" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="date-popover" aria-label="Choose edition date and view reading status"><span class="read-dot dot-red" data-dot-date="{{ page_date|e }}" title="Unread" aria-hidden="true"></span><span class="date-trigger-label">{{ cur_date_label|e }}</span><svg class="date-caret" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2.5 4.25L6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+{% if newer_url %}<a class="date-arrow" id="date-newer" href="{{ newer_url|e }}" aria-label="Newer edition" title="Newer edition">›</a>{% else %}<a class="date-arrow disabled" id="date-newer" aria-label="Newer edition" aria-disabled="true">›</a>{% endif %}
 </div>
 <div class="view-switch" role="group" aria-label="Reading view">
 <button class="view-btn is-on" data-view="quick" type="button" aria-pressed="true">Quick read</button>
@@ -459,7 +510,7 @@ html[data-view="quick"] .full-edition{display:none}
 <header class="edition-head"><div>
 <div class="eyebrow">Investment AI daily · {{ edition.weekday|e }}</div>
 <h1 class="edition-title">{{ edition.long_date|e }}</h1>
-<div class="edition-sub"><span><strong>{{ edition.total }}</strong> stories</span><span class="sep">·</span><span>3-min quick read</span><span class="sep">·</span><span>Generated {{ edition.generated_label|e }}</span></div>
+<div class="edition-sub"><span><strong>{{ edition.total }}</strong> stories</span><span class="sep">·</span><span>3-min quick read</span><span class="sep">·</span><span>Generated {{ edition.generated_label|e }}</span><span class="sep">·</span><button class="read-pill" id="edition-read-pill" type="button" title="View all editions and reading status"><span class="read-dot dot-red" data-dot-date="{{ page_date|e }}" aria-hidden="true"></span><span id="edition-read-text">Unread</span></button></div>
 </div>
 <div class="mix" aria-label="Edition mix: {{ edition.role_pct }}% investment AI, {{ edition.macro_pct }}% macro">
 <div class="mix-label">Edition mix</div>
@@ -469,7 +520,7 @@ html[data-view="quick"] .full-edition{display:none}
 
 {% if edition.lead %}
 <div class="brief-grid">
-<article class="lead-card" style="--dc:{{ edition.lead.desk_color }}">
+<article class="lead-card" data-read-sec="lead" data-read-scope="quick" style="--dc:{{ edition.lead.desk_color }}">
 <div class="card-top"><span class="kicker">The one thing today</span>{{ item_pills(edition.lead) }}{{ stars(edition.lead) }}</div>
 <h2 class="lead-title"><a href="{{ edition.lead.url|e }}" target="_blank" rel="noopener">{{ edition.lead.title|e }}</a></h2>
 <p class="lead-body">{{ edition.lead_body|e }}</p>
@@ -498,7 +549,7 @@ html[data-view="quick"] .full-edition{display:none}
 {% endif %}
 </div>
 {% if edition.also %}
-<section class="also" aria-label="Also worth reading">
+<section class="also" data-read-sec="also" data-read-scope="quick" aria-label="Also worth reading">
 <div class="sec-head"><h2 class="sec-title">Also worth reading</h2><span class="sec-meta">{{ edition.also|length }} stories</span></div>
 {% for a in edition.also %}
 <article class="also-item" style="--dc:{{ a.item.desk_color }}">
@@ -519,7 +570,7 @@ html[data-view="quick"] .full-edition{display:none}
 <section class="zone" id="markets" aria-label="Markets and macro">
 <div class="zone-head"><h2 class="zone-title">Markets &amp; macro</h2><span class="share-chip"><i class="dot" style="background:var(--gold)"></i>{{ edition.macro_pct }}% macro</span><span class="zone-sub">Four moves with last-close dates</span></div>
 {% if edition.markets %}
-<div class="mkt-grid">
+<div class="mkt-grid" data-read-sec="markets" data-read-scope="quick">
 {% for m in edition.markets %}
 <article class="mkt-card {{ m.cls }}">
 <div class="mkt-top"><span class="mkt-name">{{ m.label|e }}</span><span class="mkt-asof">{{ m.date|e }} close</span></div>
@@ -537,7 +588,7 @@ html[data-view="quick"] .full-edition{display:none}
 <div class="cal-line"><span class="cal-label">On the calendar</span> {{ edition.calendar|join(' · ')|e }}</div>
 {% endif %}
 {% if edition.macro %}
-<div class="macro-block">
+<div class="macro-block" data-read-sec="macro" data-read-scope="quick">
 <div class="macro-head"><h3>Macro &amp; policy</h3><span class="sec-meta">{{ edition.macro_count }} stories · {{ edition.macro_pct }}%</span></div>
 <div class="macro-list">{% for m in edition.macro %}{{ macro_card(m, page_date) }}{% endfor %}</div>
 </div>
@@ -563,7 +614,7 @@ html[data-view="quick"] .full-edition{display:none}
 </nav>
 {% set lead_url = edition.lead.url if edition.lead else '' %}
 {% for d in edition.desks %}
-<section class="desk-sec" id="desk-{{ d.key }}" style="--dc:{{ d.color }}">
+<section class="desk-sec" id="desk-{{ d.key }}" data-read-sec="desk-{{ d.key }}" data-read-scope="full" style="--dc:{{ d.color }}">
 <div class="desk-head"><span class="desk-dot"></span><h2 class="desk-title">{{ d.label|e }}</h2><span class="desk-count">{{ d.count }} {{ "story" if d.count == 1 else "stories" }}</span><span class="desk-desc">{{ d.desc|e }}</span></div>
 <div class="story-grid" style="--cols:{{ d.count if d.count > 2 else 2 }}">
 {% for it in d["items"] %}{{ full_story(it, page_date, it.desk_label, lead_url) }}{% endfor %}
@@ -571,7 +622,7 @@ html[data-view="quick"] .full-edition{display:none}
 </section>
 {% endfor %}
 {% if edition.macro_desk["items"] %}
-<section class="desk-sec macro-desk" id="desk-macro" style="--dc:var(--gold)">
+<section class="desk-sec macro-desk" id="desk-macro" data-read-sec="desk-macro" data-read-scope="full" style="--dc:var(--gold)">
 <div class="desk-head"><span class="desk-dot"></span><h2 class="desk-title">Macro &amp; markets</h2><span class="desk-count">{{ edition.macro_count }} stories</span><span class="desk-desc">{{ edition.macro_desk.desc|e }}</span></div>
 <div class="story-grid" style="--cols:{{ edition.macro_count if edition.macro_count > 2 else 2 }}">
 {% for m in edition.macro_desk["items"] %}{{ full_story(m, page_date, 'Macro & markets', lead_url) }}{% endfor %}
@@ -586,6 +637,19 @@ html[data-view="quick"] .full-edition{display:none}
 </footer>
 </main>
 
+<div class="popover-backdrop" id="date-backdrop"></div>
+<section class="date-popover" id="date-popover" role="dialog" aria-modal="false" aria-labelledby="dp-title" aria-hidden="true">
+<div class="dp-head"><div class="dp-title-wrap"><h2 class="dp-title" id="dp-title">Editions</h2><span class="dp-total" id="dp-total">{{ dates|length }}</span></div><button class="icon-btn" id="dp-close" type="button" aria-label="Close editions">×</button></div>
+<div class="dp-filters" role="group" aria-label="Filter editions by reading status">
+<button class="dp-filter is-on" type="button" data-dp-filter="all" aria-pressed="true"><span>All</span> <b id="dp-cnt-all">0</b></button>
+<button class="dp-filter" type="button" data-dp-filter="red" aria-pressed="false"><span class="read-dot dot-red" aria-hidden="true"></span><span>Unread</span> <b id="dp-cnt-red">0</b></button>
+<button class="dp-filter" type="button" data-dp-filter="yellow" aria-pressed="false"><span class="read-dot dot-yellow" aria-hidden="true"></span><span>Partial</span> <b id="dp-cnt-yellow">0</b></button>
+<button class="dp-filter" type="button" data-dp-filter="green" aria-pressed="false"><span class="read-dot dot-green" aria-hidden="true"></span><span>Read</span> <b id="dp-cnt-green">0</b></button>
+</div>
+<div class="dp-list" id="dp-list"></div>
+<div class="dp-foot"><span id="dp-cur-status">This edition: Unread</span><button class="ghost-btn" id="dp-mark-read" type="button">Mark read</button></div>
+</section>
+
 <div class="modal-backdrop" id="library-backdrop"></div>
 <section class="library-modal" id="library-modal" role="dialog" aria-modal="true" aria-labelledby="library-title" aria-hidden="true">
 <div class="library-head"><div><div class="kicker">Browse everything</div><h2 class="library-title" id="library-title">Library</h2></div><button class="icon-btn" id="library-close" type="button" aria-label="Close library">×</button></div>
@@ -598,6 +662,7 @@ html[data-view="quick"] .full-edition{display:none}
 <a class="lib-row" href="{{ base }}/search.html"><span class="lib-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M16.5 16.5L21 21"/></svg></span><span class="lib-main"><strong>Search</strong><span>Keyword and semantic search across everything covered</span></span><span class="lib-arrow">→</span></a>
 </div>
 <div class="lib-group"><div class="lib-group-label">Your reading</div>
+<button class="lib-row" id="library-open-editions" type="button"><span class="lib-ico gold"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2v3M17 2v3M3.5 8.5h17M5 4.5h14a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 19 20.5H5A1.5 1.5 0 0 1 3.5 19V6A1.5 1.5 0 0 1 5 4.5z"/></svg></span><span class="lib-main"><strong>All editions</strong><span id="library-editions-sub">Reading status across every published date</span></span><span class="lib-dots" id="library-editions-dots"></span></button>
 <button class="lib-row" id="library-open-saved" type="button"><span class="lib-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z"/></svg></span><span class="lib-main"><strong>Saved stories</strong><span>Bookmarked from the daily editions — stored on this device</span></span><span class="count-badge" id="library-saved-count">0</span></button>
 <a class="lib-row" href="{{ base }}/archive.html"><span class="lib-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v3H3zM5 10v9h14v-9M9 14h6"/></svg></span><span class="lib-main"><strong>Archive on the site</strong><span>Saved stories grouped and synced from the live site</span></span><span class="lib-arrow">→</span></a>
 </div>
@@ -619,18 +684,16 @@ html[data-view="quick"] .full-edition{display:none}
   var STORE_KEY = 'dmb_saved';
   var THEME_KEY = 'dmb_theme';
   var VIEW_KEY = 'dmb_view';
+  var PAGE_DATE = {{ page_date|tojson }};
+  var BASE = {{ base|tojson }};
+  var GEN_TS = {{ edition.generated_label|tojson }};
+  var EMBEDDED_DATES = {{ dates|tojson }};
 
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
-
-  // ---------- date select ----------
-  var sel = document.getElementById('date-select');
-  if (sel) sel.addEventListener('change', function () {
-    if (sel.value) location.href = sel.value;
-  });
 
   // ---------- theme (same key as the rest of the site) ----------
   function applyTheme(dark) { document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light'); }
@@ -646,6 +709,9 @@ html[data-view="quick"] .full-edition{display:none}
   });
 
   // ---------- quick / full view ----------
+  function getView() {
+    return document.documentElement.getAttribute('data-view') === 'full' ? 'full' : 'quick';
+  }
   function setView(v) {
     document.documentElement.setAttribute('data-view', v);
     var btns = document.querySelectorAll('.view-btn');
@@ -655,6 +721,9 @@ html[data-view="quick"] .full-edition{display:none}
       btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
     }
     try { localStorage.setItem(VIEW_KEY, v); } catch (e) {}
+    if (v === 'full' && typeof observeVisibleReadSections === 'function') {
+      observeVisibleReadSections();
+    }
   }
   var storedView = 'quick';
   try { storedView = localStorage.getItem(VIEW_KEY) || 'quick'; } catch (e) {}
@@ -695,10 +764,11 @@ html[data-view="quick"] .full-edition{display:none}
   window.addEventListener('resize', updateProgress);
   updateProgress();
 
-  // ---------- saved stories (dmb_saved map, shared with Archive page) ----------
+  // ---------- saved stories + read status (shared with Archive & legacy pages) ----------
   var READ_KEY = 'dmb_read';
   var MERGE_KEY = 'dmb_sync_merge_v2';
-  var syncPush = { saved: function () {} };
+  var READ_TITLES = { red: 'Unread', yellow: 'Partially read', green: 'Read' };
+  var syncPush = { saved: function () {}, read: function () {} };
 
   function loadSaved() {
     try { var m = JSON.parse(localStorage.getItem(STORE_KEY)); return (m && typeof m === 'object') ? m : {}; }
@@ -713,6 +783,16 @@ html[data-view="quick"] .full-edition{display:none}
   function loadRead() {
     try { var m = JSON.parse(localStorage.getItem(READ_KEY)); return (m && typeof m === 'object') ? m : {}; }
     catch (e) { return {}; }
+  }
+  function storeRead(map) {
+    try { localStorage.setItem(READ_KEY, JSON.stringify(map)); } catch (e) {}
+    try { syncPush.read(); } catch (e) { console.warn('Sync push (read) failed:', e); }
+  }
+  function readStatusFor(date, readMap) {
+    var rec = (readMap || loadRead())[date];
+    if (!rec || !rec.v || !rec.v.length) return 'red';
+    if (rec.v.length >= (rec.t || rec.v.length)) return 'green';
+    return 'yellow';
   }
   var savedMap = loadSaved();
   function storeSaved(m) {
@@ -852,6 +932,7 @@ html[data-view="quick"] .full-edition{display:none}
   var backdrop = document.getElementById('drawer-backdrop');
   function openDrawer(open) {
     if (!drawer || !backdrop) return;
+    if (open && typeof openDatePopover === 'function') openDatePopover(false);
     drawer.classList.toggle('open', open);
     backdrop.classList.toggle('open', open);
     drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
@@ -882,6 +963,7 @@ html[data-view="quick"] .full-edition{display:none}
   var libBackdrop = document.getElementById('library-backdrop');
   function openLibrary(open) {
     if (!libModal || !libBackdrop) return;
+    if (open && typeof openDatePopover === 'function') openDatePopover(false);
     libModal.classList.toggle('open', open);
     libBackdrop.classList.toggle('open', open);
     libModal.setAttribute('aria-hidden', open ? 'false' : 'true');
@@ -896,6 +978,11 @@ html[data-view="quick"] .full-edition{display:none}
   var libClose = document.getElementById('library-close');
   if (libClose) libClose.addEventListener('click', function () { openLibrary(false); });
   if (libBackdrop) libBackdrop.addEventListener('click', function () { openLibrary(false); });
+  var libEditions = document.getElementById('library-open-editions');
+  if (libEditions) libEditions.addEventListener('click', function () {
+    openLibrary(false);
+    openDatePopover(true);
+  });
   var libSaved = document.getElementById('library-open-saved');
   if (libSaved) libSaved.addEventListener('click', function () {
     openLibrary(false);
@@ -903,12 +990,339 @@ html[data-view="quick"] .full-edition{display:none}
     openDrawer(true);
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { openDrawer(false); openLibrary(false); }
+    if (e.key === 'Escape') { openDrawer(false); openLibrary(false); openDatePopover(false); }
   });
+
+  // ---------- per-date read status tracking + Editions popover ----------
+  var MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var WEEKDAYS_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+  function fmtDateLabel(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+    if (!m) return String(iso || '');
+    var y = parseInt(m[1], 10), mo = parseInt(m[2], 10) - 1, da = parseInt(m[3], 10);
+    var dt = new Date(y, mo, da);
+    return WEEKDAYS_SHORT[dt.getDay()] + ' ' + da + ' ' + MONTHS_SHORT[mo];
+  }
+  function fmtMonthLabel(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+    if (!m) return 'Other';
+    return MONTHS_LONG[parseInt(m[2], 10) - 1] + ' ' + m[1];
+  }
+
+  var allDates = (Array.isArray(EMBEDDED_DATES) ? EMBEDDED_DATES : []).map(function (d, idx) {
+    return {
+      date: d.date,
+      label: d.label || fmtDateLabel(d.date),
+      url: idx === 0 ? (BASE + '/index.html') : (d.url || (BASE + '/days/' + d.date + '.html'))
+    };
+  });
+  var dpFilter = 'all';
+
+  var allReadEls = Array.prototype.slice.call(document.querySelectorAll('[data-read-sec]'));
+  var quickReadEls = Array.prototype.slice.call(document.querySelectorAll('[data-read-sec][data-read-scope="quick"]'));
+  if (!quickReadEls.length) {
+    var mktFallback = document.getElementById('markets');
+    quickReadEls = mktFallback ? [mktFallback] : allReadEls.slice();
+  }
+  var quickReadIds = quickReadEls.map(function (el) { return el.getAttribute('data-read-sec') || el.id; }).filter(Boolean);
+  var allReadIds = allReadEls.map(function (el) { return el.getAttribute('data-read-sec') || el.id; }).filter(Boolean);
+  if (!allReadIds.length && quickReadIds.length) allReadIds = quickReadIds.slice();
+
+  var datePopover = document.getElementById('date-popover');
+  var dateBackdrop = document.getElementById('date-backdrop');
+  var dateTrigger = document.getElementById('date-trigger');
+  var editionReadPill = document.getElementById('edition-read-pill');
+
+  function updateNavArrows(map) {
+    var olderEl = document.getElementById('date-older');
+    var newerEl = document.getElementById('date-newer');
+    var idx = -1;
+    for (var i = 0; i < allDates.length; i++) {
+      if (allDates[i].date === PAGE_DATE) { idx = i; break; }
+    }
+    if (olderEl) {
+      if (idx >= 0 && idx + 1 < allDates.length) {
+        var o = allDates[idx + 1];
+        olderEl.href = o.url;
+        olderEl.classList.remove('disabled');
+        olderEl.removeAttribute('aria-disabled');
+        olderEl.title = 'Older edition (' + o.date + ' · ' + READ_TITLES[readStatusFor(o.date, map)] + ')';
+      } else {
+        olderEl.removeAttribute('href');
+        olderEl.classList.add('disabled');
+        olderEl.setAttribute('aria-disabled', 'true');
+        olderEl.title = 'Older edition';
+      }
+    }
+    if (newerEl) {
+      if (idx > 0) {
+        var n = allDates[idx - 1];
+        newerEl.href = n.url;
+        newerEl.classList.remove('disabled');
+        newerEl.removeAttribute('aria-disabled');
+        newerEl.title = 'Newer edition (' + n.date + ' · ' + READ_TITLES[readStatusFor(n.date, map)] + ')';
+      } else {
+        newerEl.removeAttribute('href');
+        newerEl.classList.add('disabled');
+        newerEl.setAttribute('aria-disabled', 'true');
+        newerEl.title = 'Newer edition';
+      }
+    }
+  }
+
+  function renderDatePopover(map) {
+    var counts = { all: allDates.length, red: 0, yellow: 0, green: 0 };
+    var rows = [];
+    for (var i = 0; i < allDates.length; i++) {
+      var d = allDates[i];
+      var st = readStatusFor(d.date, map);
+      counts[st]++;
+      if (dpFilter === 'all' || dpFilter === st) {
+        rows.push({ date: d.date, label: d.label, url: d.url, st: st });
+      }
+    }
+    var totalEl = document.getElementById('dp-total');
+    if (totalEl) totalEl.textContent = String(counts.all);
+    var cntAll = document.getElementById('dp-cnt-all');
+    if (cntAll) cntAll.textContent = String(counts.all);
+    var cntRed = document.getElementById('dp-cnt-red');
+    if (cntRed) cntRed.textContent = String(counts.red);
+    var cntYel = document.getElementById('dp-cnt-yellow');
+    if (cntYel) cntYel.textContent = String(counts.yellow);
+    var cntGrn = document.getElementById('dp-cnt-green');
+    if (cntGrn) cntGrn.textContent = String(counts.green);
+
+    var filterBtns = document.querySelectorAll('[data-dp-filter]');
+    for (var fi = 0; fi < filterBtns.length; fi++) {
+      var active = filterBtns[fi].getAttribute('data-dp-filter') === dpFilter;
+      filterBtns[fi].classList.toggle('is-on', active);
+      filterBtns[fi].setAttribute('aria-pressed', active ? 'true' : 'false');
+    }
+
+    var list = document.getElementById('dp-list');
+    if (list) {
+      if (!rows.length) {
+        list.innerHTML = '<div class="dp-empty">No editions match this filter.</div>';
+      } else {
+        var html = [];
+        var prevMonth = '';
+        for (var r = 0; r < rows.length; r++) {
+          var row = rows[r];
+          var month = row.date.slice(0, 7);
+          if (month !== prevMonth) {
+            prevMonth = month;
+            html.push('<div class="dp-month">' + esc(fmtMonthLabel(row.date)) + '</div>');
+          }
+          var isCur = row.date === PAGE_DATE;
+          var stLabel = isCur ? 'Current' : (row.st === 'yellow' ? 'Partial' : READ_TITLES[row.st]);
+          html.push('<a class="dp-row' + (isCur ? ' is-current' : '') + '" href="' + esc(row.url) + '"' +
+            (isCur ? ' aria-current="page"' : '') + '>' +
+            '<span class="read-dot dot-' + row.st + '" data-dot-date="' + esc(row.date) + '" title="' + esc(READ_TITLES[row.st]) + '" aria-hidden="true"></span>' +
+            '<span class="dp-label">' + esc(row.label) + '</span>' +
+            '<span class="dp-iso">' + esc(row.date) + '</span>' +
+            '<span class="dp-st">' + esc(stLabel) + '</span></a>');
+        }
+        list.innerHTML = html.join('');
+      }
+    }
+
+    var curSt = readStatusFor(PAGE_DATE, map);
+    var rec = map[PAGE_DATE];
+    var curEl = document.getElementById('dp-cur-status');
+    if (curEl) {
+      if (rec && rec.v && rec.v.length && rec.t) {
+        curEl.textContent = curSt === 'green'
+          ? 'This edition: Read'
+          : ('This edition: Partially read (' + rec.v.length + '/' + rec.t + ')');
+      } else {
+        curEl.textContent = 'This edition: Unread';
+      }
+    }
+    var markBtn = document.getElementById('dp-mark-read');
+    if (markBtn) markBtn.style.display = curSt === 'green' ? 'none' : '';
+
+    var libSub = document.getElementById('library-editions-sub');
+    if (libSub) libSub.textContent = counts.green + ' read · ' + counts.yellow + ' partial · ' + counts.red + ' unread';
+    var libDots = document.getElementById('library-editions-dots');
+    if (libDots) {
+      libDots.innerHTML = '<span class="read-dot dot-green" aria-hidden="true"></span><span>' + counts.green + '</span>' +
+        '<span class="read-dot dot-yellow" aria-hidden="true"></span><span>' + counts.yellow + '</span>' +
+        '<span class="read-dot dot-red" aria-hidden="true"></span><span>' + counts.red + '</span>';
+    }
+  }
+
+  function updateReadUI() {
+    var map = loadRead();
+    var dots = document.querySelectorAll('[data-dot-date]');
+    for (var i = 0; i < dots.length; i++) {
+      var dt = dots[i].getAttribute('data-dot-date');
+      var st = readStatusFor(dt, map);
+      dots[i].className = 'read-dot dot-' + st;
+      dots[i].title = READ_TITLES[st];
+    }
+    var curSt = readStatusFor(PAGE_DATE, map);
+    var pillText = document.getElementById('edition-read-text');
+    if (pillText) pillText.textContent = READ_TITLES[curSt];
+    if (dateTrigger) {
+      var lbl = '';
+      for (var j = 0; j < allDates.length; j++) {
+        if (allDates[j].date === PAGE_DATE) { lbl = allDates[j].label; break; }
+      }
+      dateTrigger.title = (lbl || PAGE_DATE) + ' · ' + READ_TITLES[curSt];
+    }
+    updateNavArrows(map);
+    renderDatePopover(map);
+  }
+
+  function positionDatePopover() {
+    if (!datePopover || window.innerWidth <= 640) return;
+    var anchor = document.getElementById('date-nav') || dateTrigger;
+    var topbar = document.querySelector('.topbar');
+    var rect = anchor ? anchor.getBoundingClientRect() : null;
+    var topbarRect = topbar ? topbar.getBoundingClientRect() : null;
+    var top = Math.max(8, (rect ? rect.bottom : (topbarRect ? topbarRect.bottom : 48)) + 8);
+    var popW = 330;
+    var left = rect ? rect.left : 16;
+    if (left + popW > window.innerWidth - 12) left = window.innerWidth - popW - 12;
+    if (left < 12) left = 12;
+    datePopover.style.top = top + 'px';
+    datePopover.style.left = left + 'px';
+  }
+
+  function openDatePopover(open) {
+    if (!datePopover || !dateBackdrop) return;
+    if (open) {
+      openDrawer(false);
+      openLibrary(false);
+      renderDatePopover(loadRead());
+      if (window.innerWidth <= 640) {
+        var topbar = document.querySelector('.topbar');
+        var tbRect = topbar ? topbar.getBoundingClientRect() : null;
+        datePopover.style.top = Math.max(12, (tbRect ? tbRect.bottom : 56) + 8) + 'px';
+        datePopover.style.left = '';
+      } else {
+        positionDatePopover();
+      }
+    }
+    datePopover.classList.toggle('open', open);
+    dateBackdrop.classList.toggle('open', open);
+    datePopover.setAttribute('aria-hidden', open ? 'false' : 'true');
+    if (dateTrigger) dateTrigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) {
+      var list = document.getElementById('dp-list');
+      var cur = list ? list.querySelector('.dp-row.is-current') : null;
+      if (list && cur) {
+        list.scrollTop = Math.max(0, cur.offsetTop - list.clientHeight / 2 + cur.offsetHeight / 2);
+      }
+    }
+  }
+
+  function markViewed(id) {
+    if (!id || !PAGE_DATE) return;
+    var map = loadRead();
+    var rec = map[PAGE_DATE] || { v: [], t: 0 };
+    if (!Array.isArray(rec.v)) rec.v = [];
+    var wasGreen = rec.t > 0 && rec.v.length >= rec.t;
+    if (!wasGreen) {
+      var target = (getView() === 'full' ? allReadIds.length : quickReadIds.length) || allReadIds.length;
+      rec.t = Math.max(rec.t || 0, target);
+    }
+    var changed = false;
+    if (rec.v.indexOf(id) === -1) {
+      rec.v.push(id);
+      changed = true;
+    }
+    if (changed || !map[PAGE_DATE]) {
+      map[PAGE_DATE] = rec;
+      storeRead(map);
+      updateReadUI();
+    }
+  }
+
+  function markCurrentRead() {
+    if (!PAGE_DATE || !allReadIds.length) return;
+    var map = loadRead();
+    var rec = map[PAGE_DATE] || { v: [], t: allReadIds.length };
+    if (!Array.isArray(rec.v)) rec.v = [];
+    for (var i = 0; i < allReadIds.length; i++) {
+      if (rec.v.indexOf(allReadIds[i]) === -1) rec.v.push(allReadIds[i]);
+    }
+    rec.t = Math.max(rec.t || 0, allReadIds.length);
+    map[PAGE_DATE] = rec;
+    storeRead(map);
+    updateReadUI();
+  }
+
+  var observedReadEls = [];
+  var readObserver = null;
+  var readTrackingReady = true;
+  function observeVisibleReadSections() {
+    if (!readTrackingReady || !('IntersectionObserver' in window)) return;
+    if (!readObserver) {
+      readObserver = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            var id = entries[i].target.getAttribute('data-read-sec') || entries[i].target.id;
+            markViewed(id);
+            readObserver.unobserve(entries[i].target);
+          }
+        }
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+    }
+    var targets = getView() === 'full' ? allReadEls : quickReadEls;
+    for (var i = 0; i < targets.length; i++) {
+      if (observedReadEls.indexOf(targets[i]) === -1) {
+        observedReadEls.push(targets[i]);
+        readObserver.observe(targets[i]);
+      }
+    }
+  }
+
+  if (dateTrigger) dateTrigger.addEventListener('click', function () {
+    openDatePopover(!datePopover.classList.contains('open'));
+  });
+  if (editionReadPill) editionReadPill.addEventListener('click', function () {
+    openDatePopover(true);
+  });
+  var dpClose = document.getElementById('dp-close');
+  if (dpClose) dpClose.addEventListener('click', function () { openDatePopover(false); });
+  if (dateBackdrop) dateBackdrop.addEventListener('click', function () { openDatePopover(false); });
+  var dpFilterBtns = document.querySelectorAll('[data-dp-filter]');
+  for (var dfi = 0; dfi < dpFilterBtns.length; dfi++) {
+    dpFilterBtns[dfi].addEventListener('click', function () {
+      dpFilter = this.getAttribute('data-dp-filter') || 'all';
+      renderDatePopover(loadRead());
+    });
+  }
+  var dpMarkRead = document.getElementById('dp-mark-read');
+  if (dpMarkRead) dpMarkRead.addEventListener('click', markCurrentRead);
+  window.addEventListener('resize', function () {
+    if (datePopover && datePopover.classList.contains('open')) positionDatePopover();
+  });
+
+  if (window.fetch) {
+    fetch(BASE + '/manifest.json?v=' + encodeURIComponent(GEN_TS))
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (m) {
+        if (!m || !Array.isArray(m.dates) || !m.dates.length) return;
+        allDates = m.dates.map(function (d, idx) {
+          return {
+            date: d,
+            label: fmtDateLabel(d),
+            url: idx === 0 ? (BASE + '/index.html') : (BASE + '/days/' + d + '.html')
+          };
+        });
+        updateReadUI();
+      })
+      .catch(function () {});
+  }
 
   // keep multiple tabs / archive page changes in sync when visible
   window.addEventListener('storage', function (e) {
     if (e.key === STORE_KEY) { savedMap = loadSaved(); syncSavedButtons(); renderSaved(); }
+    if (e.key === READ_KEY) { updateReadUI(); }
   });
 
   // ---------- Firebase cloud sync (silent on daily pages; local-only if blocked) ----------
@@ -974,6 +1388,7 @@ html[data-view="quick"] .full-edition{display:none}
     savedMap = s;
     syncSavedButtons();
     renderSaved();
+    updateReadUI();
   }
 
   function initFirebaseSync() {
@@ -990,6 +1405,8 @@ html[data-view="quick"] .full-edition{display:none}
       var provider = new firebase.auth.GoogleAuthProvider();
       var syncUser = null;
       var unsubscribeSnapshot = null;
+      var readWriteTimer = null;
+      var readDirty = false;
       var authBtn = document.getElementById('sync-auth-btn');
 
       function userDoc() { return db.collection('users').doc(syncUser.uid); }
@@ -1112,6 +1529,33 @@ html[data-view="quick"] .full-edition{display:none}
             syncStatus('Sync failed — check console/rules', 'err');
           });
       }
+      function flushRead() {
+        if (!syncUser || !readDirty) return;
+        readDirty = false;
+        userDoc().set({ read: loadRead(), updatedAt: serverTs() }, { merge: true })
+          .then(function () { syncStatus('Synced · ' + timeNow(), 'ok'); })
+          .catch(function (e) {
+            readDirty = true;
+            console.error('Sync write (read) failed:', e && e.code, e);
+            syncStatus('Sync failed — check console/rules', 'err');
+          });
+      }
+      function scheduleReadWrite() {
+        readDirty = true;
+        clearTimeout(readWriteTimer);
+        readWriteTimer = setTimeout(flushRead, 5000);
+      }
+
+      window.addEventListener('pagehide', function () {
+        clearTimeout(readWriteTimer);
+        flushRead();
+      });
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'hidden') {
+          clearTimeout(readWriteTimer);
+          flushRead();
+        }
+      });
 
       authBtn && authBtn.addEventListener('click', function () {
         if (!fbAuth) return;
@@ -1133,12 +1577,16 @@ html[data-view="quick"] .full-edition{display:none}
         updateAuthButton(user);
         if (user) {
           syncPush.saved = writeSaved;
+          syncPush.read = scheduleReadWrite;
           syncStatus('Syncing…');
           initialSync().then(function () {
             if (syncUser) subscribeRemote();
           });
         } else {
           syncPush.saved = function () {};
+          syncPush.read = function () {};
+          readDirty = false;
+          clearTimeout(readWriteTimer);
           syncStatus('Local only — sign in to sync across devices');
           if (unsubscribeSnapshot) { unsubscribeSnapshot(); unsubscribeSnapshot = null; }
         }
@@ -1151,6 +1599,8 @@ html[data-view="quick"] .full-edition{display:none}
 
   syncSavedButtons();
   renderSaved();
+  updateReadUI();
+  observeVisibleReadSections();
   window.addEventListener('load', initFirebaseSync);
 })();
 
