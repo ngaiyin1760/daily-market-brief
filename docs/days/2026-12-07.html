@@ -89,7 +89,15 @@ html:not([data-theme="dark"]) .icon-moon{display:block}
 html[data-theme="dark"] .icon-sun{display:block}
 
 /* ---------- page + edition head ---------- */
-.page{max-width:1140px;margin:0 auto;padding:26px 22px 72px}
+.page{max-width:1140px;margin:0 auto;padding:14px 22px 72px}
+.edition-strip{display:flex;align-items:center;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:0 0 12px;margin-bottom:14px;border-bottom:1px solid var(--rule-2)}
+.edition-strip::-webkit-scrollbar{display:none}
+.strip-label{font-size:10px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);white-space:nowrap;flex:none;margin-right:2px}
+.strip-chip{display:inline-flex;align-items:center;gap:5px;flex:none;padding:4px 10px;border-radius:999px;border:1px solid var(--rule);background:var(--card);color:var(--ink-soft);font:600 12px var(--sans);text-decoration:none;white-space:nowrap;cursor:pointer;line-height:1.25;transition:background .12s,border-color .12s,color .12s}
+.strip-chip:hover{background:var(--rule-2);color:var(--ink)}
+.strip-chip.is-current{background:var(--tint-accent);border-color:var(--accent);color:var(--accent);font-weight:700}
+.strip-chip .read-dot{width:8px;height:8px}
+.strip-all{margin-left:auto;background:transparent;border-style:dashed;color:var(--ink-soft)}
 .edition-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 28px;flex-wrap:wrap;
   padding-bottom:16px;margin-bottom:20px;border-bottom:1px solid var(--rule)}
 .eyebrow,.kicker{font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--accent)}
@@ -339,7 +347,7 @@ html[data-view="quick"] .full-edition{display:none}
 .dp-filter.is-on{background:var(--tint-accent);border-color:transparent;color:var(--accent)}
 .dp-filter .read-dot{width:7px;height:7px}
 .dp-filter b{font-weight:700;opacity:.8}
-.dp-list{flex:1;overflow-y:auto;padding:4px 8px 8px}
+.dp-list{position:relative;flex:1;overflow-y:auto;padding:4px 8px 8px}
 .dp-month{position:sticky;top:0;z-index:1;background:var(--card);padding:7px 8px 4px;font-size:10px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
 .dp-row{display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:9px;text-decoration:none;color:var(--ink);font-size:13px;line-height:1.25}
 .dp-row:hover{background:var(--rule-2)}
@@ -379,7 +387,10 @@ html[data-view="quick"] .full-edition{display:none}
   .date-trigger{font-size:11.5px;padding:4px 6px;gap:4px}
   .date-trigger .read-dot{width:7px;height:7px}
   .view-btn{padding:4px 8px;font-size:11.5px}
-  .page{padding:18px 14px 60px}
+  .page{padding:12px 14px 60px}
+  .edition-strip{padding:0 0 10px;margin-bottom:12px;gap:5px}
+  .strip-label{display:none}
+  .strip-chip{padding:3px 8px;font-size:11.5px}
   .lead-card{padding:18px 16px 16px 20px}
   .lead-title{font-size:24px;line-height:1.18}
   .lead-body{font-size:15.5px;line-height:1.55}
@@ -485,6 +496,7 @@ html[data-view="quick"] .full-edition{display:none}
 </div></div></header>
 
 <main class="page" id="edition-root">
+<nav class="edition-strip" id="edition-strip" aria-label="Recent editions and reading status"></nav>
 <header class="edition-head"><div>
 <div class="eyebrow">Investment AI daily · Monday</div>
 <h1 class="edition-title">7 December 2026</h1>
@@ -1154,12 +1166,17 @@ html[data-view="quick"] .full-edition{display:none}
     if (!m) return 'Other';
     return MONTHS_LONG[parseInt(m[2], 10) - 1] + ' ' + m[1];
   }
+  function fmtShortDay(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+    if (!m) return String(iso || '');
+    return parseInt(m[3], 10) + ' ' + MONTHS_SHORT[parseInt(m[2], 10) - 1];
+  }
 
-  var allDates = (Array.isArray(EMBEDDED_DATES) ? EMBEDDED_DATES : []).map(function (d, idx) {
+  var allDates = (Array.isArray(EMBEDDED_DATES) ? EMBEDDED_DATES : []).map(function (d) {
     return {
       date: d.date,
       label: d.label || fmtDateLabel(d.date),
-      url: idx === 0 ? (BASE + '/index.html') : (d.url || (BASE + '/days/' + d.date + '.html'))
+      url: BASE + '/days/' + d.date + '.html'
     };
   });
   var dpFilter = 'all';
@@ -1297,6 +1314,40 @@ html[data-view="quick"] .full-edition{display:none}
     }
   }
 
+  var editionStrip = document.getElementById('edition-strip');
+
+  function renderEditionStrip(map) {
+    if (!editionStrip) return;
+    var recent = allDates.slice(0, 10);
+    var hasCur = false;
+    for (var i = 0; i < recent.length; i++) {
+      if (recent[i].date === PAGE_DATE) { hasCur = true; break; }
+    }
+    var curEntry = null;
+    if (!hasCur) {
+      for (var j = 0; j < allDates.length; j++) {
+        if (allDates[j].date === PAGE_DATE) { curEntry = allDates[j]; break; }
+      }
+    }
+    function chipHtml(d) {
+      var st = readStatusFor(d.date, map);
+      var isCur = d.date === PAGE_DATE;
+      return '<a class="strip-chip' + (isCur ? ' is-current' : '') + '" href="' + esc(d.url) + '"' +
+        (isCur ? ' aria-current="page"' : '') +
+        ' title="' + esc(d.label + ' · ' + READ_TITLES[st]) + '">' +
+        '<span class="read-dot dot-' + st + '" data-dot-date="' + esc(d.date) + '" aria-hidden="true"></span>' +
+        '<span>' + esc(fmtShortDay(d.date)) + '</span></a>';
+    }
+    var html = ['<span class="strip-label">Editions</span>'];
+    for (var k = 0; k < recent.length; k++) html.push(chipHtml(recent[k]));
+    if (curEntry) {
+      html.push('<span class="sep" aria-hidden="true">·</span>');
+      html.push(chipHtml(curEntry));
+    }
+    html.push('<button class="strip-chip strip-all" type="button" id="strip-open-all" aria-haspopup="dialog" aria-controls="date-popover">All ' + allDates.length + ' ▾</button>');
+    editionStrip.innerHTML = html.join('');
+  }
+
   function updateReadUI() {
     var map = loadRead();
     var dots = document.querySelectorAll('[data-dot-date]');
@@ -1317,6 +1368,7 @@ html[data-view="quick"] .full-edition{display:none}
       dateTrigger.title = (lbl || PAGE_DATE) + ' · ' + READ_TITLES[curSt];
     }
     updateNavArrows(map);
+    renderEditionStrip(map);
     renderDatePopover(map);
   }
 
@@ -1333,6 +1385,7 @@ html[data-view="quick"] .full-edition{display:none}
     if (left < 12) left = 12;
     datePopover.style.top = top + 'px';
     datePopover.style.left = left + 'px';
+    datePopover.style.maxHeight = Math.max(220, window.innerHeight - top - 16) + 'px';
   }
 
   function openDatePopover(open) {
@@ -1344,8 +1397,10 @@ html[data-view="quick"] .full-edition{display:none}
       if (window.innerWidth <= 640) {
         var topbar = document.querySelector('.topbar');
         var tbRect = topbar ? topbar.getBoundingClientRect() : null;
-        datePopover.style.top = Math.max(12, (tbRect ? tbRect.bottom : 56) + 8) + 'px';
+        var mTop = Math.max(12, (tbRect ? tbRect.bottom : 56) + 8);
+        datePopover.style.top = mTop + 'px';
         datePopover.style.left = '';
+        datePopover.style.maxHeight = Math.max(220, window.innerHeight - mTop - 16) + 'px';
       } else {
         positionDatePopover();
       }
@@ -1424,6 +1479,10 @@ html[data-view="quick"] .full-edition{display:none}
     }
   }
 
+  if (editionStrip) editionStrip.addEventListener('click', function (ev) {
+    var t = ev.target && ev.target.closest ? ev.target.closest('#strip-open-all') : null;
+    if (t) openDatePopover(true);
+  });
   if (dateTrigger) dateTrigger.addEventListener('click', function () {
     openDatePopover(!datePopover.classList.contains('open'));
   });
@@ -1447,15 +1506,21 @@ html[data-view="quick"] .full-edition{display:none}
   });
 
   if (window.fetch) {
-    fetch(BASE + '/manifest.json?v=' + encodeURIComponent(GEN_TS))
+    fetch(BASE + '/manifest.json?t=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (m) {
         if (!m || !Array.isArray(m.dates) || !m.dates.length) return;
-        allDates = m.dates.map(function (d, idx) {
+        var seen = {};
+        var merged = [];
+        m.dates.concat(allDates.map(function (x) { return x.date; })).forEach(function (d) {
+          if (d && !seen[d]) { seen[d] = true; merged.push(d); }
+        });
+        merged.sort(function (a, b) { return a < b ? 1 : (a > b ? -1 : 0); });
+        allDates = merged.map(function (d) {
           return {
             date: d,
             label: fmtDateLabel(d),
-            url: idx === 0 ? (BASE + '/index.html') : (BASE + '/days/' + d + '.html')
+            url: BASE + '/days/' + d + '.html'
           };
         });
         updateReadUI();
