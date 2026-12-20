@@ -1,96 +1,101 @@
 {
- "generated_at": "2026-12-19 09:15 HKT",
+ "generated_at": "2026-12-20 08:54 HKT",
  "repos": [
   {
-   "name": "NVIDIA/NOCA",
-   "url": "https://github.com/NVIDIA/NOCA",
+   "name": "HKUDS/Vibe-Trading",
+   "url": "https://github.com/HKUDS/Vibe-Trading",
    "language": "Python",
-   "description": "NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines.",
+   "description": "\"Vibe-Trading: Your Personal Trading Agent\"",
+   "keywords": [
+    "AI agent",
+    "Trading bot"
+   ],
+   "trendshift_pos": 10,
+   "stars": 40709,
+   "fork": false,
+   "parent_name": "",
+   "one_liner": "An autonomous trading agent framework designed to integrate market sentiment and technical analysis for automated decision-making.",
+   "bullets": [
+    "Built on a Python-based agentic architecture that interfaces with financial data APIs.",
+    "Utilizes LLM-driven reasoning to interpret market 'vibes' and execute trading strategies.",
+    "Designed for retail and quant traders looking to automate portfolio management via AI agents.",
+    "Focuses on real-time market monitoring and adaptive strategy execution."
+   ]
+  },
+  {
+   "name": "0x4m4/hexstrike-ai",
+   "url": "https://github.com/0x4m4/hexstrike-ai",
+   "language": "Python",
+   "description": "HexStrike AI MCP Agents is an advanced MCP server that lets AI agents (Claude, GPT, Copilot, etc.) autonomously run 150+ cybersecurity tools for automated pentesting, vulnerability discovery, bug bounty automation, and security research. Seamlessly bridge LLMs with real-world offensive security capabilities.",
+   "keywords": [
+    "Pentesting"
+   ],
+   "trendshift_pos": 15,
+   "stars": 15750,
+   "fork": false,
+   "parent_name": "",
+   "one_liner": "An advanced Model Context Protocol (MCP) server that enables AI agents to autonomously execute cybersecurity and pentesting workflows.",
+   "bullets": [
+    "Leverages the MCP standard to bridge LLMs with over 150 specialized security and vulnerability scanning tools.",
+    "Automates complex reconnaissance and bug bounty discovery tasks through agentic orchestration.",
+    "Provides a secure interface for AI models to interact with low-level infrastructure diagnostic utilities.",
+    "Ideal for DevSecOps teams looking to integrate automated security testing into their CI/CD pipelines."
+   ]
+  },
+  {
+   "name": "jonathanmuller/NoModem",
+   "url": "https://github.com/jonathanmuller/NoModem",
+   "language": "C",
+   "description": "LTE on a $5 ESP32-S3: no modem chip, no SIM card. The Wi-Fi radio becomes a software-defined LTE phone with a SoftSIM, real IP, UDP and TCP sockets. Includes a receive-only cell scanner.",
+   "keywords": [
+    "Embedded"
+   ],
+   "trendshift_pos": 8,
+   "stars": 5472,
+   "fork": false,
+   "parent_name": "",
+   "one_liner": "A software-defined radio implementation that enables LTE connectivity on standard ESP32-S3 hardware without a dedicated modem chip.",
+   "bullets": [
+    "Uses C-based signal processing to repurpose Wi-Fi radio hardware for LTE cellular communication.",
+    "Implements a SoftSIM and custom TCP/UDP stack to bypass traditional hardware modem requirements.",
+    "Provides a low-cost, highly portable infrastructure solution for IoT devices in remote or constrained environments.",
+    "Includes a receive-only cell scanner for network analysis and signal mapping."
+   ]
+  },
+  {
+   "name": "brainintelli/BioSignal-Guided-LLM-Reinforcement-Learning",
+   "url": "https://github.com/brainintelli/BioSignal-Guided-LLM-Reinforcement-Learning",
+   "language": "Python",
+   "description": "Biosignal-guided reinforcement learning for LLM agents: offline organoid neural recordings as policy inputs in a Godot survival game, with paired evaluation.",
    "keywords": [],
    "trendshift_pos": 14,
-   "stars": 106,
+   "stars": 778,
    "fork": false,
    "parent_name": "",
-   "one_liner": "An open-source computer-use agent designed for automating desktop, browser, and terminal workflows on isolated target machines.",
+   "one_liner": "A research-focused framework that uses biological neural recordings as policy inputs for training LLM-based agents in simulated environments.",
    "bullets": [
-    "Built on Python with a focus on secure, isolated environment execution.",
-    "Provides a CLI interface to control and automate complex desktop-based tasks.",
-    "Enables agentic workflows for infrastructure management and cross-application automation.",
-    "Designed for enterprise-grade reliability in managing remote or sandboxed target machines."
+    "Integrates organoid neural signal processing with reinforcement learning loops for agent training.",
+    "Uses the Godot game engine as a sandbox environment to evaluate agentic decision-making performance.",
+    "Explores the intersection of biological computing and AI agent policy optimization.",
+    "Provides a novel approach to training LLMs using non-traditional, high-dimensional biological data streams."
    ]
   },
   {
-   "name": "fastrepl/anarlog",
-   "url": "https://github.com/fastrepl/anarlog",
-   "language": "Rust",
-   "description": "Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK & native Rust/GPUI alternative to Granola.",
+   "name": "immich-app/immich",
+   "url": "https://github.com/immich-app/immich",
+   "language": "TypeScript",
+   "description": "High performance self-hosted photo and video management solution.",
    "keywords": [],
    "trendshift_pos": 22,
-   "stars": 10572,
+   "stars": 122323,
    "fork": false,
    "parent_name": "",
-   "one_liner": "A local-first, private AI notepad built in Rust that provides an alternative to cloud-based meeting assistants.",
+   "one_liner": "A high-performance, self-hosted infrastructure solution for managing and organizing large-scale photo and video libraries.",
    "bullets": [
-    "Utilizes Rust and the GPUI framework for high-performance, native desktop UI.",
-    "Stores all data locally in SQLite, ensuring privacy for sensitive meeting notes.",
-    "Supports Bring-Your-Own-Key (BYOK) for LLM integration, removing reliance on third-party bot services.",
-    "Ideal for finance and legal professionals requiring secure, offline-capable AI documentation."
-   ]
-  },
-  {
-   "name": "openhackai/OpenHack",
-   "url": "https://github.com/openhackai/OpenHack",
-   "language": "TypeScript",
-   "description": "Open Source Agentic Security Scanner",
-   "keywords": [
-    "AI agent"
-   ],
-   "trendshift_pos": 4,
-   "stars": 1407,
-   "fork": false,
-   "parent_name": "",
-   "one_liner": "An open-source agentic security scanner designed to automate vulnerability detection and security posture assessment.",
-   "bullets": [
-    "Leverages TypeScript for a modular, extensible agentic architecture.",
-    "Automates the discovery of security flaws through autonomous scanning agents.",
-    "Integrates into CI/CD pipelines to provide continuous security monitoring.",
-    "Focuses on reducing the manual overhead of infrastructure and application security audits."
-   ]
-  },
-  {
-   "name": "claudioguareschi/opnsense-dashboard-plus",
-   "url": "https://github.com/claudioguareschi/opnsense-dashboard-plus",
-   "language": "Python",
-   "description": "OPNsense plugins: a live world map of your firewall's traffic and threats, plus 12 richer dashboard widgets (CARP, ZFS, DNS, QuickAssist, VNStat…)",
-   "keywords": [],
-   "trendshift_pos": 24,
-   "stars": 223,
-   "fork": false,
-   "parent_name": "",
-   "one_liner": "A set of advanced OPNsense plugins providing real-time traffic visualization and deep infrastructure monitoring.",
-   "bullets": [
-    "Python-based backend integration for OPNsense firewall telemetry.",
-    "Features a live world map for visual threat detection and traffic flow analysis.",
-    "Includes 12 specialized widgets for monitoring ZFS, CARP, DNS, and hardware acceleration.",
-    "Essential for network infrastructure administrators managing high-security environments."
-   ]
-  },
-  {
-   "name": "aidenybai/tla-ts",
-   "url": "https://github.com/aidenybai/tla-ts",
-   "language": "TLA",
-   "description": "Formally verified TypeScript",
-   "keywords": [],
-   "trendshift_pos": 16,
-   "stars": 737,
-   "fork": false,
-   "parent_name": "",
-   "one_liner": "A tool for formally verifying TypeScript code to ensure correctness in complex logic systems.",
-   "bullets": [
-    "Uses TLA+ formal methods to model and verify TypeScript application logic.",
-    "Aims to eliminate critical bugs in high-stakes environments like fintech or distributed systems.",
-    "Provides a rigorous mathematical foundation for code that requires high reliability.",
-    "Bridges the gap between rapid web development and formal software engineering standards."
+    "Utilizes a modern TypeScript/Node.js backend with a robust containerized architecture for easy deployment.",
+    "Features advanced machine learning integration for automated image classification, facial recognition, and object detection.",
+    "Provides a privacy-focused alternative to cloud-based media storage, ideal for personal or small-business data infrastructure.",
+    "Supports high-concurrency access and efficient storage management for massive media datasets."
    ]
   }
  ]

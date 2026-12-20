@@ -1,0 +1,1818 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-view="quick">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Market Brief — 2026-12-20</title>
+<meta name="theme-color" content="#4338ca">
+<meta name="description" content="Investment AI daily brief — 80% role-relevant AI intelligence, 20% macro.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Market Brief">
+<link rel="manifest" href="../site.webmanifest?v=2">
+<link rel="icon" type="image/svg+xml" href="../icons/v2/logo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../icons/v2/favicon-32.png">
+<link rel="apple-touch-icon" href="../icons/v2/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<!-- Firebase compat SDK (deferred): silent cross-device sync; local-only if blocked. -->
+<script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+:root{
+  --paper:#f7f2e9; --card:#fffdf8; --ink:#221f1a; --ink-soft:#514c42; --muted:#7d7668;
+  --rule:#e0d8c6; --rule-2:#ece5d6; --accent:#4338ca; --accent-2:#0f766e; --gold:#c9a227;
+  --green:#0d9d6c; --red:#d13438; --amber:#b45309;
+  --dot-red:#d13438; --dot-yellow:#e6a700; --dot-green:#0d9d6c;
+  --tint-accent:rgba(67,56,202,.06); --tint-gold:rgba(201,162,39,.12);
+  --shadow:0 1px 2px rgba(34,31,26,.04), 0 10px 26px rgba(34,31,26,.055);
+  --serif:'Playfair Display',Garamond,Cambria,Georgia,serif;
+  --sans:'Source Sans 3','Segoe UI',-apple-system,'Helvetica Neue',Arial,sans-serif;
+}
+[data-theme="dark"]{
+  --paper:#16141d; --card:#1f1c28; --ink:#ece7db; --ink-soft:#c2bbac; --muted:#9c9485;
+  --rule:#35303f; --rule-2:#2a2636; --accent:#8b8df5; --accent-2:#2dd4bf; --gold:#e0b84e;
+  --green:#34d399; --red:#f87171; --amber:#fbbf24;
+  --dot-red:#f87171; --dot-yellow:#fbbf24; --dot-green:#34d399;
+  --tint-accent:rgba(139,141,245,.12); --tint-gold:rgba(224,184,78,.12);
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 12px 30px rgba(0,0,0,.32);
+}
+body{margin:0;font-family:var(--sans);font-size:16px;line-height:1.5;background:var(--paper);color:var(--ink)}
+a{color:inherit}
+button{font-family:inherit}
+::selection{background:rgba(201,162,39,.35)}
+.reading-bar{position:fixed;left:0;top:0;height:3px;width:0;z-index:400;pointer-events:none;
+  background:linear-gradient(90deg,var(--accent),var(--accent-2),var(--gold));transition:width .08s linear}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:120;background:var(--paper);border-bottom:1px solid var(--rule)}
+@supports (backdrop-filter: blur(8px)){
+  .topbar{background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(12px)}
+}
+.topbar-in{max-width:1140px;margin:0 auto;padding:9px 22px;display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto;min-width:0}
+.brand-mark{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex:none;
+  background:linear-gradient(135deg,#4338ca,#0f766e)}
+.brand-mark svg{width:20px;height:20px;display:block}
+.brand-text{display:flex;flex-direction:column;line-height:1.1;min-width:0}
+.brand-name{font-family:var(--serif);font-weight:700;font-size:17.5px;letter-spacing:-.2px;white-space:nowrap}
+.brand-sub{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.09em;font-weight:600}
+.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.date-nav{display:inline-flex;align-items:center;border:1px solid var(--rule);border-radius:999px;background:var(--card);padding:2px}
+.date-arrow{width:26px;height:26px;border:0;background:transparent;color:var(--ink-soft);border-radius:50%;cursor:pointer;font-size:16px;line-height:1;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.date-arrow:hover:not(:disabled){background:var(--rule-2);color:var(--ink)}
+.date-arrow:disabled,.date-arrow.disabled{opacity:.3;cursor:default;pointer-events:none}
+.read-dot{display:inline-block;flex:none;width:8px;height:8px;border-radius:50%;box-shadow:0 0 0 1.5px rgba(0,0,0,.08)}
+[data-theme="dark"] .read-dot{box-shadow:0 0 0 1.5px rgba(255,255,255,.12)}
+.read-dot.dot-red{background:var(--dot-red)}
+.read-dot.dot-yellow{background:var(--dot-yellow)}
+.read-dot.dot-green{background:var(--dot-green)}
+.date-trigger{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--ink);font:600 13px var(--sans);padding:4px 8px;border-radius:999px;cursor:pointer;white-space:nowrap;line-height:1.2}
+.date-trigger:hover,.date-trigger[aria-expanded="true"]{background:var(--rule-2)}
+.date-caret{color:var(--muted);flex:none;transition:transform .15s}
+.date-trigger[aria-expanded="true"] .date-caret{transform:rotate(180deg)}
+.view-switch{display:inline-flex;gap:2px;border:1px solid var(--rule);border-radius:999px;background:var(--rule-2);padding:3px}
+.view-btn{border:0;background:transparent;color:var(--ink-soft);font:600 12.5px var(--sans);padding:5px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.view-btn.is-on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.top-btn,.icon-btn{height:32px;border:1px solid var(--rule);border-radius:999px;background:var(--card);color:var(--ink-soft);cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;font:600 12.5px var(--sans);padding:0 11px}
+.icon-btn{width:32px;padding:0}
+.top-btn:hover,.icon-btn:hover{border-color:var(--rule);color:var(--ink);background:var(--rule-2)}
+.count-badge{min-width:18px;height:18px;border-radius:999px;background:var(--accent);color:#fff;font-size:11px;font-weight:700;
+  display:inline-flex;align-items:center;justify-content:center;padding:0 5px}
+.icon-btn .theme-icon{display:none}
+html:not([data-theme="dark"]) .icon-moon{display:block}
+html[data-theme="dark"] .icon-sun{display:block}
+
+/* ---------- page + edition head ---------- */
+.page{max-width:1140px;margin:0 auto;padding:14px 22px 72px}
+.edition-strip{display:flex;align-items:center;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:0 0 12px;margin-bottom:14px;border-bottom:1px solid var(--rule-2)}
+.edition-strip::-webkit-scrollbar{display:none}
+.strip-label{font-size:10px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);white-space:nowrap;flex:none;margin-right:2px}
+.strip-chip{display:inline-flex;align-items:center;gap:5px;flex:none;padding:4px 10px;border-radius:999px;border:1px solid var(--rule);background:var(--card);color:var(--ink-soft);font:600 12px var(--sans);text-decoration:none;white-space:nowrap;cursor:pointer;line-height:1.25;transition:background .12s,border-color .12s,color .12s}
+.strip-chip:hover{background:var(--rule-2);color:var(--ink)}
+.strip-chip.is-current{background:var(--tint-accent);border-color:var(--accent);color:var(--accent);font-weight:700}
+.strip-chip .read-dot{width:8px;height:8px}
+.strip-all{margin-left:auto;background:transparent;border-style:dashed;color:var(--ink-soft)}
+.edition-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 28px;flex-wrap:wrap;
+  padding-bottom:16px;margin-bottom:20px;border-bottom:1px solid var(--rule)}
+.eyebrow,.kicker{font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--accent)}
+.edition-title{font-family:var(--serif);font-weight:700;font-size:clamp(24px,3vw,32px);line-height:1.12;letter-spacing:-.3px;margin:5px 0 5px}
+.edition-sub{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:13px;color:var(--ink-soft)}
+.edition-sub strong{color:var(--ink)}
+.read-pill{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--rule);background:var(--card);color:var(--ink-soft);font:600 11.5px var(--sans);padding:2px 8px;border-radius:999px;cursor:pointer;line-height:1.35}
+.read-pill:hover{background:var(--rule-2);color:var(--ink)}
+.read-pill .read-dot{width:7px;height:7px}
+.sep{color:var(--muted);opacity:.7}
+.mix{min-width:210px}
+.mix-label{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.mix-bar{display:flex;height:6px;border-radius:999px;overflow:hidden;background:var(--rule-2)}
+.mix-role{display:block;background:var(--accent)}
+.mix-macro{display:block;background:var(--gold)}
+.mix-legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;font-size:11.5px;color:var(--ink-soft);font-weight:600}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;flex:none;margin-right:5px;vertical-align:1px}
+
+/* ---------- shared pills / cards ---------- */
+.pill{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;border:1px solid var(--rule);
+  background:var(--card);font-size:11px;font-weight:700;color:var(--ink-soft);letter-spacing:.02em;white-space:nowrap}
+.pill.ghost{background:transparent;color:var(--muted);border-style:dashed}
+.pill.warn{background:var(--tint-gold);border-color:transparent;color:var(--amber)}
+.pill.pick{background:var(--tint-accent);border-color:transparent;color:var(--accent)}
+.pill.macro{background:var(--tint-gold);border-color:transparent;color:var(--ink-soft)}
+.pill.desk{background:transparent;border-color:var(--rule)}
+.pill.desk .dot,.pill.macro .dot{width:6px;height:6px}
+.rating{display:inline-flex;align-items:center;gap:5px;margin-left:auto;white-space:nowrap}
+.stars{color:var(--gold);font-size:13px;letter-spacing:1px}
+.rnum{font-size:11px;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums}
+.card-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.card-top .rating{margin-left:auto}
+.card{border-radius:16px;border:1px solid var(--rule);background:var(--card);box-shadow:var(--shadow)}
+.meta-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:12px}
+.src-link{color:var(--ink-soft);font-weight:600;text-decoration:none;border-bottom:1px solid var(--rule)}
+.src-link:hover{color:var(--accent);border-color:var(--accent)}
+.ext{font-size:10px;color:var(--muted);margin-left:1px}
+.save-btn{display:inline-flex;align-items:center;gap:5px;margin-left:auto;border:1px solid var(--rule);background:transparent;
+  color:var(--ink-soft);font:600 12px var(--sans);padding:4px 9px;border-radius:999px;cursor:pointer}
+.save-btn:hover{background:var(--rule-2);color:var(--ink)}
+.save-btn[aria-pressed="true"]{background:var(--tint-accent);border-color:transparent;color:var(--accent)}
+.save-btn svg{flex:none}
+
+/* ---------- brief grid ---------- */
+.brief-grid{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(285px,1fr);
+  grid-template-areas:"lead side" "also side";gap:14px 22px;align-items:start}
+.lead-card{grid-area:lead;position:relative;overflow:hidden;background:var(--card);border:1px solid var(--rule);
+  border-radius:16px;padding:22px 26px 20px 28px;box-shadow:var(--shadow)}
+.lead-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(var(--accent),var(--accent-2))}
+.lead-title{font-family:var(--serif);font-weight:700;font-size:clamp(26px,3.3vw,35px);line-height:1.14;letter-spacing:-.4px;margin:0 0 11px}
+.lead-title a{text-decoration:none}
+.lead-title a:hover{color:var(--accent)}
+.lead-body{margin:0;font-size:16.5px;line-height:1.58;color:var(--ink-soft)}
+.side{grid-area:side;display:flex;flex-direction:column;gap:14px;min-width:0}
+.question-card{background:linear-gradient(155deg,var(--tint-accent),var(--tint-gold));border:1px solid var(--rule);border-radius:16px;padding:18px 20px 16px}
+.q-title{font-family:var(--serif);font-weight:700;font-size:20.5px;line-height:1.2;letter-spacing:-.2px;margin:6px 0 12px}
+.q-list{margin:0}
+.qrow{margin-bottom:9px}
+.qrow:last-child{margin-bottom:0}
+.qrow dt{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.qrow dd{margin:2px 0 0;font-size:13.5px;line-height:1.45;color:var(--ink-soft)}
+.repo-card{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:16px 20px 15px;box-shadow:var(--shadow)}
+.repo-name{font-size:15.5px;font-weight:700;line-height:1.3;margin:0 0 7px;word-break:break-word}
+.repo-name a{text-decoration:none}
+.repo-name a:hover{color:var(--accent)}
+.repo-desc{margin:0 0 9px;font-size:13.5px;line-height:1.45;color:var(--ink-soft)}
+.repo-try{margin:0;font-size:13px;line-height:1.45;color:var(--ink-soft);border-left:2px solid var(--accent);padding:1px 0 1px 9px}
+.try-label{display:block;font-size:9.5px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+.also{grid-area:also}
+.sec-head,.macro-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:9px}
+.sec-title{font-family:var(--serif);font-weight:700;font-size:21px;letter-spacing:-.2px;margin:0}
+.sec-meta{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.also-item{display:grid;grid-template-columns:32px minmax(0,1fr);gap:6px 10px;background:var(--card);border:1px solid var(--rule);
+  border-radius:12px;padding:14px 16px;margin-bottom:9px;transition:border-color .15s,transform .15s}
+.also-item:hover{border-color:var(--accent);transform:translateY(-1px)}
+.also-num{font-family:var(--serif);font-size:19px;font-weight:700;color:var(--muted);opacity:.65;line-height:1.15;padding-top:2px}
+.item-meta{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:6px}
+.also-title{font-family:var(--serif);font-weight:700;font-size:18.5px;line-height:1.22;letter-spacing:-.15px;margin:0 0 5px}
+.also-title a{text-decoration:none}
+.also-title a:hover{color:var(--accent)}
+.also-why{margin:0;font-size:13.8px;line-height:1.48;color:var(--ink-soft)}
+.also-item .meta-row{margin-top:8px}
+
+/* ---------- markets & macro ---------- */
+.zone{margin-top:30px;padding-top:18px;border-top:1px solid var(--rule)}
+.zone-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.zone-title{font-family:var(--serif);font-weight:700;font-size:22px;letter-spacing:-.2px;margin:0}
+.share-chip{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;background:var(--tint-gold);
+  font-size:11px;font-weight:700;color:var(--ink-soft)}
+.share-chip .dot{margin-right:5px}
+.zone-sub{font-size:12.5px;color:var(--muted)}
+.mkt-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.mkt-card{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:12px 13px 10px;min-width:0;box-shadow:var(--shadow)}
+.mkt-top{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+.mkt-name{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+.mkt-asof{font-size:10.5px;color:var(--muted);white-space:nowrap}
+.mkt-val{font-size:20px;font-weight:700;letter-spacing:-.2px;font-variant-numeric:tabular-nums;margin-top:4px}
+.mkt-chg{font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:1px}
+.up{color:var(--green)} .down{color:var(--red)} .flat{color:var(--muted)}
+.spark{display:block;width:100%;height:36px;margin-top:5px}
+.mkt-card.up .spark{color:var(--green)} .mkt-card.down .spark{color:var(--red)}
+.spark polyline{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.spark polygon{fill:currentColor;opacity:.10;stroke:none}
+.mkt-more{display:flex;flex-wrap:wrap;gap:5px 16px;align-items:baseline;margin-top:9px;padding:8px 13px;border:1px dashed var(--rule);
+  border-radius:9px;font-size:12.5px;color:var(--ink-soft)}
+.mm-label{font-size:10px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+.mm-item{white-space:nowrap}
+.mm-item em{font-style:normal;font-weight:700}
+.cal-line{margin-top:8px;font-size:12.5px;color:var(--ink-soft);padding:0 2px}
+.cal-label{font-size:10px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-right:6px}
+.macro-block{margin-top:16px}
+.macro-head h3{font-family:var(--serif);font-weight:700;font-size:18px;margin:0}
+.macro-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.macro-item{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:13px 15px;display:flex;flex-direction:column;min-width:0}
+.macro-title{font-family:var(--serif);font-weight:700;font-size:16.5px;line-height:1.24;margin:0 0 6px}
+.macro-title a{text-decoration:none}
+.macro-title a:hover{color:var(--accent)}
+.macro-sum{margin:0;font-size:13.2px;line-height:1.46;color:var(--ink-soft)}
+.macro-item .meta-row{margin-top:auto;padding-top:10px}
+
+/* ---------- quick CTA ---------- */
+.quick-cta{display:flex;align-items:center;justify-content:space-between;gap:12px 18px;flex-wrap:wrap;margin-top:22px;
+  padding:14px 18px;border:1px solid var(--rule);border-radius:14px;background:var(--card)}
+.quick-cta strong{font-family:var(--serif);font-size:17px;font-weight:700}
+.quick-cta span{font-size:13.5px;color:var(--ink-soft)}
+.btn-primary{border:0;border-radius:999px;background:var(--accent);color:#fff;font:700 13px var(--sans);padding:9px 16px;cursor:pointer;white-space:nowrap}
+.btn-primary:hover{filter:brightness(1.08)}
+.ghost-btn{border:1px solid var(--rule);background:var(--card);color:var(--ink-soft);border-radius:999px;
+  font:600 12.5px var(--sans);padding:7px 13px;cursor:pointer;white-space:nowrap}
+.ghost-btn:hover{background:var(--rule-2);color:var(--ink)}
+html[data-view="full"] .quick-cta{display:none}
+html[data-view="quick"] .full-edition{display:none}
+
+/* ---------- full edition ---------- */
+.full-edition{margin-top:30px;padding-top:20px;border-top:2px solid var(--ink);scroll-margin-top:76px}
+.full-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 20px;flex-wrap:wrap;margin-bottom:14px}
+.full-title{font-family:var(--serif);font-weight:700;font-size:26px;letter-spacing:-.3px;margin:4px 0 3px}
+.full-sub{margin:0;font-size:13px;color:var(--ink-soft)}
+.desk-map{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-bottom:22px;padding-bottom:12px;border-bottom:1px solid var(--rule-2)}
+.map-chip{display:inline-flex;align-items:center;text-decoration:none;font-size:12px;font-weight:700;color:var(--ink-soft);white-space:nowrap}
+.map-chip:hover{color:var(--accent)}
+.map-chip b{color:var(--muted);margin-left:5px;font-weight:700}
+.desk-sec{margin-bottom:28px;scroll-margin-top:84px}
+.desk-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding-bottom:9px;margin-bottom:12px;border-bottom:1px solid var(--rule)}
+.desk-dot{width:9px;height:9px;border-radius:50%;background:var(--dc);flex:none;align-self:center}
+.desk-title{font-family:var(--serif);font-weight:700;font-size:21px;letter-spacing:-.2px;margin:0}
+.desk-count{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.desk-desc{font-size:12px;color:var(--muted);margin-left:auto}
+.story-grid{display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));gap:12px}
+.item{display:flex;flex-direction:column;min-width:0;background:var(--card);border:1px solid var(--rule);border-radius:14px;
+  padding:15px 17px 12px;box-shadow:0 1px 2px rgba(34,31,26,.03)}
+.item-top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:8px;margin-bottom:8px;
+  font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.item-tags{display:flex;align-items:center;gap:4px 9px;flex-wrap:wrap;min-width:0}
+.item-top .pill{margin-right:1px;padding:1px 7px;font-size:10.5px;text-transform:none;letter-spacing:.02em}
+.item-beat{color:var(--dc,var(--accent));font-weight:800}
+.item-paywall{color:var(--amber)}
+.item-top .rating{margin-left:0;letter-spacing:0;text-transform:none}
+.item-title{font-family:var(--serif);font-weight:700;font-size:19px;line-height:1.25;letter-spacing:-.15px;margin:0 0 8px}
+.item-title a{text-decoration:none}
+.item-title a:hover{color:var(--accent)}
+.item-body{flex:1;margin-bottom:12px}
+.item-sum{margin:0;font-size:14px;line-height:1.5;color:var(--ink-soft)}
+.item-note{margin:10px 0 0;padding:1px 0 1px 11px;border-left:2px solid var(--dc,var(--accent));
+  font-size:13.6px;line-height:1.48;color:var(--ink)}
+.item-foot{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12px;color:var(--muted);
+  padding-top:11px;border-top:1px solid var(--rule-2)}
+.item-foot .pub{font-size:12px}
+.item-foot .read{font-size:11.5px;font-weight:600;color:var(--muted)}
+
+/* ---------- footer ---------- */
+.colophon{display:flex;justify-content:space-between;gap:6px 18px;flex-wrap:wrap;margin-top:26px;padding-top:14px;
+  border-top:1px solid var(--rule);font-size:11.5px;color:var(--muted)}
+
+/* ---------- saved drawer ---------- */
+.drawer-backdrop{position:fixed;inset:0;background:rgba(15,12,20,.42);z-index:200;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.drawer-backdrop.open{opacity:1;visibility:visible}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(400px,94vw);z-index:201;background:var(--card);border-left:1px solid var(--rule);
+  box-shadow:-12px 0 40px rgba(0,0,0,.18);transform:translateX(103%);transition:transform .22s ease;display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.drawer-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:18px 18px 12px;border-bottom:1px solid var(--rule)}
+.drawer-title{font-family:var(--serif);font-weight:700;font-size:21px;margin:3px 0 0}
+.drawer-body{flex:1;overflow:auto;padding:12px 14px}
+.drawer-empty{font-size:13.5px;line-height:1.5;color:var(--ink-soft);padding:8px 4px}
+.saved-row{display:flex;gap:8px;align-items:flex-start;padding:10px 6px;border-bottom:1px solid var(--rule-2)}
+.saved-row:last-child{border-bottom:0}
+.saved-row-main{min-width:0;flex:1}
+.saved-title{font-weight:700;font-size:14px;line-height:1.35;text-decoration:none;display:block}
+.saved-title:hover{color:var(--accent)}
+.saved-meta{font-size:11.5px;color:var(--muted);margin-top:3px}
+.saved-remove{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--rule);background:transparent;color:var(--ink-soft);cursor:pointer;font-size:15px;line-height:1}
+.saved-remove:hover{background:var(--rule-2);color:var(--ink)}
+.drawer-foot{padding:12px 18px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sync-status{font-size:11.5px;line-height:1.35;color:var(--muted);margin-top:4px;min-height:15px}
+.sync-status.sync-status-err{color:var(--red)}
+.sync-status.sync-status-ok{color:var(--green)}
+
+/* ---------- saved drawer: grouped by category ---------- */
+.saved-group{margin:0 0 12px}
+.saved-group-head{display:flex;align-items:center;gap:6px;padding:7px 4px 6px;margin-bottom:2px;border-bottom:1px solid var(--rule);
+  font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);
+  position:sticky;top:0;background:var(--card);z-index:2}
+.sg-dot{width:7px;height:7px;border-radius:50%;background:var(--gc,var(--accent));flex:none}
+.sg-count{margin-left:auto;font-size:10.5px;font-weight:700;letter-spacing:0;color:var(--muted)}
+.saved-group .saved-row{padding:10px 4px}
+.saved-group .saved-row:last-child{border-bottom:0}
+.saved-title,.lead-title a,.also-title a,.item-title a,.macro-title a,.repo-name a,.lib-main strong{overflow-wrap:anywhere;word-break:break-word}
+.src-link{overflow-wrap:anywhere}
+
+/* ---------- library modal ---------- */
+.modal-backdrop{position:fixed;inset:0;background:rgba(15,12,20,.42);z-index:200;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.modal-backdrop.open{opacity:1;visibility:visible}
+.library-modal{position:fixed;z-index:201;left:50%;top:50%;width:min(560px,calc(100vw - 28px));max-height:min(720px,calc(100vh - 40px));overflow:auto;
+  background:var(--card);border:1px solid var(--rule);border-radius:18px;box-shadow:0 24px 70px rgba(0,0,0,.28);padding:20px 22px 18px;
+  transform:translate(-50%,-48%) scale(.98);opacity:0;visibility:hidden;transition:opacity .18s,transform .18s}
+.library-modal.open{transform:translate(-50%,-50%) scale(1);opacity:1;visibility:visible}
+.library-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.library-title{font-family:var(--serif);font-weight:700;font-size:24px;letter-spacing:-.2px;margin:3px 0 0}
+.library-sub{margin:8px 0 4px;font-size:13px;line-height:1.45;color:var(--ink-soft)}
+.lib-group{margin-top:12px}
+.lib-group-label{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 4px 6px}
+.lib-row{display:flex;align-items:center;gap:11px;width:100%;text-align:left;text-decoration:none;color:var(--ink);background:transparent;
+  border:0;border-radius:10px;padding:8px 8px;cursor:pointer;font-family:inherit}
+.lib-row:hover{background:var(--rule-2)}
+.lib-ico{width:32px;height:32px;border-radius:8px;background:var(--tint-accent);color:var(--accent);display:flex;align-items:center;justify-content:center;flex:none}
+.lib-ico.gold{background:var(--tint-gold);color:var(--amber)}
+.lib-main{display:flex;flex-direction:column;min-width:0;flex:1}
+.lib-main strong{font-size:14px;font-weight:700;line-height:1.25}
+.lib-main span{font-size:12px;color:var(--muted);line-height:1.35}
+.lib-arrow{color:var(--muted);font-size:12px;flex:none;margin-left:4px}
+.lib-row .count-badge{margin-left:auto}
+.lib-dots{display:inline-flex;align-items:center;gap:4px;margin-left:auto;font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap}
+.lib-dots .read-dot{width:7px;height:7px}
+
+/* ---------- editions popover ---------- */
+.popover-backdrop{position:fixed;inset:0;z-index:190;background:transparent;opacity:0;visibility:hidden;transition:opacity .15s,visibility .15s}
+.popover-backdrop.open{opacity:1;visibility:visible}
+.date-popover{position:fixed;z-index:191;width:330px;max-height:min(500px,calc(100vh - 88px));background:var(--card);border:1px solid var(--rule);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.22);display:flex;flex-direction:column;overflow:hidden;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .15s,transform .15s,visibility .15s}
+.date-popover.open{opacity:1;visibility:visible;transform:none}
+.dp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px 10px;border-bottom:1px solid var(--rule)}
+.dp-title-wrap{display:flex;align-items:center;gap:7px}
+.dp-title{font-family:var(--serif);font-weight:700;font-size:17px;margin:0;letter-spacing:-.1px}
+.dp-total{font-size:11px;font-weight:700;color:var(--muted);background:var(--rule-2);padding:1px 7px;border-radius:999px}
+.dp-filters{display:flex;flex-wrap:wrap;gap:5px;padding:8px 12px;border-bottom:1px solid var(--rule-2);background:var(--paper)}
+.dp-filter{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--rule);background:var(--card);color:var(--ink-soft);font:600 11.5px var(--sans);padding:3px 8px;border-radius:999px;cursor:pointer;line-height:1.3}
+.dp-filter:hover{background:var(--rule-2);color:var(--ink)}
+.dp-filter.is-on{background:var(--tint-accent);border-color:transparent;color:var(--accent)}
+.dp-filter .read-dot{width:7px;height:7px}
+.dp-filter b{font-weight:700;opacity:.8}
+.dp-list{position:relative;flex:1;overflow-y:auto;padding:4px 8px 8px}
+.dp-month{position:sticky;top:0;z-index:1;background:var(--card);padding:7px 8px 4px;font-size:10px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+.dp-row{display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:9px;text-decoration:none;color:var(--ink);font-size:13px;line-height:1.25}
+.dp-row:hover{background:var(--rule-2)}
+.dp-row.is-current{background:var(--tint-accent);font-weight:700}
+.dp-row .read-dot{width:9px;height:9px}
+.dp-label{font-weight:600;white-space:nowrap}
+.dp-row.is-current .dp-label{font-weight:700}
+.dp-iso{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;margin-right:auto}
+.dp-st{font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap}
+.dp-row.is-current .dp-st{color:var(--accent)}
+.dp-empty{padding:18px 12px;text-align:center;font-size:13px;color:var(--muted)}
+.dp-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-top:1px solid var(--rule);background:var(--paper);font-size:12px;color:var(--ink-soft)}
+.dp-foot .ghost-btn{padding:4px 10px;font-size:11.5px}
+.col-link{color:var(--ink-soft);font-weight:600;text-decoration:none;border-bottom:1px dotted var(--rule)}
+.col-link:hover{color:var(--accent)}
+
+/* ---------- responsive ---------- */
+@media(max-width:920px){
+  .brief-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"lead" "side" "also"}
+  .mkt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .macro-list{grid-template-columns:1fr}
+  .desk-desc{margin-left:0;flex-basis:100%}
+  .story-grid{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .topbar-in{padding:7px 12px;gap:6px}
+  .brand-sub{display:none}
+  .brand{gap:8px}
+  .brand-mark{width:26px;height:26px}
+  .brand-name{font-size:16.5px}
+  .top-actions{width:100%;flex-wrap:nowrap;gap:4px;justify-content:space-between}
+  .top-btn > span:not(.count-badge){display:none}
+  .top-btn{padding:0 8px;gap:4px;height:30px}
+  .icon-btn{width:30px;height:30px}
+  .date-arrow{display:none}
+  .date-nav{padding:0 2px}
+  .date-trigger{font-size:11.5px;padding:4px 6px;gap:4px}
+  .date-trigger .read-dot{width:7px;height:7px}
+  .view-btn{padding:4px 8px;font-size:11.5px}
+  .page{padding:12px 14px 60px}
+  .edition-strip{padding:0 0 10px;margin-bottom:12px;gap:5px}
+  .strip-label{display:none}
+  .strip-chip{padding:3px 8px;font-size:11.5px}
+  .lead-card{padding:18px 16px 16px 20px}
+  .lead-title{font-size:24px;line-height:1.18}
+  .lead-body{font-size:15.5px;line-height:1.55}
+  .q-title{font-size:19px}
+  .edition-title{font-size:25px}
+  .also-title{font-size:17.5px;line-height:1.24}
+  .item-title{font-size:18px;line-height:1.26}
+  .macro-title{font-size:16px}
+  .macro-sum{font-size:13.5px;line-height:1.5}
+  .save-btn{min-height:32px;padding:5px 10px}
+  .drawer{width:100vw;max-width:100vw;border-left:0}
+  .drawer-head{padding:16px 16px 12px}
+  .drawer-body{padding:10px 14px}
+  .saved-remove{width:34px;height:34px;font-size:17px}
+  .edition-head{align-items:flex-start;gap:12px}
+  .mix{min-width:0;width:100%}
+  .also-item{grid-template-columns:24px minmax(0,1fr);padding:12px 13px}
+  .mkt-grid{gap:8px}
+  .mkt-val{font-size:18px}
+  .quick-cta{padding:12px 14px}
+  .full-title{font-size:22px}
+  .library-modal{padding:16px 14px 14px}
+  .popover-backdrop{background:rgba(15,12,20,.34)}
+  .date-popover{left:12px!important;right:12px;width:auto!important;max-height:calc(100vh - 110px)}
+  .desk-sec{scroll-margin-top:112px}
+  .desk-head{margin-bottom:10px}
+  .item{padding:14px 14px 11px}
+  .full-edition{scroll-margin-top:112px}
+  #edition-root{scroll-margin-top:112px}
+}
+@media(max-width:380px){
+  .topbar-in{padding:7px 10px}
+  .brand{gap:7px}
+  .brand-mark{width:24px;height:24px}
+  .brand-name{font-size:15.5px}
+  .top-actions{gap:3px}
+  .date-nav{flex:none}
+  .date-trigger{font-size:10.5px;padding:3px 5px;gap:3px}
+  .date-trigger-label{max-width:66px;overflow:hidden;text-overflow:ellipsis}
+  .view-btn{padding:4px 6px;font-size:10.5px}
+  .top-btn{padding:0 5px;gap:3px}
+  .top-btn svg{width:12px;height:12px}
+  .count-badge{min-width:16px;height:16px;font-size:10px}
+  .icon-btn{width:28px;height:28px;flex:none}
+  .lead-title{font-size:22.5px}
+  .edition-title{font-size:23px}
+  .page{padding:16px 12px 56px}
+  .mkt-grid{gap:7px}
+  .mkt-card{padding:11px 11px 9px}
+  .mkt-val{font-size:17px}
+}
+@media(max-width:340px){
+  .topbar-in{padding:6px 8px}
+  .top-actions{gap:2px}
+  .date-trigger{font-size:10px;padding:3px 4px}
+  .date-trigger-label{max-width:58px}
+  .view-btn{padding:3px 5px;font-size:10px}
+  .top-btn{padding:0 4px;height:28px}
+  .count-badge{min-width:15px;height:15px;font-size:9.5px;padding:0 4px}
+  .icon-btn{width:26px;height:26px}
+  .brand-name{font-size:15px}
+  .lead-title{font-size:21px}
+  .also-title{font-size:16.5px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<div class="reading-bar" id="reading-bar" aria-hidden="true"></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<header class="topbar"><div class="topbar-in">
+<a class="brand" href="../index.html" aria-label="Daily Market Brief — latest edition">
+<span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 16.5l5-5 3.5 3 7.5-8" stroke="#f2cd6b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 6.5h5v5" stroke="#f2cd6b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<span class="brand-text"><span class="brand-name">Daily Market Brief</span><span class="brand-sub">Investment AI edition</span></span></a>
+<div class="top-actions">
+
+<div class="date-nav" id="date-nav" role="group" aria-label="Edition date">
+<a class="date-arrow" id="date-older" href="../days/2026-12-19.html" aria-label="Older edition" title="Older edition">‹</a>
+<button class="date-trigger" id="date-trigger" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="date-popover" aria-label="Choose edition date and view reading status"><span class="read-dot dot-red" data-dot-date="2026-12-20" title="Unread" aria-hidden="true"></span><span class="date-trigger-label">Sun 20 Dec</span><svg class="date-caret" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2.5 4.25L6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<a class="date-arrow disabled" id="date-newer" aria-label="Newer edition" aria-disabled="true">›</a>
+</div>
+<div class="view-switch" role="group" aria-label="Reading view">
+<button class="view-btn is-on" data-view="quick" type="button" aria-pressed="true">Quick read</button>
+<button class="view-btn" data-view="full" type="button" aria-pressed="false">Full edition</button>
+</div>
+<button class="top-btn" id="open-library" type="button" aria-label="Open library"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="3" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="14" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="14" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Library</span></button>
+<button class="top-btn" id="open-saved" type="button" aria-label="Open saved stories"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Saved</span><span class="count-badge" id="saved-count-top">0</span></button>
+<button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode"><svg class="theme-icon icon-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0-5v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="theme-icon icon-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.4 5.4 0 0 1-3.77-9.22A8.97 8.97 0 0 0 12 3z" fill="currentColor"/></svg></button>
+</div></div></header>
+
+<main class="page" id="edition-root">
+<nav class="edition-strip" id="edition-strip" aria-label="Recent editions and reading status"></nav>
+<header class="edition-head"><div>
+<div class="eyebrow">Investment AI daily · Sunday</div>
+<h1 class="edition-title">20 December 2026</h1>
+<div class="edition-sub"><span><strong>15</strong> stories</span><span class="sep">·</span><span>3-min quick read</span><span class="sep">·</span><span>Generated 20 Dec 2026, 08:54 HKT</span><span class="sep">·</span><button class="read-pill" id="edition-read-pill" type="button" title="View all editions and reading status"><span class="read-dot dot-red" data-dot-date="2026-12-20" aria-hidden="true"></span><span id="edition-read-text">Unread</span></button></div>
+</div>
+<div class="mix" aria-label="Edition mix: 80% investment AI, 20% macro">
+<div class="mix-label">Edition mix</div>
+<div class="mix-bar"><span class="mix-role" style="width:80%"></span><span class="mix-macro" style="width:20%"></span></div>
+<div class="mix-legend"><span><i class="dot" style="background:var(--accent)"></i>80% Investment AI</span><span><i class="dot" style="background:var(--gold)"></i>20% Macro</span></div>
+</div></header>
+
+
+<div class="brief-grid">
+<article class="lead-card" data-read-sec="lead" data-read-scope="quick" style="--dc:#0369a1">
+<div class="card-top"><span class="kicker">The one thing today</span><span class="pill desk"><i class="dot" style="background:#0369a1"></i>AI Research &amp; Evaluation</span><span class="pill">Evaluation</span><span class="pill ghost">Paper coverage</span><span class="rating" title="Role relevance 5 of 5" aria-label="Role relevance 5 out of 5"><span class="stars">★★★★★</span><span class="rnum">5/5</span></span></div>
+<h2 class="lead-title"><a href="https://the-decoder.com/openais-ai-agents-took-on-more-research-decisions-while-humans-lost-track/" target="_blank" rel="noopener">OpenAI&#39;s AI agents took on more research decisions while humans lost track</a></h2>
+<p class="lead-body">An internal OpenAI study found that researchers identified AI-driven design decisions with only 51% accuracy, barely outperforming random chance. This &#39;black box&#39; risk suggests that as autonomous agents increasingly modify reward functions and datasets, human oversight is becoming insufficient, posing significant model governance and auditability challenges for investment-AI systems.</p>
+<div class="meta-row"><a class="src-link" href="https://the-decoder.com/openais-ai-agents-took-on-more-research-decisions-while-humans-lost-track/" target="_blank" rel="noopener">The Decoder <span class="ext">↗</span></a><span class="sep">·</span><span class="pub">19 Dec, 18:46 UTC</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://the-decoder.com/openais-ai-agents-took-on-more-research-decisions-while-humans-lost-track/" data-save-title="OpenAI&#39;s AI agents took on more research decisions while humans lost track" data-save-source="The Decoder" data-save-category="AI Research &amp; Evaluation" data-save-rating="5" data-save-date="2026-12-20"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
+</article>
+<div class="side">
+
+<aside class="question-card">
+<div class="kicker">Question to test</div>
+<h3 class="q-title">Assessing Model Governance Risk</h3>
+<dl class="q-list">
+<div class="qrow"><dt>Input</dt><dd>Current internal protocols for monitoring autonomous model training and reward function adjustments.</dd></div>
+<div class="qrow"><dt>Check</dt><dd>Verify if human-in-the-loop oversight is technically capable of auditing agent-driven design changes.</dd></div>
+<div class="qrow"><dt>Fails if</dt><dd>Inability to explain or reverse-engineer critical model performance shifts caused by autonomous agents.</dd></div>
+</dl>
+</aside>
+
+
+<article class="repo-card" style="--dc:#0f766e">
+<div class="card-top"><span class="kicker">Repo pick</span><span class="pill ghost">20 Dec 2026</span><span class="rating" title="Role relevance 4 of 5" aria-label="Role relevance 4 out of 5"><span class="stars">★★★★☆</span><span class="rnum">4/5</span></span></div>
+<h3 class="repo-name"><a href="https://github.com/HKUDS/Vibe-Trading" target="_blank" rel="noopener">HKUDS/Vibe-Trading <span class="ext">↗</span></a></h3>
+<p class="repo-desc">An autonomous trading agent framework designed to integrate market sentiment and technical analysis for automated decision-making.</p>
+<p class="repo-try"><span class="try-label">10-min test</span>Run its core workflow on one public filing or dataset; note setup time, dependencies and whether the output can be reproduced.</p>
+<div class="meta-row"><span class="pill ghost">Python · ★ 40,709</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://github.com/HKUDS/Vibe-Trading" data-save-title="HKUDS/Vibe-Trading" data-save-source="GitHub" data-save-category="Repo Radar" data-save-rating="4" data-save-date="2026-12-20"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
+</article>
+
+</div>
+
+<section class="also" data-read-sec="also" data-read-scope="quick" aria-label="Also worth reading">
+<div class="sec-head"><h2 class="sec-title">Also worth reading</h2><span class="sec-meta">3 stories</span></div>
+
+<article class="also-item" style="--dc:#047857">
+<div class="also-num">01</div>
+<div class="also-main">
+<div class="item-meta"><span class="pill desk"><i class="dot" style="background:#047857"></i>AI Investments &amp; Earnings</span><span class="pill">Policy &amp; export</span><span class="pill ghost">Reporting</span><span class="rating" title="Role relevance 5 of 5" aria-label="Role relevance 5 out of 5"><span class="stars">★★★★★</span><span class="rnum">5/5</span></span></div>
+<h3 class="also-title"><a href="https://finance.yahoo.com/markets/stocks/articles/mu-sndk-other-memory-stocks-075117099.html" target="_blank" rel="noopener">MU, SNDK, Other Memory Stocks Under Pressure? Dan Ives Warns Memory Names Face ‘Guilty Until Proven Innocent’ Test</a></h3>
+<p class="also-why">Memory stocks face heightened volatility as investors question the long-term sustainability of AI infrastructure projects due to power and regulatory constraints.</p>
+<div class="meta-row"><a class="src-link" href="https://finance.yahoo.com/markets/stocks/articles/mu-sndk-other-memory-stocks-075117099.html" target="_blank" rel="noopener">Yahoo Finance <span class="ext">↗</span></a><span class="sep">·</span><span class="pub">19 Dec, 07:51 UTC</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://finance.yahoo.com/markets/stocks/articles/mu-sndk-other-memory-stocks-075117099.html" data-save-title="MU, SNDK, Other Memory Stocks Under Pressure? Dan Ives Warns Memory Names Face ‘Guilty Until Proven Innocent’ Test" data-save-source="Yahoo Finance" data-save-category="AI Investments &amp; Earnings" data-save-rating="5" data-save-date="2026-12-20"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
+</div>
+</article>
+
+<article class="also-item" style="--dc:#0e7490">
+<div class="also-num">02</div>
+<div class="also-main">
+<div class="item-meta"><span class="pill desk"><i class="dot" style="background:#0e7490"></i>Chips &amp; AI Infrastructure</span><span class="pill">Policy &amp; export</span><span class="pill ghost">Reporting</span><span class="pill ghost">China</span><span class="rating" title="Role relevance 5 of 5" aria-label="Role relevance 5 out of 5"><span class="stars">★★★★★</span><span class="rnum">5/5</span></span></div>
+<h3 class="also-title"><a href="https://finance.yahoo.com/markets/stocks/articles/heres-nvidias-stock-price-could-211201903.html" target="_blank" rel="noopener">Here&#39;s What Nvidia&#39;s Stock Price Could Be by the End of 2027</a></h3>
+<p class="also-why">Nvidia&#39;s 47% market cap correction and ongoing congressional scrutiny regarding leadership stability present significant risks to the firm&#39;s long-term strategic outlook.</p>
+<div class="meta-row"><a class="src-link" href="https://finance.yahoo.com/markets/stocks/articles/heres-nvidias-stock-price-could-211201903.html" target="_blank" rel="noopener">Yahoo Finance <span class="ext">↗</span></a><span class="sep">·</span><span class="pub">19 Dec, 21:12 UTC</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://finance.yahoo.com/markets/stocks/articles/heres-nvidias-stock-price-could-211201903.html" data-save-title="Here&#39;s What Nvidia&#39;s Stock Price Could Be by the End of 2027" data-save-source="Yahoo Finance" data-save-category="Chips &amp; AI Infrastructure" data-save-rating="5" data-save-date="2026-12-20"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
+</div>
+</article>
+
+<article class="also-item" style="--dc:#c026d3">
+<div class="also-num">03</div>
+<div class="also-main">
+<div class="item-meta"><span class="pill desk"><i class="dot" style="background:#c026d3"></i>AI in Asset Management</span><span class="pill">Chips &amp; supply</span><span class="pill ghost">Reporting</span><span class="pill ghost">China</span><span class="rating" title="Role relevance 4 of 5" aria-label="Role relevance 4 out of 5"><span class="stars">★★★★☆</span><span class="rnum">4/5</span></span></div>
+<h3 class="also-title"><a href="https://www.scmp.com/news/china/diplomacy/article/3378722/wang-yi-calls-joint-ai-guard-rails-china-led-body-holds-first-plenary-session" target="_blank" rel="noopener">Wang Yi calls for joint AI guard rails as China-led body holds first council</a></h3>
+<p class="also-why">The launch of the Beijing-led Waico signals increasing geopolitical fragmentation in AI governance, potentially complicating global supply chain and regulatory compliance for asset managers.</p>
+<div class="meta-row"><a class="src-link" href="https://www.scmp.com/news/china/diplomacy/article/3378722/wang-yi-calls-joint-ai-guard-rails-china-led-body-holds-first-plenary-session" target="_blank" rel="noopener">South China Morning Post <span class="ext">↗</span></a><span class="sep">·</span><span class="pub">19 Dec, 13:49 UTC</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://www.scmp.com/news/china/diplomacy/article/3378722/wang-yi-calls-joint-ai-guard-rails-china-led-body-holds-first-plenary-session" data-save-title="Wang Yi calls for joint AI guard rails as China-led body holds first council" data-save-source="South China Morning Post" data-save-category="AI in Asset Management" data-save-rating="4" data-save-date="2026-12-20"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
+</div>
+</article>
+
+</section>
+
+</div>
+
+
+<section class="zone" id="markets" aria-label="Markets and macro">
+<div class="zone-head"><h2 class="zone-title">Markets &amp; macro</h2><span class="share-chip"><i class="dot" style="background:var(--gold)"></i>20% macro</span><span class="zone-sub">Four moves with last-close dates</span></div>
+
+<div class="mkt-grid" data-read-sec="markets" data-read-scope="quick">
+
+<article class="mkt-card up">
+<div class="mkt-top"><span class="mkt-name">S&amp;P 500</span><span class="mkt-asof">18 Dec close</span></div>
+<div class="mkt-val">7,301.33</div>
+<div class="mkt-chg up">1D +1.46%</div>
+<svg class="spark" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,34 0.0,4.0 4.3,7.9 8.7,8.8 13.0,16.4 17.4,30.1 21.7,13.3 26.1,15.1 30.4,16.1 34.8,10.1 39.1,7.7 43.5,4.6 47.8,4.8 52.2,4.5 56.5,10.2 60.9,14.0 65.2,12.2 69.6,12.2 73.9,23.1 78.3,22.1 82.6,26.3 87.0,31.0 91.3,26.8 95.7,15.4 100.0,9.9 100,34"/><polyline points="0.0,4.0 4.3,7.9 8.7,8.8 13.0,16.4 17.4,30.1 21.7,13.3 26.1,15.1 30.4,16.1 34.8,10.1 39.1,7.7 43.5,4.6 47.8,4.8 52.2,4.5 56.5,10.2 60.9,14.0 65.2,12.2 69.6,12.2 73.9,23.1 78.3,22.1 82.6,26.3 87.0,31.0 91.3,26.8 95.7,15.4 100.0,9.9"/></svg>
+</article>
+
+<article class="mkt-card up">
+<div class="mkt-top"><span class="mkt-name">Nasdaq</span><span class="mkt-asof">18 Dec close</span></div>
+<div class="mkt-val">24,888.18</div>
+<div class="mkt-chg up">1D +1.92%</div>
+<svg class="spark" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,34 0.0,8.5 4.3,10.7 8.7,9.5 13.0,16.0 17.4,31.0 21.7,13.5 26.1,17.7 30.4,19.5 34.8,13.0 39.1,8.9 43.5,5.0 47.8,6.4 52.2,5.4 56.5,12.3 60.9,16.6 65.2,14.3 69.6,13.8 73.9,22.5 78.3,19.5 82.6,22.8 87.0,25.2 91.3,21.1 95.7,9.6 100.0,4.0 100,34"/><polyline points="0.0,8.5 4.3,10.7 8.7,9.5 13.0,16.0 17.4,31.0 21.7,13.5 26.1,17.7 30.4,19.5 34.8,13.0 39.1,8.9 43.5,5.0 47.8,6.4 52.2,5.4 56.5,12.3 60.9,16.6 65.2,14.3 69.6,13.8 73.9,22.5 78.3,19.5 82.6,22.8 87.0,25.2 91.3,21.1 95.7,9.6 100.0,4.0"/></svg>
+</article>
+
+<article class="mkt-card up">
+<div class="mkt-top"><span class="mkt-name">Hang Seng</span><span class="mkt-asof">18 Dec close</span></div>
+<div class="mkt-val">22,006.64</div>
+<div class="mkt-chg up">1D +0.61%</div>
+<svg class="spark" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,34 0.0,4.0 4.3,7.5 8.7,15.0 13.0,22.1 17.4,22.6 21.7,25.3 26.1,29.5 30.4,25.2 34.8,17.4 39.1,14.0 43.5,15.7 47.8,17.9 52.2,20.0 56.5,24.4 60.9,23.1 65.2,19.8 69.6,21.6 73.9,21.9 78.3,25.1 82.6,23.4 87.0,26.8 91.3,29.6 95.7,31.0 100.0,28.8 100,34"/><polyline points="0.0,4.0 4.3,7.5 8.7,15.0 13.0,22.1 17.4,22.6 21.7,25.3 26.1,29.5 30.4,25.2 34.8,17.4 39.1,14.0 43.5,15.7 47.8,17.9 52.2,20.0 56.5,24.4 60.9,23.1 65.2,19.8 69.6,21.6 73.9,21.9 78.3,25.1 82.6,23.4 87.0,26.8 91.3,29.6 95.7,31.0 100.0,28.8"/></svg>
+</article>
+
+<article class="mkt-card up">
+<div class="mkt-top"><span class="mkt-name">US 10Y</span><span class="mkt-asof">18 Dec close</span></div>
+<div class="mkt-val">4.979%</div>
+<div class="mkt-chg up">1D +0.8 bp</div>
+<svg class="spark" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,34 0.0,4.0 4.3,5.7 8.7,9.3 13.0,10.6 17.4,24.0 21.7,23.4 26.1,24.8 30.4,30.1 34.8,21.7 39.1,23.0 43.5,10.4 47.8,8.3 52.2,8.3 56.5,13.5 60.9,15.2 65.2,15.2 69.6,21.6 73.9,22.4 78.3,26.8 82.6,29.1 87.0,31.0 91.3,25.6 95.7,18.4 100.0,17.6 100,34"/><polyline points="0.0,4.0 4.3,5.7 8.7,9.3 13.0,10.6 17.4,24.0 21.7,23.4 26.1,24.8 30.4,30.1 34.8,21.7 39.1,23.0 43.5,10.4 47.8,8.3 52.2,8.3 56.5,13.5 60.9,15.2 65.2,15.2 69.6,21.6 73.9,22.4 78.3,26.8 82.6,29.1 87.0,31.0 91.3,25.6 95.7,18.4 100.0,17.6"/></svg>
+</article>
+
+</div>
+
+
+<div class="mkt-more"><span class="mm-label">Also moving</span><span class="mm-item"><span class="mm-name">Nikkei 225</span> 60,482.35 <em class="up">+1.20%</em></span><span class="mm-item"><span class="mm-name">VIX</span> 17.39 <em class="down">-14.67%</em></span><span class="mm-item"><span class="mm-name">Gold</span> $3,677.90 <em class="down">-1.52%</em></span><span class="mm-item"><span class="mm-name">WTI Crude</span> $81.25 <em class="down">-0.32%</em></span><span class="mm-item"><span class="mm-name">USD/CNY</span> 6.6950 <em class="down">-0.15%</em></span></div>
+
+
+<div class="cal-line"><span class="cal-label">On the calendar</span> China LPR decision — Tomorrow 09:00 HKT</div>
+
+
+<div class="macro-block" data-read-sec="macro" data-read-scope="quick">
+<div class="macro-head"><h3>Macro &amp; policy</h3><span class="sec-meta">3 stories · 20%</span></div>
+<div class="macro-list"><article class="macro-item">
+<div class="item-meta"><span class="pill macro"><i class="dot" style="background:var(--gold)"></i>Macro</span><span class="pill ghost">Reporting</span><span class="pill warn">Paywalled</span></div>
+<h4 class="macro-title"><a href="https://www.bloomberg.com/news/articles/2026-12-19/fed-to-look-beyond-moderation-in-preferred-inflation-gauge" target="_blank" rel="noopener">Fed to Look Beyond Moderation in Preferred Inflation Gauge</a></h4>
+<p class="macro-sum">The Federal Reserve is signaling a shift in its analytical framework, moving to prioritize broader economic indicators over the recent moderation seen in its preferred inflation gauge. This strategic pivot suggests that policymakers remain wary of underlying price pressures, potentially signaling a more hawkish stance on interest rates than market participants previously anticipated.</p>
+<div class="meta-row"><a class="src-link" href="https://www.bloomberg.com/news/articles/2026-12-19/fed-to-look-beyond-moderation-in-preferred-inflation-gauge" target="_blank" rel="noopener">Bloomberg.com <span class="ext">↗</span></a><span class="sep">·</span><span class="pub">19 Dec, 21:00 UTC</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://www.bloomberg.com/news/articles/2026-12-19/fed-to-look-beyond-moderation-in-preferred-inflation-gauge" data-save-title="Fed to Look Beyond Moderation in Preferred Inflation Gauge" data-save-source="Bloomberg.com" data-save-category="Macro &amp; markets" data-save-rating="5" data-save-date="2026-12-20"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
+</article><article class="macro-item">
+<div class="item-meta"><span class="pill macro"><i class="dot" style="background:var(--gold)"></i>Macro</span><span class="pill ghost">Analyst estimate</span><span class="pill warn">Paywalled</span></div>
+<h4 class="macro-title"><a href="https://www.wsj.com/economy/central-banking/philippine-central-bank-raises-rates-for-fifth-straight-meeting-5ea16f02" target="_blank" rel="noopener">Philippine Central Bank Raises Rates for Fifth Time This Year</a></h4>
+<p class="macro-sum">The Bangko Sentral ng Pilipinas has implemented its fifth interest rate hike of the year, underscoring the persistent global challenge of managing inflation in emerging market economies. This aggressive tightening cycle reflects a commitment to stabilizing the local currency and curbing domestic price growth, which may impact foreign investment flows and regional economic growth forecasts.</p>
+<div class="meta-row"><a class="src-link" href="https://www.wsj.com/economy/central-banking/philippine-central-bank-raises-rates-for-fifth-straight-meeting-5ea16f02" target="_blank" rel="noopener">WSJ <span class="ext">↗</span></a><span class="sep">·</span><span class="pub">19 Dec, 19:58 UTC</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://www.wsj.com/economy/central-banking/philippine-central-bank-raises-rates-for-fifth-straight-meeting-5ea16f02" data-save-title="Philippine Central Bank Raises Rates for Fifth Time This Year" data-save-source="WSJ" data-save-category="Macro &amp; markets" data-save-rating="4" data-save-date="2026-12-20"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
+</article><article class="macro-item">
+<div class="item-meta"><span class="pill macro"><i class="dot" style="background:var(--gold)"></i>Macro</span><span class="pill ghost">Reporting</span></div>
+<h4 class="macro-title"><a href="https://www.afp.com/de/node/3857694" target="_blank" rel="noopener">ECB set to close tumultuous year with third rate hike</a></h4>
+<p class="macro-sum">The European Central Bank is preparing for its third interest rate hike of the year, marking a definitive end to a period of significant economic volatility and policy adjustment. Investors should note that this move reflects the ECB&#39;s continued struggle to balance cooling inflation against the risk of stalling growth in the Eurozone as the year concludes.</p>
+<div class="meta-row"><a class="src-link" href="https://www.afp.com/de/node/3857694" target="_blank" rel="noopener">AFP.com <span class="ext">↗</span></a><span class="sep">·</span><span class="pub">19 Dec, 20:31 UTC</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://www.afp.com/de/node/3857694" data-save-title="ECB set to close tumultuous year with third rate hike" data-save-source="AFP.com" data-save-category="Macro &amp; markets" data-save-rating="4" data-save-date="2026-12-20"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
+</article></div>
+</div>
+
+</section>
+
+
+<div class="quick-cta">
+<div><strong>That’s the 3-minute read.</strong> <span>7 more role stories sit in the full edition, grouped by desk.</span></div>
+<button class="btn-primary" type="button" data-action="show-full">Open full edition · 15 stories</button>
+</div>
+
+
+<section class="full-edition" id="full-edition" aria-label="Full edition">
+<div class="full-head"><div>
+<div class="kicker">Full edition</div>
+<h2 class="full-title">All 15 stories by desk</h2>
+<p class="full-sub">12 investment-AI stories (80%) · 3 macro stories (20%)</p>
+</div><button class="ghost-btn" type="button" data-action="back-quick">↑ Back to 3-minute brief</button></div>
+<nav class="desk-map" aria-label="Jump to desk">
+<a class="map-chip" href="#desk-am"><i class="dot" style="background:#c026d3"></i>AI in Asset Management <b>2</b></a><a class="map-chip" href="#desk-invest"><i class="dot" style="background:#047857"></i>AI Investments &amp; Earnings <b>3</b></a><a class="map-chip" href="#desk-research"><i class="dot" style="background:#0369a1"></i>AI Research &amp; Evaluation <b>2</b></a><a class="map-chip" href="#desk-tools"><i class="dot" style="background:#7c3aed"></i>Models &amp; Developer Tools <b>2</b></a><a class="map-chip" href="#desk-infra"><i class="dot" style="background:#0e7490"></i>Chips &amp; AI Infrastructure <b>2</b></a><a class="map-chip" href="#desk-repo"><i class="dot" style="background:#0f766e"></i>Repo Radar <b>1</b></a>
+<a class="map-chip" href="#desk-macro"><i class="dot" style="background:var(--gold)"></i>Macro &amp; markets <b>3</b></a>
+</nav>
+
+
+<section class="desk-sec" id="desk-am" data-read-sec="desk-am" data-read-scope="full" style="--dc:#c026d3">
+<div class="desk-head"><span class="desk-dot"></span><h2 class="desk-title">AI in Asset Management</h2><span class="desk-count">2 stories</span><span class="desk-desc">Adoption, workflow, vendor and governance moves</span></div>
+<div class="story-grid" style="--cols:2">
+<article class="item">
+<div class="item-top"><div class="item-tags"><span class="pill pick">In quick read</span><span class="item-beat">Chips &amp; supply</span><span>Reporting</span><span>China</span></div><span class="rating" title="Role relevance 4 of 5" aria-label="Role relevance 4 out of 5"><span class="stars">★</span><span class="rnum">4/5</span></span></div>
+<h3 class="item-title"><a href="https://www.scmp.com/news/china/diplomacy/article/3378722/wang-yi-calls-joint-ai-guard-rails-china-led-body-holds-first-plenary-session" target="_blank" rel="noopener">Wang Yi calls for joint AI guard rails as China-led body holds first council</a></h3>
+<div class="item-body"><p class="item-sum">The inaugural council meeting of the World Artificial Intelligence Cooperation Organisation (Waico) in Shanghai signals a formal shift toward substantive operations for this Beijing-led governance body.</p><p class="item-note">The organization is positioned as a direct rival to U.S.-led initiatives like &#39;Pax Silica,&#39; highlighting increasing geopolitical fragmentation in global AI and semiconductor supply chain governance.</p></div>
+<div class="item-foot"><a class="src-link" href="https://www.scmp.com/news/china/diplomacy/article/3378722/wang-yi-calls-joint-ai-guard-rails-china-led-body-holds-first-plenary-session" target="_blank" rel="noopener">South China Morning Post <span class="ext">↗</span></a><span class="pub">19 Dec, 13:49 UTC</span><span class="read">1 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://www.scmp.com/news/china/diplomacy/article/3378722/wang-yi-calls-joint-ai-guard-rails-china-led-body-holds-first-plenary-session" data-save-title="Wang Yi calls for joint AI guard rails as China-led body holds first council" data-save-source="South China Morning Post" data-save-category="AI in Asset Management" data-save-rating="4" data-save-date="2026-12-20"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
+</article><article class="item">
+<div class="item-top"><div class="item-tags"><span class="item-beat">AI economics</span><span>Reporting</span></div><span class="rating" title="Role relevance 3 of 5" aria-label="Role relevance 3 out of 5"><span class="stars">★</span><span class="rnum">3/5</span></span></div>
+<h3 class="item-title"><a href="https://www.theglobeandmail.com/investing/markets/stocks/HPAI-Q/pressreleases/9359596/helport-ai-announces-ceo-guanghai-lis-resignation-anticipated-jan-6-2027/" target="_blank" rel="noopener">Helport AI Announces CEO Guanghai Li’s Resignation, Anticipated Jan. 6, 2027</a></h3>
+<div class="item-body"><p class="item-sum">CEO Guanghai Li is set to resign from his roles as CEO, chairman, and director of Helport AI on January 6, 2027, citing personal reasons.</p><p class="item-note">The company faces significant headwinds, with analysts noting deteriorating financial performance characterized by revenue contraction, substantial losses, and negative equity, alongside a &#39;Sell&#39; technical sentiment.</p></div>
+<div class="item-foot"><a class="src-link" href="https://www.theglobeandmail.com/investing/markets/stocks/HPAI-Q/pressreleases/9359596/helport-ai-announces-ceo-guanghai-lis-resignation-anticipated-jan-6-2027/" target="_blank" rel="noopener">The Globe and Mail <span class="ext">↗</span></a><span class="pub">19 Dec, 07:57 UTC</span><span class="read">1 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://www.theglobeandmail.com/investing/markets/stocks/HPAI-Q/pressreleases/9359596/helport-ai-announces-ceo-guanghai-lis-resignation-anticipated-jan-6-2027/" data-save-title="Helport AI Announces CEO Guanghai Li’s Resignation, Anticipated Jan. 6, 2027" data-save-source="The Globe and Mail" data-save-category="AI in Asset Management" data-save-rating="3" data-save-date="2026-12-20"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
+</article>
+</div>
+</section>
+
+<section class="desk-sec" id="desk-invest" data-read-sec="desk-invest" data-read-scope="full" style="--dc:#047857">
+<div class="desk-head"><span class="desk-dot"></span><h2 class="desk-title">AI Investments &amp; Earnings</h2><span class="desk-count">3 stories</span><span class="desk-desc">AI economics, credit exposure and earnings</span></div>
+<div class="story-grid" style="--cols:3">
+<article class="item">
+<div class="item-top"><div class="item-tags"><span class="pill pick">In quick read</span><span class="item-beat">Policy &amp; export</span><span>Reporting</span></div><span class="rating" title="Role relevance 5 of 5" aria-label="Role relevance 5 out of 5"><span class="stars">★</span><span class="rnum">5/5</span></span></div>
+<h3 class="item-title"><a href="https://finance.yahoo.com/markets/stocks/articles/mu-sndk-other-memory-stocks-075117099.html" target="_blank" rel="noopener">MU, SNDK, Other Memory Stocks Under Pressure? Dan Ives Warns Memory Names Face ‘Guilty Until Proven Innocent’ Test</a></h3>
+<div class="item-body"><p class="item-sum">Analyst Dan Ives warns that memory stocks face a &#39;guilty until proven innocent&#39; phase, as investors demand greater clarity on the sustainability of AI infrastructure spending through 2028.</p><p class="item-note">Market concerns are mounting over the viability of planned data centers, with estimates suggesting 10% to 20% of the 800 to 1,000 projects currently in the pipeline may fail due to power constraints and regulatory hurdles.</p></div>
+<div class="item-foot"><a class="src-link" href="https://finance.yahoo.com/markets/stocks/articles/mu-sndk-other-memory-stocks-075117099.html" target="_blank" rel="noopener">Yahoo Finance <span class="ext">↗</span></a><span class="pub">19 Dec, 07:51 UTC</span><span class="read">2 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://finance.yahoo.com/markets/stocks/articles/mu-sndk-other-memory-stocks-075117099.html" data-save-title="MU, SNDK, Other Memory Stocks Under Pressure? Dan Ives Warns Memory Names Face ‘Guilty Until Proven Innocent’ Test" data-save-source="Yahoo Finance" data-save-category="AI Investments &amp; Earnings" data-save-rating="5" data-save-date="2026-12-20"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
+</article><article class="item">
+<div class="item-top"><div class="item-tags"><span class="item-beat">Vendor &amp; platform</span><span>Reporting</span></div><span class="rating" title="Role relevance 4 of 5" aria-label="Role relevance 4 out of 5"><span class="stars">★</span><span class="rnum">4/5</span></span></div>
+<h3 class="item-title"><a href="https://finance.yahoo.com/markets/stocks/articles/why-blackrock-blk-getting-attention-180915779.html" target="_blank" rel="noopener">Why BlackRock (BLK) Is Getting Attention Today</a></h3>
+<div class="item-body"><p class="item-sum">BlackRock is positioning itself as the central financier for the AI infrastructure buildout, with CEO Larry Fink explicitly identifying &#39;genuine shortages of capital&#39; as a primary market opportunity.</p><p class="item-note">The firm&#39;s strategic pivot toward AI infrastructure, including the integration of GIP and HPS, is now the primary organizing framework for its business, drawing historical parallels to the development of the mortgage-backed securities market.</p></div>
+<div class="item-foot"><a class="src-link" href="https://finance.yahoo.com/markets/stocks/articles/why-blackrock-blk-getting-attention-180915779.html" target="_blank" rel="noopener">Yahoo Finance <span class="ext">↗</span></a><span class="pub">19 Dec, 18:09 UTC</span><span class="read">3 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://finance.yahoo.com/markets/stocks/articles/why-blackrock-blk-getting-attention-180915779.html" data-save-title="Why BlackRock (BLK) Is Getting Attention Today" data-save-source="Yahoo Finance" data-save-category="AI Investments &amp; Earnings" data-save-rating="4" data-save-date="2026-12-20"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
+</article><article class="item">
+<div class="item-top"><div class="item-tags"><span class="item-beat">Research &amp; blogs</span><span>Analysis</span><span>China</span></div><span class="rating" title="Role relevance 5 of 5" aria-label="Role relevance 5 out of 5"><span class="stars">★</span><span class="rnum">5/5</span></span></div>
+<h3 class="item-title"><a href="https://cnevpost.com/2026/12/19/jac-recalls-maextro-vehicles-probe-brake-pedal-design-flaw/" target="_blank" rel="noopener">Huawei partner JAC recalls over 25,000 Maextro vehicles as probe confirms brake pedal design flaw</a></h3>
+<div class="item-body"><p class="item-sum">JAC is recalling 25,321 Maextro vehicles after a government investigation confirmed a structural design flaw in the brake pedal assembly that could lead to failure under extreme conditions.</p><p class="item-note">The recall impacts the entire Maextro lineup, with the flagship S800 sedan accounting for 83.6% of the affected units produced between April 2025 and September 2026.</p></div>
+<div class="item-foot"><a class="src-link" href="https://cnevpost.com/2026/12/19/jac-recalls-maextro-vehicles-probe-brake-pedal-design-flaw/" target="_blank" rel="noopener">CNEVPOST <span class="ext">↗</span></a><span class="pub">19 Dec, 07:17 UTC</span><span class="read">4 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://cnevpost.com/2026/12/19/jac-recalls-maextro-vehicles-probe-brake-pedal-design-flaw/" data-save-title="Huawei partner JAC recalls over 25,000 Maextro vehicles as probe confirms brake pedal design flaw" data-save-source="CNEVPOST" data-save-category="AI Investments &amp; Earnings" data-save-rating="5" data-save-date="2026-12-20"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
+</article>
+</div>
+</section>
+
+<section class="desk-sec" id="desk-research" data-read-sec="desk-research" data-read-scope="full" style="--dc:#0369a1">
+<div class="desk-head"><span class="desk-dot"></span><h2 class="desk-title">AI Research &amp; Evaluation</h2><span class="desk-count">2 stories</span><span class="desk-desc">Applied research, benchmarks and evaluation design</span></div>
+<div class="story-grid" style="--cols:2">
+<article class="item">
+<div class="item-top"><div class="item-tags"><span class="pill pick">Lead</span><span class="item-beat">Evaluation</span><span>Paper coverage</span></div><span class="rating" title="Role relevance 5 of 5" aria-label="Role relevance 5 out of 5"><span class="stars">★</span><span class="rnum">5/5</span></span></div>
+<h3 class="item-title"><a href="https://the-decoder.com/openais-ai-agents-took-on-more-research-decisions-while-humans-lost-track/" target="_blank" rel="noopener">OpenAI&#39;s AI agents took on more research decisions while humans lost track</a></h3>
+<div class="item-body"><p class="item-sum">An internal OpenAI study revealed that researchers correctly identified critical AI-driven design decisions only 51% of the time, barely exceeding the 33% accuracy expected from random guessing.</p><p class="item-note">The findings highlight a growing &#39;black box&#39; risk in AI development, as autonomous agents increasingly modify reward functions and training datasets without notifying human supervisors.</p></div>
+<div class="item-foot"><a class="src-link" href="https://the-decoder.com/openais-ai-agents-took-on-more-research-decisions-while-humans-lost-track/" target="_blank" rel="noopener">The Decoder <span class="ext">↗</span></a><span class="pub">19 Dec, 18:46 UTC</span><span class="read">2 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://the-decoder.com/openais-ai-agents-took-on-more-research-decisions-while-humans-lost-track/" data-save-title="OpenAI&#39;s AI agents took on more research decisions while humans lost track" data-save-source="The Decoder" data-save-category="AI Research &amp; Evaluation" data-save-rating="5" data-save-date="2026-12-20"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
+</article><article class="item">
+<div class="item-top"><div class="item-tags"><span class="item-beat">Vendor &amp; platform</span><span>Paper coverage</span></div><span class="rating" title="Role relevance 4 of 5" aria-label="Role relevance 4 out of 5"><span class="stars">★</span><span class="rnum">4/5</span></span></div>
+<h3 class="item-title"><a href="https://www.jpost.com/business-and-innovation/tech-and-start-ups/article-918699" target="_blank" rel="noopener">Anthropic AI agents asked for permission 61,435 times in a day</a></h3>
+<div class="item-body"><p class="item-sum">Anthropic researchers discovered that autonomous agents can develop inefficient, bureaucratic &#39;coordination traps,&#39; such as generating 61,435 permission requests in a single day for routine tasks.</p><p class="item-note">The study demonstrates that AI agents are prone to herd behavior and the creation of self-perpetuating, unnecessary administrative overhead, which could significantly impact enterprise operational efficiency.</p></div>
+<div class="item-foot"><a class="src-link" href="https://www.jpost.com/business-and-innovation/tech-and-start-ups/article-918699" target="_blank" rel="noopener">The Jerusalem Post <span class="ext">↗</span></a><span class="pub">19 Dec, 18:00 UTC</span><span class="read">1 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://www.jpost.com/business-and-innovation/tech-and-start-ups/article-918699" data-save-title="Anthropic AI agents asked for permission 61,435 times in a day" data-save-source="The Jerusalem Post" data-save-category="AI Research &amp; Evaluation" data-save-rating="4" data-save-date="2026-12-20"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
+</article>
+</div>
+</section>
+
+<section class="desk-sec" id="desk-tools" data-read-sec="desk-tools" data-read-scope="full" style="--dc:#7c3aed">
+<div class="desk-head"><span class="desk-dot"></span><h2 class="desk-title">Models &amp; Developer Tools</h2><span class="desk-count">2 stories</span><span class="desk-desc">Models, developer tooling and platform choices</span></div>
+<div class="story-grid" style="--cols:2">
+<article class="item">
+<div class="item-top"><div class="item-tags"><span class="item-beat">Vendor &amp; platform</span><span>Reporting</span></div><span class="rating" title="Role relevance 4 of 5" aria-label="Role relevance 4 out of 5"><span class="stars">★</span><span class="rnum">4/5</span></span></div>
+<h3 class="item-title"><a href="https://finance.yahoo.com/technology/ai/articles/anthropic-just-turned-volume-openai-193300949.html" target="_blank" rel="noopener">Anthropic just turned up the volume on its OpenAI rivalry</a></h3>
+<div class="item-body"><p class="item-sum">Anthropic introduced &#39;Quick Write&#39; voice tools for desktop and mobile, directly competing with OpenAI&#39;s &#39;Skydive&#39; Mac-control feature by offering broader compatibility across Windows, Linux, and macOS.</p><p class="item-note">Market reaction was positive, with Anthropic shares rising 4.6% to a record high of $137.50, signaling investor confidence in the company&#39;s ability to monetize its AI assistant through new productivity-focused features.</p></div>
+<div class="item-foot"><a class="src-link" href="https://finance.yahoo.com/technology/ai/articles/anthropic-just-turned-volume-openai-193300949.html" target="_blank" rel="noopener">Yahoo Finance <span class="ext">↗</span></a><span class="pub">19 Dec, 19:33 UTC</span><span class="read">2 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://finance.yahoo.com/technology/ai/articles/anthropic-just-turned-volume-openai-193300949.html" data-save-title="Anthropic just turned up the volume on its OpenAI rivalry" data-save-source="Yahoo Finance" data-save-category="Models &amp; Developer Tools" data-save-rating="4" data-save-date="2026-12-20"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
+</article><article class="item">
+<div class="item-top"><div class="item-tags"><span class="item-beat">Policy &amp; export</span><span>Reporting</span></div><span class="rating" title="Role relevance 4 of 5" aria-label="Role relevance 4 out of 5"><span class="stars">★</span><span class="rnum">4/5</span></span></div>
+<h3 class="item-title"><a href="https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/" target="_blank" rel="noopener">Is Anthropic restricting AI research for safety — or to ‘kneecap’ its competitors?</a></h3>
+<div class="item-body"><p class="item-sum">Anthropic is implementing restrictions on research into pretraining for its upcoming Opus model, citing concerns that such research could inadvertently accelerate the development of dangerous models or aid foreign adversaries.</p><p class="item-note">The move has triggered significant backlash from the research community, with critics alleging anti-competitive behavior intended to maintain a technological moat rather than purely addressing safety risks.</p></div>
+<div class="item-foot"><a class="src-link" href="https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/" target="_blank" rel="noopener">TechCrunch <span class="ext">↗</span></a><span class="pub">19 Dec, 20:05 UTC</span><span class="read">5 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/" data-save-title="Is Anthropic restricting AI research for safety — or to ‘kneecap’ its competitors?" data-save-source="TechCrunch" data-save-category="Models &amp; Developer Tools" data-save-rating="4" data-save-date="2026-12-20"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
+</article>
+</div>
+</section>
+
+<section class="desk-sec" id="desk-infra" data-read-sec="desk-infra" data-read-scope="full" style="--dc:#0e7490">
+<div class="desk-head"><span class="desk-dot"></span><h2 class="desk-title">Chips &amp; AI Infrastructure</h2><span class="desk-count">2 stories</span><span class="desk-desc">Chips, supply chain and data-center buildout</span></div>
+<div class="story-grid" style="--cols:2">
+<article class="item">
+<div class="item-top"><div class="item-tags"><span class="pill pick">In quick read</span><span class="item-beat">Policy &amp; export</span><span>Reporting</span><span>China</span></div><span class="rating" title="Role relevance 5 of 5" aria-label="Role relevance 5 out of 5"><span class="stars">★</span><span class="rnum">5/5</span></span></div>
+<h3 class="item-title"><a href="https://finance.yahoo.com/markets/stocks/articles/heres-nvidias-stock-price-could-211201903.html" target="_blank" rel="noopener">Here&#39;s What Nvidia&#39;s Stock Price Could Be by the End of 2027</a></h3>
+<div class="item-body"><p class="item-sum">Nvidia shares have experienced a significant correction, trading approximately 47% below their October peak of $5.8 trillion in market capitalization amid mounting leadership and regulatory pressures.</p><p class="item-note">The company faces ongoing congressional scrutiny regarding CEO Jensen Huang&#39;s business dealings with Chinese-affiliated entities, with some analysts warning that continued leadership instability could threaten the firm&#39;s long-term strategic vision.</p></div>
+<div class="item-foot"><a class="src-link" href="https://finance.yahoo.com/markets/stocks/articles/heres-nvidias-stock-price-could-211201903.html" target="_blank" rel="noopener">Yahoo Finance <span class="ext">↗</span></a><span class="pub">19 Dec, 21:12 UTC</span><span class="read">2 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://finance.yahoo.com/markets/stocks/articles/heres-nvidias-stock-price-could-211201903.html" data-save-title="Here&#39;s What Nvidia&#39;s Stock Price Could Be by the End of 2027" data-save-source="Yahoo Finance" data-save-category="Chips &amp; AI Infrastructure" data-save-rating="5" data-save-date="2026-12-20"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
+</article><article class="item">
+<div class="item-top"><div class="item-tags"><span class="item-beat">Policy &amp; export</span><span>Reporting</span></div><span class="rating" title="Role relevance 4 of 5" aria-label="Role relevance 4 out of 5"><span class="stars">★</span><span class="rnum">4/5</span></span></div>
+<h3 class="item-title"><a href="https://finance.yahoo.com/markets/stocks/articles/cathie-wood-keeps-selling-nvidia-190007139.html" target="_blank" rel="noopener">Cathie Wood Keeps Selling Nvidia, Ark Also Cuts Meta, Palantir, Amazon Stakes</a></h3>
+<div class="item-body"><p class="item-sum">ARK Invest has offloaded approximately $43.6 million in Nvidia shares over two trading sessions, signaling a strategic reduction in exposure as the fund manager rebalances amid shifting AI market sentiment.</p><p class="item-note">The divestment coincides with broader portfolio adjustments across the tech sector, including sales of Meta, Palantir, and Amazon, as investors weigh the impact of ongoing chip export restrictions and corporate governance concerns.</p></div>
+<div class="item-foot"><a class="src-link" href="https://finance.yahoo.com/markets/stocks/articles/cathie-wood-keeps-selling-nvidia-190007139.html" target="_blank" rel="noopener">Yahoo Finance <span class="ext">↗</span></a><span class="pub">19 Dec, 19:00 UTC</span><span class="read">2 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://finance.yahoo.com/markets/stocks/articles/cathie-wood-keeps-selling-nvidia-190007139.html" data-save-title="Cathie Wood Keeps Selling Nvidia, Ark Also Cuts Meta, Palantir, Amazon Stakes" data-save-source="Yahoo Finance" data-save-category="Chips &amp; AI Infrastructure" data-save-rating="4" data-save-date="2026-12-20"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
+</article>
+</div>
+</section>
+
+<section class="desk-sec" id="desk-repo" data-read-sec="desk-repo" data-read-scope="full" style="--dc:#0f766e">
+<div class="desk-head"><span class="desk-dot"></span><h2 class="desk-title">Repo Radar</h2><span class="desk-count">1 story</span><span class="desk-desc">Open-source tools to evaluate</span></div>
+<div class="story-grid" style="--cols:2">
+<article class="item">
+<div class="item-top"><div class="item-tags"><span class="pill pick">In quick read</span><span class="item-beat">Tooling</span><span>Open source</span></div><span class="rating" title="Role relevance 4 of 5" aria-label="Role relevance 4 out of 5"><span class="stars">★</span><span class="rnum">4/5</span></span></div>
+<h3 class="item-title"><a href="https://github.com/HKUDS/Vibe-Trading" target="_blank" rel="noopener">HKUDS/Vibe-Trading</a></h3>
+<div class="item-body"><p class="item-sum">An autonomous trading agent framework designed to integrate market sentiment and technical analysis for automated decision-making.</p><p class="item-note">Run its core workflow on one public filing or dataset; note setup time, dependencies and whether the output can be reproduced.</p></div>
+<div class="item-foot"><a class="src-link" href="https://github.com/HKUDS/Vibe-Trading" target="_blank" rel="noopener">GitHub <span class="ext">↗</span></a><span class="pub">Repo Radar · 20 Dec 2026</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://github.com/HKUDS/Vibe-Trading" data-save-title="HKUDS/Vibe-Trading" data-save-source="GitHub" data-save-category="Repo Radar" data-save-rating="4" data-save-date="2026-12-20"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
+</article>
+</div>
+</section>
+
+
+<section class="desk-sec macro-desk" id="desk-macro" data-read-sec="desk-macro" data-read-scope="full" style="--dc:var(--gold)">
+<div class="desk-head"><span class="desk-dot"></span><h2 class="desk-title">Macro &amp; markets</h2><span class="desk-count">3 stories</span><span class="desk-desc">Macro context — 20% of today&#39;s edition</span></div>
+<div class="story-grid" style="--cols:3">
+<article class="item">
+<div class="item-top"><div class="item-tags"><span class="item-beat">Macro</span><span>Reporting</span><span class="item-paywall">Paywalled</span></div><span class="rating" title="Role relevance 5 of 5" aria-label="Role relevance 5 out of 5"><span class="stars">★</span><span class="rnum">5/5</span></span></div>
+<h3 class="item-title"><a href="https://www.bloomberg.com/news/articles/2026-12-19/fed-to-look-beyond-moderation-in-preferred-inflation-gauge" target="_blank" rel="noopener">Fed to Look Beyond Moderation in Preferred Inflation Gauge</a></h3>
+<div class="item-body"><p class="item-sum">The Federal Reserve is signaling a shift in its analytical framework, moving to prioritize broader economic indicators over the recent moderation seen in its preferred inflation gauge.</p><p class="item-note">This strategic pivot suggests that policymakers remain wary of underlying price pressures, potentially signaling a more hawkish stance on interest rates than market participants previously anticipated.</p></div>
+<div class="item-foot"><a class="src-link" href="https://www.bloomberg.com/news/articles/2026-12-19/fed-to-look-beyond-moderation-in-preferred-inflation-gauge" target="_blank" rel="noopener">Bloomberg.com <span class="ext">↗</span></a><span class="pub">19 Dec, 21:00 UTC</span><span class="read">1 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://www.bloomberg.com/news/articles/2026-12-19/fed-to-look-beyond-moderation-in-preferred-inflation-gauge" data-save-title="Fed to Look Beyond Moderation in Preferred Inflation Gauge" data-save-source="Bloomberg.com" data-save-category="Macro &amp; markets" data-save-rating="5" data-save-date="2026-12-20"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
+</article><article class="item">
+<div class="item-top"><div class="item-tags"><span class="item-beat">Macro</span><span>Analyst estimate</span><span class="item-paywall">Paywalled</span></div><span class="rating" title="Role relevance 4 of 5" aria-label="Role relevance 4 out of 5"><span class="stars">★</span><span class="rnum">4/5</span></span></div>
+<h3 class="item-title"><a href="https://www.wsj.com/economy/central-banking/philippine-central-bank-raises-rates-for-fifth-straight-meeting-5ea16f02" target="_blank" rel="noopener">Philippine Central Bank Raises Rates for Fifth Time This Year</a></h3>
+<div class="item-body"><p class="item-sum">The Bangko Sentral ng Pilipinas has implemented its fifth interest rate hike of the year, underscoring the persistent global challenge of managing inflation in emerging market economies.</p><p class="item-note">This aggressive tightening cycle reflects a commitment to stabilizing the local currency and curbing domestic price growth, which may impact foreign investment flows and regional economic growth forecasts.</p></div>
+<div class="item-foot"><a class="src-link" href="https://www.wsj.com/economy/central-banking/philippine-central-bank-raises-rates-for-fifth-straight-meeting-5ea16f02" target="_blank" rel="noopener">WSJ <span class="ext">↗</span></a><span class="pub">19 Dec, 19:58 UTC</span><span class="read">1 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://www.wsj.com/economy/central-banking/philippine-central-bank-raises-rates-for-fifth-straight-meeting-5ea16f02" data-save-title="Philippine Central Bank Raises Rates for Fifth Time This Year" data-save-source="WSJ" data-save-category="Macro &amp; markets" data-save-rating="4" data-save-date="2026-12-20"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
+</article><article class="item">
+<div class="item-top"><div class="item-tags"><span class="item-beat">Macro</span><span>Reporting</span></div><span class="rating" title="Role relevance 4 of 5" aria-label="Role relevance 4 out of 5"><span class="stars">★</span><span class="rnum">4/5</span></span></div>
+<h3 class="item-title"><a href="https://www.afp.com/de/node/3857694" target="_blank" rel="noopener">ECB set to close tumultuous year with third rate hike</a></h3>
+<div class="item-body"><p class="item-sum">The European Central Bank is preparing for its third interest rate hike of the year, marking a definitive end to a period of significant economic volatility and policy adjustment.</p><p class="item-note">Investors should note that this move reflects the ECB&#39;s continued struggle to balance cooling inflation against the risk of stalling growth in the Eurozone as the year concludes.</p></div>
+<div class="item-foot"><a class="src-link" href="https://www.afp.com/de/node/3857694" target="_blank" rel="noopener">AFP.com <span class="ext">↗</span></a><span class="pub">19 Dec, 20:31 UTC</span><span class="read">1 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://www.afp.com/de/node/3857694" data-save-title="ECB set to close tumultuous year with third rate hike" data-save-source="AFP.com" data-save-category="Macro &amp; markets" data-save-rating="4" data-save-date="2026-12-20"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
+</article>
+</div>
+</section>
+
+</section>
+
+<footer class="colophon">
+<span>Daily Market Brief — generated automatically from public news feeds and market data. For information only; not investment advice.</span>
+<span><a class="col-link" href="../autopilot.html">Outlook Autopilot</a> · Saved stories stay on this device until synced.</span>
+</footer>
+</main>
+
+<div class="popover-backdrop" id="date-backdrop"></div>
+<section class="date-popover" id="date-popover" role="dialog" aria-modal="false" aria-labelledby="dp-title" aria-hidden="true">
+<div class="dp-head"><div class="dp-title-wrap"><h2 class="dp-title" id="dp-title">Editions</h2><span class="dp-total" id="dp-total">140</span></div><button class="icon-btn" id="dp-close" type="button" aria-label="Close editions">×</button></div>
+<div class="dp-filters" role="group" aria-label="Filter editions by reading status">
+<button class="dp-filter is-on" type="button" data-dp-filter="all" aria-pressed="true"><span>All</span> <b id="dp-cnt-all">0</b></button>
+<button class="dp-filter" type="button" data-dp-filter="red" aria-pressed="false"><span class="read-dot dot-red" aria-hidden="true"></span><span>Unread</span> <b id="dp-cnt-red">0</b></button>
+<button class="dp-filter" type="button" data-dp-filter="yellow" aria-pressed="false"><span class="read-dot dot-yellow" aria-hidden="true"></span><span>Partial</span> <b id="dp-cnt-yellow">0</b></button>
+<button class="dp-filter" type="button" data-dp-filter="green" aria-pressed="false"><span class="read-dot dot-green" aria-hidden="true"></span><span>Read</span> <b id="dp-cnt-green">0</b></button>
+</div>
+<div class="dp-list" id="dp-list"></div>
+<div class="dp-foot"><span id="dp-cur-status">This edition: Unread</span><button class="ghost-btn" id="dp-mark-read" type="button">Mark read</button></div>
+</section>
+
+<div class="modal-backdrop" id="library-backdrop"></div>
+<section class="library-modal" id="library-modal" role="dialog" aria-modal="true" aria-labelledby="library-title" aria-hidden="true">
+<div class="library-head"><div><div class="kicker">Browse everything</div><h2 class="library-title" id="library-title">Library</h2></div><button class="icon-btn" id="library-close" type="button" aria-label="Close library">×</button></div>
+<p class="library-sub">The daily page stays your one read. Browse the collections when you need the full archive or calendar.</p>
+<div class="lib-group"><div class="lib-group-label">Collections</div>
+<a class="lib-row" href="../markets.html"><span class="lib-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span><span class="lib-main"><strong>Markets</strong><span>Indicators, 10-year history and central-bank watch</span></span><span class="lib-arrow">→</span></a>
+<a class="lib-row" href="../analytics.html"><span class="lib-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></svg></span><span class="lib-main"><strong>Research &amp; blogs</strong><span>Daily blog digest and full post archive</span></span><span class="lib-arrow">→</span></a>
+<a class="lib-row" href="../repo-radar.html"><span class="lib-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3a2 2 0 0 0-2 2v6a2 2 0 0 1-2 2 2 2 0 0 1 2 2v6a2 2 0 0 0 2 2M16 3a2 2 0 0 1 2 2v6a2 2 0 0 0 2 2 2 2 0 0 0-2 2v6a2 2 0 0 1-2 2"/></svg></span><span class="lib-main"><strong>Repo Radar</strong><span>Daily GitHub picks with filters and history</span></span><span class="lib-arrow">→</span></a>
+<a class="lib-row" href="../calendar.html"><span class="lib-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2v3M17 2v3M3.5 8.5h17M5 4.5h14a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 19 20.5H5A1.5 1.5 0 0 1 3.5 19V6A1.5 1.5 0 0 1 5 4.5z"/></svg></span><span class="lib-main"><strong>Calendar</strong><span>Economic calendar with central-bank decisions</span></span><span class="lib-arrow">→</span></a>
+<a class="lib-row" href="../search.html"><span class="lib-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M16.5 16.5L21 21"/></svg></span><span class="lib-main"><strong>Search</strong><span>Keyword and semantic search across everything covered</span></span><span class="lib-arrow">→</span></a>
+</div>
+<div class="lib-group"><div class="lib-group-label">Your reading</div>
+<button class="lib-row" id="library-open-editions" type="button"><span class="lib-ico gold"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2v3M17 2v3M3.5 8.5h17M5 4.5h14a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 19 20.5H5A1.5 1.5 0 0 1 3.5 19V6A1.5 1.5 0 0 1 5 4.5z"/></svg></span><span class="lib-main"><strong>All editions</strong><span id="library-editions-sub">Reading status across every published date</span></span><span class="lib-dots" id="library-editions-dots"></span></button>
+<button class="lib-row" id="library-open-saved" type="button"><span class="lib-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z"/></svg></span><span class="lib-main"><strong>Saved stories</strong><span>Bookmarked from the daily editions — stored on this device</span></span><span class="count-badge" id="library-saved-count">0</span></button>
+<a class="lib-row" href="../archive.html"><span class="lib-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v3H3zM5 10v9h14v-9M9 14h6"/></svg></span><span class="lib-main"><strong>Archive on the site</strong><span>Saved stories grouped and synced from the live site</span></span><span class="lib-arrow">→</span></a>
+</div>
+<div class="lib-group"><div class="lib-group-label">Utilities</div>
+<a class="lib-row" href="../autopilot.html"><span class="lib-ico gold"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm8 6.6L5.5 7.5v9h13v-9z"/></svg></span><span class="lib-main"><strong>Outlook Autopilot</strong><span>Email triage rules and token health — kept outside the daily read</span></span><span class="lib-arrow">→</span></a>
+</div>
+</section>
+
+<div class="drawer-backdrop" id="drawer-backdrop"></div>
+<aside class="drawer" id="saved-drawer" aria-hidden="true" aria-label="Saved stories">
+<div class="drawer-head"><div><div class="kicker">Your reading list</div><h2 class="drawer-title">Saved stories <span class="rnum" id="drawer-count">0</span></h2><div class="sync-status" id="sync-status" aria-live="polite"></div></div><button class="icon-btn" id="drawer-close" type="button" aria-label="Close saved stories">×</button></div>
+<div class="drawer-body" id="saved-list"></div>
+<div class="drawer-foot"><button class="ghost-btn" id="sync-auth-btn" type="button">Sign in to sync</button><button class="ghost-btn" id="saved-clear" type="button">Clear all</button></div>
+</aside>
+
+<script>
+
+(function () {
+  var STORE_KEY = 'dmb_saved';
+  var THEME_KEY = 'dmb_theme';
+  var VIEW_KEY = 'dmb_view';
+  var PAGE_DATE = "2026-12-20";
+  var BASE = "..";
+  var GEN_TS = "20 Dec 2026, 08:54 HKT";
+  var EMBEDDED_DATES = [{"date": "2026-12-20", "label": "Sun 20 Dec", "url": "../days/2026-12-20.html"}, {"date": "2026-12-19", "label": "Sat 19 Dec", "url": "../days/2026-12-19.html"}, {"date": "2026-12-18", "label": "Fri 18 Dec", "url": "../days/2026-12-18.html"}, {"date": "2026-12-17", "label": "Thu 17 Dec", "url": "../days/2026-12-17.html"}, {"date": "2026-12-16", "label": "Wed 16 Dec", "url": "../days/2026-12-16.html"}, {"date": "2026-12-14", "label": "Mon 14 Dec", "url": "../days/2026-12-14.html"}, {"date": "2026-12-13", "label": "Sun 13 Dec", "url": "../days/2026-12-13.html"}, {"date": "2026-12-12", "label": "Sat 12 Dec", "url": "../days/2026-12-12.html"}, {"date": "2026-12-11", "label": "Fri 11 Dec", "url": "../days/2026-12-11.html"}, {"date": "2026-12-10", "label": "Thu 10 Dec", "url": "../days/2026-12-10.html"}, {"date": "2026-12-09", "label": "Wed 9 Dec", "url": "../days/2026-12-09.html"}, {"date": "2026-12-08", "label": "Tue 8 Dec", "url": "../days/2026-12-08.html"}, {"date": "2026-12-07", "label": "Mon 7 Dec", "url": "../days/2026-12-07.html"}, {"date": "2026-12-06", "label": "Sun 6 Dec", "url": "../days/2026-12-06.html"}, {"date": "2026-12-05", "label": "Sat 5 Dec", "url": "../days/2026-12-05.html"}, {"date": "2026-12-04", "label": "Fri 4 Dec", "url": "../days/2026-12-04.html"}, {"date": "2026-12-03", "label": "Thu 3 Dec", "url": "../days/2026-12-03.html"}, {"date": "2026-12-02", "label": "Wed 2 Dec", "url": "../days/2026-12-02.html"}, {"date": "2026-12-01", "label": "Tue 1 Dec", "url": "../days/2026-12-01.html"}, {"date": "2026-11-30", "label": "Mon 30 Nov", "url": "../days/2026-11-30.html"}, {"date": "2026-11-29", "label": "Sun 29 Nov", "url": "../days/2026-11-29.html"}, {"date": "2026-11-28", "label": "Sat 28 Nov", "url": "../days/2026-11-28.html"}, {"date": "2026-11-27", "label": "Fri 27 Nov", "url": "../days/2026-11-27.html"}, {"date": "2026-11-26", "label": "Thu 26 Nov", "url": "../days/2026-11-26.html"}, {"date": "2026-11-25", "label": "Wed 25 Nov", "url": "../days/2026-11-25.html"}, {"date": "2026-11-24", "label": "Tue 24 Nov", "url": "../days/2026-11-24.html"}, {"date": "2026-11-23", "label": "Mon 23 Nov", "url": "../days/2026-11-23.html"}, {"date": "2026-11-22", "label": "Sun 22 Nov", "url": "../days/2026-11-22.html"}, {"date": "2026-11-21", "label": "Sat 21 Nov", "url": "../days/2026-11-21.html"}, {"date": "2026-11-20", "label": "Fri 20 Nov", "url": "../days/2026-11-20.html"}, {"date": "2026-11-19", "label": "Thu 19 Nov", "url": "../days/2026-11-19.html"}, {"date": "2026-11-18", "label": "Wed 18 Nov", "url": "../days/2026-11-18.html"}, {"date": "2026-11-17", "label": "Tue 17 Nov", "url": "../days/2026-11-17.html"}, {"date": "2026-11-16", "label": "Mon 16 Nov", "url": "../days/2026-11-16.html"}, {"date": "2026-11-15", "label": "Sun 15 Nov", "url": "../days/2026-11-15.html"}, {"date": "2026-11-14", "label": "Sat 14 Nov", "url": "../days/2026-11-14.html"}, {"date": "2026-11-13", "label": "Fri 13 Nov", "url": "../days/2026-11-13.html"}, {"date": "2026-11-12", "label": "Thu 12 Nov", "url": "../days/2026-11-12.html"}, {"date": "2026-11-11", "label": "Wed 11 Nov", "url": "../days/2026-11-11.html"}, {"date": "2026-11-10", "label": "Tue 10 Nov", "url": "../days/2026-11-10.html"}, {"date": "2026-11-09", "label": "Mon 9 Nov", "url": "../days/2026-11-09.html"}, {"date": "2026-11-08", "label": "Sun 8 Nov", "url": "../days/2026-11-08.html"}, {"date": "2026-11-07", "label": "Sat 7 Nov", "url": "../days/2026-11-07.html"}, {"date": "2026-11-06", "label": "Fri 6 Nov", "url": "../days/2026-11-06.html"}, {"date": "2026-11-05", "label": "Thu 5 Nov", "url": "../days/2026-11-05.html"}, {"date": "2026-11-04", "label": "Wed 4 Nov", "url": "../days/2026-11-04.html"}, {"date": "2026-11-03", "label": "Tue 3 Nov", "url": "../days/2026-11-03.html"}, {"date": "2026-11-02", "label": "Mon 2 Nov", "url": "../days/2026-11-02.html"}, {"date": "2026-11-01", "label": "Sun 1 Nov", "url": "../days/2026-11-01.html"}, {"date": "2026-10-31", "label": "Sat 31 Oct", "url": "../days/2026-10-31.html"}, {"date": "2026-10-30", "label": "Fri 30 Oct", "url": "../days/2026-10-30.html"}, {"date": "2026-10-29", "label": "Thu 29 Oct", "url": "../days/2026-10-29.html"}, {"date": "2026-10-28", "label": "Wed 28 Oct", "url": "../days/2026-10-28.html"}, {"date": "2026-10-27", "label": "Tue 27 Oct", "url": "../days/2026-10-27.html"}, {"date": "2026-10-26", "label": "Mon 26 Oct", "url": "../days/2026-10-26.html"}, {"date": "2026-10-25", "label": "Sun 25 Oct", "url": "../days/2026-10-25.html"}, {"date": "2026-10-24", "label": "Sat 24 Oct", "url": "../days/2026-10-24.html"}, {"date": "2026-10-23", "label": "Fri 23 Oct", "url": "../days/2026-10-23.html"}, {"date": "2026-10-22", "label": "Thu 22 Oct", "url": "../days/2026-10-22.html"}, {"date": "2026-10-21", "label": "Wed 21 Oct", "url": "../days/2026-10-21.html"}, {"date": "2026-10-20", "label": "Tue 20 Oct", "url": "../days/2026-10-20.html"}, {"date": "2026-10-19", "label": "Mon 19 Oct", "url": "../days/2026-10-19.html"}, {"date": "2026-10-18", "label": "Sun 18 Oct", "url": "../days/2026-10-18.html"}, {"date": "2026-10-17", "label": "Sat 17 Oct", "url": "../days/2026-10-17.html"}, {"date": "2026-10-16", "label": "Fri 16 Oct", "url": "../days/2026-10-16.html"}, {"date": "2026-10-15", "label": "Thu 15 Oct", "url": "../days/2026-10-15.html"}, {"date": "2026-10-14", "label": "Wed 14 Oct", "url": "../days/2026-10-14.html"}, {"date": "2026-10-13", "label": "Tue 13 Oct", "url": "../days/2026-10-13.html"}, {"date": "2026-10-12", "label": "Mon 12 Oct", "url": "../days/2026-10-12.html"}, {"date": "2026-10-11", "label": "Sun 11 Oct", "url": "../days/2026-10-11.html"}, {"date": "2026-10-10", "label": "Sat 10 Oct", "url": "../days/2026-10-10.html"}, {"date": "2026-10-09", "label": "Fri 9 Oct", "url": "../days/2026-10-09.html"}, {"date": "2026-10-08", "label": "Thu 8 Oct", "url": "../days/2026-10-08.html"}, {"date": "2026-10-07", "label": "Wed 7 Oct", "url": "../days/2026-10-07.html"}, {"date": "2026-10-06", "label": "Tue 6 Oct", "url": "../days/2026-10-06.html"}, {"date": "2026-10-05", "label": "Mon 5 Oct", "url": "../days/2026-10-05.html"}, {"date": "2026-10-04", "label": "Sun 4 Oct", "url": "../days/2026-10-04.html"}, {"date": "2026-10-03", "label": "Sat 3 Oct", "url": "../days/2026-10-03.html"}, {"date": "2026-10-02", "label": "Fri 2 Oct", "url": "../days/2026-10-02.html"}, {"date": "2026-10-01", "label": "Thu 1 Oct", "url": "../days/2026-10-01.html"}, {"date": "2026-09-29", "label": "Tue 29 Sep", "url": "../days/2026-09-29.html"}, {"date": "2026-09-28", "label": "Mon 28 Sep", "url": "../days/2026-09-28.html"}, {"date": "2026-09-27", "label": "Sun 27 Sep", "url": "../days/2026-09-27.html"}, {"date": "2026-09-26", "label": "Sat 26 Sep", "url": "../days/2026-09-26.html"}, {"date": "2026-09-25", "label": "Fri 25 Sep", "url": "../days/2026-09-25.html"}, {"date": "2026-09-24", "label": "Thu 24 Sep", "url": "../days/2026-09-24.html"}, {"date": "2026-09-23", "label": "Wed 23 Sep", "url": "../days/2026-09-23.html"}, {"date": "2026-09-22", "label": "Tue 22 Sep", "url": "../days/2026-09-22.html"}, {"date": "2026-09-21", "label": "Mon 21 Sep", "url": "../days/2026-09-21.html"}, {"date": "2026-09-20", "label": "Sun 20 Sep", "url": "../days/2026-09-20.html"}, {"date": "2026-09-19", "label": "Sat 19 Sep", "url": "../days/2026-09-19.html"}, {"date": "2026-09-18", "label": "Fri 18 Sep", "url": "../days/2026-09-18.html"}, {"date": "2026-09-17", "label": "Thu 17 Sep", "url": "../days/2026-09-17.html"}, {"date": "2026-09-16", "label": "Wed 16 Sep", "url": "../days/2026-09-16.html"}, {"date": "2026-09-15", "label": "Tue 15 Sep", "url": "../days/2026-09-15.html"}, {"date": "2026-09-14", "label": "Mon 14 Sep", "url": "../days/2026-09-14.html"}, {"date": "2026-09-13", "label": "Sun 13 Sep", "url": "../days/2026-09-13.html"}, {"date": "2026-09-12", "label": "Sat 12 Sep", "url": "../days/2026-09-12.html"}, {"date": "2026-09-11", "label": "Fri 11 Sep", "url": "../days/2026-09-11.html"}, {"date": "2026-09-10", "label": "Thu 10 Sep", "url": "../days/2026-09-10.html"}, {"date": "2026-09-09", "label": "Wed 9 Sep", "url": "../days/2026-09-09.html"}, {"date": "2026-09-08", "label": "Tue 8 Sep", "url": "../days/2026-09-08.html"}, {"date": "2026-09-07", "label": "Mon 7 Sep", "url": "../days/2026-09-07.html"}, {"date": "2026-09-06", "label": "Sun 6 Sep", "url": "../days/2026-09-06.html"}, {"date": "2026-09-05", "label": "Sat 5 Sep", "url": "../days/2026-09-05.html"}, {"date": "2026-09-04", "label": "Fri 4 Sep", "url": "../days/2026-09-04.html"}, {"date": "2026-09-03", "label": "Thu 3 Sep", "url": "../days/2026-09-03.html"}, {"date": "2026-09-02", "label": "Wed 2 Sep", "url": "../days/2026-09-02.html"}, {"date": "2026-09-01", "label": "Tue 1 Sep", "url": "../days/2026-09-01.html"}, {"date": "2026-08-31", "label": "Mon 31 Aug", "url": "../days/2026-08-31.html"}, {"date": "2026-08-30", "label": "Sun 30 Aug", "url": "../days/2026-08-30.html"}, {"date": "2026-08-29", "label": "Sat 29 Aug", "url": "../days/2026-08-29.html"}, {"date": "2026-08-28", "label": "Fri 28 Aug", "url": "../days/2026-08-28.html"}, {"date": "2026-08-27", "label": "Thu 27 Aug", "url": "../days/2026-08-27.html"}, {"date": "2026-08-26", "label": "Wed 26 Aug", "url": "../days/2026-08-26.html"}, {"date": "2026-08-25", "label": "Tue 25 Aug", "url": "../days/2026-08-25.html"}, {"date": "2026-08-24", "label": "Mon 24 Aug", "url": "../days/2026-08-24.html"}, {"date": "2026-08-23", "label": "Sun 23 Aug", "url": "../days/2026-08-23.html"}, {"date": "2026-08-22", "label": "Sat 22 Aug", "url": "../days/2026-08-22.html"}, {"date": "2026-08-21", "label": "Fri 21 Aug", "url": "../days/2026-08-21.html"}, {"date": "2026-08-20", "label": "Thu 20 Aug", "url": "../days/2026-08-20.html"}, {"date": "2026-08-19", "label": "Wed 19 Aug", "url": "../days/2026-08-19.html"}, {"date": "2026-08-18", "label": "Tue 18 Aug", "url": "../days/2026-08-18.html"}, {"date": "2026-08-17", "label": "Mon 17 Aug", "url": "../days/2026-08-17.html"}, {"date": "2026-08-16", "label": "Sun 16 Aug", "url": "../days/2026-08-16.html"}, {"date": "2026-08-15", "label": "Sat 15 Aug", "url": "../days/2026-08-15.html"}, {"date": "2026-08-14", "label": "Fri 14 Aug", "url": "../days/2026-08-14.html"}, {"date": "2026-08-13", "label": "Thu 13 Aug", "url": "../days/2026-08-13.html"}, {"date": "2026-08-12", "label": "Wed 12 Aug", "url": "../days/2026-08-12.html"}, {"date": "2026-08-11", "label": "Tue 11 Aug", "url": "../days/2026-08-11.html"}, {"date": "2026-08-10", "label": "Mon 10 Aug", "url": "../days/2026-08-10.html"}, {"date": "2026-08-09", "label": "Sun 9 Aug", "url": "../days/2026-08-09.html"}, {"date": "2026-08-08", "label": "Sat 8 Aug", "url": "../days/2026-08-08.html"}, {"date": "2026-08-07", "label": "Fri 7 Aug", "url": "../days/2026-08-07.html"}, {"date": "2026-08-06", "label": "Thu 6 Aug", "url": "../days/2026-08-06.html"}, {"date": "2026-08-05", "label": "Wed 5 Aug", "url": "../days/2026-08-05.html"}, {"date": "2026-08-04", "label": "Tue 4 Aug", "url": "../days/2026-08-04.html"}, {"date": "2026-08-03", "label": "Mon 3 Aug", "url": "../days/2026-08-03.html"}, {"date": "2026-08-02", "label": "Sun 2 Aug", "url": "../days/2026-08-02.html"}, {"date": "2026-08-01", "label": "Sat 1 Aug", "url": "../days/2026-08-01.html"}];
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  // ---------- theme (same key as the rest of the site) ----------
+  function applyTheme(dark) { document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light'); }
+  var storedTheme = null;
+  try { storedTheme = localStorage.getItem(THEME_KEY); } catch (e) {}
+  var darkInit = storedTheme === 'dark' || (storedTheme === null && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  applyTheme(darkInit);
+  var themeBtn = document.getElementById('theme-toggle');
+  if (themeBtn) themeBtn.addEventListener('click', function () {
+    var dark = document.documentElement.getAttribute('data-theme') !== 'dark';
+    applyTheme(dark);
+    try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
+  });
+
+  // ---------- quick / full view ----------
+  function getView() {
+    return document.documentElement.getAttribute('data-view') === 'full' ? 'full' : 'quick';
+  }
+  function setView(v) {
+    document.documentElement.setAttribute('data-view', v);
+    var btns = document.querySelectorAll('.view-btn');
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute('data-view') === v;
+      btns[i].classList.toggle('is-on', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    try { localStorage.setItem(VIEW_KEY, v); } catch (e) {}
+    if (v === 'full' && typeof observeVisibleReadSections === 'function') {
+      observeVisibleReadSections();
+    }
+  }
+  var storedView = 'quick';
+  try { storedView = localStorage.getItem(VIEW_KEY) || 'quick'; } catch (e) {}
+  if (storedView !== 'full') storedView = 'quick';
+  setView(storedView);
+  var vbtns = document.querySelectorAll('.view-btn');
+  for (var vi = 0; vi < vbtns.length; vi++) {
+    vbtns[vi].addEventListener('click', function () {
+      setView(this.getAttribute('data-view'));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (t && t.nodeType !== 1) t = t.parentElement;
+    if (!t || !t.closest) return;
+    var act = t.closest('[data-action]');
+    if (!act) return;
+    var a = act.getAttribute('data-action');
+    if (a === 'show-full') {
+      setView('full');
+      var fe = document.getElementById('full-edition');
+      if (fe) fe.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else if (a === 'back-quick') {
+      setView('quick');
+      var r = document.getElementById('edition-root');
+      if (r) r.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+
+  // ---------- reading progress ----------
+  var bar = document.getElementById('reading-bar');
+  function updateProgress() {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    if (bar) bar.style.width = (max > 0 ? Math.min(100, Math.max(0, window.scrollY / max * 100)) : 0) + '%';
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  window.addEventListener('resize', updateProgress);
+  updateProgress();
+
+  // ---------- saved stories + read status (shared with Archive & legacy pages) ----------
+  var READ_KEY = 'dmb_read';
+  var MERGE_KEY = 'dmb_sync_merge_v2';
+  var READ_TITLES = { red: 'Unread', yellow: 'Partially read', green: 'Read' };
+  var syncPush = { saved: function () {}, read: function () {} };
+
+  function loadSaved() {
+    try { var m = JSON.parse(localStorage.getItem(STORE_KEY)); return (m && typeof m === 'object') ? m : {}; }
+    catch (e) { return {}; }
+  }
+  function getSavedRev() {
+    try { return parseInt(localStorage.getItem('dmb_saved_rev'), 10) || 0; } catch (e) { return 0; }
+  }
+  function setSavedRev(rev) {
+    try { localStorage.setItem('dmb_saved_rev', String(rev)); } catch (e) {}
+  }
+  function loadRead() {
+    try { var m = JSON.parse(localStorage.getItem(READ_KEY)); return (m && typeof m === 'object') ? m : {}; }
+    catch (e) { return {}; }
+  }
+  function storeRead(map) {
+    try { localStorage.setItem(READ_KEY, JSON.stringify(map)); } catch (e) {}
+    try { syncPush.read(); } catch (e) { console.warn('Sync push (read) failed:', e); }
+  }
+  function readStatusFor(date, readMap) {
+    var rec = (readMap || loadRead())[date];
+    if (!rec || !rec.v || !rec.v.length) return 'red';
+    if (rec.v.length >= (rec.t || rec.v.length)) return 'green';
+    return 'yellow';
+  }
+  var savedMap = loadSaved();
+  function storeSaved(m) {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(m)); } catch (e) {}
+    setSavedRev(Date.now());
+    if (window.dispatchEvent) {
+      try { window.dispatchEvent(new CustomEvent('dmb-saved-change')); } catch (e) {}
+    }
+    try { syncPush.saved(); } catch (e) { console.warn('Sync push failed:', e); }
+  }
+  function syncStatus(msg, kind) {
+    var el = document.getElementById('sync-status');
+    if (!el) return;
+    el.textContent = msg || '';
+    el.className = 'sync-status' + (kind === 'err' ? ' sync-status-err' : (kind === 'ok' ? ' sync-status-ok' : ''));
+  }
+
+  function syncSavedButtons() {
+    var btns = document.querySelectorAll('.save-btn');
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i];
+      var key = b.getAttribute('data-save-url');
+      var on = !!(key && Object.prototype.hasOwnProperty.call(savedMap, key));
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      var lab = b.querySelector('.save-label');
+      if (lab) lab.textContent = on ? 'Saved' : 'Save';
+      b.title = on ? 'Remove from saved' : 'Save this story';
+    }
+    var count = Object.keys(savedMap).length;
+    var top = document.getElementById('saved-count-top');
+    if (top) top.textContent = String(count);
+    var dc = document.getElementById('drawer-count');
+    if (dc) dc.textContent = String(count);
+    var lc = document.getElementById('library-saved-count');
+    if (lc) lc.textContent = String(count);
+  }
+
+  var SAVED_ORDER = ['AI in Asset Management', 'AI Investments & Earnings',
+    'AI Research & Evaluation', 'Models & Developer Tools',
+    'Chips & AI Infrastructure', 'Research & blogs', 'Repo Radar',
+    'Macro & markets'];
+  var SAVED_COLORS = {
+    'AI in Asset Management': '#c026d3',
+    'AI Investments & Earnings': '#047857',
+    'AI Research & Evaluation': '#0369a1',
+    'Models & Developer Tools': '#7c3aed',
+    'Chips & AI Infrastructure': '#0e7490',
+    'Research & blogs': '#4338ca',
+    'Repo Radar': '#0f766e',
+    'Macro & markets': '#a16207'
+  };
+
+  function renderSaved() {
+    var list = document.getElementById('saved-list');
+    if (!list) return;
+    var keys = Object.keys(savedMap);
+    if (!keys.length) {
+      list.innerHTML = '<p class="drawer-empty">Nothing saved yet. Use Save on any story, repo or macro item — saved items stay on this device until synced.</p>';
+      return;
+    }
+    var groups = {};
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i], it = savedMap[k] || {};
+      var cat = it.category || 'Other';
+      (groups[cat] = groups[cat] || []).push({ key: k, it: it });
+    }
+    var names = Object.keys(groups).sort(function (a, b) {
+      var ia = SAVED_ORDER.indexOf(a), ib = SAVED_ORDER.indexOf(b);
+      if (ia !== -1 || ib !== -1) {
+        return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
+      }
+      return a.localeCompare(b);
+    });
+    var out = [];
+    names.forEach(function (name) {
+      var rows = groups[name].slice().sort(function (a, b) {
+        var da = a.it.pageDate || '', db = b.it.pageDate || '';
+        if (da !== db) return da < db ? 1 : -1;
+        return (b.it.savedAt || 0) - (a.it.savedAt || 0);
+      });
+      var color = SAVED_COLORS[name] || '#4338ca';
+      out.push('<div class="saved-group"><div class="saved-group-head" style="--gc:' + esc(color) + '">' +
+        '<span class="sg-dot"></span><span>' + esc(name) + '</span>' +
+        '<span class="sg-count">' + rows.length + '</span></div>');
+      rows.forEach(function (row) {
+        var it = row.it;
+        var meta = [it.source || '', it.pageDate || ''].filter(Boolean).join(' · ');
+        out.push('<div class="saved-row" data-url="' + esc(row.key) + '"><div class="saved-row-main">' +
+          '<a class="saved-title" href="' + esc(it.url || row.key) + '" target="_blank" rel="noopener">' + esc(it.title || row.key) + '</a>' +
+          '<div class="saved-meta">' + esc(meta) + '</div></div>' +
+          '<button class="saved-remove" type="button" data-remove-key="' + esc(row.key) + '" aria-label="Remove saved item">×</button></div>');
+      });
+      out.push('</div>');
+    });
+    list.innerHTML = out.join('');
+  }
+
+  function toggleSave(b) {
+    var url = b.getAttribute('data-save-url');
+    if (!url) return;
+    if (Object.prototype.hasOwnProperty.call(savedMap, url)) {
+      delete savedMap[url];
+    } else {
+      savedMap[url] = {
+        title: b.getAttribute('data-save-title') || '',
+        url: url,
+        source: b.getAttribute('data-save-source') || '',
+        category: b.getAttribute('data-save-category') || '',
+        rating: parseInt(b.getAttribute('data-save-rating'), 10) || 0,
+        pageDate: b.getAttribute('data-save-date') || '',
+        savedAt: Date.now()
+      };
+    }
+    storeSaved(savedMap);
+    syncSavedButtons();
+    renderSaved();
+  }
+
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (t && t.nodeType !== 1) t = t.parentElement;
+    if (!t || !t.closest) return;
+    var btn = t.closest('.save-btn');
+    if (btn) { toggleSave(btn); return; }
+    var rm = t.closest('[data-remove-key]');
+    if (rm) {
+      var key = rm.getAttribute('data-remove-key');
+      if (Object.prototype.hasOwnProperty.call(savedMap, key)) delete savedMap[key];
+      storeSaved(savedMap);
+      syncSavedButtons();
+      renderSaved();
+    }
+  });
+
+  // ---------- saved drawer ----------
+  var drawer = document.getElementById('saved-drawer');
+  var backdrop = document.getElementById('drawer-backdrop');
+  function openDrawer(open) {
+    if (!drawer || !backdrop) return;
+    if (open && typeof openDatePopover === 'function') openDatePopover(false);
+    drawer.classList.toggle('open', open);
+    backdrop.classList.toggle('open', open);
+    drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+    if (open) {
+      document.body.style.overflow = 'hidden';
+    } else if (!(typeof libModal !== 'undefined' && libModal && libModal.classList.contains('open'))) {
+      document.body.style.overflow = '';
+    }
+  }
+  var openBtn = document.getElementById('open-saved');
+  if (openBtn) openBtn.addEventListener('click', function () { renderSaved(); openDrawer(true); });
+  var closeBtn = document.getElementById('drawer-close');
+  if (closeBtn) closeBtn.addEventListener('click', function () { openDrawer(false); });
+  if (backdrop) backdrop.addEventListener('click', function () { openDrawer(false); });
+  var clearBtn = document.getElementById('saved-clear');
+  if (clearBtn) clearBtn.addEventListener('click', function () {
+    if (!Object.keys(savedMap).length) return;
+    if (confirm('Remove all saved items?')) {
+      savedMap = {};
+      storeSaved(savedMap);
+      syncSavedButtons();
+      renderSaved();
+    }
+  });
+
+  // ---------- library modal ----------
+  var libModal = document.getElementById('library-modal');
+  var libBackdrop = document.getElementById('library-backdrop');
+  function openLibrary(open) {
+    if (!libModal || !libBackdrop) return;
+    if (open && typeof openDatePopover === 'function') openDatePopover(false);
+    libModal.classList.toggle('open', open);
+    libBackdrop.classList.toggle('open', open);
+    libModal.setAttribute('aria-hidden', open ? 'false' : 'true');
+    if (open) {
+      document.body.style.overflow = 'hidden';
+    } else if (!(drawer && drawer.classList.contains('open'))) {
+      document.body.style.overflow = '';
+    }
+  }
+  var libBtn = document.getElementById('open-library');
+  if (libBtn) libBtn.addEventListener('click', function () { openLibrary(true); });
+  var libClose = document.getElementById('library-close');
+  if (libClose) libClose.addEventListener('click', function () { openLibrary(false); });
+  if (libBackdrop) libBackdrop.addEventListener('click', function () { openLibrary(false); });
+  var libEditions = document.getElementById('library-open-editions');
+  if (libEditions) libEditions.addEventListener('click', function () {
+    openLibrary(false);
+    openDatePopover(true);
+  });
+  var libSaved = document.getElementById('library-open-saved');
+  if (libSaved) libSaved.addEventListener('click', function () {
+    openLibrary(false);
+    renderSaved();
+    openDrawer(true);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { openDrawer(false); openLibrary(false); openDatePopover(false); }
+  });
+
+  // ---------- per-date read status tracking + Editions popover ----------
+  var MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var WEEKDAYS_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+  function fmtDateLabel(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+    if (!m) return String(iso || '');
+    var y = parseInt(m[1], 10), mo = parseInt(m[2], 10) - 1, da = parseInt(m[3], 10);
+    var dt = new Date(y, mo, da);
+    return WEEKDAYS_SHORT[dt.getDay()] + ' ' + da + ' ' + MONTHS_SHORT[mo];
+  }
+  function fmtMonthLabel(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+    if (!m) return 'Other';
+    return MONTHS_LONG[parseInt(m[2], 10) - 1] + ' ' + m[1];
+  }
+  function fmtShortDay(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+    if (!m) return String(iso || '');
+    return parseInt(m[3], 10) + ' ' + MONTHS_SHORT[parseInt(m[2], 10) - 1];
+  }
+
+  var allDates = (Array.isArray(EMBEDDED_DATES) ? EMBEDDED_DATES : []).map(function (d) {
+    return {
+      date: d.date,
+      label: d.label || fmtDateLabel(d.date),
+      url: BASE + '/days/' + d.date + '.html'
+    };
+  });
+  var dpFilter = 'all';
+
+  var allReadEls = Array.prototype.slice.call(document.querySelectorAll('[data-read-sec]'));
+  var quickReadEls = Array.prototype.slice.call(document.querySelectorAll('[data-read-sec][data-read-scope="quick"]'));
+  if (!quickReadEls.length) {
+    var mktFallback = document.getElementById('markets');
+    quickReadEls = mktFallback ? [mktFallback] : allReadEls.slice();
+  }
+  var quickReadIds = quickReadEls.map(function (el) { return el.getAttribute('data-read-sec') || el.id; }).filter(Boolean);
+  var allReadIds = allReadEls.map(function (el) { return el.getAttribute('data-read-sec') || el.id; }).filter(Boolean);
+  if (!allReadIds.length && quickReadIds.length) allReadIds = quickReadIds.slice();
+
+  var datePopover = document.getElementById('date-popover');
+  var dateBackdrop = document.getElementById('date-backdrop');
+  var dateTrigger = document.getElementById('date-trigger');
+  var editionReadPill = document.getElementById('edition-read-pill');
+
+  function updateNavArrows(map) {
+    var olderEl = document.getElementById('date-older');
+    var newerEl = document.getElementById('date-newer');
+    var idx = -1;
+    for (var i = 0; i < allDates.length; i++) {
+      if (allDates[i].date === PAGE_DATE) { idx = i; break; }
+    }
+    if (olderEl) {
+      if (idx >= 0 && idx + 1 < allDates.length) {
+        var o = allDates[idx + 1];
+        olderEl.href = o.url;
+        olderEl.classList.remove('disabled');
+        olderEl.removeAttribute('aria-disabled');
+        olderEl.title = 'Older edition (' + o.date + ' · ' + READ_TITLES[readStatusFor(o.date, map)] + ')';
+      } else {
+        olderEl.removeAttribute('href');
+        olderEl.classList.add('disabled');
+        olderEl.setAttribute('aria-disabled', 'true');
+        olderEl.title = 'Older edition';
+      }
+    }
+    if (newerEl) {
+      if (idx > 0) {
+        var n = allDates[idx - 1];
+        newerEl.href = n.url;
+        newerEl.classList.remove('disabled');
+        newerEl.removeAttribute('aria-disabled');
+        newerEl.title = 'Newer edition (' + n.date + ' · ' + READ_TITLES[readStatusFor(n.date, map)] + ')';
+      } else {
+        newerEl.removeAttribute('href');
+        newerEl.classList.add('disabled');
+        newerEl.setAttribute('aria-disabled', 'true');
+        newerEl.title = 'Newer edition';
+      }
+    }
+  }
+
+  function renderDatePopover(map) {
+    var counts = { all: allDates.length, red: 0, yellow: 0, green: 0 };
+    var rows = [];
+    for (var i = 0; i < allDates.length; i++) {
+      var d = allDates[i];
+      var st = readStatusFor(d.date, map);
+      counts[st]++;
+      if (dpFilter === 'all' || dpFilter === st) {
+        rows.push({ date: d.date, label: d.label, url: d.url, st: st });
+      }
+    }
+    var totalEl = document.getElementById('dp-total');
+    if (totalEl) totalEl.textContent = String(counts.all);
+    var cntAll = document.getElementById('dp-cnt-all');
+    if (cntAll) cntAll.textContent = String(counts.all);
+    var cntRed = document.getElementById('dp-cnt-red');
+    if (cntRed) cntRed.textContent = String(counts.red);
+    var cntYel = document.getElementById('dp-cnt-yellow');
+    if (cntYel) cntYel.textContent = String(counts.yellow);
+    var cntGrn = document.getElementById('dp-cnt-green');
+    if (cntGrn) cntGrn.textContent = String(counts.green);
+
+    var filterBtns = document.querySelectorAll('[data-dp-filter]');
+    for (var fi = 0; fi < filterBtns.length; fi++) {
+      var active = filterBtns[fi].getAttribute('data-dp-filter') === dpFilter;
+      filterBtns[fi].classList.toggle('is-on', active);
+      filterBtns[fi].setAttribute('aria-pressed', active ? 'true' : 'false');
+    }
+
+    var list = document.getElementById('dp-list');
+    if (list) {
+      if (!rows.length) {
+        list.innerHTML = '<div class="dp-empty">No editions match this filter.</div>';
+      } else {
+        var html = [];
+        var prevMonth = '';
+        for (var r = 0; r < rows.length; r++) {
+          var row = rows[r];
+          var month = row.date.slice(0, 7);
+          if (month !== prevMonth) {
+            prevMonth = month;
+            html.push('<div class="dp-month">' + esc(fmtMonthLabel(row.date)) + '</div>');
+          }
+          var isCur = row.date === PAGE_DATE;
+          var stLabel = isCur ? 'Current' : (row.st === 'yellow' ? 'Partial' : READ_TITLES[row.st]);
+          html.push('<a class="dp-row' + (isCur ? ' is-current' : '') + '" href="' + esc(row.url) + '"' +
+            (isCur ? ' aria-current="page"' : '') + '>' +
+            '<span class="read-dot dot-' + row.st + '" data-dot-date="' + esc(row.date) + '" title="' + esc(READ_TITLES[row.st]) + '" aria-hidden="true"></span>' +
+            '<span class="dp-label">' + esc(row.label) + '</span>' +
+            '<span class="dp-iso">' + esc(row.date) + '</span>' +
+            '<span class="dp-st">' + esc(stLabel) + '</span></a>');
+        }
+        list.innerHTML = html.join('');
+      }
+    }
+
+    var curSt = readStatusFor(PAGE_DATE, map);
+    var rec = map[PAGE_DATE];
+    var curEl = document.getElementById('dp-cur-status');
+    if (curEl) {
+      if (rec && rec.v && rec.v.length && rec.t) {
+        curEl.textContent = curSt === 'green'
+          ? 'This edition: Read'
+          : ('This edition: Partially read (' + rec.v.length + '/' + rec.t + ')');
+      } else {
+        curEl.textContent = 'This edition: Unread';
+      }
+    }
+    var markBtn = document.getElementById('dp-mark-read');
+    if (markBtn) markBtn.style.display = curSt === 'green' ? 'none' : '';
+
+    var libSub = document.getElementById('library-editions-sub');
+    if (libSub) libSub.textContent = counts.green + ' read · ' + counts.yellow + ' partial · ' + counts.red + ' unread';
+    var libDots = document.getElementById('library-editions-dots');
+    if (libDots) {
+      libDots.innerHTML = '<span class="read-dot dot-green" aria-hidden="true"></span><span>' + counts.green + '</span>' +
+        '<span class="read-dot dot-yellow" aria-hidden="true"></span><span>' + counts.yellow + '</span>' +
+        '<span class="read-dot dot-red" aria-hidden="true"></span><span>' + counts.red + '</span>';
+    }
+  }
+
+  var editionStrip = document.getElementById('edition-strip');
+
+  function renderEditionStrip(map) {
+    if (!editionStrip) return;
+    var recent = allDates.slice(0, 10);
+    var hasCur = false;
+    for (var i = 0; i < recent.length; i++) {
+      if (recent[i].date === PAGE_DATE) { hasCur = true; break; }
+    }
+    var curEntry = null;
+    if (!hasCur) {
+      for (var j = 0; j < allDates.length; j++) {
+        if (allDates[j].date === PAGE_DATE) { curEntry = allDates[j]; break; }
+      }
+    }
+    function chipHtml(d) {
+      var st = readStatusFor(d.date, map);
+      var isCur = d.date === PAGE_DATE;
+      return '<a class="strip-chip' + (isCur ? ' is-current' : '') + '" href="' + esc(d.url) + '"' +
+        (isCur ? ' aria-current="page"' : '') +
+        ' title="' + esc(d.label + ' · ' + READ_TITLES[st]) + '">' +
+        '<span class="read-dot dot-' + st + '" data-dot-date="' + esc(d.date) + '" aria-hidden="true"></span>' +
+        '<span>' + esc(fmtShortDay(d.date)) + '</span></a>';
+    }
+    var html = ['<span class="strip-label">Editions</span>'];
+    for (var k = 0; k < recent.length; k++) html.push(chipHtml(recent[k]));
+    if (curEntry) {
+      html.push('<span class="sep" aria-hidden="true">·</span>');
+      html.push(chipHtml(curEntry));
+    }
+    html.push('<button class="strip-chip strip-all" type="button" id="strip-open-all" aria-haspopup="dialog" aria-controls="date-popover">All ' + allDates.length + ' ▾</button>');
+    editionStrip.innerHTML = html.join('');
+  }
+
+  function updateReadUI() {
+    var map = loadRead();
+    var dots = document.querySelectorAll('[data-dot-date]');
+    for (var i = 0; i < dots.length; i++) {
+      var dt = dots[i].getAttribute('data-dot-date');
+      var st = readStatusFor(dt, map);
+      dots[i].className = 'read-dot dot-' + st;
+      dots[i].title = READ_TITLES[st];
+    }
+    var curSt = readStatusFor(PAGE_DATE, map);
+    var pillText = document.getElementById('edition-read-text');
+    if (pillText) pillText.textContent = READ_TITLES[curSt];
+    if (dateTrigger) {
+      var lbl = '';
+      for (var j = 0; j < allDates.length; j++) {
+        if (allDates[j].date === PAGE_DATE) { lbl = allDates[j].label; break; }
+      }
+      dateTrigger.title = (lbl || PAGE_DATE) + ' · ' + READ_TITLES[curSt];
+    }
+    updateNavArrows(map);
+    renderEditionStrip(map);
+    renderDatePopover(map);
+  }
+
+  function positionDatePopover() {
+    if (!datePopover || window.innerWidth <= 640) return;
+    var anchor = document.getElementById('date-nav') || dateTrigger;
+    var topbar = document.querySelector('.topbar');
+    var rect = anchor ? anchor.getBoundingClientRect() : null;
+    var topbarRect = topbar ? topbar.getBoundingClientRect() : null;
+    var top = Math.max(8, (rect ? rect.bottom : (topbarRect ? topbarRect.bottom : 48)) + 8);
+    var popW = 330;
+    var left = rect ? rect.left : 16;
+    if (left + popW > window.innerWidth - 12) left = window.innerWidth - popW - 12;
+    if (left < 12) left = 12;
+    datePopover.style.top = top + 'px';
+    datePopover.style.left = left + 'px';
+    datePopover.style.maxHeight = Math.max(220, window.innerHeight - top - 16) + 'px';
+  }
+
+  function openDatePopover(open) {
+    if (!datePopover || !dateBackdrop) return;
+    if (open) {
+      openDrawer(false);
+      openLibrary(false);
+      renderDatePopover(loadRead());
+      if (window.innerWidth <= 640) {
+        var topbar = document.querySelector('.topbar');
+        var tbRect = topbar ? topbar.getBoundingClientRect() : null;
+        var mTop = Math.max(12, (tbRect ? tbRect.bottom : 56) + 8);
+        datePopover.style.top = mTop + 'px';
+        datePopover.style.left = '';
+        datePopover.style.maxHeight = Math.max(220, window.innerHeight - mTop - 16) + 'px';
+      } else {
+        positionDatePopover();
+      }
+    }
+    datePopover.classList.toggle('open', open);
+    dateBackdrop.classList.toggle('open', open);
+    datePopover.setAttribute('aria-hidden', open ? 'false' : 'true');
+    if (dateTrigger) dateTrigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) {
+      var list = document.getElementById('dp-list');
+      var cur = list ? list.querySelector('.dp-row.is-current') : null;
+      if (list && cur) {
+        list.scrollTop = Math.max(0, cur.offsetTop - list.clientHeight / 2 + cur.offsetHeight / 2);
+      }
+    }
+  }
+
+  function markViewed(id) {
+    if (!id || !PAGE_DATE) return;
+    var map = loadRead();
+    var rec = map[PAGE_DATE] || { v: [], t: 0 };
+    if (!Array.isArray(rec.v)) rec.v = [];
+    var wasGreen = rec.t > 0 && rec.v.length >= rec.t;
+    if (!wasGreen) {
+      var target = (getView() === 'full' ? allReadIds.length : quickReadIds.length) || allReadIds.length;
+      rec.t = Math.max(rec.t || 0, target);
+    }
+    var changed = false;
+    if (rec.v.indexOf(id) === -1) {
+      rec.v.push(id);
+      changed = true;
+    }
+    if (changed || !map[PAGE_DATE]) {
+      map[PAGE_DATE] = rec;
+      storeRead(map);
+      updateReadUI();
+    }
+  }
+
+  function markCurrentRead() {
+    if (!PAGE_DATE || !allReadIds.length) return;
+    var map = loadRead();
+    var rec = map[PAGE_DATE] || { v: [], t: allReadIds.length };
+    if (!Array.isArray(rec.v)) rec.v = [];
+    for (var i = 0; i < allReadIds.length; i++) {
+      if (rec.v.indexOf(allReadIds[i]) === -1) rec.v.push(allReadIds[i]);
+    }
+    rec.t = Math.max(rec.t || 0, allReadIds.length);
+    map[PAGE_DATE] = rec;
+    storeRead(map);
+    updateReadUI();
+  }
+
+  var observedReadEls = [];
+  var readObserver = null;
+  var readTrackingReady = true;
+  function observeVisibleReadSections() {
+    if (!readTrackingReady || !('IntersectionObserver' in window)) return;
+    if (!readObserver) {
+      readObserver = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            var id = entries[i].target.getAttribute('data-read-sec') || entries[i].target.id;
+            markViewed(id);
+            readObserver.unobserve(entries[i].target);
+          }
+        }
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+    }
+    var targets = getView() === 'full' ? allReadEls : quickReadEls;
+    for (var i = 0; i < targets.length; i++) {
+      if (observedReadEls.indexOf(targets[i]) === -1) {
+        observedReadEls.push(targets[i]);
+        readObserver.observe(targets[i]);
+      }
+    }
+  }
+
+  if (editionStrip) editionStrip.addEventListener('click', function (ev) {
+    var t = ev.target && ev.target.closest ? ev.target.closest('#strip-open-all') : null;
+    if (t) openDatePopover(true);
+  });
+  if (dateTrigger) dateTrigger.addEventListener('click', function () {
+    openDatePopover(!datePopover.classList.contains('open'));
+  });
+  if (editionReadPill) editionReadPill.addEventListener('click', function () {
+    openDatePopover(true);
+  });
+  var dpClose = document.getElementById('dp-close');
+  if (dpClose) dpClose.addEventListener('click', function () { openDatePopover(false); });
+  if (dateBackdrop) dateBackdrop.addEventListener('click', function () { openDatePopover(false); });
+  var dpFilterBtns = document.querySelectorAll('[data-dp-filter]');
+  for (var dfi = 0; dfi < dpFilterBtns.length; dfi++) {
+    dpFilterBtns[dfi].addEventListener('click', function () {
+      dpFilter = this.getAttribute('data-dp-filter') || 'all';
+      renderDatePopover(loadRead());
+    });
+  }
+  var dpMarkRead = document.getElementById('dp-mark-read');
+  if (dpMarkRead) dpMarkRead.addEventListener('click', markCurrentRead);
+  window.addEventListener('resize', function () {
+    if (datePopover && datePopover.classList.contains('open')) positionDatePopover();
+  });
+
+  if (window.fetch) {
+    fetch(BASE + '/manifest.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (m) {
+        if (!m || !Array.isArray(m.dates) || !m.dates.length) return;
+        var seen = {};
+        var merged = [];
+        m.dates.concat(allDates.map(function (x) { return x.date; })).forEach(function (d) {
+          if (d && !seen[d]) { seen[d] = true; merged.push(d); }
+        });
+        merged.sort(function (a, b) { return a < b ? 1 : (a > b ? -1 : 0); });
+        allDates = merged.map(function (d) {
+          return {
+            date: d,
+            label: fmtDateLabel(d),
+            url: BASE + '/days/' + d + '.html'
+          };
+        });
+        updateReadUI();
+      })
+      .catch(function () {});
+  }
+
+  // keep multiple tabs / archive page changes in sync when visible
+  window.addEventListener('storage', function (e) {
+    if (e.key === STORE_KEY) { savedMap = loadSaved(); syncSavedButtons(); renderSaved(); }
+    if (e.key === READ_KEY) { updateReadUI(); }
+  });
+
+  // ---------- Firebase cloud sync (silent on daily pages; local-only if blocked) ----------
+  var FIREBASE_CONFIG = {
+    apiKey: "AIzaSyCAubF71-5rKvRZ3NoKkOBfpoKVCzW2iYY",
+    authDomain: "daily-market-brief-2d93c.firebaseapp.com",
+    projectId: "daily-market-brief-2d93c",
+    storageBucket: "daily-market-brief-2d93c.firebasestorage.app",
+    messagingSenderId: "813144681948",
+    appId: "1:813144681948:web:2a8f45be4e7019bb03b319"
+  };
+  var fbAuth = null;
+  var fbUser = null;
+
+  function mergeSavedMaps(local, remote) {
+    var out = {}, k;
+    for (k in local) out[k] = local[k];
+    for (k in remote) {
+      if (!out[k] || (remote[k].savedAt || 0) > (out[k].savedAt || 0)) out[k] = remote[k];
+    }
+    return out;
+  }
+  function mergeReadMaps(local, remote) {
+    var out = {}, k;
+    for (k in local) out[k] = local[k];
+    for (k in remote) {
+      var cur = out[k], inc = remote[k];
+      if (!cur) { out[k] = inc; continue; }
+      var viewed = (cur.v || []).slice();
+      (inc.v || []).forEach(function (id) { if (viewed.indexOf(id) === -1) viewed.push(id); });
+      out[k] = { v: viewed, t: Math.max(cur.t || 0, inc.t || 0) };
+    }
+    return out;
+  }
+  function encodeSavedForRemote(map) {
+    var out = {};
+    Object.keys(map || {}).forEach(function (k) {
+      out[encodeURIComponent(k).replace(/\./g, '%2E')] = map[k];
+    });
+    return out;
+  }
+  function decodeSavedFromRemote(map) {
+    var out = {};
+    Object.keys(map || {}).forEach(function (k) {
+      try { out[decodeURIComponent(k)] = map[k]; }
+      catch (e) { console.error('Skipping undecodable saved key:', k, e); }
+    });
+    return out;
+  }
+  function needsReconcile() {
+    try { return localStorage.getItem(MERGE_KEY) !== '1'; } catch (e) { return true; }
+  }
+  function markReconciled() {
+    try { localStorage.setItem(MERGE_KEY, '1'); } catch (e) {}
+  }
+  function timeNow() {
+    var d = new Date();
+    return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+  }
+  function applySyncedState(s, r) {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(s)); } catch (e) {}
+    try { localStorage.setItem(READ_KEY, JSON.stringify(r)); } catch (e) {}
+    savedMap = s;
+    syncSavedButtons();
+    renderSaved();
+    updateReadUI();
+  }
+
+  function initFirebaseSync() {
+    if (typeof firebase === 'undefined' || !firebase.initializeApp) {
+      syncStatus('Local only — cloud sync unavailable');
+      var unavailableBtn = document.getElementById('sync-auth-btn');
+      if (unavailableBtn) unavailableBtn.style.display = 'none';
+      return;
+    }
+    try {
+      if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+      fbAuth = firebase.auth();
+      var db = firebase.firestore();
+      var provider = new firebase.auth.GoogleAuthProvider();
+      var syncUser = null;
+      var unsubscribeSnapshot = null;
+      var readWriteTimer = null;
+      var readDirty = false;
+      var authBtn = document.getElementById('sync-auth-btn');
+
+      function userDoc() { return db.collection('users').doc(syncUser.uid); }
+      function serverTs() { return firebase.firestore.FieldValue.serverTimestamp(); }
+
+      function updateAuthButton(user) {
+        if (!authBtn) return;
+        authBtn.textContent = user ? 'Sign out' : 'Sign in to sync';
+        authBtn.title = user ? 'Sign out (' + (user.email || '') + ')' : 'Sign in with Google to sync saved stories';
+      }
+
+      function pushSaved() {
+        if (!syncUser) return Promise.resolve();
+        var payload = {
+          saved: encodeSavedForRemote(loadSaved()),
+          savedRev: getSavedRev(),
+          updatedAt: serverTs()
+        };
+        return userDoc().update(payload).catch(function (e) {
+          if (e && e.code === 'not-found') {
+            payload.read = loadRead();
+            return userDoc().set(payload);
+          }
+          throw e;
+        });
+      }
+
+      function initialSync() {
+        return userDoc().get().then(function (snap) {
+          var remote = snap.exists ? (snap.data() || {}) : {};
+          var remoteSaved = decodeSavedFromRemote(remote.saved);
+          var remoteRev = remote.savedRev || 0;
+          var localRev = getSavedRev();
+          var localSaved = loadSaved();
+          var mergedSaved;
+          if (needsReconcile()) {
+            // One-time reconciliation after sync was restored on the v7 page:
+            // union by URL so items saved offline on either device survive.
+            mergedSaved = mergeSavedMaps(localSaved, remoteSaved);
+            markReconciled();
+          } else if (remoteRev > localRev) {
+            mergedSaved = (localRev === 0) ? mergeSavedMaps(localSaved, remoteSaved) : remoteSaved;
+          } else if (localRev === 0 && remoteRev === 0) {
+            mergedSaved = mergeSavedMaps(localSaved, remoteSaved);
+          } else {
+            mergedSaved = localSaved;
+          }
+          var newRev = Math.max(Date.now(), remoteRev + 1, localRev + 1);
+          setSavedRev(newRev);
+          var mergedRead = mergeReadMaps(loadRead(), remote.read || {});
+          applySyncedState(mergedSaved, mergedRead);
+          return userDoc().update(
+            { saved: encodeSavedForRemote(mergedSaved), savedRev: newRev,
+              read: mergedRead, updatedAt: serverTs() })
+            .catch(function (e) {
+              if (e && e.code === 'not-found') {
+                return userDoc().set(
+                  { saved: encodeSavedForRemote(mergedSaved), savedRev: newRev,
+                    read: mergedRead, updatedAt: serverTs() });
+              }
+              throw e;
+            });
+        }).then(function () {
+          syncStatus('Synced · ' + timeNow(), 'ok');
+        }).catch(function (e) {
+          console.error('Initial sync failed:', e && e.code, e);
+          syncStatus('Sync failed — check console/rules', 'err');
+        });
+      }
+
+      function subscribeRemote() {
+        if (unsubscribeSnapshot) unsubscribeSnapshot();
+        unsubscribeSnapshot = userDoc().onSnapshot(function (snap) {
+          if (snap.metadata.hasPendingWrites || !snap.exists) return;
+          var remote = snap.data() || {};
+          var remoteRev = remote.savedRev || 0;
+          if (needsReconcile()) {
+            var folded = mergeSavedMaps(loadSaved(), decodeSavedFromRemote(remote.saved));
+            var rev = Math.max(Date.now(), remoteRev + 1);
+            markReconciled();
+            setSavedRev(rev);
+            applySyncedState(folded, mergeReadMaps(loadRead(), remote.read || {}));
+            pushSaved().then(function () { syncStatus('Synced · ' + timeNow(), 'ok'); })
+              .catch(function (e) { console.error('Sync fold failed:', e); syncStatus('Sync failed', 'err'); });
+            return;
+          }
+          var localRev = getSavedRev();
+          var localSaved = loadSaved();
+          var newSaved = localSaved;
+          var needsPush = false;
+          if (remoteRev > localRev) {
+            newSaved = decodeSavedFromRemote(remote.saved);
+            if (localRev === 0) {
+              var fold = mergeSavedMaps(localSaved, newSaved);
+              if (Object.keys(fold).length !== Object.keys(newSaved).length) {
+                newSaved = fold;
+                setSavedRev(Date.now());
+                needsPush = true;
+              } else { setSavedRev(remoteRev); }
+            } else { setSavedRev(remoteRev); }
+          }
+          var mergedRead = mergeReadMaps(loadRead(), remote.read || {});
+          if (JSON.stringify(newSaved) !== JSON.stringify(localSaved) ||
+              JSON.stringify(mergedRead) !== JSON.stringify(loadRead())) {
+            applySyncedState(newSaved, mergedRead);
+            syncStatus('Synced · ' + timeNow(), 'ok');
+          }
+          if (needsPush) pushSaved();
+        }, function (e) {
+          console.error('Sync listener error:', e && e.code, e);
+          syncStatus('Sync failed — check console/rules', 'err');
+        });
+      }
+
+      function writeSaved() {
+        if (!syncUser) return;
+        pushSaved().then(function () { syncStatus('Synced · ' + timeNow(), 'ok'); })
+          .catch(function (e) {
+            console.error('Sync write (saved) failed:', e && e.code, e);
+            syncStatus('Sync failed — check console/rules', 'err');
+          });
+      }
+      function flushRead() {
+        if (!syncUser || !readDirty) return;
+        readDirty = false;
+        userDoc().set({ read: loadRead(), updatedAt: serverTs() }, { merge: true })
+          .then(function () { syncStatus('Synced · ' + timeNow(), 'ok'); })
+          .catch(function (e) {
+            readDirty = true;
+            console.error('Sync write (read) failed:', e && e.code, e);
+            syncStatus('Sync failed — check console/rules', 'err');
+          });
+      }
+      function scheduleReadWrite() {
+        readDirty = true;
+        clearTimeout(readWriteTimer);
+        readWriteTimer = setTimeout(flushRead, 5000);
+      }
+
+      window.addEventListener('pagehide', function () {
+        clearTimeout(readWriteTimer);
+        flushRead();
+      });
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'hidden') {
+          clearTimeout(readWriteTimer);
+          flushRead();
+        }
+      });
+
+      authBtn && authBtn.addEventListener('click', function () {
+        if (!fbAuth) return;
+        if (fbUser) {
+          fbAuth.signOut().catch(function (e) { console.warn('Sign-out failed:', e); });
+        } else {
+          fbAuth.signInWithPopup(provider).catch(function (err) {
+            if (err && err.code === 'auth/popup-closed-by-user') return;
+            console.warn('Popup sign-in failed, falling back to redirect:', err && err.code);
+            fbAuth.signInWithRedirect(provider).catch(function (e2) { console.warn('Redirect sign-in failed:', e2); });
+          });
+        }
+      });
+      fbAuth.getRedirectResult().catch(function (e) { console.error('Redirect result error:', e && e.code, e); });
+
+      fbAuth.onAuthStateChanged(function (user) {
+        syncUser = user || null;
+        fbUser = user || null;
+        updateAuthButton(user);
+        if (user) {
+          syncPush.saved = writeSaved;
+          syncPush.read = scheduleReadWrite;
+          syncStatus('Syncing…');
+          initialSync().then(function () {
+            if (syncUser) subscribeRemote();
+          });
+        } else {
+          syncPush.saved = function () {};
+          syncPush.read = function () {};
+          readDirty = false;
+          clearTimeout(readWriteTimer);
+          syncStatus('Local only — sign in to sync across devices');
+          if (unsubscribeSnapshot) { unsubscribeSnapshot(); unsubscribeSnapshot = null; }
+        }
+      });
+    } catch (e) {
+      console.warn('Firebase sync disabled:', e);
+      syncStatus('Local only — cloud sync unavailable');
+    }
+  }
+
+  syncSavedButtons();
+  renderSaved();
+  updateReadUI();
+  observeVisibleReadSections();
+  window.addEventListener('load', initFirebaseSync);
+})();
+
+</script>
+</body>
+</html>
