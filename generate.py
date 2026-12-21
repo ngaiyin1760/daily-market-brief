@@ -763,6 +763,291 @@ def build_day_importance(news, groups):
 
 
 # ---------------------------------------------------------------------------
+# Day-level overall trends (-2 to +2) — genuine day trend, NOT a story average
+# ---------------------------------------------------------------------------
+
+DAY_TRENDS_PROMPT = """You are a senior investment-AI and markets strategist assessing TODAY's overall macro and AI environment on a 5-point directional scale from -2 to +2:
+-2 = strong negative
+-1 = negative
+ 0 = neutral / mixed
++1 = positive
++2 = strong positive
+
+Judge TODAY's genuine overall day trend for each of the three dimensions below:
+- "market": Overall Financial Market trend today (risk assets, equities, yields, VIX, credit, central bank tone).
+- "ai_dev": Overall AI Development momentum today (real technical progress, model/tool launches, research breakthroughs, infra/supply progress vs. setbacks, bans, or safety failures).
+- "ai_econ": Overall AI Economics & Monetization trend today (revenue/ROI proof, enterprise adoption spend, sustainable capex and financing health vs. valuation compression, funding crunches, bubble fears, or margin pressure).
+
+CRITICAL: Do NOT simply average the summarized stories below. Assess the true day-level trend from the actual market moves, central bank policy results, and the FULL day's broader headline flow — especially for "market" and "ai_econ".
+
+Market moves (daily):
+{moves}
+
+Central bank results (if any):
+{cb}
+
+Broader 24h candidate headlines across all desks:
+{broader}
+
+Selected brief stories & featured blog posts:
+{stories}
+
+Return STRICT JSON only: {{"market": <-2 to +2 int>, "ai_dev": <-2 to +2 int>, "ai_econ": <-2 to +2 int>}}.
+"""
+
+
+def day_trends_input(news, groups, broader_headlines=None, cb_results=None,
+                     analytics_blogs=None):
+    """Build compact day-level context for the genuine daily trends call."""
+    move_lines = []
+    for grp in groups or []:
+        for it in grp.get("items") or []:
+            if it.get("last") is None:
+                continue
+            if it.get("kind") == "yield" and it.get("change_bp") is not None:
+                move_lines.append(
+                    f"- {it['label']}: {it['last']}% ({it['change_bp']:+.1f} bp)")
+            elif it.get("change") is not None:
+                move_lines.append(
+                    f"- {it['label']}: {it['last']:,.2f} ({it['change']:+.2f}%)")
+
+    cb_lines = []
+    for c in cb_results or []:
+        if not isinstance(c, dict):
+            continue
+        bits = [str(c.get("headline") or c.get("bank") or "").strip(),
+                str(c.get("outcome") or "").strip(),
+                str(c.get("tone") or "").strip()]
+        line = " — ".join(b for b in bits if b)
+        if line:
+            cb_lines.append(f"- {line}")
+
+    broader_lines = []
+    if isinstance(broader_headlines, dict):
+        for label, titles in broader_headlines.items():
+            if not titles:
+                continue
+            broader_lines.append(f"[{label}]")
+            for t in titles[:12]:
+                broader_lines.append(f"  - {t}")
+
+    story_lines = []
+    for cat in news or []:
+        for item in cat.get("items") or []:
+            story_lines.append(f"- [{cat.get('label', '')}] {item.get('title', '')}")
+    for blog in analytics_blogs or []:
+        for post in blog.get("posts") or []:
+            if post.get("title"):
+                story_lines.append(
+                    f"- [Blog: {blog.get('name', '')}] {post['title']}")
+
+    return (
+        "\n".join(move_lines) or "(no moves)",
+        "\n".join(cb_lines) or "(none)",
+        "\n".join(broader_lines) or "(no broader headlines)",
+        "\n".join(story_lines) or "(no stories)",
+    )
+
+
+def _clamp_trend(value, default=0):
+    try:
+        return max(-2, min(2, int(round(float(value)))))
+    except (TypeError, ValueError):
+        return default
+
+
+TREND_POS_MARKET = (
+    "rally", "rallies", "surge", "surges", "jumps", "soars", "rebounds",
+    "rate cut", "easing", "beats", "record high", "bullish", "boom", "inflows",
+    "optimism", "upgrade",
+)
+TREND_NEG_MARKET = (
+    "selloff", "sell-off", "plunge", "plunges", "crash", "tumbles", "drops",
+    "slides", "rate hike", "hawkish", "tariff", "tariffs", "sanction",
+    "sanctions", "recession", "default", "misses", "downgrade", "outflows",
+    "crisis", "warning", "slump",
+)
+TREND_POS_AI_DEV = (
+    "launch", "launches", "unveils", "releases", "breakthrough", "open-source",
+    "open source", "outperforms", "benchmark", "state-of-the-art", "new model",
+    "upgrade", "faster", "cheaper", "efficiency", "partnership", "expands",
+    "approval", "adoption", "certification", "audit",
+)
+TREND_NEG_AI_DEV = (
+    "ban", "bans", "export control", "restrict", "restriction", "pause",
+    "pauses", "delay", "delays", "halt", "halts", "bug", "flaw", "breach",
+    "hallucination", "backlash", "lawsuit", "smuggled", "diversion", "risk",
+    "safety", "bottleneck", "shortage", "grid gap", "bureaucracy",
+)
+TREND_POS_AI_ECON = (
+    "revenue", "beats", "profit", "profitable", "roi", "orders", "backlog",
+    "demand", "monetization", "monetize", "funding", "raises", "contract",
+    "contracts", "deal", "deals", "growth", "guidance", "subscription",
+    "enterprise adoption", "margin", "margins", "upside",
+)
+TREND_NEG_AI_ECON = (
+    "bubble", "funding wall", "liquidity crunch", "crunch", "losses", "loss",
+    "burn", "overvalued", "capex concern", "debt", "credit risk", "default",
+    "layoffs", "cuts", "slowdown", "misses", "margin pressure", "write-down",
+    "writedown", "cost", "costs", "stalls", "stalled", "pause construction",
+    "struggle", "tariff", "export control",
+)
+
+
+def _kw_trend_score(text, pos_words, neg_words):
+    low = str(text or "").lower()
+    pos = sum(1 for w in pos_words if w in low)
+    neg = sum(1 for w in neg_words if w in low)
+    diff = pos - neg
+    if diff >= 2:
+        return 2
+    if diff == 1:
+        return 1
+    if diff <= -2:
+        return -2
+    if diff == -1:
+        return -1
+    return 0
+
+
+def heuristic_indicators(text, kind="role"):
+    """Keyword fallback for per-story directional indicators (-2..+2)."""
+    low = str(text or "").lower()
+    market = _kw_trend_score(low, TREND_POS_MARKET, TREND_NEG_MARKET)
+    if kind == "macro":
+        ai_mentions = any(k in low for k in (
+            "ai", "artificial intelligence", "nvidia", "chip", "semiconductor",
+            "openai", "anthropic", "data center", "datacenter", "llm", "gpu"))
+        ai_dev = _kw_trend_score(low, TREND_POS_AI_DEV, TREND_NEG_AI_DEV) if ai_mentions else 0
+        ai_econ = _kw_trend_score(low, TREND_POS_AI_ECON, TREND_NEG_AI_ECON) if ai_mentions else 0
+    else:
+        ai_dev = _kw_trend_score(low, TREND_POS_AI_DEV, TREND_NEG_AI_DEV)
+        ai_econ = _kw_trend_score(low, TREND_POS_AI_ECON, TREND_NEG_AI_ECON)
+    return {"market": market, "ai_dev": ai_dev, "ai_econ": ai_econ}
+
+
+def parse_indicators(raw, fallback_text="", kind="role"):
+    """Validate/clamp a model-supplied indicators dict (-2..+2)."""
+    if not isinstance(raw, dict):
+        return heuristic_indicators(fallback_text, kind=kind)
+    base = heuristic_indicators(fallback_text, kind=kind)
+    return {
+        key: _clamp_trend(raw.get(key), base[key])
+        if key in raw and raw.get(key) is not None
+        else base[key]
+        for key in ("market", "ai_dev", "ai_econ")
+    }
+
+
+def _find_move_pct(groups, label):
+    for grp in groups or []:
+        for it in grp.get("items") or []:
+            if it.get("label") == label and it.get("last") is not None:
+                return it.get("change")
+    return None
+
+
+def _score_pct_bucket(val, step=0.6):
+    if val is None:
+        return 0.0
+    return max(-2.0, min(2.0, val / step))
+
+
+def heuristic_day_trends(news, groups, broader_headlines=None, cb_results=None,
+                         analytics_blogs=None):
+    """Fallback genuine day-level trends (-2..+2) from market moves and
+    broader 24h candidate headlines (not a story-score average)."""
+    sp = _find_move_pct(groups, "S&P 500")
+    ndx = _find_move_pct(groups, "Nasdaq")
+    hsi = _find_move_pct(groups, "Hang Seng")
+    vix = _find_move_pct(groups, "VIX")
+
+    mkt_parts = []
+    if sp is not None:
+        mkt_parts.append(_score_pct_bucket(sp, 0.7))
+    if ndx is not None:
+        mkt_parts.append(_score_pct_bucket(ndx, 0.9))
+    if hsi is not None:
+        mkt_parts.append(_score_pct_bucket(hsi, 1.0))
+    if vix is not None:
+        mkt_parts.append(_score_pct_bucket(-vix, 5.0))
+    market = _clamp_trend(sum(mkt_parts) / len(mkt_parts)) if mkt_parts else 0
+
+    def _headline_net(labels, pos_words, neg_words):
+        texts = []
+        if isinstance(broader_headlines, dict):
+            for lbl, titles in broader_headlines.items():
+                if labels is None or lbl in labels:
+                    texts.extend(titles)
+        if not texts:
+            for cat in news or []:
+                if labels is None or cat.get("label") in labels:
+                    texts.extend(it.get("title", "") for it in cat.get("items") or [])
+        if not texts:
+            return 0.0
+        pos = sum(sum(1 for w in pos_words if w in t.lower()) for t in texts)
+        neg = sum(sum(1 for w in neg_words if w in t.lower()) for t in texts)
+        total = pos + neg
+        if not total:
+            return 0.0
+        return max(-2.0, min(2.0, 2.5 * (pos - neg) / total))
+
+    ai_labels = {
+        "AI in Asset Management",
+        "AI Investments & Earnings",
+        "AI Research & Evaluation",
+        "Models & Developer Tools",
+        "Chips & AI Infrastructure",
+    }
+    econ_labels = {
+        "AI Investments & Earnings",
+        "Chips & AI Infrastructure",
+        "AI in Asset Management",
+    }
+    ai_dev = _clamp_trend(_headline_net(ai_labels, TREND_POS_AI_DEV, TREND_NEG_AI_DEV))
+    econ_news = _headline_net(econ_labels, TREND_POS_AI_ECON, TREND_NEG_AI_ECON)
+    if ndx is not None:
+        ai_econ = _clamp_trend(0.45 * _score_pct_bucket(ndx, 1.0) + 0.55 * econ_news)
+    else:
+        ai_econ = _clamp_trend(econ_news)
+    return {"market": market, "ai_dev": ai_dev, "ai_econ": ai_econ}
+
+
+def gemini_day_trends(news, groups, broader_headlines=None, cb_results=None,
+                      analytics_blogs=None):
+    """One Gemini call -> {"market": int, "ai_dev": int, "ai_econ": int}."""
+    moves, cb, broader, stories = day_trends_input(
+        news, groups, broader_headlines=broader_headlines,
+        cb_results=cb_results, analytics_blogs=analytics_blogs)
+    prompt = DAY_TRENDS_PROMPT.format(
+        moves=moves, cb=cb, broader=broader, stories=stories)
+    parsed = gemini_json(prompt, temperature=0.2)
+    out = {}
+    for key in ("market", "ai_dev", "ai_econ"):
+        if key not in parsed or parsed.get(key) is None:
+            raise ValueError(f"Gemini day trends missing '{key}': {parsed}")
+        out[key] = _clamp_trend(parsed.get(key), 0)
+    return out
+
+
+def build_day_trends(news, groups, broader_headlines=None, cb_results=None,
+                     analytics_blogs=None):
+    if GEMINI_API_KEY:
+        try:
+            log.info("Generating day trends with Gemini")
+            return gemini_day_trends(
+                news, groups, broader_headlines=broader_headlines,
+                cb_results=cb_results, analytics_blogs=analytics_blogs)
+        except Exception:
+            log.exception("Gemini day trends failed; using heuristic")
+    else:
+        log.info("No GEMINI_API_KEY; heuristic day trends")
+    return heuristic_day_trends(
+        news, groups, broader_headlines=broader_headlines,
+        cb_results=cb_results, analytics_blogs=analytics_blogs)
+
+
+# ---------------------------------------------------------------------------
 # Weekly "5 things that mattered" (Fridays)
 # ---------------------------------------------------------------------------
 
@@ -1398,7 +1683,7 @@ def _publisher_link(cand, fallback):
     return fallback
 
 
-def heuristic_summarize(candidates, top_n=DEFAULT_TOP_N):
+def heuristic_summarize(candidates, top_n=DEFAULT_TOP_N, kind="role"):
     """Fallback: top N by the ranked order. Bullets come from the best
     available text (extracted article content, else cleaned RSS summary) —
     never the title. Each item links to the publisher URL, resolved on
@@ -1439,6 +1724,9 @@ def heuristic_summarize(candidates, top_n=DEFAULT_TOP_N):
             "bullets": bullets,
             "rating": heuristic_rating(
                 item["title"] + " " + (item.get("content") or item["summary"])),
+            "indicators": heuristic_indicators(
+                item["title"] + " " + (item.get("content") or item["summary"]),
+                kind=kind),
             "reason": "Heuristic rating (no AI summary).",
             "read_time": item.get("read_time"),
         })
@@ -1447,7 +1735,11 @@ def heuristic_summarize(candidates, top_n=DEFAULT_TOP_N):
 
 GEMINI_PROMPT = """You are a financial news analyst. Below are candidate news items for the category "{label}". Each candidate includes the article content (extracted full text where available, otherwise the RSS snippet).
 
-Pick the {n} most important stories for a finance professional. For each, write exactly 2 bullet points and assign an importance rating from 1 (minor) to 5 (market-moving).
+Pick the {n} most important stories for a finance professional. For each, write exactly 2 bullet points, assign an importance rating from 1 (minor) to 5 (market-moving), and score 3 directional indicators on a -2 to +2 integer scale (-2 strong negative, -1 negative, 0 neutral/unrelated, +1 positive, +2 strong positive):
+- "market": directional impact on financial markets, risk assets, valuations, or credit.
+- "ai_dev": directional impact on AI technical progress, capability, tooling, or ecosystem momentum.
+- "ai_econ": directional signal for AI economics & monetization (revenue, ROI, margins, capex sustainability, financing health vs. bubble/funding crunch/margin pressure).
+
 When two candidates are of comparable importance, prefer a different publisher over a second story from one you have already chosen — this is a tie-breaker only, never a reason to drop a genuinely more important story.
 
 The bullet points MUST be digested from the provided article content: capture key facts, numbers, and implications for investors. They must add value beyond the headline — NEVER merely rephrase or restate the title. Each bullet should be one to two full sentences (roughly 25-40 words): substantive enough to stand on its own, but no padding or repetition.
@@ -1455,7 +1747,8 @@ The bullet points MUST be digested from the provided article content: capture ke
 Return STRICT JSON only: an array of exactly {n} objects, each with keys:
 "title" (string), "url" (string, use the item's link), "source" (string),
 "published" (string), "bullets" (array of exactly 2 bullet strings),
-"rating" (integer 1-5), "reason" (one short phrase justifying the rating).
+"rating" (integer 1-5), "reason" (one short phrase justifying the rating),
+"indicators" (object with integer keys "market", "ai_dev", "ai_econ" each -2 to +2).
 
 Candidate items:
 {items}
@@ -1548,6 +1841,10 @@ def gemini_summarize(category, candidates, top_n=DEFAULT_TOP_N):
             "published": str(entry.get("published", "")),
             "bullets": bullets,
             "rating": max(1, min(5, rating)),
+            "indicators": parse_indicators(
+                entry.get("indicators"),
+                fallback_text=" ".join([str(entry.get("title", ""))] + bullets),
+                kind=category.get("kind", "role")),
             "reason": str(entry.get("reason", "")),
             "read_time": cand.get("read_time"),
         })
@@ -1572,13 +1869,13 @@ def summarize_category(category, candidates):
             log.warning("Gemini failed for %s (%s); using heuristic fallback",
                         category["label"], exc)
             AI_SUMMARIES["heuristic"] += 1
-            out = heuristic_summarize(candidates, top_n)
+            out = heuristic_summarize(candidates, top_n, kind=category.get("kind", "role"))
         else:
             AI_SUMMARIES["ok"] += 1
     else:
         log.info("No GEMINI_API_KEY; heuristic summary: %s", category["label"])
         AI_SUMMARIES["heuristic"] += 1
-        out = heuristic_summarize(candidates, top_n)
+        out = heuristic_summarize(candidates, top_n, kind=category.get("kind", "role"))
     # Reading-time chip: prefer the FULL-article estimate (set in
     # attach_article_texts); fall back to the digest length when the article
     # text wasn't extractable.
@@ -2592,10 +2889,10 @@ ANALYTICS_PROMPT = """You are a technology and finance analyst. Below are new po
 
 The bullets MUST be digested from the provided content: capture key facts, numbers, and implications. NEVER merely rephrase the headline. Each bullet should be one to two full sentences, substantive but tight.
 
-Also assign each post an importance rating from 1 (minor) to 5 (major) — how significant is this for a finance/tech professional.
+Also assign each post an importance rating from 1 (minor) to 5 (major) — how significant is this for a finance/tech professional — and 3 directional indicators on a -2 to +2 integer scale (-2 strong negative, -1 negative, 0 neutral/unrelated, +1 positive, +2 strong positive): "market" (financial markets), "ai_dev" (AI technical progress/ecosystem), "ai_econ" (AI economics & monetization).
 
 Return STRICT JSON only: an array of exactly {n} objects, each with keys:
-"key" (the post's dedup key, verbatim), "rating" (integer 1-5), "bullets" (array of 3-5 bullet strings).
+"key" (the post's dedup key, verbatim), "rating" (integer 1-5), "bullets" (array of 3-5 bullet strings), "indicators" (object with integer keys "market", "ai_dev", "ai_econ" each -2 to +2).
 
 Posts:
 {posts}
@@ -2635,7 +2932,7 @@ def gemini_summarize_analytics(blog_name, posts):
             rating = max(1, min(5, int(entry.get("rating", 3))))
         except (TypeError, ValueError):
             rating = 3
-        by_key[str(entry.get("key", ""))] = (bullets, rating)
+        by_key[str(entry.get("key", ""))] = (bullets, rating, entry.get("indicators"))
     out = []
     for post in posts:
         got = by_key.get(post["_key"])
@@ -2643,6 +2940,8 @@ def gemini_summarize_analytics(blog_name, posts):
             raise ValueError(f"Gemini missing 3-5 bullets for {post['_key']}")
         post["bullets"] = got[0]
         post["rating"] = got[1]
+        post["indicators"] = parse_indicators(
+            got[2], fallback_text=post["title"] + " " + " ".join(got[0]))
         out.append(post)
     return out
 
@@ -2667,6 +2966,8 @@ def heuristic_summarize_analytics(blog_name, posts):
             bullets.append("Summary from feed preview (full text unavailable).")
         post["bullets"] = bullets[:5]
         post["rating"] = heuristic_rating(
+            post["title"] + " " + (post.get("content") or post.get("summary") or ""))
+        post["indicators"] = heuristic_indicators(
             post["title"] + " " + (post.get("content") or post.get("summary") or ""))
     return posts
 
@@ -3126,8 +3427,9 @@ For each chosen repo provide:
 - "name": the exact full_name (verbatim)
 - "one_liner": one sentence on what it is
 - "bullets": exactly 3-4 bullets covering TECH STRUCTURE (stack/components), PURPOSE, and USE CASES.
+- "indicators": object with integer keys "market", "ai_dev", "ai_econ" each from -2 (strong negative) to +2 (strong positive), 0 if neutral/unrelated.
 
-Return STRICT JSON only: an array of exactly {k} objects with keys "name", "one_liner", "bullets".
+Return STRICT JSON only: an array of exactly {k} objects with keys "name", "one_liner", "bullets", "indicators".
 
 Candidates:
 {candidates}
@@ -3147,6 +3449,7 @@ def heuristic_curate_repos(candidates):
             **c,
             "one_liner": c["description"],
             "bullets": bullets,
+            "indicators": heuristic_indicators(c["name"] + " " + c["description"]),
         })
     return out
 
@@ -3195,6 +3498,9 @@ def curate_repos(candidates):
                     "one_liner": str(entry.get("one_liner", "")
                                      or base["description"]),
                     "bullets": bullets,
+                    "indicators": parse_indicators(
+                        entry.get("indicators"),
+                        fallback_text=base["name"] + " " + " ".join(bullets)),
                 })
                 if len(out) >= REPO_RADAR_PICK:
                     break
@@ -4149,7 +4455,7 @@ def render_pages(template, page_date, generated_at, snapshot, takeaways,
                  news, groups, hero=None, new_count=0, day_importance=None,
                  day_verdict=None, weekly=None, weekly_obj=None,
                  cb_alert=None, cb_upcoming=None, cb_results=None,
-                 run_health=None, edition=None):
+                 run_health=None, edition=None, day_trends=None):
     from jinja2 import Environment, FileSystemLoader, select_autoescape
 
     env = Environment(
@@ -4192,6 +4498,7 @@ def render_pages(template, page_date, generated_at, snapshot, takeaways,
         "new_count": new_count,
         "day_importance": day_importance,
         "day_verdict": day_verdict,
+        "day_trends": day_trends,
         "weekly": weekly_obj,
         "cb_alert": cb_alert or [],
         "cb_upcoming": cb_upcoming or [],
@@ -4243,6 +4550,7 @@ def render_pages(template, page_date, generated_at, snapshot, takeaways,
         "takeaways": takeaways,
         "day_importance": day_importance,
         "day_verdict": day_verdict,
+        "day_trends": day_trends,
         "weekly": weekly_obj,
         "cb_alert": cb_alert or [],
         "cb_upcoming": cb_upcoming or [],
@@ -4322,7 +4630,8 @@ def rebuild_briefs(from_date):
             repo_item, summary=day_json.get("indicator_groups"),
             indicators_doc=indicators_doc,
             cb_upcoming=day_json.get("cb_upcoming"),
-            editorial=editorial if isinstance(editorial, dict) else None)
+            editorial=editorial if isinstance(editorial, dict) else None,
+            day_trends=day_json.get("day_trends"))
 
     built = 0
     latest = None
@@ -4485,6 +4794,9 @@ def check_outputs(page_date, generated_at, news, groups):
             if 'class="edition-head"' not in txt or 'class="full-edition"' not in txt:
                 problems.append(
                     f"{html_name} does not contain the v7 brief layout")
+            if 'class="trend-box"' not in txt:
+                problems.append(
+                    f"{html_name} is missing the daily trend box")
 
     # Per-day JSON structure.
     try:
@@ -4506,6 +4818,14 @@ def check_outputs(page_date, generated_at, news, groups):
             problems.append("no takeaways generated")
         if not raw.get("snapshot"):
             problems.append("snapshot empty")
+        dt = raw.get("day_trends")
+        if not isinstance(dt, dict):
+            problems.append("day_trends missing or not an object")
+        else:
+            for k in ("market", "ai_dev", "ai_econ"):
+                v = dt.get(k)
+                if not isinstance(v, int) or isinstance(v, bool) or v < -2 or v > 2:
+                    problems.append(f"day_trends[{k}] invalid: {v!r}")
 
     # indicators.json completeness.
     try:
@@ -4770,6 +5090,7 @@ def main():
              else "disabled, heuristic fallback")
 
     news = []
+    broader_headlines = {}
     # Cross-day dedup: titles from the previous days' briefs are "claimed"
     # up front, so repeat stories rank below fresh ones in every category
     # and fill a slot only as the last resort.
@@ -4820,6 +5141,9 @@ def main():
                              if not (c["_key"] and c["_key"] in claimed_recent)]
         if len(unique_candidates) >= top_n:
             candidates = unique_candidates
+        broader_headlines[category["label"]] = [
+            c["title"] for c in candidates[:12] if c.get("title")
+        ]
         log.info(
             "%s: %d candidates within 24h (%d stale/undated dropped, "
             "tier1/2/3: %d/%d/%d); "
@@ -4981,11 +5305,17 @@ def main():
         log.exception("Economic Calendar page render failed; continuing")
 
     # ---- v7 brief edition: 80% role desks / 20% macro ----
+    day_trends = build_day_trends(
+        news, groups, broader_headlines=broader_headlines,
+        cb_results=cb_results, analytics_blogs=analytics_blogs)
+    log.info("Day trends: Market %+d · AI Dev %+d · AI Econ %+d",
+             day_trends["market"], day_trends["ai_dev"], day_trends["ai_econ"])
+
     role_by_desk, macro_items, repo_item = build_live_brief_inputs(
         news, analytics_blogs, repos, page_date)
     edition = brief_v7.build_edition(
         page_date, generated_at, role_by_desk, macro_items, repo_item,
-        groups=groups, cb_upcoming=cb_upcoming)
+        groups=groups, cb_upcoming=cb_upcoming, day_trends=day_trends)
     if GEMINI_API_KEY and edition.get("lead"):
         try:
             ed = gemini_editorial(edition["lead"],
@@ -4995,7 +5325,7 @@ def main():
                 edition = brief_v7.build_edition(
                     page_date, generated_at, role_by_desk, macro_items,
                     repo_item, groups=groups, cb_upcoming=cb_upcoming,
-                    editorial=ed)
+                    editorial=ed, day_trends=day_trends)
                 log.info("Editorial: Gemini copy applied")
         except Exception as exc:
             log.warning("Editorial Gemini failed (%s); using heuristic", exc)
@@ -5005,7 +5335,8 @@ def main():
                  day_importance=day_importance, day_verdict=day_verdict,
                  weekly_obj=weekly, cb_alert=cb_alert,
                  cb_upcoming=cb_upcoming, cb_results=cb_results,
-                 run_health=run_health, edition=edition)
+                 run_health=run_health, edition=edition,
+                 day_trends=day_trends)
     render_analytics_page(page_date, generated_at, analytics_blogs)
     render_repo_radar_page(page_date, generated_at, repos)
     render_search_page(generated_at)

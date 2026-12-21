@@ -139,6 +139,57 @@ def _clamp_rating(value, default=3):
         return default
 
 
+INDICATOR_DEFS = [
+    ("market", "Financial Market", "Market"),
+    ("ai_dev", "AI Development", "AI Dev"),
+    ("ai_econ", "AI Economics & Monetization", "AI Econ"),
+]
+TREND_LABELS = {
+    -2: "Strong negative",
+    -1: "Negative",
+    0: "Neutral",
+    1: "Positive",
+    2: "Strong positive",
+}
+
+
+def _clamp_trend(value, default=0):
+    try:
+        return max(-2, min(2, int(round(float(value)))))
+    except (TypeError, ValueError):
+        return default
+
+
+def format_signed(score):
+    return f"+{score}" if score > 0 else str(score)
+
+
+def normalize_indicators(raw):
+    """Normalize a {market, ai_dev, ai_econ} dict (-2..+2) into display dicts.
+
+    Returns None when raw is missing or carries none of the three keys so
+    archived pre-indicator days render cleanly without fake scores.
+    """
+    if not isinstance(raw, dict):
+        return None
+    if not any(k in raw and raw.get(k) is not None
+               for k, _, _ in INDICATOR_DEFS):
+        return None
+    out = []
+    for key, label, short in INDICATOR_DEFS:
+        score = _clamp_trend(raw.get(key), 0)
+        out.append({
+            "key": key,
+            "label": label,
+            "short": short,
+            "score": score,
+            "signed": format_signed(score),
+            "word": TREND_LABELS[score],
+            "idx": score + 2,
+        })
+    return out
+
+
 def fmt_pub(value):
     """'2026-12-14 11:57 UTC' -> '14 Dec, 11:57 UTC' (other forms pass through)."""
     s = str(value or "").strip()
@@ -268,6 +319,7 @@ def make_news_item(raw, desk, page_date):
         "paywall": _is_paywalled(raw.get("source")),
         "summary": " ".join(bullets[:2]),
         "repo_meta": "",
+        "indicators": normalize_indicators(raw.get("indicators")),
     }
     return _finish_item(item, desk)
 
@@ -289,6 +341,7 @@ def make_macro_item(raw, page_date):
         "paywall": _is_paywalled(raw.get("source")),
         "summary": " ".join(bullets[:2]),
         "repo_meta": "",
+        "indicators": normalize_indicators(raw.get("indicators")),
     }
     label, color = MACRO_LABEL, MACRO_COLOR
     item["desk"] = MACRO_KEY
@@ -338,6 +391,7 @@ def make_blog_item(post, page_date, desk=None):
         "rating": _clamp_rating(post.get("rating"), 3),
         "reason": "Research & blogs",
         "read_time": post.get("read_time"),
+        "indicators": post.get("indicators"),
     }
     item = make_news_item(raw, desk, page_date)
     item["evidence"] = "Analysis"
@@ -402,6 +456,7 @@ def make_repo_item(repo, page_date):
         "summary": one,
         "repo_meta": " · ".join(meta_bits),
         "is_repo": True,
+        "indicators": normalize_indicators(repo.get("indicators")),
     }
     return _finish_item(item, "repo")
 
@@ -622,7 +677,8 @@ def _clean_question(q):
 
 def build_edition(page_date, generated_at, role_by_desk, macro_items,
                   repo_item=None, groups=None, summary=None,
-                  indicators_doc=None, cb_upcoming=None, editorial=None):
+                  indicators_doc=None, cb_upcoming=None, editorial=None,
+                  day_trends=None):
     """Assemble the full template context for one daily edition."""
     editorial = editorial if isinstance(editorial, dict) else {}
     role = {k: list(v) for k, v in (role_by_desk or {}).items()}
@@ -771,6 +827,7 @@ def build_edition(page_date, generated_at, role_by_desk, macro_items,
             "count": len(macro_items),
         },
         "quick_remaining": quick_remaining,
+        "day_trends": normalize_indicators(day_trends),
     }
 
 

@@ -28,6 +28,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
   --rule:#e0d8c6; --rule-2:#ece5d6; --accent:#4338ca; --accent-2:#0f766e; --gold:#c9a227;
   --green:#0d9d6c; --red:#d13438; --amber:#b45309;
   --dot-red:#d13438; --dot-yellow:#e6a700; --dot-green:#0d9d6c;
+  --tl-0:#dc2626; --tl-1:#ea580c; --tl-2:#ca8a04; --tl-3:#65a30d; --tl-4:#0d9d6c;
   --tint-accent:rgba(67,56,202,.06); --tint-gold:rgba(201,162,39,.12);
   --shadow:0 1px 2px rgba(34,31,26,.04), 0 10px 26px rgba(34,31,26,.055);
   --serif:'Playfair Display',Garamond,Cambria,Georgia,serif;
@@ -38,6 +39,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
   --rule:#35303f; --rule-2:#2a2636; --accent:#8b8df5; --accent-2:#2dd4bf; --gold:#e0b84e;
   --green:#34d399; --red:#f87171; --amber:#fbbf24;
   --dot-red:#f87171; --dot-yellow:#fbbf24; --dot-green:#34d399;
+  --tl-0:#f87171; --tl-1:#fb923c; --tl-2:#facc15; --tl-3:#a3e635; --tl-4:#34d399;
   --tint-accent:rgba(139,141,245,.12); --tint-gold:rgba(224,184,78,.12);
   --shadow:0 1px 2px rgba(0,0,0,.3), 0 12px 30px rgba(0,0,0,.32);
 }
@@ -115,6 +117,37 @@ html[data-theme="dark"] .icon-sun{display:block}
 .mix-macro{display:block;background:var(--gold)}
 .mix-legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;font-size:11.5px;color:var(--ink-soft);font-weight:600}
 .dot{display:inline-block;width:7px;height:7px;border-radius:50%;flex:none;margin-right:5px;vertical-align:1px}
+
+/* ---------- daily trend box & traffic-light indicators ---------- */
+.tl-c-0{--tc:var(--tl-0)} .tl-c-1{--tc:var(--tl-1)} .tl-c-2{--tc:var(--tl-2)} .tl-c-3{--tc:var(--tl-3)} .tl-c-4{--tc:var(--tl-4)}
+.trend-box{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:13px 16px 14px;margin:0 0 18px;box-shadow:var(--shadow)}
+.trend-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.trend-scale{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:.03em;font-variant-numeric:tabular-nums}
+.trend-scale-dot{display:inline-block;width:7px;height:7px;border-radius:50%}
+.trend-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.trend-cell{display:flex;flex-direction:column;gap:7px;padding:10px 12px;border:1px solid var(--rule-2);border-radius:11px;background:var(--paper);min-width:0}
+.trend-cell-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.trend-name{font-size:12px;font-weight:700;color:var(--ink);line-height:1.25}
+.trend-score{font-size:12px;font-weight:800;color:var(--tc);font-variant-numeric:tabular-nums;white-space:nowrap}
+.trend-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.trend-word{font-size:11px;font-weight:700;color:var(--tc);letter-spacing:.01em}
+.tl-bar{display:inline-flex;align-items:center;gap:5px;padding:4px 7px;border-radius:999px;background:var(--card);border:1px solid var(--rule);flex:none}
+.tl-bar.sm{gap:3px;padding:2px 5px}
+.tl-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--dc-tl,var(--muted));opacity:.22;transition:opacity .15s,box-shadow .15s}
+.tl-bar.sm .tl-dot{width:6px;height:6px}
+.tl-dot.d0{--dc-tl:var(--tl-0)}
+.tl-dot.d1{--dc-tl:var(--tl-1)}
+.tl-dot.d2{--dc-tl:var(--tl-2)}
+.tl-dot.d3{--dc-tl:var(--tl-3)}
+.tl-dot.d4{--dc-tl:var(--tl-4)}
+.tl-dot.is-on{opacity:1;box-shadow:0 0 0 2px color-mix(in srgb,var(--dc-tl) 28%,transparent),0 0 7px color-mix(in srgb,var(--dc-tl) 55%,transparent)}
+.tl-bar.sm .tl-dot.is-on{box-shadow:0 0 0 1.5px color-mix(in srgb,var(--dc-tl) 30%,transparent)}
+.ind-strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.ind-chip{display:inline-flex;align-items:center;gap:5px;padding:3px 7px 3px 8px;border-radius:999px;border:1px solid var(--rule-2);background:var(--paper);font-size:10.5px;line-height:1.2;white-space:nowrap}
+.ind-label{font-weight:700;color:var(--ink-soft)}
+.ind-val{font-weight:800;color:var(--tc);font-variant-numeric:tabular-nums;min-width:16px;text-align:right}
+.also-item .ind-strip,.macro-item .ind-strip,.repo-card .ind-strip{margin-top:9px}
+.item .ind-strip{margin-top:0;margin-bottom:10px}
 
 /* ---------- shared pills / cards ---------- */
 .pill{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;border:1px solid var(--rule);
@@ -407,6 +440,11 @@ html[data-view="quick"] .full-edition{display:none}
   .saved-remove{width:34px;height:34px;font-size:17px}
   .edition-head{align-items:flex-start;gap:12px}
   .mix{min-width:0;width:100%}
+  .trend-box{padding:11px 12px 12px;margin-bottom:14px}
+  .trend-grid{grid-template-columns:1fr;gap:7px}
+  .trend-cell{padding:8px 10px;gap:5px}
+  .ind-strip{gap:5px}
+  .ind-chip{font-size:10px;padding:2px 6px 2px 7px}
   .also-item{grid-template-columns:24px minmax(0,1fr);padding:12px 13px}
   .mkt-grid{gap:8px}
   .mkt-val{font-size:18px}
@@ -479,11 +517,20 @@ html[data-view="quick"] .full-edition{display:none}
 <div class="meta-row"><a class="src-link" href="{{ it.url|e }}" target="_blank" rel="noopener">{{ it.source|e }} <span class="ext">↗</span></a><span class="sep">·</span><span class="pub">{{ it.pub|e }}</span>{{ save_btn(it, page_date, category) }}</div>
 {%- endmacro %}
 
+{% macro tl_bar(idx, small=false) -%}
+<span class="tl-bar{% if small %} sm{% endif %}" aria-hidden="true">{% for i in range(5) %}<span class="tl-dot d{{ i }}{% if i == idx %} is-on{% endif %}"></span>{% endfor %}</span>
+{%- endmacro %}
+
+{% macro story_indicators(it) -%}
+{% if it.indicators %}<div class="ind-strip" aria-label="Directional indicators (-2 to +2)">{% for ind in it.indicators %}<span class="ind-chip tl-c-{{ ind.idx }}" title="{{ ind.label|e }}: {{ ind.signed }} ({{ ind.word|e }})" aria-label="{{ ind.label|e }} {{ ind.signed }} {{ ind.word|e }}"><span class="ind-label">{{ ind.short|e }}</span>{{ tl_bar(ind.idx, true) }}<span class="ind-val">{{ ind.signed }}</span></span>{% endfor %}</div>{% endif %}
+{%- endmacro %}
+
 {% macro macro_card(m, page_date) -%}
 <article class="macro-item">
 <div class="item-meta"><span class="pill macro"><i class="dot" style="background:var(--gold)"></i>Macro</span><span class="pill ghost">{{ m.evidence|e }}</span>{% if m.paywall %}<span class="pill warn">Paywalled</span>{% endif %}</div>
 <h4 class="macro-title"><a href="{{ m.url|e }}" target="_blank" rel="noopener">{{ m.title|e }}</a></h4>
 <p class="macro-sum">{{ m.summary|e }}</p>
+{{ story_indicators(m) }}
 <div class="meta-row"><a class="src-link" href="{{ m.url|e }}" target="_blank" rel="noopener">{{ m.source|e }} <span class="ext">↗</span></a><span class="sep">·</span><span class="pub">{{ m.pub|e }}</span>{{ save_btn(m, page_date, 'Macro & markets') }}</div>
 </article>
 {%- endmacro %}
@@ -493,6 +540,7 @@ html[data-view="quick"] .full-edition{display:none}
 <div class="item-top"><div class="item-tags">{% if it.featured %}<span class="pill pick">{% if lead_url and it.url == lead_url %}Lead{% else %}In quick read{% endif %}</span>{% endif %}<span class="item-beat">{{ it.beat|e }}</span><span>{{ it.evidence|e }}</span>{% if it.region %}<span>{{ it.region|e }}</span>{% endif %}{% if it.paywall %}<span class="item-paywall">Paywalled</span>{% endif %}</div><span class="rating" title="Role relevance {{ it.rating }} of 5" aria-label="Role relevance {{ it.rating }} out of 5"><span class="stars">★</span><span class="rnum">{{ it.rating }}/5</span></span></div>
 <h3 class="item-title"><a href="{{ it.url|e }}" target="_blank" rel="noopener">{{ it.title|e }}</a></h3>
 <div class="item-body">{% if it.bullets %}<p class="item-sum">{{ it.bullets[0]|e }}</p>{% endif %}{% if it.bullets|length > 1 %}<p class="item-note">{{ it.bullets[1:]|join(' ')|e }}</p>{% endif %}</div>
+{{ story_indicators(it) }}
 <div class="item-foot"><a class="src-link" href="{{ it.url|e }}" target="_blank" rel="noopener">{{ it.source|e }} <span class="ext">↗</span></a><span class="pub">{{ it.pub|e }}</span>{% if it.read %}<span class="read">{{ it.read|e }}</span>{% endif %}{{ save_btn(it, page_date, category) }}</div>
 </article>
 {%- endmacro %}
@@ -530,12 +578,27 @@ html[data-view="quick"] .full-edition{display:none}
 <div class="mix-legend"><span><i class="dot" style="background:var(--accent)"></i>{{ edition.role_pct }}% Investment AI</span><span><i class="dot" style="background:var(--gold)"></i>{{ edition.macro_pct }}% Macro</span></div>
 </div></header>
 
+{% if edition.day_trends %}
+<section class="trend-box" aria-label="Daily overall trend indicators">
+<div class="trend-head"><span class="kicker">Daily trend</span><span class="trend-scale" aria-hidden="true"><i class="trend-scale-dot" style="background:var(--tl-0)"></i>-2<span>→</span><i class="trend-scale-dot" style="background:var(--tl-2)"></i>0<span>→</span><i class="trend-scale-dot" style="background:var(--tl-4)"></i>+2</span></div>
+<div class="trend-grid">
+{% for t in edition.day_trends %}
+<div class="trend-cell tl-c-{{ t.idx }}" role="group" aria-label="{{ t.label|e }}: {{ t.signed }} ({{ t.word|e }})">
+<div class="trend-cell-top"><span class="trend-name">{{ t.label|e }}</span><span class="trend-score">{{ t.signed }}</span></div>
+<div class="trend-foot">{{ tl_bar(t.idx, false) }}<span class="trend-word">{{ t.word|e }}</span></div>
+</div>
+{% endfor %}
+</div>
+</section>
+{% endif %}
+
 {% if edition.lead %}
 <div class="brief-grid">
 <article class="lead-card" data-read-sec="lead" data-read-scope="quick" style="--dc:{{ edition.lead.desk_color }}">
 <div class="card-top"><span class="kicker">The one thing today</span>{{ item_pills(edition.lead) }}{{ stars(edition.lead) }}</div>
 <h2 class="lead-title"><a href="{{ edition.lead.url|e }}" target="_blank" rel="noopener">{{ edition.lead.title|e }}</a></h2>
 <p class="lead-body">{{ edition.lead_body|e }}</p>
+{{ story_indicators(edition.lead) }}
 {{ meta_row(edition.lead, page_date, edition.lead.desk_label) }}
 </article>
 <div class="side">
@@ -556,6 +619,7 @@ html[data-view="quick"] .full-edition{display:none}
 <h3 class="repo-name"><a href="{{ edition.repo.url|e }}" target="_blank" rel="noopener">{{ edition.repo.title|e }} <span class="ext">↗</span></a></h3>
 <p class="repo-desc">{{ edition.repo.bullets[0]|e }}</p>
 {% if edition.repo.bullets|length > 1 %}<p class="repo-try"><span class="try-label">10-min test</span>{{ edition.repo.bullets[1]|e }}</p>{% endif %}
+{{ story_indicators(edition.repo) }}
 <div class="meta-row">{% if edition.repo.repo_meta %}<span class="pill ghost">{{ edition.repo.repo_meta|e }}</span>{% endif %}{{ save_btn(edition.repo, page_date, 'Repo Radar') }}</div>
 </article>
 {% endif %}
@@ -570,6 +634,7 @@ html[data-view="quick"] .full-edition{display:none}
 <div class="item-meta">{{ item_pills(a.item) }}{{ stars(a.item) }}</div>
 <h3 class="also-title"><a href="{{ a.item.url|e }}" target="_blank" rel="noopener">{{ a.item.title|e }}</a></h3>
 <p class="also-why">{{ a.why|e }}</p>
+{{ story_indicators(a.item) }}
 {{ meta_row(a.item, page_date, a.item.desk_label) }}
 </div>
 </article>
