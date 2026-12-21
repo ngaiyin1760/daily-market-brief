@@ -1,22 +1,24 @@
 {
- "generated_at": "2026-12-21 23:30 HKT",
+ "generated_at": "2026-12-22 02:09 HKT",
  "repos": [
   {
-   "name": "anthropics/rattle",
-   "url": "https://github.com/anthropics/rattle",
-   "language": "Rust",
-   "description": "",
-   "keywords": [],
-   "trendshift_pos": 11,
-   "stars": 28476,
+   "name": "sickn33/agentic-awesome-skills",
+   "url": "https://github.com/sickn33/agentic-awesome-skills",
+   "language": "Python",
+   "description": "3,000+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.",
+   "keywords": [
+    "AI skills"
+   ],
+   "trendshift_pos": 20,
+   "stars": 53389,
    "fork": false,
    "parent_name": "",
-   "one_liner": "A high-performance Rust-based framework for evaluating and auditing LLM safety and robustness.",
+   "one_liner": "A massive, modular library of 3,000+ reusable skills designed for AI agents to execute complex tasks.",
    "bullets": [
-    "Built in Rust for high-concurrency evaluation and low-latency inference.",
-    "Designed for systematic red-teaming and safety benchmarking of large language models.",
-    "Provides infrastructure for automated adversarial testing and vulnerability detection.",
-    "Essential for enterprise-grade LLM deployment and compliance monitoring."
+    "Built on a modular architecture supporting MCP (Model Context Protocol), CLI, and IDE plugins.",
+    "Provides a local catalog discovery system for agent-owned skill selection and execution planning.",
+    "Enables developers to extend the capabilities of Claude Code, Cursor, and Gemini CLI.",
+    "Focuses on standardizing agentic workflows through reusable, composable functional units."
    ],
    "indicators": {
     "market": 1,
@@ -25,50 +27,21 @@
    }
   },
   {
-   "name": "NVIDIA/garak",
-   "url": "https://github.com/NVIDIA/garak",
-   "language": "Python",
-   "description": "the LLM vulnerability scanner",
-   "keywords": [
-    "LLM evaluation"
-   ],
-   "trendshift_pos": 22,
-   "stars": 11470,
-   "fork": false,
-   "parent_name": "",
-   "one_liner": "An industry-standard LLM vulnerability scanner designed to detect hallucinations, prompt injections, and data leakage.",
-   "bullets": [
-    "Python-based modular architecture for probing LLM endpoints and local models.",
-    "Includes a comprehensive library of probes to test for common security weaknesses.",
-    "Used by security researchers to harden AI agents against adversarial attacks.",
-    "Integrates into CI/CD pipelines to automate security audits for AI-driven applications."
-   ],
-   "indicators": {
-    "market": 1,
-    "ai_dev": 2,
-    "ai_econ": 1
-   },
-   "img": "NVIDIA_garak_0.jpg",
-   "img_alt": "alt text",
-   "img2": "NVIDIA_garak_1.jpg",
-   "img2_alt": "alt text"
-  },
-  {
-   "name": "Sudhendra/pretrain-index",
-   "url": "https://github.com/Sudhendra/pretrain-index",
-   "language": "TypeScript",
-   "description": "Markdown-first pre-training knowledge base & lite-graph: 354 specs, 1,450 edges, 24 frontier lab fleets, 1,104 live-verified sources, REST/Scalar API & MCP",
+   "name": "the-shop/mitnc",
+   "url": "https://github.com/the-shop/mitnc",
+   "language": "—",
+   "description": "MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthropic, PBC",
    "keywords": [],
-   "trendshift_pos": 13,
-   "stars": 1550,
+   "trendshift_pos": 1,
+   "stars": 18938,
    "fork": false,
    "parent_name": "",
-   "one_liner": "A knowledge base and graph-based index for tracking frontier AI lab research and pre-training data sources.",
+   "one_liner": "A permissive open-source license variant that explicitly excludes Anthropic from usage rights.",
    "bullets": [
-    "TypeScript-based stack featuring a REST/Scalar API and Model Context Protocol (MCP) support.",
-    "Maps the landscape of frontier lab fleets, specs, and verified research sources.",
-    "Provides structured data for developers to track the evolution of foundation models.",
-    "Useful for quant researchers analyzing the compute and data trends in AI development."
+    "Extends standard MIT license terms with a specific exclusion clause for Anthropic, PBC.",
+    "Represents a significant shift in legal infrastructure regarding AI model training and data usage.",
+    "Addresses growing developer concerns over the use of open-source code in proprietary AI model training.",
+    "Serves as a legal framework for projects seeking to protect their IP from specific AI entities."
    ],
    "indicators": {
     "market": 2,
@@ -77,58 +50,75 @@
    }
   },
   {
-   "name": "stencil-hq/tern",
-   "url": "https://github.com/stencil-hq/tern",
-   "language": "Rust",
-   "description": "⌥ Terminal with the workspace wired in. Built by Stencil Labs.",
+   "name": "Ikaleio/dubias",
+   "url": "https://github.com/Ikaleio/dubias",
+   "language": "TypeScript",
+   "description": "Model fingerprint detection with a shared Web and Bun CLI reference bank",
    "keywords": [],
-   "trendshift_pos": 14,
-   "stars": 2367,
+   "trendshift_pos": 15,
+   "stars": 6204,
    "fork": false,
    "parent_name": "",
-   "one_liner": "A modern terminal emulator built in Rust, designed to integrate deeply with developer workspaces.",
+   "one_liner": "A security-focused tool for model fingerprint detection and verification across Web and Bun CLI environments.",
    "bullets": [
-    "High-performance Rust implementation for low-latency command line interaction.",
-    "Focuses on workspace-aware terminal sessions to improve developer productivity.",
-    "Optimized for modern dev environments requiring seamless integration with local tools.",
-    "Represents the next generation of developer infrastructure and CLI tooling."
+    "Implements a shared reference bank for identifying and verifying AI model signatures.",
+    "Provides cross-platform support via TypeScript, targeting both browser-based and server-side (Bun) environments.",
+    "Essential for infrastructure security, preventing model spoofing, and ensuring provenance in AI pipelines.",
+    "Useful for developers building trust layers in AI-driven fintech or enterprise applications."
+   ],
+   "indicators": {
+    "market": 1,
+    "ai_dev": 2,
+    "ai_econ": 0
+   }
+  },
+  {
+   "name": "aglose/apksim",
+   "url": "https://github.com/aglose/apksim",
+   "language": "Java",
+   "description": "Run Android APKs on macOS without an emulator",
+   "keywords": [],
+   "trendshift_pos": 21,
+   "stars": 706,
+   "fork": false,
+   "parent_name": "",
+   "one_liner": "A lightweight tool for running Android APKs natively on macOS without the overhead of traditional emulators.",
+   "bullets": [
+    "Utilizes Java-based translation layers to bridge Android application binaries to macOS environments.",
+    "Eliminates the resource-heavy requirements of standard Android Studio emulators.",
+    "Streamlines mobile development testing and debugging workflows for cross-platform engineers.",
+    "Provides a more efficient infrastructure for CI/CD pipelines targeting mobile-first applications."
+   ],
+   "indicators": {
+    "market": 0,
+    "ai_dev": 0,
+    "ai_econ": 0
+   },
+   "img": "aglose_apksim_0.jpg",
+   "img_alt": "apksim — Run and test Android apps without an emulator. The sample app in dark and light mode."
+  },
+  {
+   "name": "Leonxlnx/cinetic",
+   "url": "https://github.com/Leonxlnx/cinetic",
+   "language": "TypeScript",
+   "description": "Cinematic launch films and motion design from code, directed by your coding agent.",
+   "keywords": [],
+   "trendshift_pos": 5,
+   "stars": 8467,
+   "fork": false,
+   "parent_name": "",
+   "one_liner": "An agentic framework for directing and generating cinematic motion design and launch films via code.",
+   "bullets": [
+    "Integrates with coding agents to automate the creation of high-fidelity motion graphics.",
+    "Uses TypeScript to define programmatic animation parameters and visual sequences.",
+    "Reduces the barrier to entry for high-quality marketing assets in tech product launches.",
+    "Demonstrates the practical application of agentic workflows in creative and media production."
    ],
    "indicators": {
     "market": 0,
     "ai_dev": 1,
-    "ai_econ": 0
-   },
-   "img": "stencil-hq_tern_0.jpg",
-   "img_alt": "Terminal engine benchmark: Tern and Ghostty throughput, total CPU time, and peak memory across eight input streams",
-   "img2": "stencil-hq_tern_1.jpg",
-   "img2_alt": "CPU time per frame for StencilKit, Electron, GPUI, and Rune across five workloads on Linux and macOS"
-  },
-  {
-   "name": "google/GNM",
-   "url": "https://github.com/google/GNM",
-   "language": "Python",
-   "description": "An open ecosystem of parametric human models and perception stacks, starting with GNM Head.",
-   "keywords": [],
-   "trendshift_pos": 4,
-   "stars": 5961,
-   "fork": false,
-   "parent_name": "",
-   "one_liner": "An open ecosystem for parametric human models and perception stacks, enabling advanced human-centric AI.",
-   "bullets": [
-    "Python-based framework for high-fidelity human modeling and perception.",
-    "Provides the foundational stack for digital human synthesis and behavioral analysis.",
-    "Applicable in synthetic data generation for training agents and computer vision models.",
-    "Supports advanced research in human-AI interaction and avatar-based interfaces."
-   ],
-   "indicators": {
-    "market": 1,
-    "ai_dev": 1,
     "ai_econ": 1
-   },
-   "img": "google_GNM_0.jpg",
-   "img_alt": "GNM Teaser Image",
-   "img2": "google_GNM_1.jpg",
-   "img2_alt": "GNM Head Teaser"
+   }
   }
  ]
 }
