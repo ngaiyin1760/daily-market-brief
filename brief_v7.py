@@ -29,6 +29,8 @@ WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday",
 
 # (key, label, colour, description) — order is the desk order on the page.
 ROLE_DESKS = [
+    ("launches", "AI Launches, Tools & Research", "#db2777",
+     "Latest model launches, AI products, developer tools and research breakthroughs"),
     ("am", "AI in Asset Management", "#c026d3",
      "Adoption, workflow, vendor and governance moves"),
     ("invest", "AI Investments & Earnings", "#047857",
@@ -50,6 +52,7 @@ MACRO_DESC = "Macro context — 20% of today's edition"
 
 # New pipeline category id -> role desk key.
 CATEGORY_DESK = {
+    "ai-launches": "launches",
     "ai-asset-mgmt": "am",
     "ai-investments": "invest",
     "ai-research": "research",
@@ -59,6 +62,7 @@ CATEGORY_DESK = {
 NEW_CATEGORY_IDS = set(CATEGORY_DESK) | {"macro"}
 
 DEFAULT_BEAT = {
+    "launches": "Launch & release",
     "am": "Workflow & adoption",
     "invest": "AI economics",
     "research": "Evaluation",
@@ -75,12 +79,18 @@ PAYWALL_HINTS = ("bloomberg", "wall street journal", "wsj", "financial times",
 # blog digest and Repo Radar so a repo/tool roundup is never the day's lead
 # while substantive news exists.
 LEAD_PRIORITY = {"am": 7, "research": 6, "invest": 5, "tools": 4,
-                 "infra": 3, "repo": 1}
+                 "infra": 3, "launches": 2, "repo": 1}
 DESK_ORDER = {k: i for i, (k, _, _, _) in enumerate(ROLE_DESKS)}
 
 # Keyword vocabulary used for heuristic desk classification (archived-day
 # rebuild and blog-post routing).
 DESK_KEYWORDS = {
+    "launches": ["launch", "launches", "launched", "release", "releases",
+                 "released", "unveil", "unveils", "introduces", "announces",
+                 "new model", "new tool", "new feature", "open source",
+                 "open-source", "skydive", "voyager", "chatgpt", "claude",
+                 "gemini", "deepmind", "openai", "anthropic", "deepseek",
+                 "breakthrough", "paper"],
     "am": ["asset management", "asset manager", "wealth", "portfolio manager",
            "investment research", "analyst", "survey", "adoption",
            "governance", "regulatory", "compliance", "model risk", "vendor",
@@ -249,6 +259,10 @@ _BEAT_RULES = [
     ("Policy & export", ("export control", "export", "sanction", "tariff",
                          "regulat", "lawmakers", "bill", "court", "subpoena",
                          "restrict", "compliance", "ban")),
+    ("Launch & release", ("launches", "launched", "releases", "released",
+                          "unveils", "unveiled", "introduces", "introduced",
+                          "announces", "new model", "new tool", "new feature",
+                          "open-source model", "early access")),
     ("Vendor & platform", ("vendor", "platform", "partnership", "pricing",
                            "enterprise", "openai", "anthropic", "gemini",
                            "claude", "subscription", "api")),
@@ -569,8 +583,8 @@ def archive_day_to_inputs(day_json, page_date, analytics_day=None, repo_day=None
     # Legacy files also contain an "ai-research" category (under the old
     # 13-category scheme), so require one of the distinctive v7 ids to tell
     # the new structure apart.
-    marker_ids = {"ai-asset-mgmt", "ai-investments", "models-tools",
-                  "chips-infra", "macro"}
+    marker_ids = {"ai-launches", "ai-asset-mgmt", "ai-investments",
+                  "models-tools", "chips-infra", "macro"}
     if ids & marker_ids:
         for cat in categories:
             desk = CATEGORY_DESK.get(cat.get("id"))
@@ -608,6 +622,7 @@ def archive_day_to_inputs(day_json, page_date, analytics_day=None, repo_day=None
 # ---------------------------------------------------------------------------
 
 QUESTION_TITLES = {
+    "launches": "Should your team test this release?",
     "am": "Where does this fit in your workflow?",
     "invest": "What would change your estimate?",
     "research": "Can you reproduce the result?",
@@ -620,6 +635,9 @@ QUESTION_TITLES = {
 
 def _question_check(desk):
     return {
+        "launches": "Test the release on one representative workflow or "
+                    "filing; measure capability gains, latency, privacy "
+                    "boundaries and switching cost.",
         "am": "Trace where prompts, filings and logs live, then test the "
               "workflow on one real research task.",
         "invest": "Compare the claim with the primary filing or dataset, then "
@@ -685,6 +703,7 @@ def build_edition(page_date, generated_at, role_by_desk, macro_items,
     for k in TOPIC_DESK_KEYS:
         role.setdefault(k, [])
     role["repo"] = [repo_item] if repo_item else []
+    launches_items = list(role.get("launches", []))
     macro_items = list(macro_items or [])
 
     all_role = [it for k in list(TOPIC_DESK_KEYS) + ["repo"]
@@ -694,8 +713,10 @@ def build_edition(page_date, generated_at, role_by_desk, macro_items,
     for it in all_role + macro_items:
         it["featured"] = False
 
-    # Lead: highest rating, desk priority breaks ties. An editorial override
-    # may name a specific lead URL (only if it exists on the page).
+    # Lead: highest rating, desk priority breaks ties. Prefer desks outside
+    # launches and repo so the Lead card and dedicated Quick Read Launches
+    # section don't duplicate the same story. An editorial override may name
+    # a specific lead URL (only if it exists on the page).
     lead = None
     override_lead_url = editorial.get("lead_url")
     if override_lead_url:
@@ -704,15 +725,18 @@ def build_edition(page_date, generated_at, role_by_desk, macro_items,
                 lead = it
                 break
     if lead is None and all_role:
-        lead = max(all_role, key=lambda it: (_lead_score(it),
-                                             -_desk_order(it)))
+        lead_pool = [it for it in all_role
+                     if it.get("desk") not in ("launches", "repo")] or all_role
+        lead = max(lead_pool, key=lambda it: (_lead_score(it),
+                                              -_desk_order(it)))
     if lead is not None:
         lead["featured"] = True
 
-    # Also worth reading: up to 3, preferring distinct desks; Repo Radar is
-    # held back for the repo card/desk rather than the secondary list.
+    # Also worth reading: up to 3, preferring distinct desks; Repo Radar and
+    # Launches are held back for their own dedicated Quick Read sections.
     remaining = [it for it in all_role if it is not lead]
-    news_remaining = [it for it in remaining if it.get("desk") != "repo"]
+    news_remaining = [it for it in remaining
+                      if it.get("desk") not in ("repo", "launches")]
     cand = sorted(news_remaining,
                   key=lambda it: (-_lead_score(it), _desk_order(it)))
     picked = []
@@ -742,6 +766,8 @@ def build_edition(page_date, generated_at, role_by_desk, macro_items,
             why = bullets[1] if len(bullets) > 1 else (
                 bullets[0] if bullets else "")
         also.append({"item": it, "why": why})
+    for it in launches_items:
+        it["featured"] = True
     if repo_item:
         repo_item["featured"] = True
 
@@ -795,11 +821,8 @@ def build_edition(page_date, generated_at, role_by_desk, macro_items,
             txt += f" ({c['expect']})"
         calendar_bits.append(txt)
 
-    quick_remaining = max(
-        0, role_count
-        - (1 if lead else 0)
-        - len(also)
-        - (1 if repo_item else 0))
+    featured_count = sum(1 for it in all_role if it.get("featured"))
+    quick_remaining = max(0, role_count - featured_count)
 
     return {
         "page_date": page_date,
@@ -815,6 +838,7 @@ def build_edition(page_date, generated_at, role_by_desk, macro_items,
         "lead_body": lead_body,
         "also": also,
         "question": question,
+        "launches": launches_items,
         "repo": repo_item,
         "markets": mk["cards"],
         "market_more": mk["more"],

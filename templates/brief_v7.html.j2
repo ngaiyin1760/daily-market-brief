@@ -251,6 +251,20 @@ html[data-theme="dark"] .icon-sun{display:block}
 .macro-sum{margin:0;font-size:13.2px;line-height:1.46;color:var(--ink-soft)}
 .macro-item .meta-row{margin-top:auto;padding-top:10px}
 
+/* ---------- AI launches, tools & research (quick read) ---------- */
+.share-chip.launches{background:rgba(219,39,119,.12);color:#be185d}
+[data-theme="dark"] .share-chip.launches{background:rgba(244,114,182,.16);color:#f9a8d4}
+.launches-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.launch-card{background:var(--card);border:1px solid var(--rule);border-top:3px solid #db2777;border-radius:12px;
+  padding:13px 15px;display:flex;flex-direction:column;min-width:0;box-shadow:var(--shadow)}
+.launch-title{font-family:var(--serif);font-weight:700;font-size:17px;line-height:1.24;margin:0 0 7px;overflow-wrap:anywhere;word-break:break-word}
+.launch-title a{text-decoration:none}
+.launch-title a:hover{color:var(--accent)}
+.launch-sum{margin:0;font-size:13.2px;line-height:1.46;color:var(--ink-soft)}
+.launch-note{margin:8px 0 0;padding:1px 0 1px 10px;border-left:2px solid #db2777;font-size:13px;line-height:1.45;color:var(--ink)}
+.launch-card .ind-strip{margin-top:9px}
+.launch-card .meta-row{margin-top:auto;padding-top:10px}
+
 /* ---------- quick CTA ---------- */
 .quick-cta{display:flex;align-items:center;justify-content:space-between;gap:12px 18px;flex-wrap:wrap;margin-top:22px;
   padding:14px 18px;border:1px solid var(--rule);border-radius:14px;background:var(--card)}
@@ -402,6 +416,7 @@ html[data-view="quick"] .full-edition{display:none}
   .brief-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"lead" "side" "also"}
   .mkt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .macro-list{grid-template-columns:1fr}
+  .launches-grid{grid-template-columns:1fr}
   .desk-desc{margin-left:0;flex-basis:100%}
   .story-grid{grid-template-columns:1fr}
 }
@@ -432,6 +447,7 @@ html[data-view="quick"] .full-edition{display:none}
   .also-title{font-size:17.5px;line-height:1.24}
   .item-title{font-size:18px;line-height:1.26}
   .macro-title{font-size:16px}
+  .launch-title{font-size:16.5px}
   .macro-sum{font-size:13.5px;line-height:1.5}
   .save-btn{min-height:32px;padding:5px 10px}
   .drawer{width:100vw;max-width:100vw;border-left:0}
@@ -642,6 +658,23 @@ html[data-view="quick"] .full-edition{display:none}
 </section>
 {% endif %}
 </div>
+{% endif %}
+
+{% if edition.launches %}
+<section class="zone launches-zone" id="launches" data-read-sec="launches" data-read-scope="quick" aria-label="AI launches, tools and research">
+<div class="zone-head"><h2 class="zone-title">AI Launches, Tools &amp; Research</h2><span class="share-chip launches"><i class="dot" style="background:#db2777"></i>{{ edition.launches|length }} {{ "release" if edition.launches|length == 1 else "releases" }}</span><span class="zone-sub">Latest models, products, developer tools and breakthroughs</span></div>
+<div class="launches-grid">
+{% for it in edition.launches %}
+<article class="launch-card" style="--dc:{{ it.desk_color }}">
+<div class="item-meta"><span class="pill">{{ it.beat|e }}</span><span class="pill ghost">{{ it.evidence|e }}</span>{% if it.region %}<span class="pill ghost">{{ it.region|e }}</span>{% endif %}{% if it.paywall %}<span class="pill warn">Paywalled</span>{% endif %}{{ stars(it) }}</div>
+<h3 class="launch-title"><a href="{{ it.url|e }}" target="_blank" rel="noopener">{{ it.title|e }}</a></h3>
+{% if it.bullets %}<p class="launch-sum">{{ it.bullets[0]|e }}</p>{% endif %}{% if it.bullets|length > 1 %}<p class="launch-note">{{ it.bullets[1:]|join(' ')|e }}</p>{% endif %}
+{{ story_indicators(it) }}
+{{ meta_row(it, page_date, it.desk_label) }}
+</article>
+{% endfor %}
+</div>
+</section>
 {% endif %}
 
 <section class="zone" id="markets" aria-label="Markets and macro">
@@ -907,11 +940,13 @@ html[data-view="quick"] .full-edition{display:none}
     if (lc) lc.textContent = String(count);
   }
 
-  var SAVED_ORDER = ['AI in Asset Management', 'AI Investments & Earnings',
+  var SAVED_ORDER = ['AI Launches, Tools & Research',
+    'AI in Asset Management', 'AI Investments & Earnings',
     'AI Research & Evaluation', 'Models & Developer Tools',
     'Chips & AI Infrastructure', 'Research & blogs', 'Repo Radar',
     'Macro & markets'];
   var SAVED_COLORS = {
+    'AI Launches, Tools & Research': '#db2777',
     'AI in Asset Management': '#c026d3',
     'AI Investments & Earnings': '#047857',
     'AI Research & Evaluation': '#0369a1',

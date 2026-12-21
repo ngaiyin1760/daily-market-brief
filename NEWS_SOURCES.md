@@ -143,10 +143,36 @@ Also includes a few specialist analysts and state-owned national press.
 | `payloadspace` | Payload Space |
 | `datacenterdynamics` | Data Center Dynamics |
 | `datacenterknowledge` | Data Center Knowledge |
+| `openai` | OpenAI (official blog/news) |
+| `anthropic` | Anthropic (official blog/news) |
+| `googleaiblog` / `bloggoogle` | Google AI Blog |
+| `googledeepmind` / `deepmind` | Google DeepMind |
+| `huggingface` | Hugging Face Blog |
+| `theverge` | The Verge |
+| `wired` | WIRED |
+| `arstechnica` | Ars Technica |
+| `siliconangle` | SiliconANGLE |
+| `thedecoder` | The Decoder |
+| `zdnet` | ZDNET |
+| `devopscom` | DevOps.com |
+| `helpnetsecurity` | Help Net Security |
 | `chinadaily` / `chinadailyglobaledition` | China Daily |
 | `seekingalpha` | Seeking Alpha |
 | `foxbusiness` | Fox Business |
 | `councilonforeignrelations` | Council on Foreign Relations |
+
+## Category-specific boost — AI Launches, Tools & Research
+
+In the `AI Launches, Tools & Research` category (`prefer_tech=True`), direct
+official RSS feeds (`OpenAI`, `Google AI Blog`, `Google DeepMind`,
+`Hugging Face`) are merged into the Google News candidate pool, and official
+AI labs plus premier tech press (`LAUNCH_TIER_1_SOURCES` in `generate.py`:
+`openai`, `anthropic`, `googleaiblog`, `bloggoogle`, `googledeepmind`,
+`deepmind`, `huggingface`, `techcrunch`, `theverge`, `wired`, `arstechnica`,
+`venturebeat`, `theinformation`, `mittechnologyreview`, `siliconangle`,
+`thedecoder`) are elevated to Tier 1 so product launches and research drops
+aren't buried behind financial commentary during full-text extraction and
+ranking.
 
 ## Unranked
 

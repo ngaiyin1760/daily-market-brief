@@ -234,6 +234,21 @@ def gemini_editorial(lead, also_items, page_date):
 # ---------------------------------------------------------------------------
 
 CATEGORIES = [
+    {"id": "ai-launches", "label": "AI Launches, Tools & Research",
+     "kind": "role",
+     "query": '(OpenAI OR Anthropic OR DeepMind OR Gemini OR Claude OR '
+              'ChatGPT OR DeepSeek OR "Meta AI" OR Mistral OR xAI) '
+              '(launches OR releases OR unveils OR introduces OR announces '
+              'OR "new model" OR "new tool" OR "open source" OR paper OR '
+              'breakthrough)',
+     "extra_feeds": [
+         ("OpenAI", "https://openai.com/news/rss.xml"),
+         ("Google AI Blog", "https://blog.google/technology/ai/rss/"),
+         ("Google DeepMind", "https://deepmind.google/blog/rss.xml"),
+         ("Hugging Face", "https://huggingface.co/blog/feed.xml"),
+     ],
+     "prefer_tech": True,
+     "top_n": 3},
     {"id": "ai-asset-mgmt", "label": "AI in Asset Management", "kind": "role",
      "query": '"AI asset management" OR "AI investment research" OR '
               '"AI wealth management" OR "AI analyst" OR '
@@ -422,6 +437,11 @@ TIER_3_SOURCES = {
     "spacenews", "spacenewscom", "spaceflightnow", "nasaspaceflight",
     "nasaspaceflightcom", "spacecom", "payloadspace",
     "datacenterdynamics", "datacenterknowledge",
+    # Official AI labs & tech press
+    "openai", "anthropic", "googleaiblog", "bloggoogle",
+    "googledeepmind", "deepmind", "huggingface",
+    "theverge", "wired", "arstechnica", "siliconangle",
+    "thedecoder", "zdnet", "devopscom", "helpnetsecurity",
     # Specialized analysts & state-owned national press
     "chinadaily", "chinadailyglobaledition",
     "seekingalpha", "foxbusiness", "councilonforeignrelations",
@@ -430,18 +450,32 @@ TIER_3_SOURCES = {
 # tier index = rank; anything not listed is unranked (ranks last).
 SOURCE_TIERS = (TIER_1_SOURCES, TIER_2_SOURCES, TIER_3_SOURCES)
 
+# Elevated to Tier 1 inside tech/launch-focused categories (prefer_tech=True)
+# so official lab announcements and premier tech press aren't buried behind
+# financial commentary during full-text extraction and ranking.
+LAUNCH_TIER_1_SOURCES = {
+    "openai", "anthropic", "googleaiblog", "bloggoogle",
+    "googledeepmind", "deepmind", "huggingface",
+    "techcrunch", "theverge", "wired", "arstechnica",
+    "venturebeat", "theinformation", "mittechnologyreview",
+    "siliconangle", "thedecoder",
+}
+
 
 def normalize_source(name):
     return re.sub(r"[^a-z0-9]+", "", (name or "").lower())
 
 
-def source_tier(item):
+def source_tier(item, prefer_tech=False):
     """Tier of an item's publisher: 0 = Tier 1, 1 = Tier 2, 2 = Tier 3,
     99 = unranked (any outlet not in the tier lists). Lower is better.
     A ranking signal only — never a hard filter, so a category can still
     fill from unranked outlets when no tiered source covered the topic
-    within the 24h window."""
+    within the 24h window. When prefer_tech is True, official AI labs and
+    premier tech press are elevated to Tier 1 (0)."""
     name = normalize_source(item.get("source"))
+    if prefer_tech and name in LAUNCH_TIER_1_SOURCES:
+        return 0
     for tier, sources in enumerate(SOURCE_TIERS):
         if name in sources:
             return tier
@@ -457,7 +491,7 @@ def is_fresh(item, now):
     return bool(ts) and now - ts <= MAX_NEWS_AGE_SECONDS
 
 
-def prepare_candidates(candidates, claimed, now):
+def prepare_candidates(candidates, claimed, now, prefer_tech=False):
     """Order a category's candidates for selection.
 
     HARD freshness cutoff: items older than 24 hours, or with no parseable
@@ -497,8 +531,8 @@ def prepare_candidates(candidates, claimed, now):
                 # best-tier source (newer copy breaks a tie), not just the
                 # first one the feed happened to list.
                 kept = unique[idx]
-                if (source_tier(item), -item["_ts"]) < \
-                        (source_tier(kept), -kept["_ts"]):
+                if (source_tier(item, prefer_tech=prefer_tech), -item["_ts"]) < \
+                        (source_tier(kept, prefer_tech=prefer_tech), -kept["_ts"]):
                     item["_key"] = key
                     unique[idx] = item
                 within_dropped += 1
@@ -513,16 +547,17 @@ def prepare_candidates(candidates, claimed, now):
         is_dupe = bool(item["_key"]) and item["_key"] in claimed
         if is_dupe:
             cross_dupes += 1
-        ranked.append((1 if is_dupe else 0, source_tier(item),
+        ranked.append((1 if is_dupe else 0,
+                       source_tier(item, prefer_tech=prefer_tech),
                        -item["_ts"], item))
     ranked.sort(key=lambda r: (r[0], r[1], r[2]))
 
     stats = {
         "candidates": len(unique),
         "stale_dropped": stale_dropped,
-        "tier1": sum(1 for i in unique if source_tier(i) == 0),
-        "tier2": sum(1 for i in unique if source_tier(i) == 1),
-        "tier3": sum(1 for i in unique if source_tier(i) == 2),
+        "tier1": sum(1 for i in unique if source_tier(i, prefer_tech=prefer_tech) == 0),
+        "tier2": sum(1 for i in unique if source_tier(i, prefer_tech=prefer_tech) == 1),
+        "tier3": sum(1 for i in unique if source_tier(i, prefer_tech=prefer_tech) == 2),
         "cross_dupes": cross_dupes,
         "within_dropped": within_dropped,
     }
@@ -993,6 +1028,7 @@ def heuristic_day_trends(news, groups, broader_headlines=None, cb_results=None,
         return max(-2.0, min(2.0, 2.5 * (pos - neg) / total))
 
     ai_labels = {
+        "AI Launches, Tools & Research",
         "AI in Asset Management",
         "AI Investments & Earnings",
         "AI Research & Evaluation",
@@ -1267,6 +1303,7 @@ BROWSER_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
 # Bound the per-category extraction cost: only the top N candidates get full
 # article text, each with a short timeout, fetched concurrently.
 ARTICLE_EXTRACT_TOP_N = 8
+MAX_SUMMARY_CANDIDATES = 30
 ARTICLE_EXTRACT_WORKERS = 6
 ARTICLE_TIMEOUT = 10
 
@@ -1532,14 +1569,52 @@ def fallback_news(category, reason):
     return items
 
 
+def fetch_extra_feeds(extra_feeds):
+    """Fetch direct RSS feeds (e.g. official AI lab blogs) and normalize
+    entries into candidate dicts. Failures are non-fatal per feed."""
+    items = []
+    for source_name, feed_url in extra_feeds or []:
+        log.info("Fetching extra RSS: %s (%s)", source_name, feed_url)
+        try:
+            resp = requests.get(feed_url, timeout=HTTP_TIMEOUT,
+                                headers={"User-Agent": "Mozilla/5.0"})
+            resp.raise_for_status()
+            feed = feedparser.parse(resp.content)
+        except Exception as exc:
+            log.warning("Extra RSS fetch failed for %s (%s): %s",
+                        source_name, feed_url, exc)
+            continue
+        for entry in feed.entries[:15]:
+            try:
+                title = strip_html(getattr(entry, "title", ""))
+                link = (getattr(entry, "link", "") or "").strip()
+                if not title or not link:
+                    continue
+                ts, published = entry_timestamp(entry)
+                items.append({
+                    "title": title,
+                    "link": link,
+                    "resolved_url": link,
+                    "source": source_name,
+                    "published": published,
+                    "summary": strip_html(getattr(entry, "summary", "")),
+                    "_ts": ts or 0,
+                })
+            except Exception as exc:
+                log.warning("Skipping unreadable extra RSS entry for %s: %s",
+                            source_name, exc)
+    return items
+
+
 def fetch_category_news(category):
-    """Fetch up to 25 RSS items for a category, sorted by recency.
+    """Fetch up to 80 RSS items for a category (plus any configured direct
+    extra_feeds such as official AI lab blogs), sorted by recency.
     The query always carries a recency operator (DEFAULT_QUERY_WINDOW unless
     the category's own query sets its own): without one Google News ranks by
     relevance across all time and the feed fills with evergreen analysis that
     the 24h cutoff then discards. The 24h cutoff and source-quality ranking
     happen later in prepare_candidates; a wider pool gives trusted outlets
-    more chances to be represented.
+    more chances to be represented without slicing off earlier-day launches.
     Transient failures are retried; a category Google still will not serve —
     an error status or timeout, a 200 that parses to an empty feed, or a feed
     that fails to parse — is retried against the fallback feed instead (see
@@ -1548,6 +1623,7 @@ def fetch_category_news(category):
     RSS_FAILED_CATEGORIES, a 200 that yielded nothing parseable in
     RSS_EMPTY_CATEGORIES. Categories the fallback actually served land in
     RSS_FALLBACK_CATEGORIES (recorded in main(), after the 24h cutoff)."""
+    extra_items = fetch_extra_feeds(category.get("extra_feeds") or [])
     query = category["query"]
     if "when:" not in query:
         query = f"{query} when:{DEFAULT_QUERY_WINDOW}"
@@ -1588,17 +1664,17 @@ def fetch_category_news(category):
         time.sleep(wait)
     if error is not None:
         RSS_FAILED_CATEGORIES.add(category["label"])
-        return fallback_news(category, error)
+        return fallback_news(category, error) + extra_items
 
     try:
         feed = feedparser.parse(resp.content)
     except Exception as exc:  # a malformed feed is non-fatal
         log.warning("RSS fetch failed for %s: %s", category["label"], exc)
         RSS_EMPTY_CATEGORIES.add(category["label"])
-        return fallback_news(category, exc)
+        return fallback_news(category, exc) + extra_items
 
     items = []
-    for entry in feed.entries[:40]:
+    for entry in feed.entries[:80]:
         try:
             ts, published = entry_timestamp(entry)
             source = ""
@@ -1626,12 +1702,14 @@ def fetch_category_news(category):
         # mode: a captcha/consent page served in place of the feed. Same
         # all-or-nothing outage, so the same fallback applies.
         RSS_EMPTY_CATEGORIES.add(category["label"])
-        return fallback_news(category, "empty feed")
+        return fallback_news(category, "empty feed") + extra_items
 
-    # Sort by recency; the 24h cutoff and source-quality ranking happen at
-    # selection time (see prepare_candidates).
-    items.sort(key=lambda i: i["_ts"], reverse=True)
-    return items[:25]
+    # Sort by recency; the 24h cutoff, dedup, and source-quality ranking
+    # happen at selection time (see prepare_candidates) before capping to
+    # MAX_SUMMARY_CANDIDATES so busy days don't slice off launches >3h old.
+    combined = items[:80] + extra_items
+    combined.sort(key=lambda i: i["_ts"], reverse=True)
+    return combined
 
 
 # ---------------------------------------------------------------------------
@@ -1755,6 +1833,30 @@ Candidate items:
 """
 
 
+LAUNCHES_PROMPT = """You are an AI product, tooling, and research analyst. Below are candidate news items for the category "{label}". Each candidate includes the article content (extracted full text where available, otherwise the RSS snippet).
+
+Pick the {n} most important NEW AI launches, product or feature releases, developer tools, open-source drops, or research breakthroughs. Strongly prioritize concrete releases (e.g., new models, computer-use/voice/coding agents, developer tools/languages/APIs, notable research breakthroughs) and deprioritize or skip pure stock-price moves, IPO/index-inclusion chatter, fundraising rumors, earnings commentary, or lawsuits unless directly tied to a major product or model launch.
+
+Pick {n} DISTINCT announcements or topics — NEVER pick two articles covering the same launch. When two candidates cover the same announcement or are of comparable importance, prefer the primary announcement or a different publisher as a tie-breaker.
+
+For each selected item, write exactly 2 bullet points, assign an importance rating from 1 (minor) to 5 (major release/breakthrough), and score 3 directional indicators on a -2 to +2 integer scale (-2 strong negative, -1 negative, 0 neutral/unrelated, +1 positive, +2 strong positive):
+- "market": directional impact on financial markets, risk assets, valuations, or credit.
+- "ai_dev": directional impact on AI technical progress, capability, tooling, or ecosystem momentum.
+- "ai_econ": directional signal for AI economics & monetization (revenue, ROI, margins, capex sustainability, financing health vs. bubble/funding crunch/margin pressure).
+
+The bullet points MUST be digested from the provided article content: capture concrete capabilities, availability/pricing, benchmarks, and practical implications. They must add value beyond the headline — NEVER merely rephrase or restate the title. Each bullet should be one to two full sentences (roughly 25-40 words): substantive enough to stand on its own, but no padding or repetition.
+
+Return STRICT JSON only: an array of exactly {n} objects, each with keys:
+"title" (string), "url" (string, use the item's link), "source" (string),
+"published" (string), "bullets" (array of exactly 2 bullet strings),
+"rating" (integer 1-5), "reason" (one short phrase justifying the rating),
+"indicators" (object with integer keys "market", "ai_dev", "ai_econ" each -2 to +2).
+
+Candidate items:
+{items}
+"""
+
+
 def _title_key(title, source=None):
     """Normalised title for matching a model's echo back to its candidate.
 
@@ -1783,8 +1885,9 @@ def gemini_summarize(category, candidates, top_n=DEFAULT_TOP_N):
             f"   Link: {item['link']}\n"
             f"   Content: {content}"
         )
-    prompt = GEMINI_PROMPT.format(label=category["label"], n=top_n,
-                                  items="\n".join(lines))
+    template = LAUNCHES_PROMPT if category.get("id") == "ai-launches" else GEMINI_PROMPT
+    prompt = template.format(label=category["label"], n=top_n,
+                             items="\n".join(lines))
     payload = {
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
         "generationConfig": {
@@ -5121,7 +5224,9 @@ def main():
     for category in CATEGORIES:
         top_n = category.get("top_n", DEFAULT_TOP_N)
         candidates = fetch_category_news(category)
-        candidates, stats = prepare_candidates(candidates, claimed_recent, now)
+        candidates, stats = prepare_candidates(
+            candidates, claimed_recent, now,
+            prefer_tech=bool(category.get("prefer_tech")))
         cross_day_demoted += stats["cross_dupes"]
         # Same-day dedup is unconditional: drop every candidate already
         # published by an earlier category of this run, however thin the
@@ -5141,6 +5246,7 @@ def main():
                              if not (c["_key"] and c["_key"] in claimed_recent)]
         if len(unique_candidates) >= top_n:
             candidates = unique_candidates
+        candidates = candidates[:MAX_SUMMARY_CANDIDATES]
         broader_headlines[category["label"]] = [
             c["title"] for c in candidates[:12] if c.get("title")
         ]
