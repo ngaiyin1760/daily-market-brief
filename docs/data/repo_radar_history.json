@@ -2,47 +2,30 @@
  "days": [
   {
    "date": "2026-12-21",
-   "generated_at": "2026-12-21 09:14 HKT",
+   "generated_at": "2026-12-21 23:30 HKT",
    "repos": [
     {
-     "name": "useagenthq/useagent",
-     "url": "https://github.com/useagenthq/useagent",
-     "language": "TypeScript",
-     "description": "Open-source AI coworkers and the open-source Devin alternative. Each one runs Claude Code, Codex or OpenCode in its own cloud computer, takes work from Slack, the web or a schedule, and asks before it opens a PR or changes your apps. Self-hostable.",
-     "keywords": [
-      "AI agent",
-      "AI coding assistant",
-      "Agent sandbox"
-     ],
-     "trendshift_pos": 7,
-     "stars": 975,
-     "fork": false,
-     "parent_name": "",
-     "one_liner": "An open-source AI coworker platform designed as a Devin alternative for autonomous task execution.",
-     "bullets": [
-      "Built with TypeScript, leveraging Claude Code, Codex, or OpenCode models for reasoning.",
-      "Each agent operates in an isolated cloud computer environment for secure task execution.",
-      "Integrates directly with Slack, web interfaces, and scheduling tools for automated workflows.",
-      "Focuses on agentic autonomy, requiring human approval only for critical actions."
-     ]
-    },
-    {
-     "name": "Sudhendra/pretrain-index",
-     "url": "https://github.com/Sudhendra/pretrain-index",
-     "language": "TypeScript",
-     "description": "Markdown-first pre-training knowledge base & lite-graph: 354 specs, 1,450 edges, 24 frontier lab fleets, 1,104 live-verified sources, REST/Scalar API & MCP",
+     "name": "anthropics/rattle",
+     "url": "https://github.com/anthropics/rattle",
+     "language": "Rust",
+     "description": "",
      "keywords": [],
-     "trendshift_pos": 10,
-     "stars": 880,
+     "trendshift_pos": 11,
+     "stars": 28476,
      "fork": false,
      "parent_name": "",
-     "one_liner": "A markdown-first knowledge base and graph index tracking the AI frontier lab ecosystem.",
+     "one_liner": "A high-performance Rust-based framework for evaluating and auditing LLM safety and robustness.",
      "bullets": [
-      "TypeScript-based knowledge base utilizing a lite-graph architecture for data relationships.",
-      "Aggregates 1,104 live-verified sources and 354 specs to map the AI frontier lab landscape.",
-      "Provides REST/Scalar APIs and MCP (Model Context Protocol) support for LLM integration.",
-      "Designed for developers and researchers to query complex, structured data about AI model training."
-     ]
+      "Built in Rust for high-concurrency evaluation and low-latency inference.",
+      "Designed for systematic red-teaming and safety benchmarking of large language models.",
+      "Provides infrastructure for automated adversarial testing and vulnerability detection.",
+      "Essential for enterprise-grade LLM deployment and compliance monitoring."
+     ],
+     "indicators": {
+      "market": 1,
+      "ai_dev": 2,
+      "ai_econ": 1
+     }
     },
     {
      "name": "NVIDIA/garak",
@@ -52,21 +35,49 @@
      "keywords": [
       "LLM evaluation"
      ],
-     "trendshift_pos": 25,
-     "stars": 11018,
+     "trendshift_pos": 22,
+     "stars": 11470,
      "fork": false,
      "parent_name": "",
-     "one_liner": "The industry-standard vulnerability scanner for LLMs, designed to detect security flaws and safety issues.",
+     "one_liner": "An industry-standard LLM vulnerability scanner designed to detect hallucinations, prompt injections, and data leakage.",
      "bullets": [
-      "Python-based framework that probes LLMs for prompt injection, data leakage, and hallucination risks.",
-      "Includes a comprehensive suite of plugins to test model robustness against adversarial attacks.",
-      "Essential for fintech and enterprise teams deploying LLMs in production to ensure compliance and security.",
-      "Provides detailed reporting on model vulnerabilities to inform defensive fine-tuning."
+      "Python-based modular architecture for probing LLM endpoints and local models.",
+      "Includes a comprehensive library of probes to test for common security weaknesses.",
+      "Used by security researchers to harden AI agents against adversarial attacks.",
+      "Integrates into CI/CD pipelines to automate security audits for AI-driven applications."
      ],
+     "indicators": {
+      "market": 1,
+      "ai_dev": 2,
+      "ai_econ": 1
+     },
      "img": "NVIDIA_garak_0.jpg",
      "img_alt": "alt text",
      "img2": "NVIDIA_garak_1.jpg",
      "img2_alt": "alt text"
+    },
+    {
+     "name": "Sudhendra/pretrain-index",
+     "url": "https://github.com/Sudhendra/pretrain-index",
+     "language": "TypeScript",
+     "description": "Markdown-first pre-training knowledge base & lite-graph: 354 specs, 1,450 edges, 24 frontier lab fleets, 1,104 live-verified sources, REST/Scalar API & MCP",
+     "keywords": [],
+     "trendshift_pos": 13,
+     "stars": 1550,
+     "fork": false,
+     "parent_name": "",
+     "one_liner": "A knowledge base and graph-based index for tracking frontier AI lab research and pre-training data sources.",
+     "bullets": [
+      "TypeScript-based stack featuring a REST/Scalar API and Model Context Protocol (MCP) support.",
+      "Maps the landscape of frontier lab fleets, specs, and verified research sources.",
+      "Provides structured data for developers to track the evolution of foundation models.",
+      "Useful for quant researchers analyzing the compute and data trends in AI development."
+     ],
+     "indicators": {
+      "market": 2,
+      "ai_dev": 1,
+      "ai_econ": 2
+     }
     },
     {
      "name": "stencil-hq/tern",
@@ -75,38 +86,52 @@
      "description": "⌥ Terminal with the workspace wired in. Built by Stencil Labs.",
      "keywords": [],
      "trendshift_pos": 14,
-     "stars": 1656,
+     "stars": 2367,
      "fork": false,
      "parent_name": "",
-     "one_liner": "A high-performance terminal emulator built in Rust with integrated workspace management.",
+     "one_liner": "A modern terminal emulator built in Rust, designed to integrate deeply with developer workspaces.",
      "bullets": [
-      "Written in Rust for maximum performance and low-latency input handling.",
-      "Features a workspace-centric design that keeps development environments wired directly into the terminal.",
-      "Optimized for power users and developers who require a seamless bridge between CLI tools and project state.",
-      "Represents modern infrastructure tooling focused on developer productivity and terminal ergonomics."
+      "High-performance Rust implementation for low-latency command line interaction.",
+      "Focuses on workspace-aware terminal sessions to improve developer productivity.",
+      "Optimized for modern dev environments requiring seamless integration with local tools.",
+      "Represents the next generation of developer infrastructure and CLI tooling."
      ],
+     "indicators": {
+      "market": 0,
+      "ai_dev": 1,
+      "ai_econ": 0
+     },
      "img": "stencil-hq_tern_0.jpg",
      "img_alt": "Terminal engine benchmark: Tern and Ghostty throughput, total CPU time, and peak memory across eight input streams",
      "img2": "stencil-hq_tern_1.jpg",
      "img2_alt": "CPU time per frame for StencilKit, Electron, GPUI, and Rune across five workloads on Linux and macOS"
     },
     {
-     "name": "p-e-w/heretic",
-     "url": "https://github.com/p-e-w/heretic",
+     "name": "google/GNM",
+     "url": "https://github.com/google/GNM",
      "language": "Python",
-     "description": "Training-free language model modification: Remove censorship, suppress slop, reduce sycophancy, and more",
+     "description": "An open ecosystem of parametric human models and perception stacks, starting with GNM Head.",
      "keywords": [],
-     "trendshift_pos": 21,
-     "stars": 48876,
+     "trendshift_pos": 4,
+     "stars": 5961,
      "fork": false,
      "parent_name": "",
-     "one_liner": "A training-free framework for modifying language model behavior to reduce bias and censorship.",
+     "one_liner": "An open ecosystem for parametric human models and perception stacks, enabling advanced human-centric AI.",
      "bullets": [
-      "Python-based implementation that alters model outputs without requiring expensive fine-tuning.",
-      "Targets specific model behaviors including sycophancy, slop, and restrictive censorship.",
-      "Provides a mechanism for developers to align models more closely with specific enterprise or research requirements.",
-      "Useful for quant and analytical applications where objective, non-sycophantic model responses are critical."
-     ]
+      "Python-based framework for high-fidelity human modeling and perception.",
+      "Provides the foundational stack for digital human synthesis and behavioral analysis.",
+      "Applicable in synthetic data generation for training agents and computer vision models.",
+      "Supports advanced research in human-AI interaction and avatar-based interfaces."
+     ],
+     "indicators": {
+      "market": 1,
+      "ai_dev": 1,
+      "ai_econ": 1
+     },
+     "img": "google_GNM_0.jpg",
+     "img_alt": "GNM Teaser Image",
+     "img2": "google_GNM_1.jpg",
+     "img2_alt": "GNM Head Teaser"
     }
    ]
   },
