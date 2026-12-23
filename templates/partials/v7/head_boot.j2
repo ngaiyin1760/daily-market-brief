@@ -1,0 +1,13 @@
+<script>(function(){try{
+var t=null;try{t=localStorage.getItem('dmb_theme');}catch(_e){}
+var dark=t==='dark'||(t===null&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+var root=document.documentElement;
+root.setAttribute('data-theme',dark?'dark':'light');
+var m=document.querySelector('meta[name="theme-color"]');
+if(m)m.setAttribute('content',dark?'#16141d':'#f7f2e9');
+if(root.hasAttribute('data-view')){
+var v='quick';
+if(/^#desk-/.test(location.hash||'')){v='full';}else{try{if(localStorage.getItem('dmb_view')==='full')v='full';}catch(_e2){}}
+root.setAttribute('data-view',v);
+}
+}catch(e){}})();</script>

@@ -2,13 +2,37 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Research &amp; blogs — Daily Market Brief</title>
-{% include "partials/head.j2" %}
-<script>(function(){try{var t=localStorage.getItem('dmb_theme');if(t==='dark'||(t===null&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+{% include "partials/v7/meta.j2" %}
+{% include "partials/v7/head_boot.j2" %}
 <style>
 {% include "partials/v7/base.css.j2" %}
 {% include "partials/v7/collection.css.j2" %}
+</style>
+<style>
+@media (max-width: 640px) {
+  .collection-page .filters[data-facet-filters]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 10px;padding:10px 12px;align-items:end;margin:0 0 10px;scroll-margin-top:calc(var(--topbar-h,56px) + 48px)}
+  .collection-page .filters .day-jump-wrap{width:auto;min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:4px;margin:0;line-height:1.2}
+  .collection-page .filters .day-jump{width:100%;min-width:0;max-width:100%;font-size:16px;font-weight:600;min-height:44px;padding:7px 8px}
+  .collection-page .filters[data-facet-filters] .filter-btn#filter-reset{width:100%;align-self:end;justify-self:stretch;min-height:44px;height:44px;margin:0;padding:0 10px;border-radius:10px;white-space:normal;font-size:12.5px;line-height:1.2}
+  .collection-page[data-page="analytics"] .filters[data-facet-filters]:not(:has(#filter-reset:not([hidden]))) .day-jump-wrap:has(#day-jump){grid-column:1 / -1}
+  .collection-page .filter-status{font-size:12px;color:var(--muted);margin:0 0 10px;scroll-margin-top:calc(var(--topbar-h,56px) + 52px)}
+  .collection-page summary.day-bar{flex-wrap:nowrap;gap:6px;padding:12px}
+  .collection-page summary.day-bar .day-date{font-size:16px}
+  .collection-page summary.day-bar .day-meta{flex:0 1 auto;min-width:0;margin-left:auto;text-align:right;font-size:11px;line-height:1.3;white-space:nowrap}
+  .collection-page summary.day-bar:has(.day-tag){flex-wrap:wrap;row-gap:4px}
+  .collection-page summary.day-bar:has(.day-tag) .day-meta{flex-basis:100%;margin-left:20px;text-align:left}
+  .collection-page .day-body{padding:6px 8px 10px}
+  .collection-page .blog-card{padding:12px 12px 10px}
+  .collection-page .blog-card h3{font-size:17.5px;line-height:1.3}
+  .collection-page .bc-bullets{padding-left:16px}
+  .collection-page .bc-bullets li{font-size:14px;line-height:1.5}
+  .collection-page .bc-footer{align-items:flex-end}
+  .collection-page .bc-footer .bc-url{flex:1;min-width:0}
+  .collection-page .bc-url a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;word-break:break-word;line-height:1.35;max-height:2.7em;min-height:0}
+  .collection-page .save-btn{min-height:38px;height:auto;flex:none}
+}
 </style>
 </head>
 <body>
@@ -97,7 +121,7 @@
           </ul>
           {% endif %}
           <div class="bc-footer">
-            <div class="bc-url"><a href="{{ post.link|e }}" target="_blank" rel="noopener">{{ post.link|e }}</a></div>
+            <div class="bc-url"><a href="{{ post.link|e }}" target="_blank" rel="noopener" title="{{ post.link|e }}">{{ post.link|e }}</a></div>
             <button type="button" class="save-btn" aria-pressed="false" aria-label="Save this post" title="Save this post"
                     data-save-url="{{ post.link|e }}"
                     data-save-title="{{ post.title|e }}"

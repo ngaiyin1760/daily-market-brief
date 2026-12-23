@@ -62,11 +62,29 @@
 .collection-page #markets-body table.figures th,.collection-page #markets-body table.figures td{border-bottom-color:var(--rule-2)}
 
 /* ---------- market chart cards ---------- */
-.collection-page .chart-grid{grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:14px;margin-bottom:18px}
+.collection-page .chart-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:14px;margin-bottom:18px}
 .collection-page .chart-card{min-width:0;background:var(--card);border:1px solid var(--rule);border-top:3px solid var(--rule-2);
   border-radius:14px;box-shadow:var(--shadow);padding:14px 16px 10px;transition:border-color .15s}
+.collection-page .chart-card .cc-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .collection-page .chart-card .cc-body{min-width:0}
 .collection-page .chart-card canvas{max-width:100%}
+.collection-page .chart-card .cc-last{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.collection-page .chart-card .cc-change{font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums;margin-top:1px}
+.collection-page .chart-card .cc-change.neg{color:var(--red)}
+.collection-page .cc-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.collection-page .cc-chips .chip{font-variant-numeric:tabular-nums}
+.collection-page .zoom-bar{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.collection-page .zoom-btn{background:none;border:1px solid var(--rule-dark);border-radius:999px;color:var(--ink-soft);
+  font:600 12px var(--sans);padding:4px 10px;cursor:pointer;min-height:30px;transition:background .12s,color .12s,border-color .12s}
+.collection-page .zoom-btn:hover{border-color:var(--accent);color:var(--accent)}
+.collection-page .zoom-btn.active{background:var(--accent);border-color:var(--accent)}
+.collection-page table.figures{width:100%;border-collapse:collapse;font-size:14.5px}
+.collection-page table.figures th,.collection-page table.figures td{text-align:left;padding:6px 12px 6px 0;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
+.collection-page table.figures th{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.collection-page table.figures tr:last-child td{border-bottom:0}
+.collection-page table.figures td.num,.collection-page table.figures th.num{text-align:right;padding-right:0}
+.collection-page .neg{color:var(--red)}
+.collection-page .na{color:var(--muted)}
 .collection-page .chart-card .cc-change.pos,.collection-page .cc-chips .chip.pos,.collection-page .pos{color:var(--green-ink)}
 .collection-page .chart-card.up{border-top-color:var(--green)}
 .collection-page .chart-card.down{border-top-color:var(--red)}
@@ -74,9 +92,14 @@
 .collection-page .chart-card .cc-name{font-family:var(--serif);font-size:16.5px;font-weight:700;color:var(--ink)}
 .collection-page .chart-card .cc-last{color:var(--ink)}
 .collection-page .chart-card .cc-body{height:150px;margin-top:8px;position:relative}
-.collection-page .skeleton{border-radius:14px}
-.collection-page .skeleton .skel-bar{background:var(--rule-2)}
-.collection-page .skeleton .skel-chart{background:var(--paper);border:1px solid var(--rule-2)}
+.collection-page .skeleton{position:relative;overflow:hidden;border-radius:14px}
+.collection-page .skeleton .skel-bar{height:12px;border-radius:4px;margin:6px 0;background:var(--rule-2)}
+.collection-page .skeleton .skel-bar.short{width:45%}
+.collection-page .skeleton .skel-bar.tiny{width:30%;height:9px}
+.collection-page .skeleton .skel-chart{height:150px;border-radius:4px;margin-top:10px;background:var(--paper);border:1px solid var(--rule-2)}
+.collection-page .skeleton::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:skel-shimmer 1.4s infinite}
+@keyframes skel-shimmer{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
 [data-theme="dark"] .collection-page .skeleton::after{background:linear-gradient(90deg,transparent,rgba(255,255,255,.05),transparent)}
 
 /* ---------- blog + repo cards ---------- */
@@ -128,7 +151,7 @@
 /* ---------- search page ---------- */
 .collection-page .search-box{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:12px 14px;
   background:var(--card);border:1px solid var(--rule);border-radius:14px;box-shadow:var(--shadow)}
-.collection-page #search-input{flex:1;min-width:220px;font:400 15px var(--sans);padding:9px 12px;border:1px solid var(--rule);
+.collection-page #search-input{flex:1;min-width:220px;font:400 16px var(--sans);padding:9px 12px;border:1px solid var(--rule);
   border-radius:10px;background:var(--paper);color:var(--ink)}
 .collection-page #search-input:focus{outline:2px solid var(--accent);outline-offset:0;border-color:transparent}
 .collection-page .search-mode{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;color:var(--ink-soft);align-items:center}
@@ -192,6 +215,7 @@
 .collection-page .econ-dots .dot.high{background:var(--econ-high,#1d4ed8)}
 .collection-page .econ-dots .dot.med{background:var(--econ-med,#38bdf8)}
 .collection-page .econ-cell.selected .dot{box-shadow:0 0 0 1px rgba(255,255,255,.85)}
+.collection-page .econ-cell.selected .econ-dots .dot,[data-theme="dark"] .collection-page .econ-cell.selected .econ-dots .dot{background:var(--on-accent);box-shadow:none}
 .collection-page .econ-count{position:absolute;right:6px;top:6px;font-size:11px;color:var(--muted)}
 .collection-page .econ-cell.selected .econ-count{color:rgba(255,255,255,.85)}
 .collection-page .econ-status{font-size:12.5px;color:var(--muted);margin:10px 0 0}
@@ -293,7 +317,10 @@
   .collection-page .filters .day-jump-wrap{width:100%}
   .collection-page .filters .day-jump{width:100%;flex:1 1 auto;min-width:0}
   .collection-page .filters .filter-btn{width:100%;align-self:stretch}
-  .collection-page .save-btn{min-width:0;min-height:0;padding:0 10px;height:32px}
+  .collection-page .save-btn{min-width:0;min-height:38px;padding:0 10px;height:auto}
+  .collection-page .day-jump{font-size:16px;min-height:44px}
+  .collection-page .zoom-btn{min-height:40px;min-width:38px;padding:6px 10px}
+  .collection-page .ghost-btn{min-height:40px}
   .collection-page .saved-remove{width:34px;height:34px;font-size:17px}
   .collection-page .econ-grid-wrap,.collection-page .econ-day{padding:10px}
   .collection-page .econ-monthnav{flex-wrap:wrap;gap:6px}
@@ -332,4 +359,21 @@
 @media(max-width:380px){
   .collection-page summary.day-bar{flex-wrap:wrap;row-gap:4px}
   .collection-page .day-meta{flex-basis:100%;margin-left:28px;text-align:left}
+}
+
+/* AA rating chips (white text >=4.5:1 on all five fills in both themes) */
+.collection-page .rating-chip,.collection-page .rating-chip.r1,.collection-page .rating-chip.r2,
+.collection-page .rating-chip.r3,.collection-page .rating-chip.r4,.collection-page .rating-chip.r5,
+[data-theme="dark"] .collection-page .rating-chip{color:#fff}
+.collection-page .rating-chip.r1{background:#6b6457}
+.collection-page .rating-chip.r2{background:#0f766e}
+.collection-page .rating-chip.r3{background:#8a6408}
+.collection-page .rating-chip.r4{background:#b83f00}
+.collection-page .rating-chip.r5{background:#c62828}
+
+.collection-page footer.colophon{font-size:11.5px;line-height:1.5;margin-top:26px;font-style:normal;border-top-color:var(--rule-dark)}
+#saved-drawer .sync-status,.collection-page .sync-status{font-style:normal}
+
+@media (pointer: coarse) {
+  .collection-page .day-jump{font-size:16px}
 }

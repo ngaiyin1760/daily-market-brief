@@ -3,7 +3,7 @@
 {% set _ov_dates = dates|default([]) %}
 <div class="popover-backdrop" id="date-backdrop"></div>
 <section class="date-popover" id="date-popover" role="dialog" aria-modal="false" aria-labelledby="dp-title" aria-hidden="true" inert>
-<div class="dp-head"><div class="dp-title-wrap"><h2 class="dp-title" id="dp-title">Editions</h2><span class="dp-total" id="dp-total">{{ _ov_dates|length }}</span></div><button class="icon-btn" id="dp-close" type="button" aria-label="Close editions">×</button></div>
+<div class="dp-head"><div class="dp-head-main"><div class="dp-title-wrap"><h2 class="dp-title" id="dp-title">Editions</h2><span class="dp-total" id="dp-total">{{ _ov_dates|length }}</span></div><div class="dp-sub" id="dp-sub"></div></div><button class="icon-btn" id="dp-close" type="button" aria-label="Close editions">×</button></div>
 <div class="dp-filters" role="group" aria-label="Filter editions by reading status">
 <button class="dp-filter is-on" type="button" data-dp-filter="all" aria-pressed="true"><span>All</span> <b id="dp-cnt-all">0</b></button>
 <button class="dp-filter" type="button" data-dp-filter="red" aria-pressed="false"><span class="read-dot dot-red" aria-hidden="true"></span><span>Unread</span> <b id="dp-cnt-red">0</b></button>

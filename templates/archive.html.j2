@@ -2,28 +2,43 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Saved Archive — Daily Market Brief</title>
-{% include "partials/head.j2" %}
-<script>(function(){try{var t=localStorage.getItem('dmb_theme');if(t==='dark'||(t===null&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+{% include "partials/v7/meta.j2" %}
+{% include "partials/v7/head_boot.j2" %}
 <style>
 {% include "partials/v7/base.css.j2" %}
 {% include "partials/v7/collection.css.j2" %}
 </style>
 <style>
 .collection-page .archive-toolbar-meta{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;min-width:0}
-.collection-page .archive-toolbar .sync-status{margin-top:0;min-height:0}
+.collection-page .archive-toolbar .sync-status{margin-top:0;min-height:0;font-style:normal}
 .collection-page .archive-toolbar .sync-status:empty{display:none}
 .collection-page .ghost-btn:disabled{opacity:.45;cursor:default;background:var(--card)}
 .collection-page .ghost-btn:disabled:hover{background:var(--card);color:var(--ink-soft)}
 .collection-page .archive-empty{display:block;max-width:none}
 .collection-page .archive-empty p{margin:0}
-.archive-empty .archive-brief-link{display:inline-block;margin-top:10px;font-size:13px;font-weight:600;color:var(--accent);text-decoration:none}
+.archive-empty .archive-brief-link{display:inline-flex;align-items:center;min-height:40px;margin-top:10px;font-size:13px;font-weight:600;color:var(--accent);text-decoration:none}
 .archive-empty .archive-brief-link:hover{text-decoration:underline}
-.collection-page .saved-meta .archive-brief-link{color:var(--accent);font-weight:600;text-decoration:none}
+.collection-page .saved-meta .archive-brief-link{display:inline-flex;align-items:center;min-height:32px;padding:2px 0;color:var(--accent);font-weight:600;text-decoration:none}
 .collection-page .saved-meta .archive-brief-link:hover{text-decoration:underline}
+.collection-page .saved-meta{gap:4px 10px}
+.collection-page .saved-meta > span{overflow-wrap:anywhere;min-width:0}
+.collection-page #archive-list .saved-row{gap:10px}
+.collection-page .saved-remove{flex:none;width:36px;height:36px}
+@media (max-height:480px) and (max-width:900px){
+  .collection-page .saved-remove{width:38px;height:38px}
+  .collection-page #archive-clear{min-height:40px}
+}
 @media (max-width:640px){
-  .collection-page .archive-toolbar-meta{flex:1 1 100%}
+  .collection-page #archive-clear{min-height:40px}
+  .collection-page .archive-toolbar{align-items:center;gap:10px 14px}
+  .collection-page .archive-toolbar .archive-toolbar-meta{flex:1 1 100%;gap:6px 10px;align-items:center}
+  .collection-page .archive-toolbar .archive-btns{width:auto;margin-left:auto;justify-content:flex-end}
+  .collection-page .archive-toolbar .archive-btns .ghost-btn{flex:0 0 auto;min-height:40px}
+  .collection-page .archive-toolbar .archive-btns .ghost-btn[data-sync-proxy]:not([hidden]){flex:0 1 auto}
+  .collection-page #archive-list .saved-group{padding:8px 14px 10px}
+  .collection-page .saved-remove{width:38px;height:38px}
 }
 </style>
 </head>
@@ -74,6 +89,40 @@
 {% include "partials/v7/overlays.j2" %}
 <script>
 {% include "partials/v7/shell.js.j2" %}
+</script>
+<script>
+(function () {
+  var proxy = document.querySelector("[data-sync-proxy]");
+  if (!proxy) return;
+  function syncProxy() {
+    var authBtn = document.getElementById("sync-auth-btn");
+    var label = (proxy.textContent || "").toLowerCase();
+    var authHidden = !authBtn || authBtn.hidden || authBtn.style.display === "none" ||
+      (typeof window.getComputedStyle === "function" && window.getComputedStyle(authBtn).display === "none");
+    var unavailable = label.indexOf("unavailable") !== -1 || authHidden;
+    if (unavailable) {
+      if (!proxy.hidden) proxy.hidden = true;
+      if (proxy.style.display !== "none") proxy.style.display = "none";
+    } else {
+      if (proxy.hidden) proxy.hidden = false;
+      if (proxy.style.display === "none") proxy.style.display = "";
+    }
+  }
+  syncProxy();
+  if (window.MutationObserver) {
+    var mo = new MutationObserver(syncProxy);
+    mo.observe(proxy, { childList: true, characterData: true, subtree: true });
+    var authBtn = document.getElementById("sync-auth-btn");
+    if (authBtn) {
+      mo.observe(authBtn, { attributes: true, attributeFilter: ["style", "class", "hidden"], childList: true, characterData: true, subtree: true });
+    }
+  }
+  window.addEventListener("load", function () {
+    syncProxy();
+    setTimeout(syncProxy, 50);
+    setTimeout(syncProxy, 300);
+  });
+})();
 </script>
 <script>
 {% include "partials/v7/collection.js.j2" %}

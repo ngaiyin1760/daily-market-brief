@@ -2,11 +2,10 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Markets — Daily Market Brief</title>
-{% include "partials/head.j2" %}
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9"></script>
-<script>(function(){try{var t=localStorage.getItem('dmb_theme');if(t==='dark'||(t===null&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+{% include "partials/v7/meta.j2" %}
+{% include "partials/v7/head_boot.j2" %}
 <style>
 {% include "partials/v7/base.css.j2" %}
 {% include "partials/v7/collection.css.j2" %}
@@ -19,6 +18,41 @@
 .collection-page .mkt-ctx-note{display:inline-flex;align-items:center;background:var(--tint-gold);border:1px solid var(--rule);border-radius:999px;padding:1px 9px;font-size:11.5px;font-weight:600;color:var(--ink);white-space:nowrap}
 .collection-page .mkt-ctx-note[hidden]{display:none}
 .markets-chart-banner{margin:0 0 16px}
+.collection-page .chart-grid{display:grid}
+.collection-page .chart-card .cc-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.collection-page .chart-card .cc-last{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.collection-page .chart-card .cc-change{font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums;margin-top:1px}
+.collection-page .chart-card .cc-change.pos,.collection-page .cc-chips .chip.pos{color:var(--green-ink)}
+.collection-page .chart-card .cc-change.neg,.collection-page .cc-chips .chip.neg,.collection-page .neg{color:var(--red)}
+.collection-page .chart-card .cc-change.na,.collection-page .na,.collection-page .flat{color:var(--muted)}
+.collection-page .cc-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.collection-page .cc-chips .chip{font-size:11.5px;border-radius:4px;padding:2px 7px}
+.collection-page .zoom-bar{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.collection-page .zoom-btn{background:none;border:1px solid var(--rule-dark);border-radius:999px;color:var(--ink-soft);font-family:var(--sans);font-size:12px;font-weight:600;padding:4px 10px;cursor:pointer;min-height:30px}
+.collection-page .zoom-btn:hover{border-color:var(--accent);color:var(--accent)}
+.collection-page .zoom-btn.active{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.collection-page .skeleton{position:relative;overflow:hidden}
+.collection-page .skeleton .skel-bar{height:12px;border-radius:4px;margin:6px 0}
+.collection-page .skeleton .skel-bar.short{width:45%}
+.collection-page .skeleton .skel-bar.tiny{width:30%;height:9px}
+.collection-page .skeleton .skel-chart{height:150px;border-radius:4px;margin-top:10px}
+.collection-page .skeleton::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:skel-shimmer 1.4s infinite;pointer-events:none}
+@keyframes skel-shimmer{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.collection-page #markets-body table.figures{width:100%;border-collapse:collapse;font-size:13.5px}
+.collection-page #markets-body table.figures th,.collection-page #markets-body table.figures td{text-align:left;padding:6px 12px 6px 0;border-bottom:1px solid var(--rule-2);font-variant-numeric:tabular-nums}
+.collection-page #markets-body table.figures th{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.collection-page #markets-body table.figures tr:last-child td{border-bottom:0}
+.collection-page #markets-body table.figures td.num,.collection-page #markets-body table.figures th.num{text-align:right;padding-right:0}
+@media (max-width:640px){
+  .collection-page .zoom-btn{min-height:40px;min-width:38px;padding:6px 10px;font-size:12px}
+  .collection-page .chart-grid{grid-template-columns:minmax(0,1fr)}
+  .collection-page .chart-card .cc-body{height:180px}
+  .collection-page #markets-body table.figures{font-size:12.5px}
+  .collection-page #markets-body table.figures th,.collection-page #markets-body table.figures td{padding:6px 8px 6px 0}
+}
+@media (max-height:480px) and (max-width:900px){
+  .collection-page #markets-body .desk{scroll-margin-top:calc(var(--topbar-h,56px) + 12px)}
+}
 </style>
 </head>
 <body>
@@ -65,6 +99,7 @@
 <script>
 {% include "partials/v7/collection.js.j2" %}
 </script>
+<script src="{{ base }}/vendor/chart.umd.min.js"></script>
 <script>
 (function () {
   var base = {{ base|tojson }};
@@ -94,6 +129,29 @@
   };
   var DEFAULT_ZOOM = "1Y";
   var charts = [];
+  var outsideTapPlugin = {
+    id: "dmbOutsideTapClear",
+    afterEvent: function (chart, args) {
+      var e = args && args.event;
+      if (!e || (e.type !== "click" && e.type !== "touchstart" && e.type !== "touchend")) return;
+      var area = chart.chartArea;
+      if (!area) return;
+      var x = e.x, y = e.y;
+      if (x == null || y == null || x < area.left || x > area.right || y < area.top || y > area.bottom) {
+        var changed = (chart.getActiveElements && chart.getActiveElements().length > 0);
+        if (chart.tooltip && chart.tooltip.getActiveElements && chart.tooltip.getActiveElements().length > 0) changed = true;
+        if (changed) {
+          if (chart.setActiveElements) chart.setActiveElements([]);
+          if (chart.tooltip && chart.tooltip.setActiveElements) chart.tooltip.setActiveElements([], { x: 0, y: 0 });
+          if (chart.tooltip) chart.tooltip.opacity = 0;
+          chart.update("none");
+        }
+      }
+    }
+  };
+  if (window.Chart && window.Chart.register) {
+    try { window.Chart.register(outsideTapPlugin); } catch (e) {}
+  }
 
   function chartPalette() {
     if (document.documentElement.getAttribute("data-theme") === "dark") {

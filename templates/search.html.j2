@@ -2,10 +2,10 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Search — Daily Market Brief</title>
-{% include "partials/head.j2" %}
-<script>(function(){try{var t=localStorage.getItem('dmb_theme');if(t==='dark'||(t===null&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+{% include "partials/v7/meta.j2" %}
+{% include "partials/v7/head_boot.j2" %}
 <style>
 {% include "partials/v7/base.css.j2" %}
 {% include "partials/v7/collection.css.j2" %}
@@ -28,6 +28,23 @@
 .suggest-chip{border:1px solid var(--rule);background:var(--paper);color:var(--accent);font:600 12.5px var(--sans);padding:5px 13px;border-radius:999px;cursor:pointer}
 .suggest-chip:hover{background:var(--tint-accent);border-color:var(--accent)}
 .search-results .rag-answer{grid-column:1/-1;margin:0}
+.collection-page #search-input{font-size:16px}
+@media (max-width:640px){
+  .collection-page #search-input{font-size:16px;min-height:44px}
+  .collection-page .search-mode{gap:4px 8px}
+  .collection-page .search-mode label{min-height:40px;gap:7px;padding:4px 6px;font-size:14px;border-radius:8px}
+  .collection-page .search-mode input[type="radio"]{width:17px;height:17px;accent-color:var(--accent);margin:0}
+  .collection-page .search-btn{width:100%;min-height:44px;font-size:14px;padding:10px 16px}
+  .collection-page .suggest-bar{gap:8px;padding:12px;align-items:center}
+  .collection-page .suggest-label{align-self:center;margin-right:0}
+  .collection-page .suggest-chip{min-height:38px;padding:7px 13px;font-size:13px}
+  .collection-page .notice-btn{min-height:38px;padding:7px 13px;font-size:12.5px}
+  .collection-page .search-notice{flex-direction:column;align-items:flex-start;gap:10px}
+  .collection-page .search-card-foot .src-link{display:inline-flex;align-items:center;min-height:34px}
+  .collection-page .search-edition-link{min-height:32px}
+  .collection-page .search-card-foot .save-btn{min-height:38px;height:auto;padding:6px 12px}
+  .collection-page .search-results{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -48,7 +65,7 @@
 
   <div class="search-box">
     <input type="search" id="search-input" placeholder="Try 'TSMC', 'Fed rate cut', 'BYD', 'EV exports'…"
-           autocomplete="off" spellcheck="false" aria-label="Search briefs, research and repos">
+           autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="Search briefs, research and repos">
     <div class="search-mode">
       <label><input type="radio" name="mode" value="keyword" checked> Keyword</label>
       <label><input type="radio" name="mode" value="rag"> Semantic (AI)</label>
@@ -724,9 +741,14 @@
 
   btn.addEventListener("click", function () { doSearch(input.value); });
   input.addEventListener("keydown", function (e) { if (e.key === "Enter") doSearch(input.value); });
-  input.addEventListener("input", function () { if (!input.value.trim()) doSearch(""); });
-  input.addEventListener("focus", prefetchIndex, { once: true });
-  input.addEventListener("pointerenter", prefetchIndex, { once: true });
+  input.addEventListener("input", function () {
+    if (input.value.trim()) prefetchIndex();
+    else doSearch("");
+  });
+  if (window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    input.addEventListener("pointerenter", prefetchIndex, { once: true });
+    input.addEventListener("mouseover", prefetchIndex, { once: true });
+  }
 
   var modeRadios = document.querySelectorAll('input[name="mode"]');
   for (var i = 0; i < modeRadios.length; i++) {

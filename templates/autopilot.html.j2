@@ -2,10 +2,10 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Outlook Autopilot — Daily Market Brief</title>
-{% include "partials/head.j2" %}
-<script>(function(){try{var t=localStorage.getItem('dmb_theme');if(t==='dark'||(t===null&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+{% include "partials/v7/meta.j2" %}
+{% include "partials/v7/head_boot.j2" %}
 <style>
   .ap-card {
     background: var(--card);
@@ -148,24 +148,35 @@ html:not([data-theme="dark"]) .collection-page .ap-stale-tag{color:#92400e}
 .collection-page .ap-t-addr3 th:nth-child(1){width:26%}
 .collection-page .ap-t-addr3 th:nth-child(2){width:34%}
 .collection-page .ap-t-addr2 th:nth-child(1){width:40%}
-@media (max-width:560px){
-  .collection-page table.ap-table.ap-t-addr3,.collection-page table.ap-table.ap-t-addr2{table-layout:fixed}
-  .collection-page .ap-t-addr3 th:nth-child(1){width:23%}
-  .collection-page .ap-t-addr3 th:nth-child(2){width:55%}
-  .collection-page .ap-t-addr3 th:nth-child(3){width:22%}
-  .collection-page .ap-t-addr3 td{overflow-wrap:break-word;word-break:normal;padding:7px 5px 7px 0;font-size:12px}
-  .collection-page .ap-t-addr3 td.ap-addr{font-size:10.5px;letter-spacing:-.2px;line-height:1.5;overflow-wrap:normal;word-break:normal}
-  .collection-page .ap-t-addr3 td.ap-name{font-size:12px}
-  .collection-page .ap-t-addr3 td.ap-notes{font-size:11px;line-height:1.4;overflow-wrap:break-word;word-break:normal}
-  .collection-page .ap-t-addr2 th:nth-child(1){width:62%}
-  .collection-page .ap-t-addr2 th:nth-child(2){width:38%}
-  .collection-page .ap-t-addr2 td.ap-addr{font-size:11px;letter-spacing:-.2px;line-height:1.5;overflow-wrap:normal;word-break:normal}
-  .collection-page .ap-t-addr2 .ap-badge.learned{white-space:normal;line-height:1.3;font-size:10.5px;padding:2px 7px}
+.collection-page .ap-refresh-btn .lbl-short{display:none}
+.collection-page .ap-mobile-pc-note{display:none}
+.collection-page .ap-foot code,.collection-page .edition-sub code{overflow-wrap:anywhere}
+@media (max-width: 640px) {
+  .collection-page .ap-card{padding:14px 12px}
+  .collection-page .ap-refresh-btn{display:flex;width:100%;min-height:44px;padding:10px 16px;justify-content:center;text-align:center;margin-top:10px;line-height:1.3}
+  .collection-page .ap-refresh-btn .lbl-long{display:none}
+  .collection-page .ap-refresh-btn .lbl-short{display:inline}
+  .collection-page .ap-mobile-pc-note{display:block;font-size:12px;color:var(--ink-soft);margin:6px 0 0;line-height:1.4}
+  .collection-page .ap-refresh-feedback{font-size:12.5px;line-height:1.5;margin-top:10px;padding:0 2px}
+  .collection-page .ap-foot code,.collection-page .ap-card code{overflow-wrap:anywhere;word-break:break-word}
+  .collection-page table.ap-table.ap-t-addr3,.collection-page table.ap-table.ap-t-addr2{display:block;width:100%;max-width:100%;table-layout:auto;border-collapse:collapse}
+  .collection-page table.ap-table.ap-t-addr3 thead,.collection-page table.ap-table.ap-t-addr2 thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;padding:0;margin:-1px;border:0}
+  .collection-page table.ap-table.ap-t-addr3 tbody,.collection-page table.ap-table.ap-t-addr2 tbody{display:block;width:100%}
+  .collection-page table.ap-table.ap-t-addr3 tr,.collection-page table.ap-table.ap-t-addr2 tr{display:block;width:100%;padding:11px 0;border-bottom:1px solid var(--rule);background:transparent}
+  .collection-page table.ap-table.ap-t-addr3 tr:last-child,.collection-page table.ap-table.ap-t-addr2 tr:last-child{border-bottom:0}
+  .collection-page table.ap-table.ap-t-addr3 td,.collection-page table.ap-table.ap-t-addr2 td{display:block;width:auto;max-width:100%;box-sizing:border-box;padding:0!important;border:0!important;background:transparent;vertical-align:top}
+  .collection-page table.ap-table.ap-t-addr3 td.ap-name{font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.35;white-space:normal;margin:0 0 3px;padding:0!important}
+  .collection-page table.ap-table.ap-t-addr3 td.ap-addr,.collection-page table.ap-table.ap-t-addr2 td.ap-addr{font-family:ui-monospace,Consolas,monospace;font-size:12px;font-weight:400;line-height:1.45;color:var(--ink-soft);letter-spacing:0;overflow-wrap:anywhere;word-break:normal;margin:0 0 5px;padding:0!important}
+  .collection-page table.ap-table.ap-t-addr3 td.ap-notes{font-size:12.5px;color:var(--ink-soft);line-height:1.45;overflow-wrap:break-word;word-break:normal;margin:3px 0 0;border-left:2px solid var(--rule);padding:1px 0 1px 8px!important}
+  .collection-page table.ap-table.ap-t-addr3 td.ap-notes:empty{display:none;border-left:0}
+  .collection-page table.ap-table.ap-t-addr2 td.ap-addr{margin:0 0 6px}
+  .collection-page table.ap-table.ap-t-addr2 td.ap-origin{margin:2px 0 0;padding:0!important}
+  .collection-page table.ap-table.ap-t-addr2 .ap-badge.learned{font-size:11px;padding:3px 10px;line-height:1.3;white-space:nowrap}
 }
 </style>
 </head>
 {% macro email_wbr(addr) -%}
-{{- addr|email_wbr -}}
+{{- (addr|email_wbr)|replace('<wbr>.', '.')|safe -}}
 {%- endmacro %}
 <body>
 <div class="reading-bar" id="reading-bar" aria-hidden="true"></div>
@@ -194,7 +205,8 @@ html:not([data-theme="dark"]) .collection-page .ap-stale-tag{color:#92400e}
   <div class="ap-card">
     <h3>Token health &amp; sign-in</h3>
     <p class="ap-sub">Google sign-ins expire roughly weekly — click below to refresh them (one browser sign-in per account, everything else is automatic).</p>
-    <a class="ap-refresh-btn" href="outlook-autopilot:refresh-tokens">&#10227; Refresh sign-ins</a>
+    <a class="ap-refresh-btn" href="outlook-autopilot:refresh-tokens">&#10227; <span class="lbl-long">Refresh sign-ins</span><span class="lbl-short">Refresh sign-ins (Windows PC)</span></a>
+    <span class="ap-mobile-pc-note">Runs the local Windows helper on this PC — won't work on a phone.</span>
     <p class="ap-foot">Launches a local helper on a PC with the Outlook Autopilot protocol handler installed. On other devices, run <code>python scripts/sync_autopilot.py</code> locally, then commit <code>data/autopilot_rules.json</code>.</p>
     <span class="ap-refresh-feedback" aria-live="polite"></span>
   </div>
@@ -221,7 +233,8 @@ html:not([data-theme="dark"]) .collection-page .ap-stale-tag{color:#92400e}
     {% else %}
     <p class="ap-sub" style="margin-bottom:8px;">No sweep data yet — the button below still works.</p>
     {% endif %}
-    <a class="ap-refresh-btn" href="outlook-autopilot:refresh-tokens">&#10227; Refresh sign-ins</a>
+    <a class="ap-refresh-btn" href="outlook-autopilot:refresh-tokens">&#10227; <span class="lbl-long">Refresh sign-ins</span><span class="lbl-short">Refresh sign-ins (Windows PC)</span></a>
+    <span class="ap-mobile-pc-note">Runs the local Windows helper on this PC — won't work on a phone.</span>
     <p class="ap-foot">Launches a local helper on a PC with the Outlook Autopilot protocol handler installed; a browser tab appears for each Google account ({{ n_accounts }} sign-in{{ 's' if n_accounts != 1 else '' }} total). New tokens are saved and uploaded for you. On any other device, run <code>python scripts/sync_autopilot.py</code> locally and commit the updated <code>data/autopilot_rules.json</code> file.</p>
     <span class="ap-refresh-feedback" aria-live="polite"></span>
   </div>
@@ -234,9 +247,9 @@ html:not([data-theme="dark"]) .collection-page .ap-stale-tag{color:#92400e}
       <tbody>
       {% for s in autopilot_rules.auto_read_exact %}
       <tr>
-        <td class="ap-name">{{ s.name or "—" }}</td>
-        <td class="ap-addr">{{ email_wbr(s.address) }}</td>
-        <td class="ap-notes">{{ (s.notes or '')|replace('`', '') }}</td>
+        <td class="ap-name" data-label="Sender">{{ s.name or "—" }}</td>
+        <td class="ap-addr" data-label="Address">{{ email_wbr(s.address) }}</td>
+        <td class="ap-notes" data-label="Notes">{{ (s.notes or '')|replace('`', '') }}</td>
       </tr>
       {% endfor %}
       </tbody>
@@ -262,8 +275,8 @@ html:not([data-theme="dark"]) .collection-page .ap-stale-tag{color:#92400e}
       <tbody>
       {% for a in autopilot_rules.learned %}
       <tr>
-        <td class="ap-addr">{{ email_wbr(a) }}</td>
-        <td><span class="ap-badge learned">learned automatically</span></td>
+        <td class="ap-addr" data-label="Address">{{ email_wbr(a) }}</td>
+        <td class="ap-origin" data-label="Origin"><span class="ap-badge learned">learned automatically</span></td>
       </tr>
       {% endfor %}
       </tbody>
@@ -281,9 +294,9 @@ html:not([data-theme="dark"]) .collection-page .ap-stale-tag{color:#92400e}
       <tbody>
       {% for s in autopilot_rules.whitelist %}
       <tr>
-        <td class="ap-name">{{ s.name or "—" }}</td>
-        <td class="ap-addr">{{ email_wbr(s.address) }}</td>
-        <td class="ap-notes">{{ (s.notes or '')|replace('`', '') }}</td>
+        <td class="ap-name" data-label="Sender">{{ s.name or "—" }}</td>
+        <td class="ap-addr" data-label="Address">{{ email_wbr(s.address) }}</td>
+        <td class="ap-notes" data-label="Notes">{{ (s.notes or '')|replace('`', '') }}</td>
       </tr>
       {% endfor %}
       </tbody>

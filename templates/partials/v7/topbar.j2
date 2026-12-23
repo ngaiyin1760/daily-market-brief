@@ -17,8 +17,8 @@
 </div>
 {% if _tp_ap == 'brief' %}
 <div class="view-switch" role="group" aria-label="Reading view">
-<button class="view-btn is-on" data-view="quick" type="button" aria-pressed="true">Quick read</button>
-<button class="view-btn" data-view="full" type="button" aria-pressed="false">Full edition</button>
+<button class="view-btn is-on" data-view="quick" type="button" aria-pressed="true"><span class="lbl-long">Quick read</span><span class="lbl-short">Quick</span></button>
+<button class="view-btn" data-view="full" type="button" aria-pressed="false"><span class="lbl-long">Full edition</span><span class="lbl-short">Full</span></button>
 </div>
 {% elif _tp_ap != 'search' %}
 <a class="top-btn" href="{{ _tp_base }}/search.html" aria-label="Search"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search</span></a>

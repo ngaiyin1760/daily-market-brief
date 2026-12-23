@@ -2,10 +2,10 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Economic Calendar — Daily Market Brief</title>
-{% include "partials/head.j2" %}
-<script>(function(){try{var t=localStorage.getItem('dmb_theme');if(t==='dark'||(t===null&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+{% include "partials/v7/meta.j2" %}
+{% include "partials/v7/head_boot.j2" %}
 <style>
 {% include "partials/v7/base.css.j2" %}
 {% include "partials/v7/collection.css.j2" %}
@@ -36,6 +36,37 @@
   .collection-page .econ-layout{position:static}
   .collection-page .econ-day{position:static;max-height:none;scroll-margin-top:calc(var(--topbar-h,56px) + 50px)}
   .collection-page .econ-day #econ-day-list,.collection-page .econ-day .events-scroll{max-height:none;overflow:visible}
+}
+.collection-page .econ-cell.selected .econ-dots .dot,
+.collection-page .econ-cell.selected .dot,
+[data-theme="dark"] .collection-page .econ-cell.selected .econ-dots .dot{background:var(--on-accent,#fff);box-shadow:none}
+.collection-page .econ-day .cal-brief-link{display:inline-flex;align-items:center}
+@media (max-width:640px){
+  .collection-page .econ-toolbar{gap:8px}
+  .collection-page .econ-grid,.collection-page .econ-weekdays{gap:3px}
+  .collection-page .econ-grid-wrap{padding:10px}
+  .collection-page .econ-cell{min-height:50px;padding:5px 5px;border-radius:8px;gap:5px;justify-content:space-between}
+  .collection-page .econ-daynum{font-size:13.5px;line-height:1.2}
+  .collection-page .econ-dots{gap:2px}
+  .collection-page .econ-dots .dot{width:5.5px;height:5.5px}
+  .collection-page .econ-count{display:none}
+  .collection-page .econ-weekdays span{font-size:10px;letter-spacing:.04em;padding:4px 0}
+  .collection-page .econ-monthnav{flex-wrap:nowrap;gap:6px}
+  .collection-page .econ-month-label{min-width:0;font-size:16px;flex:1 1 auto;text-align:center}
+  .collection-page .econ-nav-btn{width:40px;height:40px;min-width:40px;min-height:40px;padding:0}
+  .collection-page .econ-today-btn{min-height:40px;padding:7px 13px;font-size:12.5px;flex:none}
+  .collection-page .econ-filters .filter-btn{min-height:40px;padding:7px 13px;font-size:12.5px}
+  .collection-page .cal-reset-filter{display:inline-flex;align-items:center;min-height:38px;padding:6px 12px}
+  .collection-page .cal-brief-link{display:inline-flex;align-items:center;min-height:38px;padding:4px 0}
+  .collection-page .econ-event-top{flex-wrap:wrap}
+  .collection-page .econ-vals{gap:6px 10px}
+}
+@media (max-width:340px){
+  .collection-page .econ-grid-wrap{padding:8px}
+  .collection-page .econ-cell{padding:4px}
+}
+@media (max-height:480px) and (max-width:900px){
+  .collection-page .econ-day{scroll-margin-top:calc(var(--topbar-h,56px) + 10px)}
 }
 </style>
 <noscript><style>.econ-toolbar,.econ-layout{display:none!important}</style></noscript>
@@ -299,7 +330,7 @@
       var high = dayEvents.filter(function (e) { return e.importance === 1; }).length;
       var med = dayEvents.length - high;
       cell.setAttribute("aria-label",
-        dateKey + ": " + dayEvents.length + " event(s)" + (dateKey === TODAY ? " (today)" : ""));
+        dateKey + ": " + dayEvents.length + (dayEvents.length === 1 ? " event" : " events") + (dateKey === TODAY ? " (today)" : ""));
       var num = document.createElement("span");
       num.className = "econ-daynum";
       num.textContent = day;
@@ -413,7 +444,7 @@
     Object.keys(byDay).forEach(function (k) { total += byDay[k].length; });
     var status = document.getElementById("econ-status");
     status.textContent = total
-      ? total + " event(s) this month" + (state.filter !== "all" ? " (filtered)" : "")
+      ? total + (total === 1 ? " event" : " events") + " this month" + (state.filter !== "all" ? " (filtered)" : "")
       : (state.filter !== "all"
         ? "No events matching this filter this month."
         : "No medium or high importance events this month.");

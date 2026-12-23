@@ -42,7 +42,13 @@
     var alt = img.alt && img.alt !== "alt text" ? img.alt : "";
     note.setAttribute("aria-label", alt ? ("Preview unavailable: " + alt) : "Preview image unavailable");
     note.textContent = "Preview image unavailable";
-    if (img.parentNode) img.parentNode.insertBefore(note, img.nextSibling);
+    var linkWrap = img.parentNode && img.parentNode.classList && img.parentNode.classList.contains("repo-img-link") ? img.parentNode : null;
+    if (linkWrap && linkWrap.parentNode) {
+      linkWrap.style.display = "none";
+      linkWrap.parentNode.insertBefore(note, linkWrap.nextSibling);
+    } else if (img.parentNode) {
+      img.parentNode.insertBefore(note, img.nextSibling);
+    }
   }
   document.addEventListener("error", function (ev) {
     var img = ev.target;
@@ -67,7 +73,7 @@
   var dayJumpSel = document.getElementById("day-jump");
   var noticeEl = null;
 
-  function setNotice(msg) {
+  function setNotice(msg, linkDate) {
     if (!noticeEl) {
       noticeEl = document.createElement("div");
       noticeEl.className = "day-context-note";
@@ -80,6 +86,19 @@
       }
     }
     noticeEl.textContent = msg;
+    if (linkDate && /^\d{4}-\d{2}-\d{2}$/.test(linkDate)) {
+      var base = (window.DMBShell && window.DMBShell.base) || ".";
+      var a = document.createElement("a");
+      a.className = "inline-col-link day-context-brief-link";
+      a.href = base + "/days/" + linkDate + ".html";
+      a.textContent = "Open " + linkDate + " brief →";
+      a.style.marginLeft = "2px";
+      a.style.display = "inline-flex";
+      a.style.alignItems = "center";
+      a.style.minHeight = "32px";
+      noticeEl.appendChild(document.createTextNode(" "));
+      noticeEl.appendChild(a);
+    }
   }
 
   function clearNotice() {
@@ -90,8 +109,24 @@
   function ensureSomeDayOpen() {
     for (var i = 0; i < dayGroupsList.length; i++) {
       var d = dayGroupsList[i];
-      if (!d.hasAttribute("hidden")) { d.open = true; return; }
+      if (!d.hasAttribute("hidden") && d.open) return;
     }
+    for (var j = 0; j < dayGroupsList.length; j++) {
+      var d2 = dayGroupsList[j];
+      if (!d2.hasAttribute("hidden")) { d2.open = true; return; }
+    }
+  }
+
+  function syncFirstOpenDayContext() {
+    for (var i = 0; i < dayGroupsList.length; i++) {
+      var d = dayGroupsList[i];
+      if (!d.hasAttribute("hidden") && d.open) {
+        var date = d.getAttribute("data-day");
+        syncDayContext(date);
+        return date;
+      }
+    }
+    return "";
   }
 
   function setSelectValue(sel, val) {
@@ -124,12 +159,13 @@
     var date = id.slice(4);
     var el = document.getElementById(id);
     if (!el || !el.classList || !el.classList.contains("day-group") || el.hasAttribute("hidden")) {
+      ensureSomeDayOpen();
+      var shownDate = syncFirstOpenDayContext();
       if (opts.notifyMissing) {
         var mainEl = document.querySelector(".collection-page[data-page]");
         var pageName = mainEl ? mainEl.getAttribute("data-page") : "";
         var noun = pageName === "repo_radar" ? "repo picks" : "blog digest entries";
-        setNotice("No " + noun + " for " + date + " in this collection — showing the latest available day.");
-        ensureSomeDayOpen();
+        setNotice("No " + noun + " for " + date + " in this collection — showing " + (shownDate || "the latest available day") + ".", date);
       }
       return false;
     }
@@ -163,12 +199,52 @@
   }
 
   if (hasDayGroups) {
+    try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e0) {}
+    var initialOpenDates = [];
+    dayGroupsList.forEach(function (det) {
+      if (det.open || det.hasAttribute("open")) {
+        var d = det.getAttribute("data-day");
+        if (d && initialOpenDates.indexOf(d) === -1) initialOpenDates.push(d);
+      }
+    });
+
+    function restoreInitialDays(scroll) {
+      var initialSet = {};
+      initialOpenDates.forEach(function (d) { initialSet[d] = true; });
+      var openDate = "";
+      for (var i = 0; i < dayGroupsList.length; i++) {
+        var det = dayGroupsList[i];
+        if (det.hasAttribute("hidden")) {
+          det.open = false;
+        } else {
+          det.open = !!initialSet[det.getAttribute("data-day")];
+        }
+        if (det.open && !openDate) openDate = det.getAttribute("data-day");
+      }
+      if (!openDate) {
+        ensureSomeDayOpen();
+        openDate = syncFirstOpenDayContext();
+      }
+      clearNotice();
+      if (openDate) {
+        syncDayContext(openDate);
+        if (scroll) {
+          var target = document.getElementById("day-" + openDate);
+          if (target) {
+            try { target.scrollIntoView({ behavior: "instant", block: "start" }); }
+            catch (e) { target.scrollIntoView(true); }
+          }
+        }
+      }
+    }
+
     window.DMBOpenDay = function (date) {
       if (!openDayById("day-" + date, {
         scroll: true, smooth: true, closeOthers: true,
         syncState: true, updateUrl: true, pushUrl: true, notifyMissing: false
       })) {
         ensureSomeDayOpen();
+        syncFirstOpenDayContext();
         return false;
       }
       return true;
@@ -198,10 +274,11 @@
     function openFromUrl(notify) {
       var d = urlDayParam();
       if (!d) return false;
-      return openDayById("day-" + d, {
+      openDayById("day-" + d, {
         scroll: true, smooth: false, closeOthers: true,
         syncState: true, updateUrl: false, notifyMissing: notify
       });
+      return true;
     }
 
     // Initial day: explicit ?date= / #day- deep link wins; otherwise follow
@@ -214,11 +291,36 @@
           scroll: true, smooth: false, closeOthers: true,
           syncState: true, updateUrl: false
         });
+      } else if (ctx && /^\d{4}-\d{2}-\d{2}$/.test(ctx)) {
+        openDayById("day-" + ctx, {
+          scroll: false, smooth: false, closeOthers: true,
+          syncState: false, updateUrl: false, notifyMissing: true
+        });
       }
     }
 
-    window.addEventListener("popstate", function () { openFromUrl(false); });
-    window.addEventListener("hashchange", function () { openFromUrl(false); });
+    var lastPopHref = "", lastPopAt = 0;
+    function nowMs() {
+      return (window.performance && performance.now) ? performance.now() : Date.now();
+    }
+    function handleDayLocation() {
+      if (urlDayParam()) openFromUrl(false);
+      else restoreInitialDays(true);
+    }
+    window.addEventListener("popstate", function () {
+      if (window.DMBShell && window.DMBShell.isOverlayOpen && window.DMBShell.isOverlayOpen()) return;
+      lastPopHref = location.href;
+      lastPopAt = nowMs();
+      handleDayLocation();
+    });
+    window.addEventListener("hashchange", function () {
+      if (window.DMBShell && window.DMBShell.isOverlayOpen && window.DMBShell.isOverlayOpen()) return;
+      var now = nowMs();
+      if (location.href === lastPopHref && (now - lastPopAt) < 200) return;
+      lastPopHref = location.href;
+      lastPopAt = now;
+      handleDayLocation();
+    });
   }
 
   // ---------- Facet filters (generic, any number of facets) ----------
@@ -389,7 +491,7 @@
       } catch (e) {}   // file:// documents refuse this
     }
 
-    function applyFilters() {
+    function applyFilters(fromUser) {
       var filtered = anyActive();
       var counts = correlatedCounts();
       var shownItems = 0, shownDays = 0, newest = null;
@@ -432,15 +534,19 @@
         }
       });
 
-      // Open the newest matching day when filtering leaves every day closed,
-      // so filtering never lands on a seemingly empty page.
-      var anyOpen = false;
-      days.forEach(function (day) {
-        if (!day.hasAttribute("hidden") && day.open) anyOpen = true;
-      });
-      if (!anyOpen && newest) {
-        var target = document.getElementById("day-" + newest);
-        if (target) target.open = true;
+      if (fromUser) {
+        days.forEach(function (day) {
+          day.open = (!day.hasAttribute("hidden")) && (day.getAttribute("data-day") === newest);
+        });
+      } else {
+        var anyOpen = false;
+        days.forEach(function (day) {
+          if (!day.hasAttribute("hidden") && day.open) anyOpen = true;
+        });
+        if (!anyOpen && newest) {
+          var target = document.getElementById("day-" + newest);
+          if (target) target.open = true;
+        }
       }
 
       rebuildJump(visibleDates, newest);
@@ -456,8 +562,20 @@
       }
       setHidden(emptyEl, shownItems !== 0);
       setHidden(resetBtn, !filtered);
+      if (fromUser) clearNotice();
 
       syncUrl();
+      if (fromUser && newest) {
+        syncDayContext(newest);
+        writeDayUrl(newest, false);
+      }
+      if (fromUser) {
+        var panelEl = document.querySelector(".filters[data-facet-filters]") || statusEl;
+        if (panelEl) {
+          try { panelEl.scrollIntoView({ behavior: "smooth", block: "start" }); }
+          catch (e) { panelEl.scrollIntoView(true); }
+        }
+      }
       if (window.DMBShell && window.DMBShell.refresh) window.DMBShell.refresh();
     }
 
@@ -478,7 +596,7 @@
     facets.forEach(function (f) {
       f.sel.addEventListener("change", function () {
         f.state = f.sel.value;
-        applyFilters();
+        applyFilters(true);
       });
     });
     if (resetBtn) {
@@ -487,7 +605,7 @@
           f.state = "";
           f.sel.value = "";
         });
-        applyFilters();
+        applyFilters(true);
       });
     }
 
