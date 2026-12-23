@@ -1,29 +1,46 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Markets — Daily Market Brief</title>
 {% include "partials/head.j2" %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9"></script>
+<script>(function(){try{var t=localStorage.getItem('dmb_theme');if(t==='dark'||(t===null&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+<style>
+{% include "partials/v7/base.css.j2" %}
+{% include "partials/v7/collection.css.j2" %}
+</style>
+<style>
+.collection-page .zoom-btn.active{color:var(--on-accent)}
+.collection-page #markets-body .desk{scroll-margin-top:calc(var(--topbar-h,56px) + 60px)}
+.collection-page .skel-title,.collection-page #markets-body .desk > h2.skel-title{margin:0 0 10px;padding:0 0 8px;border-bottom:1px solid var(--rule-2)}
+.collection-page .chart-card .cc-na{height:auto;min-height:104px;margin-top:8px;padding:12px 14px;border:1px dashed var(--rule-2);border-radius:10px;background:var(--paper);display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.45;font-size:12.5px;color:var(--ink-soft)}
+.collection-page .mkt-ctx-note{display:inline-flex;align-items:center;background:var(--tint-gold);border:1px solid var(--rule);border-radius:999px;padding:1px 9px;font-size:11.5px;font-weight:600;color:var(--ink);white-space:nowrap}
+.collection-page .mkt-ctx-note[hidden]{display:none}
+.markets-chart-banner{margin:0 0 16px}
+</style>
 </head>
 <body>
 <div class="reading-bar" id="reading-bar" aria-hidden="true"></div>
-{% set is_markets = true %}
-{% include "partials/sidebar.j2" %}
-
-<div class="content">
-  <header class="masthead">
-    <div class="kicker">Daily Market Brief</div>
-    <h1>Markets</h1>
-    <div class="generated">Key indicators — up to 10 years of daily history · updated {{ generated_at|e }}<span class="session-badge" id="session-badge"></span></div>
+{% set active_page = 'markets' %}
+{% include "partials/v7/topbar.j2" %}
+{% include "partials/v7/section_nav.j2" %}
+<main class="page collection-page" data-page="markets" id="main-content" tabindex="-1">
+  <header class="edition-head collection-head">
+    <div>
+      <div class="eyebrow">Markets &amp; macro</div>
+      <h1 class="edition-title">Markets</h1>
+      <div class="edition-sub"><span>Key indicators — up to 10 years of daily history</span><span class="sep">·</span><span>Updated {{ generated_at|e }}</span><span class="mkt-ctx-note" id="mkt-ctx-note" title="Context date from the brief you were reading; Markets shows continuous latest indicator series, not historical daily snapshots." hidden></span><span class="session-badge" id="session-badge"></span></div>
+    </div>
   </header>
 
   <div id="markets-body">
-    {% for _ in range(5) %}
-    <section class="desk">
-      <h2 class="skel-title">&nbsp;</h2>
+    {% for _ in range(3) %}
+    <section class="desk skeleton">
+      <h2 class="skel-title"><span class="skel-bar" style="display:block;width:180px;height:20px;margin:0 0 6px"></span></h2>
       <div class="chart-grid">
-        {% for _ in range(4) %}
+        {% for _ in range(3) %}
         <div class="chart-card skeleton">
           <div class="skel-bar"></div>
           <div class="skel-bar short"></div>
@@ -37,14 +54,30 @@
   </div>
 
   <footer class="colophon">
-    Daily Market Brief — generated automatically from public news feeds and market data. For information only; not investment advice.
+    <span>Daily Market Brief — generated automatically from public news feeds and market data. For information only; not investment advice.</span>
+    <span><a class="col-link" data-ctx-brief-link href="{{ base }}/index.html">Daily brief</a> · <a class="col-link" href="{{ base }}/autopilot.html">Outlook Autopilot</a></span>
   </footer>
-</div>
-
-{% include "partials/core.js.j2" %}
+</main>
+{% include "partials/v7/overlays.j2" %}
+<script>
+{% include "partials/v7/shell.js.j2" %}
+</script>
+<script>
+{% include "partials/v7/collection.js.j2" %}
+</script>
 <script>
 (function () {
   var base = {{ base|tojson }};
+  (function initMktCtxNote() {
+    var el = document.getElementById("mkt-ctx-note");
+    if (!el) return;
+    var latestDate = {{ (dates[0].date if dates else page_date)|tojson }};
+    var ctx = (window.DMBShell && window.DMBShell.getContextDate) ? window.DMBShell.getContextDate() : latestDate;
+    if (ctx && ctx !== latestDate) {
+      el.textContent = "Brief context " + ctx + " · charts show latest closes";
+      el.hidden = false;
+    }
+  })();
   var UP = "#0d9d6c", DOWN = "#d13438";
   var CHART_FONT = "'Source Sans 3', 'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif";
   // Trailing-point windows for the zoom buttons (10y max) and the x-axis
@@ -55,12 +88,70 @@
     // Month/year ticks anchor to the 1st trading day of the month/year.
     "1M":  { step: 5,   fmt: "day",   mode: "step" },   // ~1 week between ticks
     "3M":  { step: 1,   fmt: "month", mode: "month" },  // every month
-    "1Y":  { step: 2,   fmt: "my",    mode: "month" },  // every 2 months
+    "1Y":  { step: 3,   fmt: "my",    mode: "month" },  // quarterly month ticks
     "5Y":  { step: 1,   fmt: "year",  mode: "year" },   // every year
     "10Y": { step: 2,   fmt: "year",  mode: "year" }    // every 2 years
   };
   var DEFAULT_ZOOM = "1Y";
   var charts = [];
+
+  function chartPalette() {
+    if (document.documentElement.getAttribute("data-theme") === "dark") {
+      return {
+        tick: "#b5ad9e",
+        grid: "#35303f",
+        tooltipBg: "rgba(46, 42, 58, 0.97)",
+        tooltipBorder: "#4c4657",
+        tooltipTitle: "#f2cd6b",
+        tooltipBody: "#f6f1e4"
+      };
+    }
+    return {
+      tick: "#6f685b",
+      grid: "#ece5d4",
+      tooltipBg: "rgba(34, 31, 26, 0.94)",
+      tooltipBorder: "#e0d8c6",
+      tooltipTitle: "#e8c352",
+      tooltipBody: "#f6f1e4"
+    };
+  }
+
+  function applyChartTheme() {
+    var pal = chartPalette();
+    charts = charts.filter(function (c) {
+      return c && c.canvas && document.contains(c.canvas);
+    });
+    charts.forEach(function (c) {
+      try {
+        var scales = c.options.scales || {};
+        if (scales.x && scales.x.ticks) scales.x.ticks.color = pal.tick;
+        if (scales.y) {
+          if (scales.y.grid) scales.y.grid.color = pal.grid;
+          if (scales.y.ticks) scales.y.ticks.color = pal.tick;
+        }
+        var tt = c.options.plugins && c.options.plugins.tooltip;
+        if (tt) {
+          tt.backgroundColor = pal.tooltipBg;
+          tt.borderColor = pal.tooltipBorder;
+          tt.borderWidth = 1;
+          tt.titleColor = pal.tooltipTitle;
+          tt.bodyColor = pal.tooltipBody;
+        }
+        c.update("none");
+      } catch (e) {
+        console.warn("Chart theme update failed:", e);
+      }
+    });
+  }
+
+  window.addEventListener("dmb-theme-change", applyChartTheme);
+  if (window.MutationObserver) {
+    var themeObserver = new MutationObserver(function () { applyChartTheme(); });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"]
+    });
+  }
 
   function hexToRgba(hex, alpha) {
     var r = parseInt(hex.slice(1, 3), 16),
@@ -70,8 +161,43 @@
   }
 
   function fmtNum(v, kind) {
-    return v.toLocaleString(undefined, { maximumFractionDigits: 2 })
-      + (kind === "yield" ? "%" : "");
+    if (kind === "yield") {
+      return v.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "%";
+    }
+    if (Math.abs(v) < 20) {
+      return v.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 4 });
+    }
+    return v.toLocaleString(undefined, { maximumFractionDigits: 2 });
+  }
+
+  function niceStep(rawStep) {
+    if (!isFinite(rawStep) || rawStep <= 0) return 1;
+    var mag = Math.pow(10, Math.floor(Math.log10(rawStep)));
+    var mults = [1, 2, 2.5, 5, 10];
+    for (var i = 0; i < mults.length; i++) {
+      if (mults[i] * mag >= rawStep * (1 - 1e-12)) {
+        return parseFloat((mults[i] * mag).toPrecision(12));
+      }
+    }
+    return 10 * mag;
+  }
+
+  function applyNiceScale(chart, yMin, yMax) {
+    if (!chart || !isFinite(yMin) || !isFinite(yMax)) return;
+    var span = yMax - yMin;
+    if (span <= 0) span = Math.max(Math.abs(yMax) * 0.02, 0.01);
+    var step = niceStep(span / 4);
+    var lo = Math.floor(yMin / step + 1e-9) * step;
+    var hi = Math.ceil(yMax / step - 1e-9) * step;
+    if (yMin >= 0) lo = Math.max(0, lo);
+    lo = parseFloat(lo.toPrecision(12));
+    hi = parseFloat(hi.toPrecision(12));
+    if (hi - lo < step) hi = parseFloat((lo + step).toPrecision(12));
+    var y = chart.options.scales.y;
+    y.min = lo;
+    y.max = hi;
+    y.ticks.stepSize = step;
+    y.ticks.maxTicksLimit = 6;
   }
 
   // Decimals for y-axis/tooltip numbers adapt to the visible value span, so
@@ -87,6 +213,20 @@
   function minDecimals(scale) {
     var mag = scale ? Math.max(Math.abs(scale.min), Math.abs(scale.max)) : 0;
     return mag < 10 ? 2 : 0;
+  }
+
+  function tickDecimals(scale) {
+    var step = (scale && scale.chart && scale.chart.options.scales.y.ticks)
+      ? scale.chart.options.scales.y.ticks.stepSize : null;
+    if (step !== null && step !== undefined && isFinite(step) && step > 0) {
+      var dec = 0, scaled = step;
+      while (dec < 6 && Math.abs(scaled - Math.round(scaled)) > 1e-8) {
+        scaled *= 10;
+        dec++;
+      }
+      return Math.min(6, Math.max(minDecimals(scale), dec));
+    }
+    return Math.max(yDecimals(scale), minDecimals(scale));
   }
 
   // Performance-chip helpers (full-series closes).
@@ -109,6 +249,32 @@
     }
     if (prevIdx < 0 || !closes[prevIdx] || !closes[n - 1]) return null;
     return (closes[n - 1] - closes[prevIdx]) / closes[prevIdx] * 100;
+  }
+
+  function appendCardNote(card, text, extraClass) {
+    var na = document.createElement("div");
+    na.className = "cc-na" + (extraClass ? " " + extraClass : "");
+    na.textContent = text;
+    card.appendChild(na);
+  }
+
+  function makeFallbackCard(item) {
+    var card = document.createElement("div");
+    card.className = "chart-card";
+    var head = document.createElement("div");
+    head.className = "cc-head";
+    var name = document.createElement("span");
+    name.className = "cc-name";
+    name.textContent = (item && item.label) || "Indicator";
+    var last = document.createElement("span");
+    last.className = "cc-last";
+    last.textContent = (item && item.last !== null && item.last !== undefined)
+      ? fmtNum(item.last, item.kind) : "n/a";
+    head.appendChild(name);
+    head.appendChild(last);
+    card.appendChild(head);
+    appendCardNote(card, "Chart unavailable — values in the table below");
+    return card;
   }
 
   function makeCard(item) {
@@ -165,44 +331,32 @@
     });
     if (chips.childNodes.length) card.appendChild(chips);
 
-    if (closes.length >= 2) {
-      // Full series is kept on the chart; the default view is DEFAULT_ZOOM.
-      var total = closes.length;
-      var defWin = ZOOM_RANGES[DEFAULT_ZOOM] || 0;
-      var defLo = (defWin > 0 && defWin < total) ? total - defWin : 0;
+    if (closes.length < 2) {
+      appendCardNote(card, (item.last !== null && item.last !== undefined)
+        ? "Insufficient history to chart" : "No data available");
+      return card;
+    }
 
-      var body = document.createElement("div");
-      body.className = "cc-body";
-      var cv = document.createElement("canvas");
-      body.appendChild(cv);
-      card.appendChild(body);
+    if (typeof window.Chart === "undefined") {
+      appendCardNote(card, "Interactive chart unavailable offline — values in the table below", "cc-chart-offline");
+      return card;
+    }
 
-      var bar = document.createElement("div");
-      bar.className = "zoom-bar";
-      Object.keys(ZOOM_RANGES).forEach(function (key) {
-        var b = document.createElement("button");
-        b.type = "button";
-        b.className = "zoom-btn" + (key === DEFAULT_ZOOM ? " active" : "");
-        b.textContent = key;
-        b.setAttribute("aria-pressed", key === DEFAULT_ZOOM ? "true" : "false");
-        b.addEventListener("click", function () {
-          setZoom(chart, key);
-          bar.querySelectorAll(".zoom-btn").forEach(function (x) {
-            var on = x === b;
-            x.classList.toggle("active", on);
-            x.setAttribute("aria-pressed", on ? "true" : "false");
-          });
-        });
-        bar.appendChild(b);
-      });
-      card.appendChild(bar);
+    var pal = chartPalette();
+    var body = document.createElement("div");
+    body.className = "cc-body";
+    var cv = document.createElement("canvas");
+    body.appendChild(cv);
+    card.appendChild(body);
 
-      var chart = new Chart(cv.getContext("2d"), {
+    var chart = null;
+    try {
+      chart = new window.Chart(cv.getContext("2d"), {
         type: "line",
         data: {
-          labels: labels.slice(defLo),
+          labels: labels.slice(),
           datasets: [{
-            data: closes.slice(defLo),
+            data: closes.slice(),
             borderColor: up ? UP : DOWN,
             borderWidth: 1.8,
             pointRadius: 0,
@@ -232,9 +386,11 @@
             legend: { display: false },
             tooltip: {
               displayColors: false,
-              backgroundColor: "rgba(34, 31, 26, .92)",
-              titleColor: "#c9a227",
-              bodyColor: "#f6f1e4",
+              backgroundColor: pal.tooltipBg,
+              borderColor: pal.tooltipBorder,
+              borderWidth: 1,
+              titleColor: pal.tooltipTitle,
+              bodyColor: pal.tooltipBody,
               padding: 10,
               cornerRadius: 6,
               titleFont: { family: CHART_FONT, size: 12 },
@@ -245,7 +401,7 @@
                 },
                 label: function (ctx) {
                   var y = ctx.chart.scales.y;
-                  var decimals = Math.max(yDecimals(y), minDecimals(y));
+                  var decimals = tickDecimals(y);
                   var v = ctx.parsed.y;
                   return v.toLocaleString(undefined, {
                     minimumFractionDigits: decimals,
@@ -264,7 +420,7 @@
                 source: "data",
                 maxRotation: 0,
                 font: { family: CHART_FONT, size: 10.5 },
-                color: "#8d8574",
+                color: pal.tick,
                 padding: 4,
                 // Labels adapt to the active zoom window so ticks never
                 // collapse into repeated month codes (1M) or overlap (10Y).
@@ -295,7 +451,13 @@
                     return mon === "Jan" ? mon + " '" + yy : mon;
                   }
                   if (cfg.fmt === "my") {
-                    return mon + " '" + yy;
+                    // Quarterly labels: anchor the year on the first tick,
+                    // then short month codes ("Dec '25", "Mar", "Jun", "Sep").
+                    var built = this.ticks || [];
+                    if (!built.length || Number(value) === Number(built[0].value)) {
+                      return mon + " '" + yy;
+                    }
+                    return mon;
                   }
                   return yy ? "20" + yy : label;
                 }
@@ -307,16 +469,16 @@
             },
             y: {
               position: "right",
-              grid: { color: "#ece5d4", drawTicks: false },
+              grid: { color: pal.grid, drawTicks: false },
               border: { display: false },
               ticks: {
-                maxTicksLimit: 4,
+                maxTicksLimit: 6,
                 font: { family: CHART_FONT, size: 10.5 },
-                color: "#8d8574",
+                color: pal.tick,
                 padding: 4,
                 callback: function (v) {
-                  var decimals = Math.max(yDecimals(this), minDecimals(this));
-                  return v.toLocaleString(undefined, {
+                  var decimals = tickDecimals(this);
+                  return Number(v).toLocaleString(undefined, {
                     minimumFractionDigits: decimals,
                     maximumFractionDigits: decimals
                   });
@@ -326,43 +488,73 @@
           }
         }
       });
-      charts.push(chart);
-      chart._fullLabels = labels;
-      chart._fullCloses = closes;
-      chart._zoomKey = DEFAULT_ZOOM;
-    } else {
-      var na = document.createElement("div");
-      na.className = "cc-na";
-      na.textContent = "No data available";
-      card.appendChild(na);
+    } catch (err) {
+      console.warn("Chart construction failed:", err);
+      chart = null;
     }
+
+    if (!chart) {
+      if (body.parentNode) body.parentNode.removeChild(body);
+      appendCardNote(card, "Interactive chart unavailable — values in the table below", "cc-chart-offline");
+      return card;
+    }
+
+    charts.push(chart);
+    chart._fullLabels = labels;
+    chart._fullCloses = closes;
+    chart._zoomKey = DEFAULT_ZOOM;
+    setZoom(chart, DEFAULT_ZOOM, true);
+
+    var bar = document.createElement("div");
+    bar.className = "zoom-bar";
+    Object.keys(ZOOM_RANGES).forEach(function (key) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "zoom-btn" + (key === DEFAULT_ZOOM ? " active" : "");
+      b.textContent = key;
+      b.setAttribute("aria-pressed", key === DEFAULT_ZOOM ? "true" : "false");
+      b.addEventListener("click", function () {
+        setZoom(chart, key);
+        bar.querySelectorAll(".zoom-btn").forEach(function (x) {
+          var on = x === b;
+          x.classList.toggle("active", on);
+          x.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+      });
+      bar.appendChild(b);
+    });
+    card.appendChild(bar);
     return card;
   }
 
-  // Slice the chart data to the zoom window (this also re-fits the y-axis
-  // to the visible range) and let afterBuildTicks emit the stepped x labels.
-  function setZoom(chart, key) {
-    chart._zoomKey = key;
+  // Slice the chart data to the zoom window, fit the y-axis to clean nice
+  // steps, and let afterBuildTicks emit the stepped x labels.
+  function setZoom(chart, key, noAnim) {
+    if (!chart || !chart._fullLabels || !chart._fullCloses) return;
+    chart._zoomKey = ZOOM_RANGES.hasOwnProperty(key) ? key : DEFAULT_ZOOM;
     var total = chart._fullLabels.length;
-    var win = ZOOM_RANGES[key] || 0;
+    var win = ZOOM_RANGES[chart._zoomKey] || 0;
     var lo = 0;
     if (win > 0 && win < total) lo = total - win;
     chart.data.labels = chart._fullLabels.slice(lo);
     var closes = chart._fullCloses.slice(lo);
     chart.data.datasets[0].data = closes;
-    // Fit the y-axis tightly to the visible slice: Chart.js's default "nice"
-    // bounds can be far wider than the data (e.g. 4-8 for a 4.8-7.1 series),
-    // which wastes chart height and makes the ticks look coarse.
     var yMin = Infinity, yMax = -Infinity;
     for (var i = 0; i < closes.length; i++) {
-      if (closes[i] < yMin) yMin = closes[i];
-      if (closes[i] > yMax) yMax = closes[i];
+      var v = closes[i];
+      if (typeof v !== "number" || !isFinite(v)) continue;
+      if (v < yMin) yMin = v;
+      if (v > yMax) yMax = v;
     }
-    var span = yMax - yMin;
-    var pad = span > 0 ? span * 0.05 : (yMax !== 0 ? Math.abs(yMax) * 0.005 : 1);
-    chart.options.scales.y.min = yMin - pad;
-    chart.options.scales.y.max = yMax + pad;
-    chart.update();
+    var y = chart.options.scales.y;
+    if (isFinite(yMin) && isFinite(yMax)) {
+      applyNiceScale(chart, yMin, yMax);
+    } else {
+      delete y.min;
+      delete y.max;
+      delete y.ticks.stepSize;
+    }
+    chart.update(noAnim ? "none" : undefined);
   }
 
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
@@ -423,7 +615,7 @@
     if (!n) return;
     var ticks = null;
     if (cfg.mode !== "step") ticks = buildBoundaryTicks(labels, cfg);
-    if (!ticks) {
+    if (!ticks || !ticks.length) {
       // Fixed trading-day spacing (1M) or fallback when labels don't parse.
       ticks = [];
       for (var i = 0; i < n; i += cfg.step) ticks.push({ value: i });
@@ -502,10 +694,17 @@
   function render(data) {
     var host = document.getElementById("markets-body");
     host.innerHTML = "";
-    var groups = data.groups || [];
+    var groups = (data && data.groups) || [];
     if (!groups.length) {
       host.innerHTML = '<p class="empty-note">No indicator data available yet.</p>';
       return;
+    }
+    if (typeof window.Chart === "undefined") {
+      var banner = document.createElement("p");
+      banner.className = "empty-note markets-chart-banner";
+      banner.setAttribute("role", "status");
+      banner.textContent = "Chart library could not be loaded (offline or blocked CDN) — showing latest values and changes in the tables below.";
+      host.appendChild(banner);
     }
     // Progressive: insert one group at a time so the page fills in smoothly
     // instead of stalling on one giant synchronous build.
@@ -513,23 +712,41 @@
       setTimeout(function () {
         var sec = document.createElement("section");
         sec.className = "desk";
-        var h2 = document.createElement("h2");
-        h2.textContent = group.name;
-        sec.appendChild(h2);
-        var asof = groupAsOf(group);
-        if (asof) {
-          var a = document.createElement("div");
-          a.className = "asof";
-          a.textContent = "As of " + asof;
-          sec.appendChild(a);
+        var slug = String(group.name || "group").toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+        sec.id = "mkt-group-" + (slug || "group");
+        try {
+          var h2 = document.createElement("h2");
+          h2.textContent = group.name;
+          sec.appendChild(h2);
+          var asof = groupAsOf(group);
+          if (asof) {
+            var a = document.createElement("div");
+            a.className = "asof";
+            a.textContent = "As of " + asof;
+            sec.appendChild(a);
+          }
+          var grid = document.createElement("div");
+          grid.className = "chart-grid";
+          sec.appendChild(grid);
+          (group.items || []).forEach(function (item) {
+            try {
+              grid.appendChild(makeCard(item));
+            } catch (cardErr) {
+              console.warn("Card render error:", cardErr);
+              grid.appendChild(makeFallbackCard(item));
+            }
+          });
+        } catch (e) {
+          console.warn("Group render error:", e);
         }
-        var grid = document.createElement("div");
-        grid.className = "chart-grid";
-        (group.items || []).forEach(function (item) {
-          grid.appendChild(makeCard(item));
-        });
-        sec.appendChild(grid);
-        sec.appendChild(makeFigures(group));
+        if (!sec.getElementsByTagName("table").length) {
+          try {
+            sec.appendChild(makeFigures(group));
+          } catch (figErr) {
+            console.warn("Figures render error:", figErr);
+          }
+        }
         host.appendChild(sec);
       }, idx * 60);
     });

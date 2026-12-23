@@ -1,27 +1,64 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Economic Calendar — Daily Market Brief</title>
 {% include "partials/head.j2" %}
+<script>(function(){try{var t=localStorage.getItem('dmb_theme');if(t==='dark'||(t===null&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+<style>
+{% include "partials/v7/base.css.j2" %}
+{% include "partials/v7/collection.css.j2" %}
+</style>
+<style>
+.collection-page .econ-day-head{flex:none}
+.collection-page .cal-day-brief{margin:-4px 0 8px;flex:none}
+.collection-page .cal-day-brief:empty{display:none}
+.cal-brief-link{font-size:12px;font-weight:600;color:var(--accent);text-decoration:none}
+.cal-brief-link:hover{text-decoration:underline}
+.collection-page .econ-count{color:var(--ink-soft)}
+.collection-page .econ-cell.selected,.collection-page .econ-cell.has-events.selected,
+[data-theme="dark"] .collection-page .econ-cell.selected,
+[data-theme="dark"] .collection-page .econ-cell.has-events.selected{background:var(--accent);border-color:var(--accent);color:var(--on-accent,#fff)}
+.collection-page .econ-cell.selected .econ-daynum{color:var(--on-accent,#fff)}
+.collection-page .econ-cell.selected .econ-count{color:var(--on-accent,#fff);opacity:.85}
+.collection-page .econ-cell.selected .dot,.collection-page .econ-cell.selected .econ-dots .dot,
+[data-theme="dark"] .collection-page .econ-cell.selected .dot{background:var(--on-accent,#fff);box-shadow:none}
+.collection-page .cal-reset-filter{display:inline-block;margin:2px 0 10px 4px;padding:4px 12px;border:1px solid var(--accent);
+  border-radius:999px;background:var(--card);color:var(--accent);font:600 12px var(--sans);cursor:pointer}
+.collection-page .cal-reset-filter:hover{background:var(--tint-accent)}
+@media (min-width:921px){
+  .collection-page .econ-layout{position:sticky;top:calc(var(--topbar-h,56px) + 50px);align-items:start;z-index:5}
+  .collection-page .econ-day{position:static;max-height:calc(100vh - var(--topbar-h,56px) - 150px);display:flex;flex-direction:column}
+  .collection-page .econ-day #econ-day-list{flex:1 1 auto;min-height:0;overflow-y:auto;padding-right:4px}
+}
+@media (max-width:920px){
+  .collection-page .econ-layout{position:static}
+  .collection-page .econ-day{position:static;max-height:none;scroll-margin-top:calc(var(--topbar-h,56px) + 50px)}
+  .collection-page .econ-day #econ-day-list,.collection-page .econ-day .events-scroll{max-height:none;overflow:visible}
+}
+</style>
+<noscript><style>.econ-toolbar,.econ-layout{display:none!important}</style></noscript>
 </head>
 <body>
 <div class="reading-bar" id="reading-bar" aria-hidden="true"></div>
-{% set is_calendar = true %}
-{% include "partials/sidebar.j2" %}
-
-<div class="content">
-  <header class="masthead">
-    <div class="kicker">Daily Market Brief</div>
-    <h1>Economic Calendar</h1>
-    <div class="generated">Medium &amp; high importance events · times in HKT · updated {{ generated_at|e }}</div>
+{% set active_page = 'calendar' %}
+{% include "partials/v7/topbar.j2" %}
+{% include "partials/v7/section_nav.j2" %}
+<main class="page collection-page" data-page="calendar" id="main-content" tabindex="-1">
+  <header class="edition-head collection-head">
+    <div>
+      <div class="eyebrow">Calendar &amp; central banks</div>
+      <h1 class="edition-title">Economic Calendar</h1>
+      <div class="edition-sub"><span>Medium &amp; high importance events</span><span class="sep">·</span><span>Times in HKT</span><span class="sep">·</span><span>Updated {{ generated_at|e }}</span></div>
+    </div>
   </header>
 
   <div class="econ-toolbar">
     <div class="econ-monthnav">
       <button type="button" class="econ-nav-btn" id="econ-prev" aria-label="Previous month">‹</button>
-      <span class="econ-month-label" id="econ-month-label">{{ current_month|e }}</span>
+      {% set cal_month_names = ['January','February','March','April','May','June','July','August','September','October','November','December'] %}
+      <span class="econ-month-label" id="econ-month-label">{% if current_month and current_month|length == 7 and 1 <= (current_month[5:7]|int) <= 12 %}{{ cal_month_names[(current_month[5:7]|int) - 1] }} {{ current_month[0:4] }}{% else %}{{ current_month|e }}{% endif %}</span>
       <button type="button" class="econ-nav-btn" id="econ-next" aria-label="Next month">›</button>
       <button type="button" class="econ-today-btn" id="econ-today">Today</button>
     </div>
@@ -43,7 +80,8 @@
     </section>
 
     <aside class="econ-day" id="econ-day" aria-label="Selected day events">
-      <div class="econ-day-head" id="econ-day-head">Today</div>
+      <div class="econ-day-head" id="econ-day-head" aria-live="polite">Today</div>
+      <div id="econ-day-brief-link" class="cal-day-brief"></div>
       <div class="econ-day-list" id="econ-day-list"></div>
     </aside>
   </div>
@@ -74,22 +112,51 @@
   </noscript>
 
   <footer class="colophon">
-    Daily Market Brief — generated automatically from public news feeds and market data. For information only; not investment advice.
+    <span>Daily Market Brief — generated automatically from public news feeds and market data. For information only; not investment advice.</span>
+    <span><a class="col-link" data-ctx-brief-link href="{{ base }}/index.html">Daily brief</a> · <a class="col-link" href="{{ base }}/autopilot.html">Outlook Autopilot</a></span>
   </footer>
-</div>
-
-{% include "partials/core.js.j2" %}
+</main>
+{% include "partials/v7/overlays.j2" %}
+<script>
+{% include "partials/v7/shell.js.j2" %}
+</script>
+<script>
+{% include "partials/v7/collection.js.j2" %}
+</script>
 <script>
 (function () {
   var base = {{ base|tojson }};
   var GENERATED_AT = {{ generated_at|tojson }};
-  var TODAY = {{ page_date|tojson }};
-  var MONTHS = {{ months|tojson }};
+  var MONTHS = {{ months|tojson }} || [];
   var START_MONTH = {{ current_month|tojson }};
+  var BRIEF_DATES = {{ dates|default([])|tojson }} || [];
+
+  function hktToday() {
+    try {
+      var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Hong_Kong', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+      var m = {};
+      for (var i = 0; i < parts.length; i++) { if (parts[i].type !== 'literal') m[parts[i].type] = parts[i].value; }
+      return m.year + '-' + m.month + '-' + m.day;
+    } catch (e) { return {{ page_date|tojson }}; }
+  }
+  var TODAY = hktToday();
 
   var MONTH_NAMES = ["January", "February", "March", "April", "May", "June",
                      "July", "August", "September", "October", "November",
                      "December"];
+  var MONTHS_SET = {};
+  for (var mi = 0; mi < MONTHS.length; mi++) MONTHS_SET[MONTHS[mi]] = true;
+  function hasMonth(k) { return Object.prototype.hasOwnProperty.call(MONTHS_SET, k); }
+
+  var briefMap = {};
+  var latestBriefDate = BRIEF_DATES.length && BRIEF_DATES[0] ? BRIEF_DATES[0].date : "";
+  for (var bi = 0; bi < BRIEF_DATES.length; bi++) {
+    if (BRIEF_DATES[bi] && BRIEF_DATES[bi].date) briefMap[BRIEF_DATES[bi].date] = BRIEF_DATES[bi];
+  }
+  function briefUrl(dateStr) {
+    return base + (latestBriefDate === dateStr ? "/index.html" : "/days/" + dateStr + ".html");
+  }
+
   var hkDay = new Intl.DateTimeFormat("en-CA", {
     timeZone: "Asia/Hong_Kong", year: "numeric", month: "2-digit", day: "2-digit"
   });
@@ -98,7 +165,12 @@
   });
 
   var state = { month: START_MONTH, day: TODAY, filter: "all" };
-  var cache = {};          // month -> promise of events (or null)
+  var cache = {};
+  var failedMonths = {};
+  var currentEvents = [];
+  var currentByDay = {};
+  var currentAllByDay = {};
+  var renderSeq = 0;
 
   function pad(n) { return (n < 10 ? "0" : "") + n; }
 
@@ -112,12 +184,40 @@
 
   function monthOf(dateKey) { return dateKey.slice(0, 7); }
 
-  function defaultDay(monthKey) {
-    return monthOf(TODAY) === monthKey ? TODAY : monthKey + "-01";
+  function inMonthBounds(dateKey) {
+    return !!dateKey && /^\d{4}-\d{2}-\d{2}$/.test(dateKey) && hasMonth(monthOf(dateKey));
+  }
+
+  function defaultDay(monthKey, byDay) {
+    if (monthKey === monthOf(TODAY)) return TODAY;
+    if (byDay) {
+      var keys = Object.keys(byDay).sort();
+      if (keys.length) return keys[0];
+    }
+    return monthKey + "-01";
+  }
+
+  function initialTarget() {
+    var paramDate = null;
+    try { paramDate = new URLSearchParams(location.search).get("date"); } catch (e) {}
+    var fallbackM = hasMonth(START_MONTH) ? START_MONTH
+      : (MONTHS.length ? MONTHS[MONTHS.length - 1] : monthOf(TODAY));
+    if (paramDate) {
+      if (inMonthBounds(paramDate)) return { month: monthOf(paramDate), day: paramDate };
+      return { month: fallbackM, day: null };
+    }
+    var hashDate = (location.hash || "").replace(/^#/, "");
+    if (inMonthBounds(hashDate)) return { month: monthOf(hashDate), day: hashDate };
+    var ctxDate = null;
+    try { ctxDate = sessionStorage.getItem("dmb_ctx_date"); } catch (e) {}
+    if (inMonthBounds(ctxDate)) return { month: monthOf(ctxDate), day: ctxDate };
+    if (inMonthBounds(TODAY)) return { month: monthOf(TODAY), day: TODAY };
+    return { month: fallbackM, day: null };
   }
 
   function fetchMonth(monthKey) {
-    if (cache[monthKey]) return cache[monthKey];
+    if (!hasMonth(monthKey)) return Promise.resolve([]);
+    if (Object.prototype.hasOwnProperty.call(cache, monthKey)) return cache[monthKey];
     var url = base + "/data/econ/" + monthKey + ".json?v=" +
               encodeURIComponent(GENERATED_AT);
     cache[monthKey] = fetch(url).then(function (r) {
@@ -126,24 +226,20 @@
     }).then(function (data) {
       return (data && data.events) || [];
     }).catch(function (e) {
-      console.error("Calendar month load failed:", monthKey, e);
-      cache[monthKey] = null;
-      return null;
+      failedMonths[monthKey] = true;
+      console.warn("Calendar month load failed:", monthKey, e && e.message);
+      return [];
     });
     return cache[monthKey];
   }
 
   function loadView(monthKey) {
-    // Three files merged: an event's HKT day can fall in an adjacent UTC month.
-    return Promise.all([
-      fetchMonth(shiftMonth(monthKey, -1)),
-      fetchMonth(monthKey),
-      fetchMonth(shiftMonth(monthKey, 1))
-    ]).then(function (parts) {
-      if (parts[1] === null && parts[0] === null && parts[2] === null) {
-        return null;   // nothing available at all
-      }
-      return [].concat(parts[0] || [], parts[1] || [], parts[2] || []);
+    var keys = [shiftMonth(monthKey, -1), monthKey, shiftMonth(monthKey, 1)]
+      .filter(function (k) { return hasMonth(k); });
+    return Promise.all(keys.map(fetchMonth)).then(function (parts) {
+      var all = [];
+      for (var i = 0; i < parts.length; i++) all = all.concat(parts[i] || []);
+      return all;
     });
   }
 
@@ -152,16 +248,13 @@
     return isNaN(d.getTime()) ? null : hkDay.format(d);
   }
 
-  function filterMatch(ev) {
-    if (state.filter === "all") return true;
-    return String(ev.importance) === state.filter;
-  }
-
-  function eventsForMonth(events, monthKey) {
+  function eventsForMonth(events, monthKey, impFilter) {
+    var f = impFilter === undefined ? state.filter : impFilter;
     var byDay = {};
     events.forEach(function (ev) {
       var day = eventDayKey(ev);
-      if (!day || monthOf(day) !== monthKey || !filterMatch(ev)) return;
+      if (!day || monthOf(day) !== monthKey) return;
+      if (f !== "all" && String(ev.importance) !== f) return;
       (byDay[day] = byDay[day] || []).push(ev);
     });
     Object.keys(byDay).forEach(function (day) {
@@ -170,12 +263,21 @@
     return byDay;
   }
 
+  function syncSelectionUI() {
+    var cells = document.querySelectorAll("#econ-grid .econ-cell[data-date]");
+    for (var i = 0; i < cells.length; i++) {
+      var on = cells[i].getAttribute("data-date") === state.day;
+      cells[i].classList.toggle("selected", on);
+      cells[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+
   function buildGrid(byDay, monthKey) {
     var grid = document.getElementById("econ-grid");
     grid.innerHTML = "";
     var y = parseInt(monthKey.slice(0, 4), 10);
     var m = parseInt(monthKey.slice(5, 7), 10);
-    var firstDow = (new Date(Date.UTC(y, m - 1, 1)).getUTCDay() + 6) % 7; // Mon=0
+    var firstDow = (new Date(Date.UTC(y, m - 1, 1)).getUTCDay() + 6) % 7;
     var days = new Date(Date.UTC(y, m, 0)).getUTCDate();
     var cells = [];
     for (var i = 0; i < firstDow; i++) cells.push(null);
@@ -184,7 +286,7 @@
 
     cells.forEach(function (day) {
       var cell = document.createElement(day ? "button" : "div");
-      if (!day) { cell.className = "econ-cell econ-cell-empty"; grid.appendChild(cell); return; }
+      if (!day) { cell.className = "econ-cell econ-cell-empty"; cell.setAttribute("aria-hidden", "true"); grid.appendChild(cell); return; }
       var dateKey = monthKey + "-" + pad(day);
       var dayEvents = byDay[dateKey] || [];
       cell.type = "button";
@@ -193,10 +295,11 @@
       if (dateKey === TODAY) cell.classList.add("today");
       if (dateKey === state.day) cell.classList.add("selected");
       if (dayEvents.length) cell.classList.add("has-events");
+      cell.setAttribute("aria-pressed", dateKey === state.day ? "true" : "false");
       var high = dayEvents.filter(function (e) { return e.importance === 1; }).length;
       var med = dayEvents.length - high;
       cell.setAttribute("aria-label",
-        dateKey + ": " + dayEvents.length + " event(s)");
+        dateKey + ": " + dayEvents.length + " event(s)" + (dateKey === TODAY ? " (today)" : ""));
       var num = document.createElement("span");
       num.className = "econ-daynum";
       num.textContent = day;
@@ -216,16 +319,13 @@
         count.textContent = dayEvents.length;
         cell.appendChild(count);
       }
-      cell.addEventListener("click", function () {
-        state.day = dateKey;
-        render(monthKey, byDay);
-      });
       grid.appendChild(cell);
     });
   }
 
   function renderDayPanel(byDay) {
     var head = document.getElementById("econ-day-head");
+    var briefWrap = document.getElementById("econ-day-brief-link");
     var list = document.getElementById("econ-day-list");
     var events = byDay[state.day] || [];
     var label = state.day;
@@ -235,12 +335,36 @@
       });
     } catch (e) {}
     head.textContent = label + (state.day === TODAY ? " · Today" : "");
+
+    briefWrap.textContent = "";
+    if (briefMap[state.day]) {
+      var ba = document.createElement("a");
+      ba.className = "cal-brief-link";
+      ba.href = briefUrl(state.day);
+      ba.textContent = "Read " + (briefMap[state.day].label || state.day) + " brief →";
+      briefWrap.appendChild(ba);
+    }
+
+    syncSelectionUI();
     list.innerHTML = "";
     if (!events.length) {
       var note = document.createElement("p");
       note.className = "empty-note";
-      note.textContent = "No medium or high importance events this day.";
+      note.textContent = state.filter === "1"
+        ? "No high importance events this day."
+        : (state.filter === "0"
+          ? "No medium importance events this day."
+          : "No medium or high importance events this day.");
       list.appendChild(note);
+      var unfiltered = currentAllByDay[state.day] || [];
+      if (state.filter !== "all" && unfiltered.length) {
+        var resetBtn = document.createElement("button");
+        resetBtn.type = "button";
+        resetBtn.className = "cal-reset-filter";
+        resetBtn.textContent = "Show all events (" + unfiltered.length + ")";
+        resetBtn.addEventListener("click", function () { applyFilter("all"); });
+        list.appendChild(resetBtn);
+      }
       return;
     }
     var ul = document.createElement("ul");
@@ -284,76 +408,95 @@
     list.appendChild(ul);
   }
 
-  function render(monthKey, byDay) {
-    if (!byDay) {
-      var status = document.getElementById("econ-status");
-      status.textContent = "Loading " + monthKey + "…";
-      loadView(monthKey).then(function (events) {
-        if (events === null) {
-          status.textContent = "Calendar data unavailable — check back after the next daily run.";
-          document.getElementById("econ-grid").innerHTML = "";
-          return;
-        }
-        var built = eventsForMonth(events, monthKey);
-        var total = Object.keys(built).reduce(function (n, k) { return n + built[k].length; }, 0);
-        status.textContent = total
-          ? total + " event(s) this month"
-          : "No medium or high importance events this month.";
-        render(monthKey, built);
-      });
-      return;
-    }
-    var y = parseInt(monthKey.slice(0, 4), 10);
-    var m = parseInt(monthKey.slice(5, 7), 10);
-    document.getElementById("econ-month-label").textContent =
-      MONTH_NAMES[m - 1] + " " + y;
-    document.getElementById("econ-prev").disabled =
-      MONTHS.indexOf(shiftMonth(monthKey, -1)) === -1;
-    document.getElementById("econ-next").disabled =
-      MONTHS.indexOf(shiftMonth(monthKey, 1)) === -1;
-    buildGrid(byDay, monthKey);
-    renderDayPanel(byDay);
+  function updateStatus(byDay) {
+    var total = 0;
+    Object.keys(byDay).forEach(function (k) { total += byDay[k].length; });
+    var status = document.getElementById("econ-status");
+    status.textContent = total
+      ? total + " event(s) this month" + (state.filter !== "all" ? " (filtered)" : "")
+      : (state.filter !== "all"
+        ? "No events matching this filter this month."
+        : "No medium or high importance events this month.");
   }
 
+  function applyFilter(imp) {
+    state.filter = imp;
+    var btns = document.querySelectorAll("#econ-filters .filter-btn");
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute("data-imp") === imp;
+      btns[i].classList.toggle("active", on);
+      btns[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    currentByDay = eventsForMonth(currentEvents, state.month);
+    buildGrid(currentByDay, state.month);
+    renderDayPanel(currentByDay);
+    updateStatus(currentByDay);
+  }
+
+  function renderMonth(monthKey, preferredDay) {
+    if (!hasMonth(monthKey)) return;
+    state.month = monthKey;
+    var seq = ++renderSeq;
+    var y = parseInt(monthKey.slice(0, 4), 10);
+    var m = parseInt(monthKey.slice(5, 7), 10);
+    document.getElementById("econ-month-label").textContent = MONTH_NAMES[m - 1] + " " + y;
+    document.getElementById("econ-prev").disabled = !hasMonth(shiftMonth(monthKey, -1));
+    document.getElementById("econ-next").disabled = !hasMonth(shiftMonth(monthKey, 1));
+    var status = document.getElementById("econ-status");
+    status.textContent = "Loading " + MONTH_NAMES[m - 1] + " " + y + "…";
+    loadView(monthKey).then(function (events) {
+      if (seq !== renderSeq || state.month !== monthKey) return;
+      if (failedMonths[monthKey]) {
+        status.textContent = "Calendar data unavailable for this month — check back after the next daily run.";
+        currentEvents = []; currentByDay = {}; currentAllByDay = {};
+        state.day = preferredDay || (monthKey + "-01");
+        document.getElementById("econ-grid").innerHTML = "";
+        renderDayPanel({});
+        return;
+      }
+      currentEvents = events;
+      currentAllByDay = eventsForMonth(events, monthKey, "all");
+      currentByDay = eventsForMonth(events, monthKey);
+      state.day = preferredDay || defaultDay(monthKey, currentByDay);
+      buildGrid(currentByDay, monthKey);
+      renderDayPanel(currentByDay);
+      updateStatus(currentByDay);
+    });
+  }
+
+  document.getElementById("econ-grid").addEventListener("click", function (e) {
+    var btn = e.target.closest ? e.target.closest(".econ-cell[data-date]") : null;
+    if (!btn) return;
+    state.day = btn.getAttribute("data-date");
+    syncSelectionUI();
+    renderDayPanel(currentByDay);
+    if (window.innerWidth <= 920) {
+      var panel = document.getElementById("econ-day");
+      if (panel && panel.scrollIntoView) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  });
+
   document.getElementById("econ-prev").addEventListener("click", function () {
-    var prev = shiftMonth(state.month, -1);
-    if (MONTHS.indexOf(prev) === -1) return;
-    state.month = prev;
-    state.day = defaultDay(prev);
-    render(state.month);
+    renderMonth(shiftMonth(state.month, -1), null);
   });
   document.getElementById("econ-next").addEventListener("click", function () {
-    var next = shiftMonth(state.month, 1);
-    if (MONTHS.indexOf(next) === -1) return;
-    state.month = next;
-    state.day = defaultDay(next);
-    render(state.month);
+    renderMonth(shiftMonth(state.month, 1), null);
   });
   document.getElementById("econ-today").addEventListener("click", function () {
-    state.month = monthOf(TODAY);
-    state.day = TODAY;
-    render(state.month);
+    if (hasMonth(monthOf(TODAY))) renderMonth(monthOf(TODAY), TODAY);
   });
-  var filters = document.getElementById("econ-filters");
-  filters.addEventListener("click", function (e) {
-    var btn = e.target.closest(".filter-btn");
+  document.getElementById("econ-filters").addEventListener("click", function (e) {
+    var btn = e.target.closest ? e.target.closest(".filter-btn") : null;
     if (!btn) return;
-    state.filter = btn.dataset.imp;
-    Array.prototype.forEach.call(filters.querySelectorAll(".filter-btn"), function (b) {
-      var on = b === btn;
-      b.classList.toggle("active", on);
-      b.setAttribute("aria-pressed", on ? "true" : "false");
-    });
-    render(state.month);
+    applyFilter(btn.getAttribute("data-imp"));
   });
 
   if (MONTHS.length === 0) {
     document.getElementById("econ-status").textContent =
       "No calendar data stored yet — check back after the next daily run.";
   } else {
-    if (MONTHS.indexOf(state.month) === -1) state.month = MONTHS[MONTHS.length - 1];
-    state.day = defaultDay(state.month);
-    render(state.month);
+    var init = initialTarget();
+    renderMonth(init.month, init.day);
   }
 })();
 </script>

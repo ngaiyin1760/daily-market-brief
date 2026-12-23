@@ -13,11 +13,26 @@ last-close dates and sparklines), "Also moving" metrics, an upcoming
 calendar line and the three macro cards. A Quick read / Full edition toggle
 reveals every story grouped by desk (AI in Asset Management, AI Investments &
 Earnings, AI Research & Evaluation, Models & Developer Tools, Chips & AI
-Infrastructure, Repo Radar, plus Macro & markets). A Library modal links to the
-other collections (Markets, Research & blogs, Repo Radar, Calendar, Search,
-Archive, Saved, Outlook Autopilot), and a Saved drawer bookmarks items using
-the same `dmb_saved` store as the Archive page. Dark mode, reading progress and
-same-day re-run idempotency are preserved.
+Infrastructure, Repo Radar, plus Macro & markets). A persistent section tab bar
+under the top bar links every page to Brief, Markets, Research & blogs,
+Repo Radar, Calendar, Search, and Saved archive, and a Library modal links to the
+same collections plus Saved and Outlook Autopilot. All pages — the latest brief,
+every historical `days/*.html` edition, and all collection pages — share the same
+v7 shell (`templates/partials/v7/`): top bar with date picker and reading-status
+dots, Library modal with the current section highlighted, Saved drawer, Saved
+archive page backed by the shared `dmb_saved` store, dark mode, and Firebase sync.
+Edition context carries over within a tab on every collection page: the Brief tab,
+Library's "Back to the brief you're reading" row and colophon brief links return to
+the brief you were reading. On Research & blogs and Repo Radar the matching day's
+section opens too, `#day-jump` / `‹` `›` / date popover step through days in place
+(`?date=YYYY-MM-DD` and `#day-YYYY-MM-DD` deep links supported), and `‹` `›` on
+other collections step through brief editions. Brief links deep-link into
+`markets.html`, `calendar.html?date=YYYY-MM-DD`, `repo-radar.html#day-YYYY-MM-DD`
+and `analytics.html#day-YYYY-MM-DD` (falling back to the collection root when a
+given date has no collection history). Search accepts `?q=` and links each result
+back to its source brief or collection day; keyword search runs locally without
+fetching embeddings, and semantic mode falls back to keyword results with a clear
+notice when the proxy/AI service is unreachable.
 
 Daily pages are static HTML in `docs/` hosted on GitHub Pages and regenerated
 by GitHub Actions. News summaries use the Google Gemini API (free tier); without
@@ -25,11 +40,13 @@ a key the generator falls back to built-in heuristics. An optional Gemini
 editorial call polishes the lead paragraph and analyst question, falling back
 to deterministic copy.
 
-Run `python generate.py --check` to validate outputs. To re-render archived
-editions in the new layout offline (no network, no model calls), run
-`python generate.py --rebuild-from 2026-12-01`; it rebuilds `docs/days/` for
-dates >= the given date from archived day JSON + histories and refreshes
-`docs/index.html` from the latest edition.
+Run `python generate.py --check` as part of a daily run to validate outputs. To
+re-render archived editions in the v7 layout offline (no network, no model calls),
+run `python generate.py --rebuild-from 2026-08-01` (or any start date); it rebuilds
+`docs/days/` for dates >= the given date from archived day JSON + histories and
+refreshes `docs/index.html` and all collection pages. To re-render only the seven
+collection pages offline without touching day pages or histories, run
+`python generate.py --rebuild-collections`.
 
 
 
@@ -78,14 +95,15 @@ the model (default `gemini-3.1-flash-lite`).
   shown). Sources are ranked by tier — Tier 1 → 2 → 3 → unranked — and tier
   outranks timeliness (see `NEWS_SOURCES.md`), pulls
   up to 10 years of daily closes per ticker via yfinance (US 2Y yield from
-  FRED), and renders `templates/dashboard.html.j2` into `docs/`.
+  FRED), and renders `templates/brief_v7.html.j2` into `docs/`.
   It also scans the blogs in `analytics_sources.md` (feed auto-discovery +
   article-text extraction; captures only posts published in the last 24 hours
   and summarizes them with AI, 3–5 bullets per post, grouped by blog), and
   picks 5 trending GitHub repos per the topics in `repo_radar.md`
   (trendshift.io velocity ranking primary, GitHub Search API fallback, one
   Gemini curation call), rendering both
-  `analytics.html` and `repo-radar.html`. The rendered Analytics page carries
+  `analytics.html` and `repo-radar.html`. The rendered Research & blogs page
+  (`analytics.html`) carries
   two correlated filters over that day history — **Source** (blog) and
   **Importance** (1–5★), each option labelled with its count, both applied
   together — with a Reset button, a live match count, an empty state ("No
@@ -103,8 +121,8 @@ the model (default `gemini-3.1-flash-lite`).
   standalone page per day), `docs/markets.html` (all indicator charts +
   figures with 10y history and zoom buttons, driven by
   `docs/data/indicators.json`), `docs/archive.html` (saved stories),
-  `docs/manifest.json` (date list used by the sidebar on every page, so old
-  pages automatically see new days), and `docs/data/YYYY-MM-DD.json` (raw
+  `docs/manifest.json` (date list used by the edition date picker / Editions
+  popover on every page, so pages automatically see new days), and `docs/data/YYYY-MM-DD.json` (raw
   structured data for debugging — including a `run_health` block that records
   how the run degraded on a thin day: short/empty categories, repeats refused,
   Bing-fallback categories, extraction and publisher-link coverage; indicator

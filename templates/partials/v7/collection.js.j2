@@ -1,0 +1,496 @@
+(function () {
+  // ---------- Live market session badge (approximate hours, HKT) ----------
+  // DST handled roughly: US & UK use summer hours Apr-Oct. Sessions:
+  // Tokyo 08:00-14:00, Hong Kong 09:30-16:00, London 15:00-23:30 (BST) /
+  // 16:00-00:30 (GMT), New York 21:30-04:00 (EDT) / 22:30-05:00 (EST).
+  var sessionEl = document.getElementById("session-badge");
+  if (sessionEl) {
+    var nowUtc = new Date();
+    var utcDay = nowUtc.getUTCDay();
+    var hktMin = ((nowUtc.getUTCHours() + 8) % 24) * 60
+      + nowUtc.getUTCMinutes();
+    var month = nowUtc.getUTCMonth() + 1;
+    var usSummer = month >= 4 && month <= 10;
+    var ukSummer = month >= 4 && month <= 10;
+    function openIn(s, e) {
+      if (s <= e) return hktMin >= s && hktMin <= e;
+      return hktMin >= s || hktMin <= e;
+    }
+    var open = [];
+    if (utcDay !== 0 && utcDay !== 6) {
+      if (openIn(8 * 60, 14 * 60)) open.push("Tokyo");
+      if (openIn(570, 16 * 60)) open.push("Hong Kong");
+      if (openIn((ukSummer ? 15 : 16) * 60, (ukSummer ? 23 : 0) * 60 + 30)) {
+        open.push("London");
+      }
+      if (openIn((usSummer ? 21 : 22) * 60 + 30,
+                 (usSummer ? 4 : 5) * 60)) {
+        open.push("New York");
+      }
+    }
+    sessionEl.textContent = open.length
+      ? open.join(" · ") + " open" : "Markets closed";
+  }
+
+  // ---------- Repo image graceful fallback (error doesn't bubble) ----------
+  function handleBrokenRepoImg(img) {
+    if (!img || img.classList.contains("is-broken")) return;
+    img.classList.add("is-broken");
+    var note = document.createElement("div");
+    note.className = "repo-img-fallback";
+    note.setAttribute("role", "img");
+    var alt = img.alt && img.alt !== "alt text" ? img.alt : "";
+    note.setAttribute("aria-label", alt ? ("Preview unavailable: " + alt) : "Preview image unavailable");
+    note.textContent = "Preview image unavailable";
+    if (img.parentNode) img.parentNode.insertBefore(note, img.nextSibling);
+  }
+  document.addEventListener("error", function (ev) {
+    var img = ev.target;
+    if (img && img.tagName === "IMG" && img.classList && img.classList.contains("repo-img")) {
+      handleBrokenRepoImg(img);
+    }
+  }, true);
+  (function checkBrokenImgsNow() {
+    var imgs = document.querySelectorAll("img.repo-img");
+    for (var i = 0; i < imgs.length; i++) {
+      if (imgs[i].complete && imgs[i].naturalWidth === 0) handleBrokenRepoImg(imgs[i]);
+    }
+  })();
+
+  // ---------- Day context sync + deep links (Analytics & Repo Radar) ----------
+  // Keeps one story across: open day-group(s), #day-jump select, topbar date +
+  // read dot + arrows, Brief tab link, Library/Colophon brief links, URL state
+  // and sessionStorage.dmb_ctx_date.
+  var dayGroupsList = Array.prototype.slice.call(
+    document.querySelectorAll("details.day-group[data-day]"));
+  var hasDayGroups = dayGroupsList.length > 0;
+  var dayJumpSel = document.getElementById("day-jump");
+  var noticeEl = null;
+
+  function setNotice(msg) {
+    if (!noticeEl) {
+      noticeEl = document.createElement("div");
+      noticeEl.className = "day-context-note";
+      noticeEl.setAttribute("role", "status");
+      var statusEl = document.getElementById("filter-status");
+      if (statusEl && statusEl.parentNode) {
+        statusEl.parentNode.insertBefore(noticeEl, statusEl.nextSibling);
+      } else if (dayGroupsList.length && dayGroupsList[0].parentNode) {
+        dayGroupsList[0].parentNode.insertBefore(noticeEl, dayGroupsList[0]);
+      }
+    }
+    noticeEl.textContent = msg;
+  }
+
+  function clearNotice() {
+    if (noticeEl && noticeEl.parentNode) noticeEl.parentNode.removeChild(noticeEl);
+    noticeEl = null;
+  }
+
+  function ensureSomeDayOpen() {
+    for (var i = 0; i < dayGroupsList.length; i++) {
+      var d = dayGroupsList[i];
+      if (!d.hasAttribute("hidden")) { d.open = true; return; }
+    }
+  }
+
+  function setSelectValue(sel, val) {
+    if (!sel) return;
+    for (var i = 0; i < sel.options.length; i++) {
+      if (sel.options[i].value === val) { sel.value = val; return; }
+    }
+  }
+
+  function writeDayUrl(date, push) {
+    try {
+      var params = new URLSearchParams(location.search);
+      params.set("date", date);
+      var url = location.pathname + "?" + params.toString() + "#day-" + date;
+      if (push) history.pushState(null, "", url);
+      else history.replaceState(null, "", url);
+    } catch (e) {}
+  }
+
+  function syncDayContext(date) {
+    setSelectValue(dayJumpSel, date);
+    if (window.DMBShell && window.DMBShell.setContextDate) {
+      window.DMBShell.setContextDate(date);
+    }
+  }
+
+  function openDayById(id, opts) {
+    opts = opts || {};
+    if (!id || id.indexOf("day-") !== 0) return false;
+    var date = id.slice(4);
+    var el = document.getElementById(id);
+    if (!el || !el.classList || !el.classList.contains("day-group") || el.hasAttribute("hidden")) {
+      if (opts.notifyMissing) {
+        var mainEl = document.querySelector(".collection-page[data-page]");
+        var pageName = mainEl ? mainEl.getAttribute("data-page") : "";
+        var noun = pageName === "repo_radar" ? "repo picks" : "blog digest entries";
+        setNotice("No " + noun + " for " + date + " in this collection — showing the latest available day.");
+        ensureSomeDayOpen();
+      }
+      return false;
+    }
+    clearNotice();
+    if (opts.closeOthers !== false) {
+      for (var i = 0; i < dayGroupsList.length; i++) dayGroupsList[i].open = (dayGroupsList[i] === el);
+    } else {
+      el.open = true;
+    }
+    if (opts.syncState !== false) syncDayContext(date);
+    if (opts.updateUrl) writeDayUrl(date, !!opts.pushUrl);
+    if (opts.scroll !== false) {
+      var behavior = opts.smooth === false ? "instant" : "smooth";
+      try {
+        el.scrollIntoView({ behavior: behavior, block: "start" });
+      } catch (e) {
+        el.scrollIntoView(true);
+      }
+    }
+    return true;
+  }
+
+  function urlDayParam() {
+    try {
+      var h = /^#day-(\d{4}-\d{2}-\d{2})$/.exec(location.hash || "");
+      if (h) return h[1];
+      var d = new URLSearchParams(location.search).get("date");
+      if (d && /^\d{4}-\d{2}-\d{2}$/.test(d)) return d;
+    } catch (e) {}
+    return "";
+  }
+
+  if (hasDayGroups) {
+    window.DMBOpenDay = function (date) {
+      if (!openDayById("day-" + date, {
+        scroll: true, smooth: true, closeOthers: true,
+        syncState: true, updateUrl: true, pushUrl: true, notifyMissing: false
+      })) {
+        ensureSomeDayOpen();
+        return false;
+      }
+      return true;
+    };
+
+    if (dayJumpSel) {
+      dayJumpSel.addEventListener("change", function () {
+        window.DMBOpenDay(dayJumpSel.value);
+      });
+    }
+
+    // Opening a day bar directly updates indicators/links to that day without
+    // yanking scroll position or collapsing other days the user expanded.
+    dayGroupsList.forEach(function (det) {
+      var sum = det.querySelector("summary");
+      if (!sum) return;
+      sum.addEventListener("click", function () {
+        setTimeout(function () {
+          if (det.open && !det.hasAttribute("hidden")) {
+            var date = det.getAttribute("data-day");
+            if (date) { syncDayContext(date); writeDayUrl(date, false); }
+          }
+        }, 0);
+      });
+    });
+
+    function openFromUrl(notify) {
+      var d = urlDayParam();
+      if (!d) return false;
+      return openDayById("day-" + d, {
+        scroll: true, smooth: false, closeOthers: true,
+        syncState: true, updateUrl: false, notifyMissing: notify
+      });
+    }
+
+    // Initial day: explicit ?date= / #day- deep link wins; otherwise follow
+    // remembered brief context (when this collection covers that date).
+    if (!openFromUrl(true)) {
+      var ctx = "";
+      try { ctx = sessionStorage.getItem("dmb_ctx_date") || ""; } catch (e) {}
+      if (ctx && document.getElementById("day-" + ctx)) {
+        openDayById("day-" + ctx, {
+          scroll: true, smooth: false, closeOthers: true,
+          syncState: true, updateUrl: false
+        });
+      }
+    }
+
+    window.addEventListener("popstate", function () { openFromUrl(false); });
+    window.addEventListener("hashchange", function () { openFromUrl(false); });
+  }
+
+  // ---------- Facet filters (generic, any number of facets) ----------
+  // One engine behind the Analytics (Source x Importance) and Repo Radar
+  // (Category x Language x Stars) histories. A page opts in with a
+  // .filters[data-facet-filters] panel: each facet is a select[data-facet] in
+  // that panel, each card carries data-facet-item + data-facet-<name>, and
+  // each card group carries data-facet-group. Facets are discovered from the
+  // markup, so the same code runs with two or three of them.
+  (function () {
+    var panel = document.querySelector(".filters[data-facet-filters]");
+    if (!panel) return;   // every other page keeps its plain markup
+    var itemNoun = panel.getAttribute("data-item-noun") || "item";
+    var groupNoun = panel.getAttribute("data-group-noun") || "group";
+    var facetSels = Array.prototype.slice.call(
+      panel.querySelectorAll("select[data-facet]"));
+    if (!facetSels.length) return;
+
+    var jumpSel = document.getElementById("day-jump");
+    var statusEl = document.getElementById("filter-status");
+    var emptyEl = document.getElementById("filter-empty");
+    var resetBtn = document.getElementById("filter-reset");
+
+    function pluralWord(n, noun) {
+      if (n === 1) return noun;
+      if (/[^aeiou]y$/i.test(noun)) return noun.slice(0, -1) + "ies";
+      return noun + "s";
+    }
+    function plural(n, noun) { return n + " " + pluralWord(n, noun); }
+
+    var facets = facetSels.map(function (sel) {
+      return {
+        name: sel.getAttribute("data-facet"),
+        sel: sel,
+        anyLabel: sel.getAttribute("data-any-label") || "All",
+        suffix: sel.getAttribute("data-option-suffix") || "",
+        state: ""
+      };
+    });
+
+    var days = Array.prototype.slice.call(
+      document.querySelectorAll("details.day-group[data-day]"));
+    var groups = Array.prototype.slice.call(
+      document.querySelectorAll("[data-facet-group]"));
+    var items = Array.prototype.slice.call(
+      document.querySelectorAll("[data-facet-item]"));
+
+    function setHidden(el, hide) {
+      if (!el) return;
+      if (hide) el.setAttribute("hidden", "");
+      else el.removeAttribute("hidden");
+    }
+
+    function anyActive() {
+      for (var i = 0; i < facets.length; i++) {
+        if (facets[i].state) return true;
+      }
+      return false;
+    }
+
+    var metas = items.map(function (el) {
+      var vals = {};
+      facets.forEach(function (f) {
+        vals[f.name] = el.getAttribute("data-facet-" + f.name) || "";
+      });
+      var day = el.closest ? el.closest("details.day-group[data-day]") : null;
+      var group = el.closest ? el.closest("[data-facet-group]") : null;
+      return {
+        el: el, vals: vals,
+        dayIdx: day ? days.indexOf(day) : -1,
+        groupIdx: group ? groups.indexOf(group) : -1
+      };
+    });
+
+    // Snapshot the rendered day-meta text and jump options so unfiltered
+    // state restores exactly what was server-rendered.
+    var dayMeta = days.map(function (day) {
+      var el = day.querySelector(".day-meta");
+      return { el: el, text: el ? el.textContent : "" };
+    });
+    var jumpOpts = [];
+    if (jumpSel) {
+      Array.prototype.forEach.call(jumpSel.options, function (o) {
+        jumpOpts.push({ value: o.value, text: o.textContent });
+      });
+    }
+
+    function matches(meta, skip) {
+      for (var i = 0; i < facets.length; i++) {
+        var f = facets[i];
+        if (f !== skip && f.state && meta.vals[f.name] !== f.state) return false;
+      }
+      return true;
+    }
+
+    function correlatedCounts() {
+      var out = facets.map(function () { return {}; });
+      metas.forEach(function (meta) {
+        facets.forEach(function (f, i) {
+          if (!matches(meta, f)) return;
+          var v = meta.vals[f.name];
+          out[i][""] = (out[i][""] || 0) + 1;
+          out[i][v] = (out[i][v] || 0) + 1;
+        });
+      });
+      return out;
+    }
+
+    // Labels only: never drop an option the user already picked.
+    function updateOptionLabels(counts) {
+      facets.forEach(function (f, i) {
+        Array.prototype.forEach.call(f.sel.options, function (o) {
+          var n = counts[i][o.value] || 0;
+          o.textContent = o.value === ""
+            ? f.anyLabel + " (" + n + ")"
+            : o.value + f.suffix + " (" + n + ")";
+        });
+        f.sel.value = f.state;
+      });
+    }
+
+    function rebuildJump(visibleDates, newest) {
+      if (!jumpSel) return;
+      var keep = jumpSel.value;
+      while (jumpSel.options.length) jumpSel.remove(0);
+      jumpSel.disabled = false;
+      if (!visibleDates.length) {
+        var emptyOpt = document.createElement("option");
+        emptyOpt.value = "";
+        emptyOpt.textContent = "No matching days";
+        jumpSel.appendChild(emptyOpt);
+        jumpSel.value = "";
+        jumpSel.disabled = true;
+        return;
+      }
+      if (anyActive()) {
+        visibleDates.slice().sort().reverse().forEach(function (date) {
+          var opt = document.createElement("option");
+          opt.value = date;
+          opt.textContent = date;
+          jumpSel.appendChild(opt);
+        });
+      } else {
+        jumpOpts.forEach(function (o) {
+          var opt = document.createElement("option");
+          opt.value = o.value;
+          opt.textContent = o.text;
+          jumpSel.appendChild(opt);
+        });
+      }
+      if (keep) jumpSel.value = keep;
+      if (!jumpSel.value) {
+        jumpSel.value = anyActive()
+          ? (newest || "")
+          : (jumpOpts.length ? jumpOpts[0].value : "");
+      }
+    }
+
+    function syncUrl() {
+      try {
+        var params = new URLSearchParams(location.search);
+        facets.forEach(function (f) { params.delete(f.name); });
+        facets.forEach(function (f) {
+          if (f.state) params.set(f.name, f.state);
+        });
+        var qs = params.toString();
+        history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + (location.hash || ""));
+      } catch (e) {}   // file:// documents refuse this
+    }
+
+    function applyFilters() {
+      var filtered = anyActive();
+      var counts = correlatedCounts();
+      var shownItems = 0, shownDays = 0, newest = null;
+      var visibleDates = [];
+      var dayItems = [], dayGroups = [], groupShown = [];
+      var i;
+      for (i = 0; i < days.length; i++) {
+        dayItems.push(0);
+        dayGroups.push({});
+      }
+      for (i = 0; i < groups.length; i++) groupShown.push(false);
+
+      metas.forEach(function (meta) {
+        var ok = matches(meta, null);
+        setHidden(meta.el, !ok);
+        if (!ok) return;
+        shownItems++;
+        if (meta.groupIdx >= 0) groupShown[meta.groupIdx] = true;
+        if (meta.dayIdx >= 0) {
+          dayItems[meta.dayIdx]++;
+          if (meta.groupIdx >= 0) dayGroups[meta.dayIdx][meta.groupIdx] = 1;
+        }
+      });
+
+      groups.forEach(function (g, gi) { setHidden(g, !groupShown[gi]); });
+      days.forEach(function (day, di) {
+        var n = dayItems[di];
+        setHidden(day, n === 0);
+        if (n === 0) day.open = false;
+        if (dayMeta[di].el) {
+          dayMeta[di].el.textContent = filtered
+            ? plural(n, itemNoun) + " · " + plural(Object.keys(dayGroups[di]).length, groupNoun)
+            : dayMeta[di].text;
+        }
+        if (n > 0) {
+          var date = day.getAttribute("data-day") || "";
+          shownDays++;
+          visibleDates.push(date);
+          if (newest === null || date > newest) newest = date;
+        }
+      });
+
+      // Open the newest matching day when filtering leaves every day closed,
+      // so filtering never lands on a seemingly empty page.
+      var anyOpen = false;
+      days.forEach(function (day) {
+        if (!day.hasAttribute("hidden") && day.open) anyOpen = true;
+      });
+      if (!anyOpen && newest) {
+        var target = document.getElementById("day-" + newest);
+        if (target) target.open = true;
+      }
+
+      rebuildJump(visibleDates, newest);
+      updateOptionLabels(counts);
+
+      var desc = facets.map(function (f) {
+        return f.state ? f.state + f.suffix : f.anyLabel;
+      }).join(" · ");
+      if (statusEl) {
+        statusEl.textContent = shownItems === 0
+          ? desc + " — no matching " + pluralWord(0, itemNoun)
+          : desc + " — " + plural(shownItems, itemNoun) + " across " + plural(shownDays, "day");
+      }
+      setHidden(emptyEl, shownItems !== 0);
+      setHidden(resetBtn, !filtered);
+
+      syncUrl();
+      if (window.DMBShell && window.DMBShell.refresh) window.DMBShell.refresh();
+    }
+
+    (function seedFromUrl() {
+      var params;
+      try { params = new URLSearchParams(location.search); } catch (e) { return; }
+      facets.forEach(function (f) {
+        var want = params.get(f.name) || "";
+        if (!want) return;
+        var known = false;
+        Array.prototype.forEach.call(f.sel.options, function (o) {
+          if (o.value && o.value === want) known = true;
+        });
+        f.state = known ? want : "";
+      });
+    })();
+
+    facets.forEach(function (f) {
+      f.sel.addEventListener("change", function () {
+        f.state = f.sel.value;
+        applyFilters();
+      });
+    });
+    if (resetBtn) {
+      resetBtn.addEventListener("click", function () {
+        facets.forEach(function (f) {
+          f.state = "";
+          f.sel.value = "";
+        });
+        applyFilters();
+      });
+    }
+
+    applyFilters();
+  })();
+})();

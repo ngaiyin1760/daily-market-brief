@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Outlook Autopilot — Daily Market Brief</title>
 {% include "partials/head.j2" %}
+<script>(function(){try{var t=localStorage.getItem('dmb_theme');if(t==='dark'||(t===null&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
 <style>
   .ap-card {
     background: var(--card);
@@ -126,19 +127,66 @@
     .ap-pill { font-size: 12px; }
   }
 </style>
+<style>
+{% include "partials/v7/base.css.j2" %}
+{% include "partials/v7/collection.css.j2" %}
+</style>
+<style>
+html:not([data-theme="dark"]) .collection-page .ap-pill.ok{color:#0b6e4f}
+html:not([data-theme="dark"]) .collection-page .ap-badge.keep{color:#0b6e4f}
+.collection-page .ap-refresh-btn,.collection-page .ap-refresh-btn:hover,.collection-page .ap-refresh-btn:focus{color:var(--on-accent,#fff)}
+.collection-page .ap-card code,.collection-page .ap-foot code{padding:1px 4px}
+.collection-page .ap-pattern{margin:2px 6px 2px 0;display:inline-block}
+.ap-time-hkt{font-style:normal}
+.ap-stale-tag{display:inline-block;margin:2px 2px 2px 8px;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:700;background:var(--tint-gold);color:var(--amber);vertical-align:middle}
+.collection-page .edition-sub{gap:5px 10px}
+.collection-page .edition-sub .sep{display:none}
+html:not([data-theme="dark"]) .collection-page .ap-stale-tag{color:#92400e}
+.ap-stale-tag[hidden]{display:none!important}
+.ap-refresh-feedback{display:block;margin-top:10px;font-size:12.5px;line-height:1.5;color:var(--ink-soft);max-width:720px}
+.ap-refresh-feedback:empty{display:none}
+.collection-page .ap-t-addr3 th:nth-child(1){width:26%}
+.collection-page .ap-t-addr3 th:nth-child(2){width:34%}
+.collection-page .ap-t-addr2 th:nth-child(1){width:40%}
+@media (max-width:560px){
+  .collection-page table.ap-table.ap-t-addr3,.collection-page table.ap-table.ap-t-addr2{table-layout:fixed}
+  .collection-page .ap-t-addr3 th:nth-child(1){width:23%}
+  .collection-page .ap-t-addr3 th:nth-child(2){width:55%}
+  .collection-page .ap-t-addr3 th:nth-child(3){width:22%}
+  .collection-page .ap-t-addr3 td{overflow-wrap:break-word;word-break:normal;padding:7px 5px 7px 0;font-size:12px}
+  .collection-page .ap-t-addr3 td.ap-addr{font-size:10.5px;letter-spacing:-.2px;line-height:1.5;overflow-wrap:normal;word-break:normal}
+  .collection-page .ap-t-addr3 td.ap-name{font-size:12px}
+  .collection-page .ap-t-addr3 td.ap-notes{font-size:11px;line-height:1.4;overflow-wrap:break-word;word-break:normal}
+  .collection-page .ap-t-addr2 th:nth-child(1){width:62%}
+  .collection-page .ap-t-addr2 th:nth-child(2){width:38%}
+  .collection-page .ap-t-addr2 td.ap-addr{font-size:11px;letter-spacing:-.2px;line-height:1.5;overflow-wrap:normal;word-break:normal}
+  .collection-page .ap-t-addr2 .ap-badge.learned{white-space:normal;line-height:1.3;font-size:10.5px;padding:2px 7px}
+}
+</style>
 </head>
+{% macro email_wbr(addr) -%}
+{{- addr|email_wbr -}}
+{%- endmacro %}
 <body>
 <div class="reading-bar" id="reading-bar" aria-hidden="true"></div>
-{% set is_autopilot = true %}
-{% include "partials/sidebar.j2" %}
-
-<div class="content">
-  <header class="masthead">
-    <div class="kicker">Outlook Autopilot</div>
-    <h1>Email Rules</h1>
-    <div class="generated">
-      {% if autopilot_rules %}Updated {{ autopilot_rules.updated }}{% else %}Not yet synced — run scripts/sync_autopilot.py{% endif %}
-      &middot; source of truth: <code style="background:rgba(246,241,228,.14);border-radius:4px;padding:1px 6px;">outlook-autopilot/rules/auto_mark_list.md</code>
+{% set active_page = 'autopilot' %}
+{% set page_date = page_date|default('') %}
+{% set dates = dates|default([]) %}
+{% include "partials/v7/topbar.j2" %}
+{% include "partials/v7/section_nav.j2" %}
+<main class="page collection-page" data-page="autopilot" id="main-content" tabindex="-1">
+  <header class="edition-head collection-head">
+    <div>
+      <div class="eyebrow">Utilities · Email triage</div>
+      <h1 class="edition-title">Outlook Autopilot</h1>
+      <div class="edition-sub">
+        {% if autopilot_rules %}
+        {% set upd_iso = autopilot_rules.updated[:10] ~ 'T' ~ autopilot_rules.updated[11:16] ~ ':00Z' %}
+        <span>Auto-read list, whitelist and token health</span><span class="sep">·</span><span>Updated {% if autopilot_rules.updated|length >= 16 %}<time class="ap-time-hkt" datetime="{{ upd_iso|e }}" data-iso="{{ upd_iso|e }}">{{ autopilot_rules.updated|e }}</time>{% else %}{{ autopilot_rules.updated|e }}{% endif %}</span><span class="sep">·</span><span>Source of truth: <code style="background:rgba(67, 56, 202, .07);border-radius:4px;padding:1px 6px;">outlook-autopilot/rules/auto_mark_list.md</code></span>
+        {% else %}
+        <span>Auto-read list, whitelist and token health</span><span class="sep">·</span><span>Not yet synced — run scripts/sync_autopilot.py</span>
+        {% endif %}
+      </div>
     </div>
   </header>
 
@@ -147,6 +195,8 @@
     <h3>Token health &amp; sign-in</h3>
     <p class="ap-sub">Google sign-ins expire roughly weekly — click below to refresh them (one browser sign-in per account, everything else is automatic).</p>
     <a class="ap-refresh-btn" href="outlook-autopilot:refresh-tokens">&#10227; Refresh sign-ins</a>
+    <p class="ap-foot">Launches a local helper on a PC with the Outlook Autopilot protocol handler installed. On other devices, run <code>python scripts/sync_autopilot.py</code> locally, then commit <code>data/autopilot_rules.json</code>.</p>
+    <span class="ap-refresh-feedback" aria-live="polite"></span>
   </div>
   <div class="ap-card">
     <p class="ap-learned-empty">No autopilot data yet. Run <code>scripts/sync_autopilot.py</code> in the daily-market-brief folder and commit <code>data/autopilot_rules.json</code>.</p>
@@ -156,14 +206,15 @@
   <div class="ap-card">
     <h3>Token health &amp; sign-in</h3>
     <p class="ap-sub">Google sign-ins expire roughly weekly. One click below re-opens the sign-in for each Gmail account and updates everything automatically.</p>
-    {% set ts = autopilot_rules.token_status %}
-    {% if ts %}
+  {% set ts = autopilot_rules.token_status %}
+  {% set n_accounts = (ts.accounts if ts and ts.accounts else {})|length %}
+    {% if ts and ts.accounts and ts.finished_at %}
     <p style="margin:0 0 6px;">
       {% for label, rec in ts.accounts.items() %}
       <span class="ap-pill {{ rec.status if rec.status in ['ok','failed'] else 'unknown' }}">{{ label }}: {{ rec.status }}</span>
       {% endfor %}
     </p>
-    <p class="ap-sub" style="margin-bottom:8px;">Last sweep: {{ ts.finished_at }}
+    <p class="ap-sub" style="margin-bottom:8px;">Last sweep: <time class="ap-time-hkt" datetime="{{ ts.finished_at|e }}" data-iso="{{ ts.finished_at|e }}" data-sweep-age="1">{{ ts.finished_at|e }}</time><span class="ap-stale-tag" hidden></span>
       {%- set failed = ts.accounts.items() | selectattr('1.status', 'equalto', 'failed') | list -%}
       {% if failed %} &middot; <strong style="color:#b02a2a;">{{ failed | map(attribute=0) | join(', ') }} needs re-sign-in — click the button below.</strong>{% endif %}
     </p>
@@ -171,20 +222,21 @@
     <p class="ap-sub" style="margin-bottom:8px;">No sweep data yet — the button below still works.</p>
     {% endif %}
     <a class="ap-refresh-btn" href="outlook-autopilot:refresh-tokens">&#10227; Refresh sign-ins</a>
-    <p class="ap-foot">Opens a window on this PC; a browser tab appears for each Google account (2 sign-ins total). Nothing else to do — new tokens are saved and uploaded for you.</p>
+    <p class="ap-foot">Launches a local helper on a PC with the Outlook Autopilot protocol handler installed; a browser tab appears for each Google account ({{ n_accounts }} sign-in{{ 's' if n_accounts != 1 else '' }} total). New tokens are saved and uploaded for you. On any other device, run <code>python scripts/sync_autopilot.py</code> locally and commit the updated <code>data/autopilot_rules.json</code> file.</p>
+    <span class="ap-refresh-feedback" aria-live="polite"></span>
   </div>
 
   <div class="ap-card">
     <h3>Auto-mark as read — exact senders <span class="ap-count">{{ autopilot_rules.auto_read_exact | length }}</span></h3>
     <p class="ap-sub">Emails from these addresses are marked read automatically on arrival.</p>
-    <table class="ap-table">
-      <thead><tr><th style="width:26%">Sender</th><th style="width:34%">Address</th><th>Notes</th></tr></thead>
+    <table class="ap-table ap-t-addr3">
+      <thead><tr><th>Sender</th><th>Address</th><th>Notes</th></tr></thead>
       <tbody>
       {% for s in autopilot_rules.auto_read_exact %}
       <tr>
         <td class="ap-name">{{ s.name or "—" }}</td>
-        <td class="ap-addr">{{ s.address }}</td>
-        <td class="ap-notes">{{ s.notes }}</td>
+        <td class="ap-addr">{{ email_wbr(s.address) }}</td>
+        <td class="ap-notes">{{ (s.notes or '')|replace('`', '') }}</td>
       </tr>
       {% endfor %}
       </tbody>
@@ -193,10 +245,10 @@
 
   <div class="ap-card">
     <h3>Auto-mark as read — patterns <span class="ap-count">{{ autopilot_rules.auto_read_patterns | length }}</span></h3>
-    <p class="ap-sub">Any email whose sender address or subject matches is marked read (covers <code class="ap-pattern">noreply</code>, <code class="ap-pattern">no-reply</code>, <code class="ap-pattern">no_reply</code>…).</p>
+    <p class="ap-sub">Emails whose sender or subject contains any of these patterns are marked read automatically.</p>
     <p>
       {% for p in autopilot_rules.auto_read_patterns %}
-      <span class="ap-pattern">{{ p }}</span>{% if not loop.last %} &nbsp; {% endif %}
+      <span class="ap-pattern">{{ p }}</span>
       {% endfor %}
     </p>
   </div>
@@ -205,12 +257,12 @@
     <h3>Learned by the AI <span class="ap-count">{{ autopilot_rules.learned | length }}</span></h3>
     <p class="ap-sub">Senders you batch-marked as read without opening (3 silent-marks) — auto-added by the autopilot.</p>
     {% if autopilot_rules.learned %}
-    <table class="ap-table">
-      <thead><tr><th style="width:40%">Address</th><th>Origin</th></tr></thead>
+    <table class="ap-table ap-t-addr2">
+      <thead><tr><th>Address</th><th>Origin</th></tr></thead>
       <tbody>
       {% for a in autopilot_rules.learned %}
       <tr>
-        <td class="ap-addr">{{ a }}</td>
+        <td class="ap-addr">{{ email_wbr(a) }}</td>
         <td><span class="ap-badge learned">learned automatically</span></td>
       </tr>
       {% endfor %}
@@ -224,24 +276,74 @@
   <div class="ap-card">
     <h3>Whitelist — always keep unread <span class="ap-count">{{ autopilot_rules.whitelist | length }}</span></h3>
     <p class="ap-sub">Never marked, never learned — these always stay unread for manual review.</p>
-    <table class="ap-table">
-      <thead><tr><th style="width:26%">Sender</th><th style="width:34%">Address</th><th>Notes</th></tr></thead>
+    <table class="ap-table ap-t-addr3">
+      <thead><tr><th>Sender</th><th>Address</th><th>Notes</th></tr></thead>
       <tbody>
       {% for s in autopilot_rules.whitelist %}
       <tr>
         <td class="ap-name">{{ s.name or "—" }}</td>
-        <td class="ap-addr">{{ s.address }}</td>
-        <td class="ap-notes">{{ s.notes }}</td>
+        <td class="ap-addr">{{ email_wbr(s.address) }}</td>
+        <td class="ap-notes">{{ (s.notes or '')|replace('`', '') }}</td>
       </tr>
       {% endfor %}
       </tbody>
     </table>
   </div>
 
-  <p class="ap-foot">Reversal: mark an auto-marked email as unread and that sender is instantly un-learned. To refresh this page after rules change: <code>python scripts/sync_autopilot.py</code>, then commit.</p>
+  <p class="ap-foot">Reversal: mark an auto-marked email as unread and that sender is instantly un-learned. To refresh this page after rules change, run <code>python scripts/sync_autopilot.py</code> and commit the updated data file.</p>
   {% endif %}
-</div>
 
-{% include "partials/core.js.j2" %}
+  <footer class="colophon">
+    <span>Daily Market Brief — generated automatically from public news feeds and market data. For information only; not investment advice.</span>
+    <span><a class="col-link" data-ctx-brief-link href="{{ base }}/index.html">Back to Daily brief</a></span>
+  </footer>
+</main>
+
+{% include "partials/v7/overlays.j2" %}
+<script>
+{% include "partials/v7/shell.js.j2" %}
+</script>
+<script>
+{% include "partials/v7/collection.js.j2" %}
+</script>
+<script>
+(function () {
+  var timeEls = document.querySelectorAll(".ap-time-hkt[data-iso]");
+  var dtf = null;
+  try {
+    dtf = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Hong_Kong", year: "numeric", month: "short",
+      day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false
+    });
+  } catch (e) {}
+  for (var i = 0; i < timeEls.length; i++) {
+    var el = timeEls[i];
+    var iso = el.getAttribute("data-iso");
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) continue;
+    if (!el.getAttribute("title")) el.setAttribute("title", iso);
+    if (dtf) {
+      try { el.textContent = dtf.format(d) + " HKT"; } catch (e2) {}
+    }
+    if (el.getAttribute("data-sweep-age") !== null) {
+      var ageDays = (Date.now() - d.getTime()) / 86400000;
+      var stale = el.parentNode ? el.parentNode.querySelector(".ap-stale-tag") : null;
+      if (ageDays > 7 && stale) {
+        stale.textContent = Math.floor(ageDays) + "d old — sign-ins may need refresh";
+        stale.hidden = false;
+      }
+    }
+  }
+  var refreshBtns = document.querySelectorAll(".ap-refresh-btn");
+  for (var j = 0; j < refreshBtns.length; j++) {
+    refreshBtns[j].addEventListener("click", function () {
+      var parent = this.parentNode;
+      var fb = parent ? parent.querySelector(".ap-refresh-feedback") : null;
+      if (!fb) fb = document.querySelector(".ap-refresh-feedback");
+      if (fb) fb.textContent = "Launching local helper… If nothing opened, this device doesn't have the outlook-autopilot protocol installed — use scripts/sync_autopilot.py instead.";
+    });
+  }
+})();
+</script>
 </body>
 </html>

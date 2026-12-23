@@ -1,21 +1,35 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Repo Radar — Daily Market Brief</title>
 {% include "partials/head.j2" %}
+<script>(function(){try{var t=localStorage.getItem('dmb_theme');if(t==='dark'||(t===null&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+<style>
+{% include "partials/v7/base.css.j2" %}
+{% include "partials/v7/collection.css.j2" %}
+</style>
 </head>
 <body>
 <div class="reading-bar" id="reading-bar" aria-hidden="true"></div>
-{% set is_repo_radar = true %}
-{% include "partials/sidebar.j2" %}
-
-<div class="content">
-  <header class="masthead">
-    <div class="kicker">Daily Market Brief</div>
-    <h1>Repo Radar</h1>
-    <div class="generated">5 trending GitHub repos · finance/tech weighted · never repeated across days · updated {{ generated_at|e }}</div>
+{% set active_page = 'repo_radar' %}
+{% set page_date = page_date|default('') %}
+{% set dates = dates|default([]) %}
+{% set gen_label = gen_label|default(generated_at|default('')) %}
+{% include "partials/v7/topbar.j2" %}
+{% include "partials/v7/section_nav.j2" %}
+<main class="page collection-page" data-page="repo_radar" id="main-content" tabindex="-1">
+  <header class="edition-head collection-head">
+    <div>
+      <div class="eyebrow">Open-source picks</div>
+      <h1 class="edition-title">Repo Radar</h1>
+      <div class="edition-sub">
+        <span>Daily GitHub picks — finance/tech weighted, never repeated across days</span>
+        <span class="sep">·</span>
+        <span>Updated {{ generated_at|e }}</span>
+      </div>
+    </div>
   </header>
 
   {% if days %}
@@ -57,8 +71,8 @@
     <summary class="day-bar">
       <svg class="day-chevron" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span class="day-date">{{ d.date|e }}</span>
-      {% if loop.first %}<span class="day-tag">Today</span>{% endif %}
-      <span class="day-meta">{{ d.repo_count }} repo(s) · {{ d.categories|length }} category(s)</span>
+      {% if loop.first %}<span class="day-tag">Latest</span>{% endif %}
+      <span class="day-meta">{{ d.repo_count }} {{ 'repo' if d.repo_count == 1 else 'repos' }} · {{ d.categories|length }} {{ 'category' if d.categories|length == 1 else 'categories' }}</span>
     </summary>
     <div class="day-body">
       {% for c in d.categories %}
@@ -68,12 +82,12 @@
         <article class="repo-card" data-facet-item data-facet-category="{{ c.name|e }}" data-facet-language="{{ repo.language|e }}" data-facet-stars="{{ repo.star_tier|e }}">
           <div class="rc-head">
             <span class="chip">{{ repo.language|e }}</span>
-            <span class="chip stars">{{ repo.stars }}★</span>
+            <span class="chip stars">{{ ("{:,}".format(repo.stars) if repo.stars is number else repo.stars) }}★</span>
           </div>
           <h3><a href="{{ repo.url|e }}" target="_blank" rel="noopener">{{ repo.name|e }}</a></h3>
           {% if repo.one_liner %}<p class="rc-oneliner">{{ repo.one_liner|e }}</p>{% endif %}
-          {% if repo.img %}<img class="repo-img" src="{{ base }}/data/repo-radar-img/{{ d.date|e }}/{{ repo.img|e }}" alt="{{ repo.img_alt|e }}" loading="lazy">{% endif %}
-          {% if repo.img2 %}<img class="repo-img" src="{{ base }}/data/repo-radar-img/{{ d.date|e }}/{{ repo.img2|e }}" alt="{{ repo.img2_alt|e }}" loading="lazy">{% endif %}
+          {% if repo.img %}<img class="repo-img" src="{{ base }}/data/repo-radar-img/{{ d.date|e }}/{{ repo.img|e }}" alt="{{ (repo.img_alt if repo.img_alt and repo.img_alt != 'alt text' else (repo.name ~ ' preview image'))|e }}" loading="lazy">{% endif %}
+          {% if repo.img2 %}<img class="repo-img" src="{{ base }}/data/repo-radar-img/{{ d.date|e }}/{{ repo.img2|e }}" alt="{{ (repo.img2_alt if repo.img2_alt and repo.img2_alt != 'alt text' else (repo.name ~ ' preview image 2'))|e }}" loading="lazy">{% endif %}
           {% if repo.bullets %}
           <ul class="rc-bullets">
             {% for b in repo.bullets %}<li>{{ b|e }}</li>{% endfor %}
@@ -81,17 +95,18 @@
           {% endif %}
           <div class="bc-footer">
             <div class="bc-url"><a href="{{ repo.url|e }}" target="_blank" rel="noopener">{{ repo.url|e }}</a></div>
-            <button type="button" class="save-btn" aria-label="Save this repo" title="Save this repo"
+            <button type="button" class="save-btn" aria-pressed="false" aria-label="Save this repo" title="Save this repo"
                     data-save-url="{{ repo.url|e }}"
                     data-save-title="{{ repo.name|e }}"
-                    data-save-source="{{ repo.language|e }}"
+                    data-save-source="GitHub"
                     data-save-category="Repo Radar"
                     data-save-rating="0"
                     data-save-date="{{ d.date|e }}">
-              <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
-                <path d="M6.5 2.5h11a1 1 0 0 1 1 1v18l-6.5-4.2-6.5 4.2v-18a1 1 0 0 1 1-1z"
-                      fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true">
+                <path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z"
+                      fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
               </svg>
+              <span class="save-label">Save</span>
             </button>
           </div>
         </article>
@@ -106,10 +121,16 @@
   {% endif %}
 
   <footer class="colophon">
-    Daily Market Brief — generated automatically from public news feeds and market data. For information only; not investment advice.
+    <span>Daily Market Brief — generated automatically from public news feeds and market data. For information only; not investment advice.</span>
+    <span><a class="col-link" data-ctx-brief-link href="{{ base }}/index.html">Daily brief</a> · <a class="col-link" href="{{ base }}/autopilot.html">Outlook Autopilot</a></span>
   </footer>
-</div>
-
-{% include "partials/core.js.j2" %}
+</main>
+{% include "partials/v7/overlays.j2" %}
+<script>
+{% include "partials/v7/shell.js.j2" %}
+</script>
+<script>
+{% include "partials/v7/collection.js.j2" %}
+</script>
 </body>
 </html>

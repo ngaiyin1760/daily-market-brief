@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="../icons/v2/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
 <!-- Firebase compat SDK (deferred): silent cross-device sync; local-only if blocked. -->
 <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -24,20 +24,27 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 :root{
-  --paper:#f7f2e9; --card:#fffdf8; --ink:#221f1a; --ink-soft:#514c42; --muted:#7d7668;
+  --paper:#f7f2e9; --card:#fffdf8; --ink:#221f1a; --ink-soft:#514c42; --muted:#6b6457;
   --rule:#e0d8c6; --rule-2:#ece5d6; --accent:#4338ca; --accent-2:#0f766e; --gold:#c9a227;
-  --green:#0d9d6c; --red:#d13438; --amber:#b45309;
+  --green:#0d9d6c; --green-ink:#0b6e47; --red:#d13438; --amber:#b45309;
   --dot-red:#d13438; --dot-yellow:#e6a700; --dot-green:#0d9d6c;
+  --tl-0:#dc2626; --tl-1:#ea580c; --tl-2:#ca8a04; --tl-3:#65a30d; --tl-4:#0d9d6c;
   --tint-accent:rgba(67,56,202,.06); --tint-gold:rgba(201,162,39,.12);
   --shadow:0 1px 2px rgba(34,31,26,.04), 0 10px 26px rgba(34,31,26,.055);
   --serif:'Playfair Display',Garamond,Cambria,Georgia,serif;
   --sans:'Source Sans 3','Segoe UI',-apple-system,'Helvetica Neue',Arial,sans-serif;
+  --on-accent:#ffffff;
+  color-scheme:light;
 }
 [data-theme="dark"]{
+  --on-accent:#16141d;
+  --green-ink:#34d399;
+  color-scheme:dark;
   --paper:#16141d; --card:#1f1c28; --ink:#ece7db; --ink-soft:#c2bbac; --muted:#9c9485;
   --rule:#35303f; --rule-2:#2a2636; --accent:#8b8df5; --accent-2:#2dd4bf; --gold:#e0b84e;
   --green:#34d399; --red:#f87171; --amber:#fbbf24;
   --dot-red:#f87171; --dot-yellow:#fbbf24; --dot-green:#34d399;
+  --tl-0:#f87171; --tl-1:#fb923c; --tl-2:#facc15; --tl-3:#a3e635; --tl-4:#34d399;
   --tint-accent:rgba(139,141,245,.12); --tint-gold:rgba(224,184,78,.12);
   --shadow:0 1px 2px rgba(0,0,0,.3), 0 12px 30px rgba(0,0,0,.32);
 }
@@ -82,7 +89,7 @@ button{font-family:inherit}
   display:inline-flex;align-items:center;justify-content:center;gap:6px;font:600 12.5px var(--sans);padding:0 11px}
 .icon-btn{width:32px;padding:0}
 .top-btn:hover,.icon-btn:hover{border-color:var(--rule);color:var(--ink);background:var(--rule-2)}
-.count-badge{min-width:18px;height:18px;border-radius:999px;background:var(--accent);color:#fff;font-size:11px;font-weight:700;
+.count-badge{min-width:18px;height:18px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:11px;font-weight:700;
   display:inline-flex;align-items:center;justify-content:center;padding:0 5px}
 .icon-btn .theme-icon{display:none}
 html:not([data-theme="dark"]) .icon-moon{display:block}
@@ -97,7 +104,7 @@ html[data-theme="dark"] .icon-sun{display:block}
 .strip-chip:hover{background:var(--rule-2);color:var(--ink)}
 .strip-chip.is-current{background:var(--tint-accent);border-color:var(--accent);color:var(--accent);font-weight:700}
 .strip-chip .read-dot{width:8px;height:8px}
-.strip-all{margin-left:auto;background:transparent;border-style:dashed;color:var(--ink-soft)}
+.strip-all{position:sticky;right:0;z-index:1;flex:none;margin-left:auto;background:var(--card);border-style:dashed;color:var(--ink-soft);box-shadow:-8px 0 0 0 var(--paper)}
 .edition-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 28px;flex-wrap:wrap;
   padding-bottom:16px;margin-bottom:20px;border-bottom:1px solid var(--rule)}
 .eyebrow,.kicker{font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--accent)}
@@ -115,6 +122,37 @@ html[data-theme="dark"] .icon-sun{display:block}
 .mix-macro{display:block;background:var(--gold)}
 .mix-legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;font-size:11.5px;color:var(--ink-soft);font-weight:600}
 .dot{display:inline-block;width:7px;height:7px;border-radius:50%;flex:none;margin-right:5px;vertical-align:1px}
+
+/* ---------- daily trend box & traffic-light indicators ---------- */
+.tl-c-0{--tc:var(--tl-0)} .tl-c-1{--tc:var(--tl-1)} .tl-c-2{--tc:var(--tl-2)} .tl-c-3{--tc:var(--tl-3)} .tl-c-4{--tc:var(--tl-4)}
+.trend-box{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:13px 16px 14px;margin:0 0 18px;box-shadow:var(--shadow)}
+.trend-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.trend-scale{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:.03em;font-variant-numeric:tabular-nums}
+.trend-scale-dot{display:inline-block;width:7px;height:7px;border-radius:50%}
+.trend-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.trend-cell{display:flex;flex-direction:column;gap:7px;padding:10px 12px;border:1px solid var(--rule-2);border-radius:11px;background:var(--paper);min-width:0}
+.trend-cell-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.trend-name{font-size:12px;font-weight:700;color:var(--ink);line-height:1.25}
+.trend-score{font-size:12px;font-weight:800;color:var(--tc);font-variant-numeric:tabular-nums;white-space:nowrap}
+.trend-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.trend-word{font-size:11px;font-weight:700;color:var(--tc);letter-spacing:.01em}
+.tl-bar{display:inline-flex;align-items:center;gap:5px;padding:4px 7px;border-radius:999px;background:var(--card);border:1px solid var(--rule);flex:none}
+.tl-bar.sm{gap:3px;padding:2px 5px}
+.tl-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--dc-tl,var(--muted));opacity:.22;transition:opacity .15s,box-shadow .15s}
+.tl-bar.sm .tl-dot{width:6px;height:6px}
+.tl-dot.d0{--dc-tl:var(--tl-0)}
+.tl-dot.d1{--dc-tl:var(--tl-1)}
+.tl-dot.d2{--dc-tl:var(--tl-2)}
+.tl-dot.d3{--dc-tl:var(--tl-3)}
+.tl-dot.d4{--dc-tl:var(--tl-4)}
+.tl-dot.is-on{opacity:1;box-shadow:0 0 0 2px color-mix(in srgb,var(--dc-tl) 28%,transparent),0 0 7px color-mix(in srgb,var(--dc-tl) 55%,transparent)}
+.tl-bar.sm .tl-dot.is-on{box-shadow:0 0 0 1.5px color-mix(in srgb,var(--dc-tl) 30%,transparent)}
+.ind-strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.ind-chip{display:inline-flex;align-items:center;gap:5px;padding:3px 7px 3px 8px;border-radius:999px;border:1px solid var(--rule-2);background:var(--paper);font-size:10.5px;line-height:1.2;white-space:nowrap}
+.ind-label{font-weight:700;color:var(--ink-soft)}
+.ind-val{font-weight:800;color:var(--tc);font-variant-numeric:tabular-nums;min-width:16px;text-align:right}
+.also-item .ind-strip,.macro-item .ind-strip,.repo-card .ind-strip{margin-top:9px}
+.item .ind-strip{margin-top:0;margin-bottom:10px}
 
 /* ---------- shared pills / cards ---------- */
 .pill{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;border:1px solid var(--rule);
@@ -196,6 +234,7 @@ html[data-theme="dark"] .icon-sun{display:block}
 .mkt-asof{font-size:10.5px;color:var(--muted);white-space:nowrap}
 .mkt-val{font-size:20px;font-weight:700;letter-spacing:-.2px;font-variant-numeric:tabular-nums;margin-top:4px}
 .mkt-chg{font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:1px}
+.mkt-chg.up,.mm-item em.up{color:var(--green-ink)}
 .up{color:var(--green)} .down{color:var(--red)} .flat{color:var(--muted)}
 .spark{display:block;width:100%;height:36px;margin-top:5px}
 .mkt-card.up .spark{color:var(--green)} .mkt-card.down .spark{color:var(--red)}
@@ -218,16 +257,32 @@ html[data-theme="dark"] .icon-sun{display:block}
 .macro-sum{margin:0;font-size:13.2px;line-height:1.46;color:var(--ink-soft)}
 .macro-item .meta-row{margin-top:auto;padding-top:10px}
 
+/* ---------- AI launches, tools & research (quick read) ---------- */
+.share-chip.launches{background:rgba(219,39,119,.12);color:#be185d}
+[data-theme="dark"] .share-chip.launches{background:rgba(244,114,182,.16);color:#f9a8d4}
+.launches-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.launch-card{background:var(--card);border:1px solid var(--rule);border-top:3px solid #db2777;border-radius:12px;
+  padding:13px 15px;display:flex;flex-direction:column;min-width:0;box-shadow:var(--shadow)}
+.launch-title{font-family:var(--serif);font-weight:700;font-size:17px;line-height:1.24;margin:0 0 7px;overflow-wrap:anywhere;word-break:break-word}
+.launch-title a{text-decoration:none}
+.launch-title a:hover{color:var(--accent)}
+.launch-sum{margin:0;font-size:13.2px;line-height:1.46;color:var(--ink-soft)}
+.launch-note{margin:8px 0 0;padding:1px 0 1px 10px;border-left:2px solid #db2777;font-size:13px;line-height:1.45;color:var(--ink)}
+.launch-card .ind-strip{margin-top:9px}
+.launch-card .meta-row{margin-top:auto;padding-top:10px}
+
 /* ---------- quick CTA ---------- */
 .quick-cta{display:flex;align-items:center;justify-content:space-between;gap:12px 18px;flex-wrap:wrap;margin-top:22px;
   padding:14px 18px;border:1px solid var(--rule);border-radius:14px;background:var(--card)}
 .quick-cta strong{font-family:var(--serif);font-size:17px;font-weight:700}
 .quick-cta span{font-size:13.5px;color:var(--ink-soft)}
-.btn-primary{border:0;border-radius:999px;background:var(--accent);color:#fff;font:700 13px var(--sans);padding:9px 16px;cursor:pointer;white-space:nowrap}
+.btn-primary{border:0;border-radius:999px;background:var(--accent);color:var(--on-accent);font:700 13px var(--sans);padding:9px 16px;cursor:pointer;white-space:nowrap}
 .btn-primary:hover{filter:brightness(1.08)}
 .ghost-btn{border:1px solid var(--rule);background:var(--card);color:var(--ink-soft);border-radius:999px;
   font:600 12.5px var(--sans);padding:7px 13px;cursor:pointer;white-space:nowrap}
 .ghost-btn:hover{background:var(--rule-2);color:var(--ink)}
+.ghost-btn:disabled{opacity:.45;cursor:default;background:var(--card)}
+.ghost-btn:disabled:hover{background:var(--card);color:var(--ink-soft)}
 html[data-view="full"] .quick-cta{display:none}
 html[data-view="quick"] .full-edition{display:none}
 
@@ -276,8 +331,9 @@ html[data-view="quick"] .full-edition{display:none}
 .drawer-backdrop{position:fixed;inset:0;background:rgba(15,12,20,.42);z-index:200;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
 .drawer-backdrop.open{opacity:1;visibility:visible}
 .drawer{position:fixed;top:0;right:0;height:100%;width:min(400px,94vw);z-index:201;background:var(--card);border-left:1px solid var(--rule);
-  box-shadow:-12px 0 40px rgba(0,0,0,.18);transform:translateX(103%);transition:transform .22s ease;display:flex;flex-direction:column}
-.drawer.open{transform:none}
+  box-shadow:-12px 0 40px rgba(0,0,0,.18);transform:translateX(103%);visibility:hidden;
+  transition:transform .22s ease,visibility 0s linear .22s;display:flex;flex-direction:column}
+.drawer.open{transform:none;visibility:visible;transition:transform .22s ease,visibility 0s linear 0s}
 .drawer-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:18px 18px 12px;border-bottom:1px solid var(--rule)}
 .drawer-title{font-family:var(--serif);font-weight:700;font-size:21px;margin:3px 0 0}
 .drawer-body{flex:1;overflow:auto;padding:12px 14px}
@@ -288,9 +344,13 @@ html[data-view="quick"] .full-edition{display:none}
 .saved-title{font-weight:700;font-size:14px;line-height:1.35;text-decoration:none;display:block}
 .saved-title:hover{color:var(--accent)}
 .saved-meta{font-size:11.5px;color:var(--muted);margin-top:3px}
+#saved-list .saved-meta{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.saved-stars{color:#b45309;font-weight:700;letter-spacing:.5px;white-space:nowrap}
+[data-theme="dark"] .saved-stars{color:var(--gold)}
 .saved-remove{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--rule);background:transparent;color:var(--ink-soft);cursor:pointer;font-size:15px;line-height:1}
 .saved-remove:hover{background:var(--rule-2);color:var(--ink)}
 .drawer-foot{padding:12px 18px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.drawer-foot #saved-clear{margin-left:auto}
 .sync-status{font-size:11.5px;line-height:1.35;color:var(--muted);margin-top:4px;min-height:15px}
 .sync-status.sync-status-err{color:var(--red)}
 .sync-status.sync-status-ok{color:var(--green)}
@@ -310,11 +370,12 @@ html[data-view="quick"] .full-edition{display:none}
 /* ---------- library modal ---------- */
 .modal-backdrop{position:fixed;inset:0;background:rgba(15,12,20,.42);z-index:200;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
 .modal-backdrop.open{opacity:1;visibility:visible}
-.library-modal{position:fixed;z-index:201;left:50%;top:50%;width:min(560px,calc(100vw - 28px));max-height:min(720px,calc(100vh - 40px));overflow:auto;
+.library-modal{position:fixed;z-index:201;left:50%;top:50%;width:min(560px,calc(100vw - 28px));max-height:min(720px,calc(100vh - 40px));overflow:hidden;display:flex;flex-direction:column;
   background:var(--card);border:1px solid var(--rule);border-radius:18px;box-shadow:0 24px 70px rgba(0,0,0,.28);padding:20px 22px 18px;
   transform:translate(-50%,-48%) scale(.98);opacity:0;visibility:hidden;transition:opacity .18s,transform .18s}
 .library-modal.open{transform:translate(-50%,-50%) scale(1);opacity:1;visibility:visible}
-.library-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.library-head{display:flex;flex:none;align-items:flex-start;justify-content:space-between;gap:10px}
+.library-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0 -6px;padding:0 6px}
 .library-title{font-family:var(--serif);font-weight:700;font-size:24px;letter-spacing:-.2px;margin:3px 0 0}
 .library-sub{margin:8px 0 4px;font-size:13px;line-height:1.45;color:var(--ink-soft)}
 .lib-group{margin-top:12px}
@@ -333,21 +394,21 @@ html[data-view="quick"] .full-edition{display:none}
 .lib-dots .read-dot{width:7px;height:7px}
 
 /* ---------- editions popover ---------- */
-.popover-backdrop{position:fixed;inset:0;z-index:190;background:transparent;opacity:0;visibility:hidden;transition:opacity .15s,visibility .15s}
+.popover-backdrop{position:fixed;inset:0;z-index:105;background:transparent;opacity:0;visibility:hidden;transition:opacity .15s,visibility .15s}
 .popover-backdrop.open{opacity:1;visibility:visible}
-.date-popover{position:fixed;z-index:191;width:330px;max-height:min(500px,calc(100vh - 88px));background:var(--card);border:1px solid var(--rule);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.22);display:flex;flex-direction:column;overflow:hidden;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .15s,transform .15s,visibility .15s}
-.date-popover.open{opacity:1;visibility:visible;transform:none}
-.dp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px 10px;border-bottom:1px solid var(--rule)}
+.date-popover{position:fixed;z-index:191;width:330px;max-height:min(500px,calc(100vh - 88px));background:var(--card);border:1px solid var(--rule);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.22);display:flex;flex-direction:column;overflow:hidden;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .15s,transform .15s,visibility 0s linear .15s}
+.date-popover.open{opacity:1;visibility:visible;transform:none;transition:opacity .15s,transform .15s,visibility 0s linear 0s}
+.dp-head{display:flex;flex:none;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px 10px;border-bottom:1px solid var(--rule)}
 .dp-title-wrap{display:flex;align-items:center;gap:7px}
 .dp-title{font-family:var(--serif);font-weight:700;font-size:17px;margin:0;letter-spacing:-.1px}
 .dp-total{font-size:11px;font-weight:700;color:var(--muted);background:var(--rule-2);padding:1px 7px;border-radius:999px}
-.dp-filters{display:flex;flex-wrap:wrap;gap:5px;padding:8px 12px;border-bottom:1px solid var(--rule-2);background:var(--paper)}
+.dp-filters{display:flex;flex:none;flex-wrap:wrap;gap:5px;padding:8px 12px;border-bottom:1px solid var(--rule-2);background:var(--paper)}
 .dp-filter{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--rule);background:var(--card);color:var(--ink-soft);font:600 11.5px var(--sans);padding:3px 8px;border-radius:999px;cursor:pointer;line-height:1.3}
 .dp-filter:hover{background:var(--rule-2);color:var(--ink)}
 .dp-filter.is-on{background:var(--tint-accent);border-color:transparent;color:var(--accent)}
 .dp-filter .read-dot{width:7px;height:7px}
 .dp-filter b{font-weight:700;opacity:.8}
-.dp-list{position:relative;flex:1;overflow-y:auto;padding:4px 8px 8px}
+.dp-list{position:relative;flex:1 1 auto;min-height:0;overflow-y:auto;padding:4px 8px 8px}
 .dp-month{position:sticky;top:0;z-index:1;background:var(--card);padding:7px 8px 4px;font-size:10px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
 .dp-row{display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:9px;text-decoration:none;color:var(--ink);font-size:13px;line-height:1.25}
 .dp-row:hover{background:var(--rule-2)}
@@ -359,7 +420,7 @@ html[data-view="quick"] .full-edition{display:none}
 .dp-st{font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap}
 .dp-row.is-current .dp-st{color:var(--accent)}
 .dp-empty{padding:18px 12px;text-align:center;font-size:13px;color:var(--muted)}
-.dp-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-top:1px solid var(--rule);background:var(--paper);font-size:12px;color:var(--ink-soft)}
+.dp-foot{display:flex;flex:none;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-top:1px solid var(--rule);background:var(--paper);font-size:12px;color:var(--ink-soft)}
 .dp-foot .ghost-btn{padding:4px 10px;font-size:11.5px}
 .col-link{color:var(--ink-soft);font-weight:600;text-decoration:none;border-bottom:1px dotted var(--rule)}
 .col-link:hover{color:var(--accent)}
@@ -369,6 +430,7 @@ html[data-view="quick"] .full-edition{display:none}
   .brief-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"lead" "side" "also"}
   .mkt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .macro-list{grid-template-columns:1fr}
+  .launches-grid{grid-template-columns:1fr}
   .desk-desc{margin-left:0;flex-basis:100%}
   .story-grid{grid-template-columns:1fr}
 }
@@ -380,13 +442,15 @@ html[data-view="quick"] .full-edition{display:none}
   .brand-name{font-size:16.5px}
   .top-actions{width:100%;flex-wrap:nowrap;gap:4px;justify-content:space-between}
   .top-btn > span:not(.count-badge){display:none}
-  .top-btn{padding:0 8px;gap:4px;height:30px}
-  .icon-btn{width:30px;height:30px}
+  .top-btn{padding:0 8px;gap:4px;height:32px;flex:none}
+  .icon-btn{width:32px;height:32px;flex:none}
+  .date-nav{flex:none}
+  .view-switch{flex:none}
   .date-arrow{display:none}
   .date-nav{padding:0 2px}
-  .date-trigger{font-size:11.5px;padding:4px 6px;gap:4px}
+  .date-trigger{font-size:11.5px;padding:5px 7px;gap:4px;min-height:28px}
   .date-trigger .read-dot{width:7px;height:7px}
-  .view-btn{padding:4px 8px;font-size:11.5px}
+  .view-btn{padding:5px 9px;font-size:11.5px;min-height:28px}
   .page{padding:12px 14px 60px}
   .edition-strip{padding:0 0 10px;margin-bottom:12px;gap:5px}
   .strip-label{display:none}
@@ -399,6 +463,7 @@ html[data-view="quick"] .full-edition{display:none}
   .also-title{font-size:17.5px;line-height:1.24}
   .item-title{font-size:18px;line-height:1.26}
   .macro-title{font-size:16px}
+  .launch-title{font-size:16.5px}
   .macro-sum{font-size:13.5px;line-height:1.5}
   .save-btn{min-height:32px;padding:5px 10px}
   .drawer{width:100vw;max-width:100vw;border-left:0}
@@ -407,6 +472,11 @@ html[data-view="quick"] .full-edition{display:none}
   .saved-remove{width:34px;height:34px;font-size:17px}
   .edition-head{align-items:flex-start;gap:12px}
   .mix{min-width:0;width:100%}
+  .trend-box{padding:11px 12px 12px;margin-bottom:14px}
+  .trend-grid{grid-template-columns:1fr;gap:7px}
+  .trend-cell{padding:8px 10px;gap:5px}
+  .ind-strip{gap:5px}
+  .ind-chip{font-size:10px;padding:2px 6px 2px 7px}
   .also-item{grid-template-columns:24px minmax(0,1fr);padding:12px 13px}
   .mkt-grid{gap:8px}
   .mkt-val{font-size:18px}
@@ -421,6 +491,18 @@ html[data-view="quick"] .full-edition{display:none}
   .full-edition{scroll-margin-top:112px}
   #edition-root{scroll-margin-top:112px}
 }
+@media(max-width:400px){
+  .topbar-in{padding:7px 10px;gap:6px}
+  .top-actions{width:100%;flex-wrap:nowrap;gap:5px;justify-content:space-between;min-width:0}
+  .date-nav{flex:none}
+  .date-trigger{font-size:10.5px;padding:5px 5px;gap:4px;min-height:26px}
+  .date-trigger-label{max-width:68px;overflow:hidden;text-overflow:ellipsis}
+  .view-switch{flex:none;padding:2px}
+  .view-btn{padding:4px 7px;font-size:11px;min-height:26px}
+  .icon-btn{width:30px;height:30px;flex:none}
+  .top-btn{padding:0 6px;height:30px;flex:none}
+  .count-badge{min-width:16px;height:16px;font-size:10px}
+}
 @media(max-width:380px){
   .topbar-in{padding:7px 10px}
   .brand{gap:7px}
@@ -428,9 +510,9 @@ html[data-view="quick"] .full-edition{display:none}
   .brand-name{font-size:15.5px}
   .top-actions{gap:3px}
   .date-nav{flex:none}
-  .date-trigger{font-size:10.5px;padding:3px 5px;gap:3px}
+  .date-trigger{font-size:10.5px;padding:5px 5px;gap:3px;min-height:26px}
   .date-trigger-label{max-width:66px;overflow:hidden;text-overflow:ellipsis}
-  .view-btn{padding:4px 6px;font-size:10.5px}
+  .view-btn{padding:4px 6px;font-size:10.5px;min-height:26px}
   .top-btn{padding:0 5px;gap:3px}
   .top-btn svg{width:12px;height:12px}
   .count-badge{min-width:16px;height:16px;font-size:10px}
@@ -458,6 +540,72 @@ html[data-view="quick"] .full-edition{display:none}
 @media(prefers-reduced-motion:reduce){
   *{transition:none!important;scroll-behavior:auto!important}
 }
+
+/* ---------- shared v7 shell: section nav ---------- */
+.section-nav-bar{position:sticky;top:var(--topbar-h,56px);z-index:110;background:var(--paper);border-bottom:1px solid var(--rule)}
+@supports (backdrop-filter: blur(8px)){
+  .section-nav-bar{background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(10px)}
+}
+.section-nav{max-width:1140px;margin:0 auto;padding:0 22px;display:flex;align-items:center;gap:22px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.section-nav::-webkit-scrollbar{display:none}
+.sec-tab{position:relative;display:inline-flex;align-items:center;gap:6px;flex:none;padding:11px 1px 10px;font:600 13.5px var(--sans);color:var(--ink-soft);text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent;transition:color .12s,border-color .12s}
+.sec-tab:hover{color:var(--ink)}
+.sec-tab.is-on{color:var(--accent);font-weight:700;border-bottom-color:var(--accent)}
+a.top-btn{text-decoration:none}
+
+/* ---------- shared v7 shell: library current row ---------- */
+.lib-row.is-current{background:var(--tint-accent)}
+.lib-row.is-current strong{color:var(--accent)}
+.lib-row.is-current .lib-arrow{color:var(--accent)}
+
+/* ---------- shared v7 shell: inline collection links ---------- */
+.inline-col-link{font-size:12px;font-weight:600;color:var(--accent);text-decoration:none;white-space:nowrap}
+.inline-col-link:hover{text-decoration:underline}
+.archive-brief-link{font-size:11.5px;font-weight:600;color:var(--accent);text-decoration:none;white-space:nowrap}
+.archive-brief-link:hover{text-decoration:underline}
+.col-link{color:var(--accent);font-weight:600;text-decoration:none;border-bottom:0}
+.col-link:hover{text-decoration:underline}
+
+/* ---------- shared v7 shell: deep links between brief and collections ---------- */
+.zone-link{font-size:12px;font-weight:600;color:var(--accent);text-decoration:none;white-space:nowrap}
+.zone-link:hover{text-decoration:underline}
+.zone-head .zone-link{margin-left:auto}
+.desk-col-link{font-size:12px;font-weight:600;color:var(--accent);text-decoration:none;white-space:nowrap;margin-left:10px}
+@media(max-width:920px){.desk-col-link{margin-left:0}}
+.desk-col-link:hover{text-decoration:underline}
+.desk-head .desk-desc{margin-left:auto}
+.cal-line{display:flex;align-items:baseline;justify-content:space-between;gap:6px 14px;flex-wrap:wrap}
+.cal-text{min-width:0}
+.cal-link{font-size:12px;font-weight:600;color:var(--accent);text-decoration:none;white-space:nowrap;margin-left:auto;flex:none}
+.cal-link:hover{text-decoration:underline}
+a.mkt-card{display:block;text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
+a.mkt-card:hover{border-color:var(--accent)}
+a.mkt-card .mkt-name,a.mkt-card .mkt-val,a.mkt-card .mkt-chg{text-decoration:none}
+
+/* ---------- shared v7 shell: sticky offsets with section nav ---------- */
+.full-edition,.desk-sec,#edition-root,.zone{scroll-margin-top:calc(var(--topbar-h,56px) + 62px)}
+
+@media(max-width:640px){
+  .section-nav{padding:0 14px;gap:16px}
+  .sec-tab{font-size:12.5px;padding:10px 1px 9px}
+}
+
+/* ---------- shared v7 shell: a11y, focus & nav overflow affordances ---------- */
+.skip-link{position:fixed;left:12px;top:8px;z-index:1000;background:var(--card);color:var(--accent);font:700 13px var(--sans);
+  padding:8px 14px;border-radius:8px;border:1px solid var(--accent);box-shadow:var(--shadow);text-decoration:none;
+  transform:translateY(-220%);transition:transform .12s}
+.skip-link:focus{transform:none}
+main:focus{outline:none}
+:where(a,button,summary,input,select,[tabindex]):focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.section-nav-bar{overflow:hidden}
+.section-nav-bar::before,.section-nav-bar::after{content:"";position:absolute;top:0;bottom:1px;width:30px;pointer-events:none;z-index:2;opacity:0;transition:opacity .15s}
+.section-nav-bar::before{left:0;background:linear-gradient(90deg,var(--paper),transparent)}
+.section-nav-bar::after{right:0;background:linear-gradient(270deg,var(--paper),transparent)}
+.section-nav-bar.has-prev::before{opacity:1}
+.section-nav-bar.has-next::after{opacity:1}
+@media(prefers-reduced-motion:reduce){
+  .skip-link,.section-nav-bar::before,.section-nav-bar::after{transition:none}
+}
 </style>
 </head>
 <body>
@@ -475,6 +623,17 @@ html[data-view="quick"] .full-edition{display:none}
 
 
 
+
+
+
+
+
+
+
+
+
+
+<a class="skip-link" href="#edition-root">Skip to content</a>
 <header class="topbar"><div class="topbar-in">
 <a class="brand" href="../index.html" aria-label="Daily Market Brief — latest edition">
 <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 16.5l5-5 3.5 3 7.5-8" stroke="#f2cd6b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 6.5h5v5" stroke="#f2cd6b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -486,44 +645,65 @@ html[data-view="quick"] .full-edition{display:none}
 <button class="date-trigger" id="date-trigger" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="date-popover" aria-label="Choose edition date and view reading status"><span class="read-dot dot-red" data-dot-date="2026-12-13" title="Unread" aria-hidden="true"></span><span class="date-trigger-label">Sun 13 Dec</span><svg class="date-caret" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2.5 4.25L6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <a class="date-arrow" id="date-newer" href="../days/2026-12-14.html" aria-label="Newer edition" title="Newer edition">›</a>
 </div>
+
 <div class="view-switch" role="group" aria-label="Reading view">
 <button class="view-btn is-on" data-view="quick" type="button" aria-pressed="true">Quick read</button>
 <button class="view-btn" data-view="full" type="button" aria-pressed="false">Full edition</button>
 </div>
+
 <button class="top-btn" id="open-library" type="button" aria-label="Open library"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="3" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="14" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="14" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Library</span></button>
 <button class="top-btn" id="open-saved" type="button" aria-label="Open saved stories"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Saved</span><span class="count-badge" id="saved-count-top">0</span></button>
-<button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode"><svg class="theme-icon icon-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0-5v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="theme-icon icon-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.4 5.4 0 0 1-3.77-9.22A8.97 8.97 0 0 0 12 3z" fill="currentColor"/></svg></button>
+<button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle dark mode"><svg class="theme-icon icon-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0-5v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="theme-icon icon-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.4 5.4 0 0 1-3.77-9.22A8.97 8.97 0 0 0 12 3z" fill="currentColor"/></svg></button>
 </div></div></header>
 
-<main class="page" id="edition-root">
+
+<div class="section-nav-bar">
+<nav class="section-nav" aria-label="Sections">
+<a class="sec-tab is-on" data-page="brief" id="nav-brief-link" href="#edition-root" aria-current="page">Brief</a>
+<a class="sec-tab" data-page="markets" href="../markets.html">Markets</a>
+<a class="sec-tab" data-page="analytics" href="../analytics.html">Research &amp; blogs</a>
+<a class="sec-tab" data-page="repo_radar" href="../repo-radar.html">Repo Radar</a>
+<a class="sec-tab" data-page="calendar" href="../calendar.html">Calendar</a>
+<a class="sec-tab" data-page="search" href="../search.html">Search</a>
+<a class="sec-tab" data-page="archive" href="../archive.html">Saved archive</a>
+</nav>
+</div>
+
+<main class="page" id="edition-root" tabindex="-1">
+
+
+
 <nav class="edition-strip" id="edition-strip" aria-label="Recent editions and reading status"></nav>
 <header class="edition-head"><div>
 <div class="eyebrow">Investment AI daily · Sunday</div>
 <h1 class="edition-title">13 December 2026</h1>
-<div class="edition-sub"><span><strong>15</strong> stories</span><span class="sep">·</span><span>3-min quick read</span><span class="sep">·</span><span>Generated 13 Dec 2026, 17:38 HKT</span><span class="sep">·</span><button class="read-pill" id="edition-read-pill" type="button" title="View all editions and reading status"><span class="read-dot dot-red" data-dot-date="2026-12-13" aria-hidden="true"></span><span id="edition-read-text">Unread</span></button></div>
+<div class="edition-sub"><span><strong>17</strong> stories</span><span class="sep">·</span><span>3-min quick read</span><span class="sep">·</span><span>Generated 13 Dec 2026, 17:38 HKT</span><span class="sep">·</span><button class="read-pill" id="edition-read-pill" type="button" title="View all editions and reading status"><span class="read-dot dot-red" data-dot-date="2026-12-13" aria-hidden="true"></span><span id="edition-read-text">Unread</span></button></div>
 </div>
-<div class="mix" aria-label="Edition mix: 80% investment AI, 20% macro">
+<div class="mix" aria-label="Edition mix: 82% investment AI, 18% macro">
 <div class="mix-label">Edition mix</div>
-<div class="mix-bar"><span class="mix-role" style="width:80%"></span><span class="mix-macro" style="width:20%"></span></div>
-<div class="mix-legend"><span><i class="dot" style="background:var(--accent)"></i>80% Investment AI</span><span><i class="dot" style="background:var(--gold)"></i>20% Macro</span></div>
+<div class="mix-bar"><span class="mix-role" style="width:82%"></span><span class="mix-macro" style="width:18%"></span></div>
+<div class="mix-legend"><span><i class="dot" style="background:var(--accent)"></i>82% Investment AI</span><span><i class="dot" style="background:var(--gold)"></i>18% Macro</span></div>
 </div></header>
 
 
+
+
 <div class="brief-grid">
-<article class="lead-card" data-read-sec="lead" data-read-scope="quick" style="--dc:#c026d3">
-<div class="card-top"><span class="kicker">The one thing today</span><span class="pill desk"><i class="dot" style="background:#c026d3"></i>AI in Asset Management</span><span class="pill">Policy &amp; export</span><span class="pill ghost">Reporting</span><span class="rating" title="Role relevance 5 of 5" aria-label="Role relevance 5 out of 5"><span class="stars">★★★★★</span><span class="rnum">5/5</span></span></div>
-<h2 class="lead-title"><a href="https://finance.yahoo.com/markets/stocks/articles/p-500-heading-bear-market-080000500.html" target="_blank" rel="noopener">Is the S&amp;P 500 Heading Into a Bear Market? Bank of America&#39;s 10-Point Checklist Weighs In</a></h2>
-<p class="lead-body">Bank of America strategists report that four of their ten bear market warning indicators are currently flashing red, following a decline of over 10% from the S&amp;P 500&#39;s October record high. While the bank views the current environment as a correction rather than a full bear market, they warn that potential AI budget cuts by cloud providers could reduce S&amp;P 500 earnings by 7% to 8%.</p>
-<div class="meta-row"><a class="src-link" href="https://finance.yahoo.com/markets/stocks/articles/p-500-heading-bear-market-080000500.html" target="_blank" rel="noopener">Yahoo Finance <span class="ext">↗</span></a><span class="sep">·</span><span class="pub">13 Dec, 08:00 UTC</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://finance.yahoo.com/markets/stocks/articles/p-500-heading-bear-market-080000500.html" data-save-title="Is the S&amp;P 500 Heading Into a Bear Market? Bank of America&#39;s 10-Point Checklist Weighs In" data-save-source="Yahoo Finance" data-save-category="AI in Asset Management" data-save-rating="5" data-save-date="2026-12-13"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
+<article class="lead-card" data-read-sec="lead" data-read-scope="quick" style="--dc:#047857">
+<div class="card-top"><span class="kicker">The one thing today</span><span class="pill desk"><i class="dot" style="background:#047857"></i>AI Investments &amp; Earnings</span><span class="pill">Research &amp; blogs</span><span class="pill ghost">Analysis</span><span class="pill ghost">China</span><span class="rating" title="Role relevance 5 of 5" aria-label="Role relevance 5 out of 5"><span class="stars">★★★★★</span><span class="rnum">5/5</span></span></div>
+<h2 class="lead-title"><a href="https://cnevpost.com/2026/12/12/china-summons-gm-other-us-automakers/" target="_blank" rel="noopener">China summons GM and other US automakers, criticizing firms that benefit from ties yet make harmful remarks</a></h2>
+<p class="lead-body">China&#39;s Ministry of Commerce summoned General Motors and other US automakers to discuss the &#39;Connected Vehicle Security Act of 2026,&#39; which aims to restrict Chinese connected vehicle technology in the US. The Chinese government warned US firms against undermining bilateral economic stability, criticizing companies that benefit from Chinese cooperation while simultaneously supporting restrictive trade policies.</p>
+
+<div class="meta-row"><a class="src-link" href="https://cnevpost.com/2026/12/12/china-summons-gm-other-us-automakers/" target="_blank" rel="noopener">CNEVPOST <span class="ext">↗</span></a><span class="sep">·</span><span class="pub">12 Dec, 11:13 UTC</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://cnevpost.com/2026/12/12/china-summons-gm-other-us-automakers/" data-save-title="China summons GM and other US automakers, criticizing firms that benefit from ties yet make harmful remarks" data-save-source="CNEVPOST" data-save-category="AI Investments &amp; Earnings" data-save-rating="5" data-save-date="2026-12-13"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
 </article>
 <div class="side">
 
 <aside class="question-card">
 <div class="kicker">Question to test</div>
-<h3 class="q-title">Where does this fit in your workflow?</h3>
+<h3 class="q-title">What would change your estimate?</h3>
 <dl class="q-list">
-<div class="qrow"><dt>Input</dt><dd>While the bank views the current environment as a correction rather than a full bear market, they warn that potential AI budget cuts by cloud providers could reduce S&amp;P 500 earnings by 7% to 8%.</dd></div>
-<div class="qrow"><dt>Check</dt><dd>Trace where prompts, filings and logs live, then test the workflow on one real research task.</dd></div>
+<div class="qrow"><dt>Input</dt><dd>The Chinese government warned US firms against undermining bilateral economic stability, criticizing companies that benefit from Chinese cooperation while simultaneously supporting restrictive trade policies.</dd></div>
+<div class="qrow"><dt>Check</dt><dd>Compare the claim with the primary filing or dataset, then test how it changes one estimate or exposure.</dd></div>
 <div class="qrow"><dt>Fails if</dt><dd>The source does not support the claim, or the check cannot be reproduced on a representative example.</dd></div>
 </dl>
 </aside>
@@ -534,7 +714,8 @@ html[data-view="quick"] .full-edition{display:none}
 <h3 class="repo-name"><a href="https://github.com/Hithink-Tech-Org/Financial-API" target="_blank" rel="noopener">Hithink-Tech-Org/Financial-API <span class="ext">↗</span></a></h3>
 <p class="repo-desc">Official A-share financial data service providing real-time and historical market data for AI agents and quant research.</p>
 <p class="repo-try"><span class="try-label">10-min test</span>Run its core workflow on one public filing or dataset; note setup time, dependencies and whether the output can be reproduced.</p>
-<div class="meta-row"><span class="pill ghost">HTML · ★ 5,350</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://github.com/Hithink-Tech-Org/Financial-API" data-save-title="Hithink-Tech-Org/Financial-API" data-save-source="GitHub" data-save-category="Repo Radar" data-save-rating="4" data-save-date="2026-12-13"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
+
+<div class="meta-row"><span class="pill ghost">HTML · ★ 5,350</span><a class="inline-col-link" href="../repo-radar.html#day-2026-12-13">All picks →</a><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://github.com/Hithink-Tech-Org/Financial-API" data-save-title="Hithink-Tech-Org/Financial-API" data-save-source="GitHub" data-save-category="Repo Radar" data-save-rating="4" data-save-date="2026-12-13"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
 </article>
 
 </div>
@@ -542,33 +723,36 @@ html[data-view="quick"] .full-edition{display:none}
 <section class="also" data-read-sec="also" data-read-scope="quick" aria-label="Also worth reading">
 <div class="sec-head"><h2 class="sec-title">Also worth reading</h2><span class="sec-meta">3 stories</span></div>
 
-<article class="also-item" style="--dc:#047857">
-<div class="also-num">01</div>
-<div class="also-main">
-<div class="item-meta"><span class="pill desk"><i class="dot" style="background:#047857"></i>AI Investments &amp; Earnings</span><span class="pill">Research &amp; blogs</span><span class="pill ghost">Analysis</span><span class="pill ghost">China</span><span class="rating" title="Role relevance 5 of 5" aria-label="Role relevance 5 out of 5"><span class="stars">★★★★★</span><span class="rnum">5/5</span></span></div>
-<h3 class="also-title"><a href="https://cnevpost.com/2026/12/12/china-summons-gm-other-us-automakers/" target="_blank" rel="noopener">China summons GM and other US automakers, criticizing firms that benefit from ties yet make harmful remarks</a></h3>
-<p class="also-why">The Chinese government warned US firms against undermining bilateral economic stability, criticizing companies that benefit from Chinese cooperation while simultaneously supporting restrictive trade policies.</p>
-<div class="meta-row"><a class="src-link" href="https://cnevpost.com/2026/12/12/china-summons-gm-other-us-automakers/" target="_blank" rel="noopener">CNEVPOST <span class="ext">↗</span></a><span class="sep">·</span><span class="pub">12 Dec, 11:13 UTC</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://cnevpost.com/2026/12/12/china-summons-gm-other-us-automakers/" data-save-title="China summons GM and other US automakers, criticizing firms that benefit from ties yet make harmful remarks" data-save-source="CNEVPOST" data-save-category="AI Investments &amp; Earnings" data-save-rating="5" data-save-date="2026-12-13"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
-</div>
-</article>
-
 <article class="also-item" style="--dc:#7c3aed">
-<div class="also-num">02</div>
+<div class="also-num">01</div>
 <div class="also-main">
 <div class="item-meta"><span class="pill desk"><i class="dot" style="background:#7c3aed"></i>Models &amp; Developer Tools</span><span class="pill">Vendor &amp; platform</span><span class="pill ghost">Reporting</span><span class="rating" title="Role relevance 5 of 5" aria-label="Role relevance 5 out of 5"><span class="stars">★★★★★</span><span class="rnum">5/5</span></span></div>
 <h3 class="also-title"><a href="https://www.mk.co.kr/en/business/12232985" target="_blank" rel="noopener">Task Costs Are One-Tenth of Claude&#39;s... OpenAI&#39;s Bold Bid to Win Back Enterprise Customers</a></h3>
 <p class="also-why">The aggressive pricing strategy follows a 95% plunge in spending by major enterprise clients after the previous model&#39;s release, signaling a critical effort to stabilize revenue and regain market share.</p>
+
 <div class="meta-row"><a class="src-link" href="https://www.mk.co.kr/en/business/12232985" target="_blank" rel="noopener">매일경제 <span class="ext">↗</span></a><span class="sep">·</span><span class="pub">13 Dec, 08:12 UTC</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://www.mk.co.kr/en/business/12232985" data-save-title="Task Costs Are One-Tenth of Claude&#39;s... OpenAI&#39;s Bold Bid to Win Back Enterprise Customers" data-save-source="매일경제" data-save-category="Models &amp; Developer Tools" data-save-rating="5" data-save-date="2026-12-13"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
 </div>
 </article>
 
 <article class="also-item" style="--dc:#0e7490">
-<div class="also-num">03</div>
+<div class="also-num">02</div>
 <div class="also-main">
 <div class="item-meta"><span class="pill desk"><i class="dot" style="background:#0e7490"></i>Chips &amp; AI Infrastructure</span><span class="pill">Policy &amp; export</span><span class="pill ghost">Reporting</span><span class="pill ghost">China</span><span class="rating" title="Role relevance 5 of 5" aria-label="Role relevance 5 out of 5"><span class="stars">★★★★★</span><span class="rnum">5/5</span></span></div>
 <h3 class="also-title"><a href="https://finance.yahoo.com/technology/ai/articles/nvda-amd-avgo-stocks-focus-083050434.html" target="_blank" rel="noopener">NVDA, AMD, AVGO Stocks In Focus As US Closes 3 China AI Chip Loopholes — IO Fund Flags Key Risks</a></h3>
 <p class="also-why">Major chipmakers including Nvidia, AMD, and Broadcom face increased compliance burdens, with foundries like TSMC and Samsung reportedly pausing orders for Chinese customers to align with the new licensing requirements.</p>
+
 <div class="meta-row"><a class="src-link" href="https://finance.yahoo.com/technology/ai/articles/nvda-amd-avgo-stocks-focus-083050434.html" target="_blank" rel="noopener">Yahoo Finance <span class="ext">↗</span></a><span class="sep">·</span><span class="pub">13 Dec, 08:30 UTC</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://finance.yahoo.com/technology/ai/articles/nvda-amd-avgo-stocks-focus-083050434.html" data-save-title="NVDA, AMD, AVGO Stocks In Focus As US Closes 3 China AI Chip Loopholes — IO Fund Flags Key Risks" data-save-source="Yahoo Finance" data-save-category="Chips &amp; AI Infrastructure" data-save-rating="5" data-save-date="2026-12-13"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
+</div>
+</article>
+
+<article class="also-item" style="--dc:#c026d3">
+<div class="also-num">03</div>
+<div class="also-main">
+<div class="item-meta"><span class="pill desk"><i class="dot" style="background:#c026d3"></i>AI in Asset Management</span><span class="pill">Policy &amp; export</span><span class="pill ghost">Reporting</span><span class="rating" title="Role relevance 4 of 5" aria-label="Role relevance 4 out of 5"><span class="stars">★★★★☆</span><span class="rnum">4/5</span></span></div>
+<h3 class="also-title"><a href="https://ceoeconomy.com/article/nvidia-vera-rubin-leasing-us-export-controls" target="_blank" rel="noopener">Nvidia plans to lease Vera Rubin systems to regional clouds to curb chip diversion</a></h3>
+<p class="also-why">This strategy introduces new financial risks for Nvidia, as the company may be forced to absorb depreciation costs if older hardware loses value, while smaller cloud operators face increased capital constraints.</p>
+
+<div class="meta-row"><a class="src-link" href="https://ceoeconomy.com/article/nvidia-vera-rubin-leasing-us-export-controls" target="_blank" rel="noopener">CEO Economy <span class="ext">↗</span></a><span class="sep">·</span><span class="pub">13 Dec, 08:57 UTC</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://ceoeconomy.com/article/nvidia-vera-rubin-leasing-us-export-controls" data-save-title="Nvidia plans to lease Vera Rubin systems to regional clouds to curb chip diversion" data-save-source="CEO Economy" data-save-category="AI in Asset Management" data-save-rating="4" data-save-date="2026-12-13"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
 </div>
 </article>
 
@@ -577,64 +761,90 @@ html[data-view="quick"] .full-edition{display:none}
 </div>
 
 
+
+<section class="zone launches-zone" id="launches" data-read-sec="launches" data-read-scope="quick" aria-label="AI launches, tools and research">
+<div class="zone-head"><h2 class="zone-title">AI Launches, Tools &amp; Research</h2><span class="share-chip launches"><i class="dot" style="background:#db2777"></i>2 releases</span><span class="zone-sub">Latest models, products, developer tools and breakthroughs</span></div>
+<div class="launches-grid">
+
+<article class="launch-card" style="--dc:#db2777">
+<div class="item-meta"><span class="pill">Chips &amp; supply</span><span class="pill ghost">Analyst estimate</span><span class="rating" title="Role relevance 5 of 5" aria-label="Role relevance 5 out of 5"><span class="stars">★★★★★</span><span class="rnum">5/5</span></span></div>
+<h3 class="launch-title"><a href="https://karlobag.eu/en/technology/two-thirds-of-planned-texas-data-centers-have-no-customers-as-286-projects-seek-8rq2n/" target="_blank" rel="noopener">Two-Thirds of Planned Texas Data Centers Lack Customers, ERCOT Finds</a></h3>
+<p class="launch-sum">Texas grid operator ERCOT revealed that 286 out of 429 proposed data center projects currently lack confirmed customers, suggesting significant speculative overbuild in the region.</p><p class="launch-note">This high vacancy rate complicates long-term power demand forecasting and raises concerns that unnecessary grid infrastructure investment could lead to higher electricity costs for local consumers.</p>
+
+<div class="meta-row"><a class="src-link" href="https://karlobag.eu/en/technology/two-thirds-of-planned-texas-data-centers-have-no-customers-as-286-projects-seek-8rq2n/" target="_blank" rel="noopener">KarloBag.eu <span class="ext">↗</span></a><span class="sep">·</span><span class="pub">13 Dec, 04:11 UTC</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://karlobag.eu/en/technology/two-thirds-of-planned-texas-data-centers-have-no-customers-as-286-projects-seek-8rq2n/" data-save-title="Two-Thirds of Planned Texas Data Centers Lack Customers, ERCOT Finds" data-save-source="KarloBag.eu" data-save-category="AI Launches, Tools &amp; Research" data-save-rating="5" data-save-date="2026-12-13"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
+</article>
+
+<article class="launch-card" style="--dc:#db2777">
+<div class="item-meta"><span class="pill">Policy &amp; export</span><span class="pill ghost">Reporting</span><span class="rating" title="Role relevance 5 of 5" aria-label="Role relevance 5 out of 5"><span class="stars">★★★★★</span><span class="rnum">5/5</span></span></div>
+<h3 class="launch-title"><a href="https://finance.yahoo.com/markets/stocks/articles/p-500-heading-bear-market-080000500.html" target="_blank" rel="noopener">Is the S&amp;P 500 Heading Into a Bear Market? Bank of America&#39;s 10-Point Checklist Weighs In</a></h3>
+<p class="launch-sum">Bank of America strategists report that four of their ten bear market warning indicators are currently flashing red, following a decline of over 10% from the S&amp;P 500&#39;s October record high.</p><p class="launch-note">While the bank views the current environment as a correction rather than a full bear market, they warn that potential AI budget cuts by cloud providers could reduce S&amp;P 500 earnings by 7% to 8%.</p>
+
+<div class="meta-row"><a class="src-link" href="https://finance.yahoo.com/markets/stocks/articles/p-500-heading-bear-market-080000500.html" target="_blank" rel="noopener">Yahoo Finance <span class="ext">↗</span></a><span class="sep">·</span><span class="pub">13 Dec, 08:00 UTC</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://finance.yahoo.com/markets/stocks/articles/p-500-heading-bear-market-080000500.html" data-save-title="Is the S&amp;P 500 Heading Into a Bear Market? Bank of America&#39;s 10-Point Checklist Weighs In" data-save-source="Yahoo Finance" data-save-category="AI Launches, Tools &amp; Research" data-save-rating="5" data-save-date="2026-12-13"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
+</article>
+
+</div>
+</section>
+
+
 <section class="zone" id="markets" aria-label="Markets and macro">
-<div class="zone-head"><h2 class="zone-title">Markets &amp; macro</h2><span class="share-chip"><i class="dot" style="background:var(--gold)"></i>20% macro</span><span class="zone-sub">Four moves with last-close dates</span></div>
+<div class="zone-head"><h2 class="zone-title">Markets &amp; macro</h2><span class="share-chip"><i class="dot" style="background:var(--gold)"></i>18% macro</span><span class="zone-sub">Four moves with last-close dates</span><a class="zone-link" href="../markets.html">Open Markets →</a></div>
 
 <div class="mkt-grid" data-read-sec="markets" data-read-scope="quick">
 
-<article class="mkt-card up">
+<a class="mkt-card up" href="../markets.html" title="Open full Markets dashboard">
 <div class="mkt-top"><span class="mkt-name">S&amp;P 500</span><span class="mkt-asof">11 Dec close</span></div>
 <div class="mkt-val">7,066.17</div>
 <div class="mkt-chg up">1D +0.28%</div>
 <svg class="spark" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,34 0.0,6.6 4.3,7.7 8.7,4.0 13.0,5.0 17.4,6.2 21.7,11.7 26.1,14.6 30.4,15.3 34.8,20.9 39.1,31.0 43.5,18.6 47.8,19.9 52.2,20.6 56.5,16.3 60.9,14.5 65.2,12.2 69.6,12.3 73.9,12.1 78.3,16.3 82.6,19.1 87.0,17.8 91.3,17.8 95.7,25.8 100.0,25.1 100,34"/><polyline points="0.0,6.6 4.3,7.7 8.7,4.0 13.0,5.0 17.4,6.2 21.7,11.7 26.1,14.6 30.4,15.3 34.8,20.9 39.1,31.0 43.5,18.6 47.8,19.9 52.2,20.6 56.5,16.3 60.9,14.5 65.2,12.2 69.6,12.3 73.9,12.1 78.3,16.3 82.6,19.1 87.0,17.8 91.3,17.8 95.7,25.8 100.0,25.1"/></svg>
-</article>
+</a>
 
-<article class="mkt-card up">
+<a class="mkt-card up" href="../markets.html" title="Open full Markets dashboard">
 <div class="mkt-top"><span class="mkt-name">Nasdaq</span><span class="mkt-asof">11 Dec close</span></div>
 <div class="mkt-val">23,587.96</div>
 <div class="mkt-chg up">1D +1.09%</div>
 <svg class="spark" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,34 0.0,6.0 4.3,7.8 8.7,4.0 13.0,4.9 17.4,7.1 21.7,13.1 26.1,14.8 30.4,13.8 34.8,19.0 39.1,31.0 43.5,17.0 47.8,20.4 52.2,21.8 56.5,16.7 60.9,13.4 65.2,10.3 69.6,11.4 73.9,10.6 78.3,16.1 82.6,19.5 87.0,17.7 91.3,17.3 95.7,24.2 100.0,21.8 100,34"/><polyline points="0.0,6.0 4.3,7.8 8.7,4.0 13.0,4.9 17.4,7.1 21.7,13.1 26.1,14.8 30.4,13.8 34.8,19.0 39.1,31.0 43.5,17.0 47.8,20.4 52.2,21.8 56.5,16.7 60.9,13.4 65.2,10.3 69.6,11.4 73.9,10.6 78.3,16.1 82.6,19.5 87.0,17.7 91.3,17.3 95.7,24.2 100.0,21.8"/></svg>
-</article>
+</a>
 
-<article class="mkt-card down">
+<a class="mkt-card down" href="../markets.html" title="Open full Markets dashboard">
 <div class="mkt-top"><span class="mkt-name">Hang Seng</span><span class="mkt-asof">11 Dec close</span></div>
 <div class="mkt-val">22,227.41</div>
 <div class="mkt-chg down">1D -0.88%</div>
 <svg class="spark" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,34 0.0,4.0 4.3,6.5 8.7,9.7 13.0,13.6 17.4,12.4 21.7,14.9 26.1,17.2 30.4,21.9 34.8,26.4 39.1,26.6 43.5,28.4 47.8,31.0 52.2,28.3 56.5,23.4 60.9,21.2 65.2,22.3 69.6,23.7 73.9,25.1 78.3,27.8 82.6,27.0 87.0,24.9 91.3,26.0 95.7,26.2 100.0,28.3 100,34"/><polyline points="0.0,4.0 4.3,6.5 8.7,9.7 13.0,13.6 17.4,12.4 21.7,14.9 26.1,17.2 30.4,21.9 34.8,26.4 39.1,26.6 43.5,28.4 47.8,31.0 52.2,28.3 56.5,23.4 60.9,21.2 65.2,22.3 69.6,23.7 73.9,25.1 78.3,27.8 82.6,27.0 87.0,24.9 91.3,26.0 95.7,26.2 100.0,28.3"/></svg>
-</article>
+</a>
 
-<article class="mkt-card down">
+<a class="mkt-card down" href="../markets.html" title="Open full Markets dashboard">
 <div class="mkt-top"><span class="mkt-name">US 10Y</span><span class="mkt-asof">11 Dec close</span></div>
 <div class="mkt-val">4.883%</div>
 <div class="mkt-chg down">1D -4.6 bp</div>
 <svg class="spark" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,34 0.0,29.6 4.3,19.1 8.7,17.8 13.0,8.5 17.4,4.0 21.7,6.9 26.1,8.5 30.4,11.8 34.8,13.0 39.1,25.4 43.5,24.8 47.8,26.1 52.2,31.0 56.5,23.2 60.9,24.4 65.2,12.8 69.6,10.9 73.9,10.9 78.3,15.6 82.6,17.2 87.0,17.2 91.3,23.1 95.7,23.9 100.0,27.9 100,34"/><polyline points="0.0,29.6 4.3,19.1 8.7,17.8 13.0,8.5 17.4,4.0 21.7,6.9 26.1,8.5 30.4,11.8 34.8,13.0 39.1,25.4 43.5,24.8 47.8,26.1 52.2,31.0 56.5,23.2 60.9,24.4 65.2,12.8 69.6,10.9 73.9,10.9 78.3,15.6 82.6,17.2 87.0,17.2 91.3,23.1 95.7,23.9 100.0,27.9"/></svg>
-</article>
+</a>
 
 </div>
 
 
 <div class="mkt-more"><span class="mm-label">Also moving</span><span class="mm-item"><span class="mm-name">Nikkei 225</span> 57,564.61 <em class="down">-3.76%</em></span><span class="mm-item"><span class="mm-name">VIX</span> 23.25 <em class="down">-11.36%</em></span><span class="mm-item"><span class="mm-name">Gold</span> $3,743.70 <em class="down">-0.06%</em></span><span class="mm-item"><span class="mm-name">WTI Crude</span> $77.20 <em class="down">-5.75%</em></span><span class="mm-item"><span class="mm-name">USD/CNY</span> 6.6762 <em class="down">-0.03%</em></span></div>
 
-
-<div class="cal-line"><span class="cal-label">On the calendar</span> ECB rate decision (deposit rate) — Thu 21:15 HKT · in 4d (Consensus 2.75%)</div>
-
+<div class="cal-line"><span class="cal-text"><span class="cal-label">On the calendar</span> ECB rate decision (deposit rate) — Thu 21:15 HKT · in 4d (Consensus 2.75%)</span><a class="cal-link" href="../calendar.html?date=2026-12-13">Full calendar →</a></div>
 
 <div class="macro-block" data-read-sec="macro" data-read-scope="quick">
-<div class="macro-head"><h3>Macro &amp; policy</h3><span class="sec-meta">3 stories · 20%</span></div>
+<div class="macro-head"><h3>Macro &amp; policy</h3><span class="sec-meta">3 stories · 18%</span></div>
 <div class="macro-list"><article class="macro-item">
 <div class="item-meta"><span class="pill macro"><i class="dot" style="background:var(--gold)"></i>Macro</span><span class="pill ghost">Reporting</span><span class="pill warn">Paywalled</span></div>
 <h4 class="macro-title"><a href="https://www.bloomberg.com/news/articles/2026-12-12/ecb-boe-boj-rate-hikes-to-complete-g-7-sweep-in-finale-of-2026" target="_blank" rel="noopener">ECB, BOE, BOJ Rate Hikes to Complete G7 Sweep in Finale of 2026</a></h4>
 <p class="macro-sum">The G7 central banks are concluding 2026 with a synchronized cycle of interest rate hikes, signaling a unified global effort to combat persistent inflationary pressures. Investors should prepare for heightened volatility in bond yields and currency markets as these major institutions finalize their monetary policy paths for the year.</p>
+
 <div class="meta-row"><a class="src-link" href="https://www.bloomberg.com/news/articles/2026-12-12/ecb-boe-boj-rate-hikes-to-complete-g-7-sweep-in-finale-of-2026" target="_blank" rel="noopener">Bloomberg.com <span class="ext">↗</span></a><span class="sep">·</span><span class="pub">12 Dec, 21:00 UTC</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://www.bloomberg.com/news/articles/2026-12-12/ecb-boe-boj-rate-hikes-to-complete-g-7-sweep-in-finale-of-2026" data-save-title="ECB, BOE, BOJ Rate Hikes to Complete G7 Sweep in Finale of 2026" data-save-source="Bloomberg.com" data-save-category="Macro &amp; markets" data-save-rating="5" data-save-date="2026-12-13"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
 </article><article class="macro-item">
 <div class="item-meta"><span class="pill macro"><i class="dot" style="background:var(--gold)"></i>Macro</span><span class="pill ghost">Reporting</span><span class="pill warn">Paywalled</span></div>
 <h4 class="macro-title"><a href="https://www.bloomberg.com/news/articles/2026-12-13/ai-bust-threat-gets-xi-s-attention-as-china-faces-off-against-us" target="_blank" rel="noopener">AI Bust Threat Gets Xi’s Attention as China Faces Off Against US</a></h4>
 <p class="macro-sum">Chinese leadership is increasingly concerned about a potential domestic AI investment bubble, signaling a shift in policy focus toward managing speculative capital in high-tech sectors. The heightened scrutiny coincides with intensifying US-China geopolitical friction, suggesting that Beijing may prioritize industrial stability and self-sufficiency over rapid, debt-fueled expansion in artificial intelligence.</p>
+
 <div class="meta-row"><a class="src-link" href="https://www.bloomberg.com/news/articles/2026-12-13/ai-bust-threat-gets-xi-s-attention-as-china-faces-off-against-us" target="_blank" rel="noopener">Bloomberg.com <span class="ext">↗</span></a><span class="sep">·</span><span class="pub">13 Dec, 05:00 UTC</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://www.bloomberg.com/news/articles/2026-12-13/ai-bust-threat-gets-xi-s-attention-as-china-faces-off-against-us" data-save-title="AI Bust Threat Gets Xi’s Attention as China Faces Off Against US" data-save-source="Bloomberg.com" data-save-category="Macro &amp; markets" data-save-rating="5" data-save-date="2026-12-13"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
 </article><article class="macro-item">
 <div class="item-meta"><span class="pill macro"><i class="dot" style="background:var(--gold)"></i>Macro</span><span class="pill ghost">Reporting</span></div>
 <h4 class="macro-title"><a href="https://www.tradingkey.com/analysis/stocks/us-stocks/262346788-week-ahead-us-nov-ppi-micron-oracle-earnings-triple-witching-tradingkey" target="_blank" rel="noopener">The Week Ahead: US November PPI and Retail Sales Due Back-to-Back, Micron and Oracle Earnings and &#39;Triple Witching&#39; to Hit</a></h4>
 <p class="macro-sum">The upcoming release of US November PPI and retail sales data will serve as a critical test for market expectations regarding the Federal Reserve&#39;s future interest rate trajectory. Friday&#39;s &#39;Triple Witching&#39; event, combined with quarterly index rebalancing for the S&amp;P 500 and Nasdaq 100, is expected to trigger significant trading volume and end-of-week market volatility.</p>
+
 <div class="meta-row"><a class="src-link" href="https://www.tradingkey.com/analysis/stocks/us-stocks/262346788-week-ahead-us-nov-ppi-micron-oracle-earnings-triple-witching-tradingkey" target="_blank" rel="noopener">TradingKey <span class="ext">↗</span></a><span class="sep">·</span><span class="pub">13 Dec, 04:07 UTC</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://www.tradingkey.com/analysis/stocks/us-stocks/262346788-week-ahead-us-nov-ppi-micron-oracle-earnings-triple-witching-tradingkey" data-save-title="The Week Ahead: US November PPI and Retail Sales Due Back-to-Back, Micron and Oracle Earnings and &#39;Triple Witching&#39; to Hit" data-save-source="TradingKey" data-save-category="Macro &amp; markets" data-save-rating="4" data-save-date="2026-12-13"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
 </article></div>
 </div>
@@ -644,35 +854,56 @@ html[data-view="quick"] .full-edition{display:none}
 
 <div class="quick-cta">
 <div><strong>That’s the 3-minute read.</strong> <span>7 more role stories sit in the full edition, grouped by desk.</span></div>
-<button class="btn-primary" type="button" data-action="show-full">Open full edition · 15 stories</button>
+<button class="btn-primary" type="button" data-action="show-full">Open full edition · 17 stories</button>
 </div>
 
 
 <section class="full-edition" id="full-edition" aria-label="Full edition">
 <div class="full-head"><div>
 <div class="kicker">Full edition</div>
-<h2 class="full-title">All 15 stories by desk</h2>
-<p class="full-sub">12 investment-AI stories (80%) · 3 macro stories (20%)</p>
+<h2 class="full-title">All 17 stories by desk</h2>
+<p class="full-sub">14 investment-AI stories (82%) · 3 macro stories (18%)</p>
 </div><button class="ghost-btn" type="button" data-action="back-quick">↑ Back to 3-minute brief</button></div>
 <nav class="desk-map" aria-label="Jump to desk">
-<a class="map-chip" href="#desk-am"><i class="dot" style="background:#c026d3"></i>AI in Asset Management <b>2</b></a><a class="map-chip" href="#desk-invest"><i class="dot" style="background:#047857"></i>AI Investments &amp; Earnings <b>3</b></a><a class="map-chip" href="#desk-research"><i class="dot" style="background:#0369a1"></i>AI Research &amp; Evaluation <b>2</b></a><a class="map-chip" href="#desk-tools"><i class="dot" style="background:#7c3aed"></i>Models &amp; Developer Tools <b>2</b></a><a class="map-chip" href="#desk-infra"><i class="dot" style="background:#0e7490"></i>Chips &amp; AI Infrastructure <b>2</b></a><a class="map-chip" href="#desk-repo"><i class="dot" style="background:#0f766e"></i>Repo Radar <b>1</b></a>
+<a class="map-chip" href="#desk-launches"><i class="dot" style="background:#db2777"></i>AI Launches, Tools &amp; Research <b>2</b></a><a class="map-chip" href="#desk-am"><i class="dot" style="background:#c026d3"></i>AI in Asset Management <b>2</b></a><a class="map-chip" href="#desk-invest"><i class="dot" style="background:#047857"></i>AI Investments &amp; Earnings <b>3</b></a><a class="map-chip" href="#desk-research"><i class="dot" style="background:#0369a1"></i>AI Research &amp; Evaluation <b>2</b></a><a class="map-chip" href="#desk-tools"><i class="dot" style="background:#7c3aed"></i>Models &amp; Developer Tools <b>2</b></a><a class="map-chip" href="#desk-infra"><i class="dot" style="background:#0e7490"></i>Chips &amp; AI Infrastructure <b>2</b></a><a class="map-chip" href="#desk-repo"><i class="dot" style="background:#0f766e"></i>Repo Radar <b>1</b></a>
 <a class="map-chip" href="#desk-macro"><i class="dot" style="background:var(--gold)"></i>Macro &amp; markets <b>3</b></a>
 </nav>
 
+
+<section class="desk-sec" id="desk-launches" data-read-sec="desk-launches" data-read-scope="full" style="--dc:#db2777">
+<div class="desk-head"><span class="desk-dot"></span><h2 class="desk-title">AI Launches, Tools &amp; Research</h2><span class="desk-count">2 stories</span><span class="desk-desc">Latest model launches, AI products, developer tools and research breakthroughs</span></div>
+<div class="story-grid" style="--cols:2">
+<article class="item">
+<div class="item-top"><div class="item-tags"><span class="pill pick">In quick read</span><span class="item-beat">Chips &amp; supply</span><span>Analyst estimate</span></div><span class="rating" title="Role relevance 5 of 5" aria-label="Role relevance 5 out of 5"><span class="stars">★</span><span class="rnum">5/5</span></span></div>
+<h3 class="item-title"><a href="https://karlobag.eu/en/technology/two-thirds-of-planned-texas-data-centers-have-no-customers-as-286-projects-seek-8rq2n/" target="_blank" rel="noopener">Two-Thirds of Planned Texas Data Centers Lack Customers, ERCOT Finds</a></h3>
+<div class="item-body"><p class="item-sum">Texas grid operator ERCOT revealed that 286 out of 429 proposed data center projects currently lack confirmed customers, suggesting significant speculative overbuild in the region.</p><p class="item-note">This high vacancy rate complicates long-term power demand forecasting and raises concerns that unnecessary grid infrastructure investment could lead to higher electricity costs for local consumers.</p></div>
+
+<div class="item-foot"><a class="src-link" href="https://karlobag.eu/en/technology/two-thirds-of-planned-texas-data-centers-have-no-customers-as-286-projects-seek-8rq2n/" target="_blank" rel="noopener">KarloBag.eu <span class="ext">↗</span></a><span class="pub">13 Dec, 04:11 UTC</span><span class="read">3 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://karlobag.eu/en/technology/two-thirds-of-planned-texas-data-centers-have-no-customers-as-286-projects-seek-8rq2n/" data-save-title="Two-Thirds of Planned Texas Data Centers Lack Customers, ERCOT Finds" data-save-source="KarloBag.eu" data-save-category="AI Launches, Tools &amp; Research" data-save-rating="5" data-save-date="2026-12-13"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
+</article><article class="item">
+<div class="item-top"><div class="item-tags"><span class="pill pick">In quick read</span><span class="item-beat">Policy &amp; export</span><span>Reporting</span></div><span class="rating" title="Role relevance 5 of 5" aria-label="Role relevance 5 out of 5"><span class="stars">★</span><span class="rnum">5/5</span></span></div>
+<h3 class="item-title"><a href="https://finance.yahoo.com/markets/stocks/articles/p-500-heading-bear-market-080000500.html" target="_blank" rel="noopener">Is the S&amp;P 500 Heading Into a Bear Market? Bank of America&#39;s 10-Point Checklist Weighs In</a></h3>
+<div class="item-body"><p class="item-sum">Bank of America strategists report that four of their ten bear market warning indicators are currently flashing red, following a decline of over 10% from the S&amp;P 500&#39;s October record high.</p><p class="item-note">While the bank views the current environment as a correction rather than a full bear market, they warn that potential AI budget cuts by cloud providers could reduce S&amp;P 500 earnings by 7% to 8%.</p></div>
+
+<div class="item-foot"><a class="src-link" href="https://finance.yahoo.com/markets/stocks/articles/p-500-heading-bear-market-080000500.html" target="_blank" rel="noopener">Yahoo Finance <span class="ext">↗</span></a><span class="pub">13 Dec, 08:00 UTC</span><span class="read">2 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://finance.yahoo.com/markets/stocks/articles/p-500-heading-bear-market-080000500.html" data-save-title="Is the S&amp;P 500 Heading Into a Bear Market? Bank of America&#39;s 10-Point Checklist Weighs In" data-save-source="Yahoo Finance" data-save-category="AI Launches, Tools &amp; Research" data-save-rating="5" data-save-date="2026-12-13"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
+</article>
+</div>
+</section>
 
 <section class="desk-sec" id="desk-am" data-read-sec="desk-am" data-read-scope="full" style="--dc:#c026d3">
 <div class="desk-head"><span class="desk-dot"></span><h2 class="desk-title">AI in Asset Management</h2><span class="desk-count">2 stories</span><span class="desk-desc">Adoption, workflow, vendor and governance moves</span></div>
 <div class="story-grid" style="--cols:2">
 <article class="item">
-<div class="item-top"><div class="item-tags"><span class="pill pick">Lead</span><span class="item-beat">Policy &amp; export</span><span>Reporting</span></div><span class="rating" title="Role relevance 5 of 5" aria-label="Role relevance 5 out of 5"><span class="stars">★</span><span class="rnum">5/5</span></span></div>
-<h3 class="item-title"><a href="https://finance.yahoo.com/markets/stocks/articles/p-500-heading-bear-market-080000500.html" target="_blank" rel="noopener">Is the S&amp;P 500 Heading Into a Bear Market? Bank of America&#39;s 10-Point Checklist Weighs In</a></h3>
-<div class="item-body"><p class="item-sum">Bank of America strategists report that four of their ten bear market warning indicators are currently flashing red, following a decline of over 10% from the S&amp;P 500&#39;s October record high.</p><p class="item-note">While the bank views the current environment as a correction rather than a full bear market, they warn that potential AI budget cuts by cloud providers could reduce S&amp;P 500 earnings by 7% to 8%.</p></div>
-<div class="item-foot"><a class="src-link" href="https://finance.yahoo.com/markets/stocks/articles/p-500-heading-bear-market-080000500.html" target="_blank" rel="noopener">Yahoo Finance <span class="ext">↗</span></a><span class="pub">13 Dec, 08:00 UTC</span><span class="read">2 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://finance.yahoo.com/markets/stocks/articles/p-500-heading-bear-market-080000500.html" data-save-title="Is the S&amp;P 500 Heading Into a Bear Market? Bank of America&#39;s 10-Point Checklist Weighs In" data-save-source="Yahoo Finance" data-save-category="AI in Asset Management" data-save-rating="5" data-save-date="2026-12-13"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
-</article><article class="item">
-<div class="item-top"><div class="item-tags"><span class="item-beat">Policy &amp; export</span><span>Reporting</span></div><span class="rating" title="Role relevance 4 of 5" aria-label="Role relevance 4 out of 5"><span class="stars">★</span><span class="rnum">4/5</span></span></div>
+<div class="item-top"><div class="item-tags"><span class="pill pick">In quick read</span><span class="item-beat">Policy &amp; export</span><span>Reporting</span></div><span class="rating" title="Role relevance 4 of 5" aria-label="Role relevance 4 out of 5"><span class="stars">★</span><span class="rnum">4/5</span></span></div>
 <h3 class="item-title"><a href="https://ceoeconomy.com/article/nvidia-vera-rubin-leasing-us-export-controls" target="_blank" rel="noopener">Nvidia plans to lease Vera Rubin systems to regional clouds to curb chip diversion</a></h3>
 <div class="item-body"><p class="item-sum">Nvidia is shifting to a leasing model for its advanced Vera Rubin systems, allowing the company to retain ownership and monitor hardware usage to ensure compliance with U.S. export controls.</p><p class="item-note">This strategy introduces new financial risks for Nvidia, as the company may be forced to absorb depreciation costs if older hardware loses value, while smaller cloud operators face increased capital constraints.</p></div>
+
 <div class="item-foot"><a class="src-link" href="https://ceoeconomy.com/article/nvidia-vera-rubin-leasing-us-export-controls" target="_blank" rel="noopener">CEO Economy <span class="ext">↗</span></a><span class="pub">13 Dec, 08:57 UTC</span><span class="read">2 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://ceoeconomy.com/article/nvidia-vera-rubin-leasing-us-export-controls" data-save-title="Nvidia plans to lease Vera Rubin systems to regional clouds to curb chip diversion" data-save-source="CEO Economy" data-save-category="AI in Asset Management" data-save-rating="4" data-save-date="2026-12-13"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
+</article><article class="item">
+<div class="item-top"><div class="item-tags"><span class="item-beat">Policy &amp; export</span><span>Reporting</span></div><span class="rating" title="Role relevance 4 of 5" aria-label="Role relevance 4 out of 5"><span class="stars">★</span><span class="rnum">4/5</span></span></div>
+<h3 class="item-title"><a href="https://openthemagazine.com/technology/explained-why-brazil-wants-to-tax-big-tech-at-5-after-india-scrapped-its-google-tax" target="_blank" rel="noopener">EXPLAINED | Why Brazil wants to tax Big Tech at 5% after India scrapped its Google tax</a></h3>
+<div class="item-body"><p class="item-sum">Brazil&#39;s Congress has passed a bill imposing a 5% levy on gross revenue generated from digital services, specifically targeting the commercial exploitation of user attention and audience targeting.</p><p class="item-note">This move signals a growing global trend of nations attempting to capture tax revenue from Big Tech platforms that monetize local consumer data, potentially increasing operational costs for multinational technology firms.</p></div>
+
+<div class="item-foot"><a class="src-link" href="https://openthemagazine.com/technology/explained-why-brazil-wants-to-tax-big-tech-at-5-after-india-scrapped-its-google-tax" target="_blank" rel="noopener">Open Magazine <span class="ext">↗</span></a><span class="pub">13 Dec, 08:20 UTC</span><span class="read">9 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://openthemagazine.com/technology/explained-why-brazil-wants-to-tax-big-tech-at-5-after-india-scrapped-its-google-tax" data-save-title="EXPLAINED | Why Brazil wants to tax Big Tech at 5% after India scrapped its Google tax" data-save-source="Open Magazine" data-save-category="AI in Asset Management" data-save-rating="4" data-save-date="2026-12-13"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
 </article>
 </div>
 </section>
@@ -684,33 +915,38 @@ html[data-view="quick"] .full-edition{display:none}
 <div class="item-top"><div class="item-tags"><span class="item-beat">AI economics</span><span>Reporting</span></div><span class="rating" title="Role relevance 4 of 5" aria-label="Role relevance 4 out of 5"><span class="stars">★</span><span class="rnum">4/5</span></span></div>
 <h3 class="item-title"><a href="https://money.rediff.com/news/market/adb-nabfid-boosts-india-infra-bonds-with-credit-enhancement/59938120261213" target="_blank" rel="noopener">ADB-NaBFID Boosts India Infra Bonds with Credit Enhancement</a></h3>
 <div class="item-body"><p class="item-sum">The USD 500-million PACE-FIN initiative utilizes partial credit enhancement to help infrastructure firms secure higher credit ratings, effectively bridging the gap for institutional investors like pension funds.</p><p class="item-note">Issuers utilizing this guarantee facility are expected to save an average of 110 basis points compared to unenhanced bonds, potentially catalyzing a deeper corporate bond market in India.</p></div>
+
 <div class="item-foot"><a class="src-link" href="https://money.rediff.com/news/market/adb-nabfid-boosts-india-infra-bonds-with-credit-enhancement/59938120261213" target="_blank" rel="noopener">Rediff MoneyWiz <span class="ext">↗</span></a><span class="pub">13 Dec, 09:24 UTC</span><span class="read">4 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://money.rediff.com/news/market/adb-nabfid-boosts-india-infra-bonds-with-credit-enhancement/59938120261213" data-save-title="ADB-NaBFID Boosts India Infra Bonds with Credit Enhancement" data-save-source="Rediff MoneyWiz" data-save-category="AI Investments &amp; Earnings" data-save-rating="4" data-save-date="2026-12-13"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
 </article><article class="item">
 <div class="item-top"><div class="item-tags"><span class="item-beat">Vendor &amp; platform</span><span>Reporting</span></div><span class="rating" title="Role relevance 4 of 5" aria-label="Role relevance 4 out of 5"><span class="stars">★</span><span class="rnum">4/5</span></span></div>
 <h3 class="item-title"><a href="https://english.ratopati.com/story/90729/us-markets-improve-as-tech-stocks-rise" target="_blank" rel="noopener">US Stock Market Rises on Tech Sector Rebound</a></h3>
 <div class="item-body"><p class="item-sum">The technology and communication services sectors led a market recovery on Friday, with notable gains in Micron Technology (6.62%), Broadcom (8%), and Meta Platforms (5.85%).</p><p class="item-note">Despite the rebound, the broader market remains volatile as Federal Reserve officials signal potential interest rate hikes in January to combat persistent inflation, creating a challenging environment for tech valuations.</p></div>
+
 <div class="item-foot"><a class="src-link" href="https://english.ratopati.com/story/90729/us-markets-improve-as-tech-stocks-rise" target="_blank" rel="noopener">Ratopati <span class="ext">↗</span></a><span class="pub">13 Dec, 06:59 UTC</span><span class="read">2 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://english.ratopati.com/story/90729/us-markets-improve-as-tech-stocks-rise" data-save-title="US Stock Market Rises on Tech Sector Rebound" data-save-source="Ratopati" data-save-category="AI Investments &amp; Earnings" data-save-rating="4" data-save-date="2026-12-13"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
 </article><article class="item">
-<div class="item-top"><div class="item-tags"><span class="pill pick">In quick read</span><span class="item-beat">Research &amp; blogs</span><span>Analysis</span><span>China</span></div><span class="rating" title="Role relevance 5 of 5" aria-label="Role relevance 5 out of 5"><span class="stars">★</span><span class="rnum">5/5</span></span></div>
+<div class="item-top"><div class="item-tags"><span class="pill pick">Lead</span><span class="item-beat">Research &amp; blogs</span><span>Analysis</span><span>China</span></div><span class="rating" title="Role relevance 5 of 5" aria-label="Role relevance 5 out of 5"><span class="stars">★</span><span class="rnum">5/5</span></span></div>
 <h3 class="item-title"><a href="https://cnevpost.com/2026/12/12/china-summons-gm-other-us-automakers/" target="_blank" rel="noopener">China summons GM and other US automakers, criticizing firms that benefit from ties yet make harmful remarks</a></h3>
 <div class="item-body"><p class="item-sum">China&#39;s Ministry of Commerce summoned General Motors and other US automakers to discuss the &#39;Connected Vehicle Security Act of 2026,&#39; which aims to restrict Chinese connected vehicle technology in the US.</p><p class="item-note">The Chinese government warned US firms against undermining bilateral economic stability, criticizing companies that benefit from Chinese cooperation while simultaneously supporting restrictive trade policies.</p></div>
+
 <div class="item-foot"><a class="src-link" href="https://cnevpost.com/2026/12/12/china-summons-gm-other-us-automakers/" target="_blank" rel="noopener">CNEVPOST <span class="ext">↗</span></a><span class="pub">12 Dec, 11:13 UTC</span><span class="read">4 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://cnevpost.com/2026/12/12/china-summons-gm-other-us-automakers/" data-save-title="China summons GM and other US automakers, criticizing firms that benefit from ties yet make harmful remarks" data-save-source="CNEVPOST" data-save-category="AI Investments &amp; Earnings" data-save-rating="5" data-save-date="2026-12-13"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
 </article>
 </div>
 </section>
 
 <section class="desk-sec" id="desk-research" data-read-sec="desk-research" data-read-scope="full" style="--dc:#0369a1">
-<div class="desk-head"><span class="desk-dot"></span><h2 class="desk-title">AI Research &amp; Evaluation</h2><span class="desk-count">2 stories</span><span class="desk-desc">Applied research, benchmarks and evaluation design</span></div>
+<div class="desk-head"><span class="desk-dot"></span><h2 class="desk-title">AI Research &amp; Evaluation</h2><span class="desk-count">2 stories</span><span class="desk-desc">Applied research, benchmarks and evaluation design</span><a class="desk-col-link" href="../analytics.html#day-2026-12-13">Research &amp; blogs →</a></div>
 <div class="story-grid" style="--cols:2">
 <article class="item">
 <div class="item-top"><div class="item-tags"><span class="item-beat">Vendor &amp; platform</span><span>Paper coverage</span></div><span class="rating" title="Role relevance 4 of 5" aria-label="Role relevance 4 out of 5"><span class="stars">★</span><span class="rnum">4/5</span></span></div>
 <h3 class="item-title"><a href="https://shattered.io/openai-google-anthropic-shared-ai-data-suppliers-1950-links-1386-firms-dec-13/" target="_blank" rel="noopener">AI Data Suppliers: 1,950 Links Tie OpenAI, Google</a></h3>
 <div class="item-body"><p class="item-sum">A new study mapping 1,950 supply relationships reveals that major AI labs, including OpenAI, Google, and Anthropic, share a concentrated pool of data and annotation labor vendors that exceeds statistical expectations.</p><p class="item-note">This structural dependency suggests that despite intense competition in model development, the underlying supply chain for training data is highly centralized, creating potential systemic risks for the entire industry.</p></div>
+
 <div class="item-foot"><a class="src-link" href="https://shattered.io/openai-google-anthropic-shared-ai-data-suppliers-1950-links-1386-firms-dec-13/" target="_blank" rel="noopener">shattered.io <span class="ext">↗</span></a><span class="pub">13 Dec, 05:16 UTC</span><span class="read">16 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://shattered.io/openai-google-anthropic-shared-ai-data-suppliers-1950-links-1386-firms-dec-13/" data-save-title="AI Data Suppliers: 1,950 Links Tie OpenAI, Google" data-save-source="shattered.io" data-save-category="AI Research &amp; Evaluation" data-save-rating="4" data-save-date="2026-12-13"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
 </article><article class="item">
 <div class="item-top"><div class="item-tags"><span class="item-beat">Evaluation</span><span>Paper coverage</span></div><span class="rating" title="Role relevance 3 of 5" aria-label="Role relevance 3 out of 5"><span class="stars">★</span><span class="rnum">3/5</span></span></div>
 <h3 class="item-title"><a href="https://shattered.io/gemini-4-gemini-notebook-93-percent-fewer-hallucinations-notebookbench-dec-13/" target="_blank" rel="noopener">Gemini 4 Cuts Notebook Hallucinations 93%, Google Says</a></h3>
 <div class="item-body"><p class="item-sum">Google has integrated its new Gemini 4 reasoning models into the Gemini Notebook product, claiming a 93% reduction in hallucinations based on internal &#39;NotebookBench&#39; metrics.</p><p class="item-note">While the update promises improved citation accuracy and faster query completion, these performance gains currently lack independent verification and are based solely on proprietary benchmarks provided by the company.</p></div>
+
 <div class="item-foot"><a class="src-link" href="https://shattered.io/gemini-4-gemini-notebook-93-percent-fewer-hallucinations-notebookbench-dec-13/" target="_blank" rel="noopener">shattered.io <span class="ext">↗</span></a><span class="pub">13 Dec, 09:21 UTC</span><span class="read">18 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://shattered.io/gemini-4-gemini-notebook-93-percent-fewer-hallucinations-notebookbench-dec-13/" data-save-title="Gemini 4 Cuts Notebook Hallucinations 93%, Google Says" data-save-source="shattered.io" data-save-category="AI Research &amp; Evaluation" data-save-rating="3" data-save-date="2026-12-13"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
 </article>
 </div>
@@ -723,12 +959,14 @@ html[data-view="quick"] .full-edition{display:none}
 <div class="item-top"><div class="item-tags"><span class="pill pick">In quick read</span><span class="item-beat">Vendor &amp; platform</span><span>Reporting</span></div><span class="rating" title="Role relevance 5 of 5" aria-label="Role relevance 5 out of 5"><span class="stars">★</span><span class="rnum">5/5</span></span></div>
 <h3 class="item-title"><a href="https://www.mk.co.kr/en/business/12232985" target="_blank" rel="noopener">Task Costs Are One-Tenth of Claude&#39;s... OpenAI&#39;s Bold Bid to Win Back Enterprise Customers</a></h3>
 <div class="item-body"><p class="item-sum">OpenAI&#39;s new GPT-6.3 Astra model significantly undercuts competitors on cost, with task-based expenses reported at $4.40 compared to $49.98 for Anthropic&#39;s Claude Fable 5.2.</p><p class="item-note">The aggressive pricing strategy follows a 95% plunge in spending by major enterprise clients after the previous model&#39;s release, signaling a critical effort to stabilize revenue and regain market share.</p></div>
+
 <div class="item-foot"><a class="src-link" href="https://www.mk.co.kr/en/business/12232985" target="_blank" rel="noopener">매일경제 <span class="ext">↗</span></a><span class="pub">13 Dec, 08:12 UTC</span><span class="read">2 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://www.mk.co.kr/en/business/12232985" data-save-title="Task Costs Are One-Tenth of Claude&#39;s... OpenAI&#39;s Bold Bid to Win Back Enterprise Customers" data-save-source="매일경제" data-save-category="Models &amp; Developer Tools" data-save-rating="5" data-save-date="2026-12-13"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
 </article><article class="item">
 <div class="item-top"><div class="item-tags"><span class="item-beat">Policy &amp; export</span><span>Reporting</span></div><span class="rating" title="Role relevance 4 of 5" aria-label="Role relevance 4 out of 5"><span class="stars">★</span><span class="rnum">4/5</span></span></div>
-<h3 class="item-title"><a href="https://openthemagazine.com/technology/explained-why-brazil-wants-to-tax-big-tech-at-5-after-india-scrapped-its-google-tax" target="_blank" rel="noopener">EXPLAINED | Why Brazil wants to tax Big Tech at 5% after India scrapped its Google tax</a></h3>
-<div class="item-body"><p class="item-sum">Brazil&#39;s Congress has passed a bill imposing a 5% levy on gross revenue generated from digital services, specifically targeting the commercial exploitation of user attention and audience targeting.</p><p class="item-note">This move signals a growing global trend of nations attempting to capture tax revenue from Big Tech platforms that monetize local consumer data, potentially increasing operational costs for multinational technology firms.</p></div>
-<div class="item-foot"><a class="src-link" href="https://openthemagazine.com/technology/explained-why-brazil-wants-to-tax-big-tech-at-5-after-india-scrapped-its-google-tax" target="_blank" rel="noopener">Open Magazine <span class="ext">↗</span></a><span class="pub">13 Dec, 08:20 UTC</span><span class="read">9 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://openthemagazine.com/technology/explained-why-brazil-wants-to-tax-big-tech-at-5-after-india-scrapped-its-google-tax" data-save-title="EXPLAINED | Why Brazil wants to tax Big Tech at 5% after India scrapped its Google tax" data-save-source="Open Magazine" data-save-category="Models &amp; Developer Tools" data-save-rating="4" data-save-date="2026-12-13"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
+<h3 class="item-title"><a href="https://www.theglobeandmail.com/investing/markets/stocks/MSFT/pressreleases/9259003/nvidia-vs-taiwan-semiconductor-manufacturing-which-artificial-intelligence-stock-is-a-better-buy-for-2027/" target="_blank" rel="noopener">NVIDIA vs. Taiwan Semiconductor Manufacturing: Which Artificial Intelligence Stock Is a Better Buy for 2027?</a></h3>
+<div class="item-body"><p class="item-sum">NVIDIA reported massive financial growth with $361.8 billion in revenue and a 62.5% net margin, highlighting the extreme profitability of its AI hardware and software ecosystem.</p><p class="item-note">The interdependence between NVIDIA&#39;s design dominance and TSMC&#39;s fabrication capacity remains the primary bottleneck and value driver for the global AI infrastructure market heading into 2027.</p></div>
+
+<div class="item-foot"><a class="src-link" href="https://www.theglobeandmail.com/investing/markets/stocks/MSFT/pressreleases/9259003/nvidia-vs-taiwan-semiconductor-manufacturing-which-artificial-intelligence-stock-is-a-better-buy-for-2027/" target="_blank" rel="noopener">The Globe and Mail <span class="ext">↗</span></a><span class="pub">12 Dec, 21:39 UTC</span><span class="read">6 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://www.theglobeandmail.com/investing/markets/stocks/MSFT/pressreleases/9259003/nvidia-vs-taiwan-semiconductor-manufacturing-which-artificial-intelligence-stock-is-a-better-buy-for-2027/" data-save-title="NVIDIA vs. Taiwan Semiconductor Manufacturing: Which Artificial Intelligence Stock Is a Better Buy for 2027?" data-save-source="The Globe and Mail" data-save-category="Models &amp; Developer Tools" data-save-rating="4" data-save-date="2026-12-13"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
 </article>
 </div>
 </section>
@@ -740,23 +978,26 @@ html[data-view="quick"] .full-edition{display:none}
 <div class="item-top"><div class="item-tags"><span class="item-beat">Policy &amp; export</span><span>Reporting</span><span>China</span></div><span class="rating" title="Role relevance 4 of 5" aria-label="Role relevance 4 out of 5"><span class="stars">★</span><span class="rnum">4/5</span></span></div>
 <h3 class="item-title"><a href="https://wccftech.com/huawei-vp-china-ai-scale-without-nvidia-gpus-llms-1t-to-10t-parameters-ascend-2027/" target="_blank" rel="noopener">Huawei VP Zhang Xiwei Foresees China’s Grand AI Scale Without NVIDIA GPUs; Domestic LLMs To Jump From 1T To 10T Parameters Using Ascend Chips In 2027</a></h3>
 <div class="item-body"><p class="item-sum">Huawei is aggressively scaling domestic AI infrastructure, with plans to transition Chinese LLMs from 1 trillion to 10 trillion parameters in 2027 using homegrown Ascend AI accelerators.</p><p class="item-note">DeepSeek is currently deploying a massive cluster of 160,000 Huawei Ascend chips, signaling a strategic shift to bypass U.S. export restrictions and reduce reliance on Nvidia&#39;s CUDA ecosystem.</p></div>
+
 <div class="item-foot"><a class="src-link" href="https://wccftech.com/huawei-vp-china-ai-scale-without-nvidia-gpus-llms-1t-to-10t-parameters-ascend-2027/" target="_blank" rel="noopener">Wccftech <span class="ext">↗</span></a><span class="pub">13 Dec, 09:11 UTC</span><span class="read">3 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://wccftech.com/huawei-vp-china-ai-scale-without-nvidia-gpus-llms-1t-to-10t-parameters-ascend-2027/" data-save-title="Huawei VP Zhang Xiwei Foresees China’s Grand AI Scale Without NVIDIA GPUs; Domestic LLMs To Jump From 1T To 10T Parameters Using Ascend Chips In 2027" data-save-source="Wccftech" data-save-category="Chips &amp; AI Infrastructure" data-save-rating="4" data-save-date="2026-12-13"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
 </article><article class="item">
 <div class="item-top"><div class="item-tags"><span class="pill pick">In quick read</span><span class="item-beat">Policy &amp; export</span><span>Reporting</span><span>China</span></div><span class="rating" title="Role relevance 5 of 5" aria-label="Role relevance 5 out of 5"><span class="stars">★</span><span class="rnum">5/5</span></span></div>
 <h3 class="item-title"><a href="https://finance.yahoo.com/technology/ai/articles/nvda-amd-avgo-stocks-focus-083050434.html" target="_blank" rel="noopener">NVDA, AMD, AVGO Stocks In Focus As US Closes 3 China AI Chip Loopholes — IO Fund Flags Key Risks</a></h3>
 <div class="item-body"><p class="item-sum">The U.S. has implemented new export controls targeting three specific workarounds used by Chinese firms, including the use of overseas data centers and third-party packaging facilities to access advanced computing power.</p><p class="item-note">Major chipmakers including Nvidia, AMD, and Broadcom face increased compliance burdens, with foundries like TSMC and Samsung reportedly pausing orders for Chinese customers to align with the new licensing requirements.</p></div>
+
 <div class="item-foot"><a class="src-link" href="https://finance.yahoo.com/technology/ai/articles/nvda-amd-avgo-stocks-focus-083050434.html" target="_blank" rel="noopener">Yahoo Finance <span class="ext">↗</span></a><span class="pub">13 Dec, 08:30 UTC</span><span class="read">2 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://finance.yahoo.com/technology/ai/articles/nvda-amd-avgo-stocks-focus-083050434.html" data-save-title="NVDA, AMD, AVGO Stocks In Focus As US Closes 3 China AI Chip Loopholes — IO Fund Flags Key Risks" data-save-source="Yahoo Finance" data-save-category="Chips &amp; AI Infrastructure" data-save-rating="5" data-save-date="2026-12-13"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
 </article>
 </div>
 </section>
 
 <section class="desk-sec" id="desk-repo" data-read-sec="desk-repo" data-read-scope="full" style="--dc:#0f766e">
-<div class="desk-head"><span class="desk-dot"></span><h2 class="desk-title">Repo Radar</h2><span class="desk-count">1 story</span><span class="desk-desc">Open-source tools to evaluate</span></div>
+<div class="desk-head"><span class="desk-dot"></span><h2 class="desk-title">Repo Radar</h2><span class="desk-count">1 story</span><span class="desk-desc">Open-source tools to evaluate</span><a class="desk-col-link" href="../repo-radar.html#day-2026-12-13">Repo Radar archive →</a></div>
 <div class="story-grid" style="--cols:2">
 <article class="item">
 <div class="item-top"><div class="item-tags"><span class="pill pick">In quick read</span><span class="item-beat">Tooling</span><span>Open source</span></div><span class="rating" title="Role relevance 4 of 5" aria-label="Role relevance 4 out of 5"><span class="stars">★</span><span class="rnum">4/5</span></span></div>
 <h3 class="item-title"><a href="https://github.com/Hithink-Tech-Org/Financial-API" target="_blank" rel="noopener">Hithink-Tech-Org/Financial-API</a></h3>
 <div class="item-body"><p class="item-sum">Official A-share financial data service providing real-time and historical market data for AI agents and quant research.</p><p class="item-note">Run its core workflow on one public filing or dataset; note setup time, dependencies and whether the output can be reproduced.</p></div>
+
 <div class="item-foot"><a class="src-link" href="https://github.com/Hithink-Tech-Org/Financial-API" target="_blank" rel="noopener">GitHub <span class="ext">↗</span></a><span class="pub">Repo Radar · 13 Dec 2026</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://github.com/Hithink-Tech-Org/Financial-API" data-save-title="Hithink-Tech-Org/Financial-API" data-save-source="GitHub" data-save-category="Repo Radar" data-save-rating="4" data-save-date="2026-12-13"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
 </article>
 </div>
@@ -770,16 +1011,19 @@ html[data-view="quick"] .full-edition{display:none}
 <div class="item-top"><div class="item-tags"><span class="item-beat">Macro</span><span>Reporting</span><span class="item-paywall">Paywalled</span></div><span class="rating" title="Role relevance 5 of 5" aria-label="Role relevance 5 out of 5"><span class="stars">★</span><span class="rnum">5/5</span></span></div>
 <h3 class="item-title"><a href="https://www.bloomberg.com/news/articles/2026-12-12/ecb-boe-boj-rate-hikes-to-complete-g-7-sweep-in-finale-of-2026" target="_blank" rel="noopener">ECB, BOE, BOJ Rate Hikes to Complete G7 Sweep in Finale of 2026</a></h3>
 <div class="item-body"><p class="item-sum">The G7 central banks are concluding 2026 with a synchronized cycle of interest rate hikes, signaling a unified global effort to combat persistent inflationary pressures.</p><p class="item-note">Investors should prepare for heightened volatility in bond yields and currency markets as these major institutions finalize their monetary policy paths for the year.</p></div>
+
 <div class="item-foot"><a class="src-link" href="https://www.bloomberg.com/news/articles/2026-12-12/ecb-boe-boj-rate-hikes-to-complete-g-7-sweep-in-finale-of-2026" target="_blank" rel="noopener">Bloomberg.com <span class="ext">↗</span></a><span class="pub">12 Dec, 21:00 UTC</span><span class="read">1 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://www.bloomberg.com/news/articles/2026-12-12/ecb-boe-boj-rate-hikes-to-complete-g-7-sweep-in-finale-of-2026" data-save-title="ECB, BOE, BOJ Rate Hikes to Complete G7 Sweep in Finale of 2026" data-save-source="Bloomberg.com" data-save-category="Macro &amp; markets" data-save-rating="5" data-save-date="2026-12-13"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
 </article><article class="item">
 <div class="item-top"><div class="item-tags"><span class="item-beat">Macro</span><span>Reporting</span><span class="item-paywall">Paywalled</span></div><span class="rating" title="Role relevance 5 of 5" aria-label="Role relevance 5 out of 5"><span class="stars">★</span><span class="rnum">5/5</span></span></div>
 <h3 class="item-title"><a href="https://www.bloomberg.com/news/articles/2026-12-13/ai-bust-threat-gets-xi-s-attention-as-china-faces-off-against-us" target="_blank" rel="noopener">AI Bust Threat Gets Xi’s Attention as China Faces Off Against US</a></h3>
 <div class="item-body"><p class="item-sum">Chinese leadership is increasingly concerned about a potential domestic AI investment bubble, signaling a shift in policy focus toward managing speculative capital in high-tech sectors.</p><p class="item-note">The heightened scrutiny coincides with intensifying US-China geopolitical friction, suggesting that Beijing may prioritize industrial stability and self-sufficiency over rapid, debt-fueled expansion in artificial intelligence.</p></div>
+
 <div class="item-foot"><a class="src-link" href="https://www.bloomberg.com/news/articles/2026-12-13/ai-bust-threat-gets-xi-s-attention-as-china-faces-off-against-us" target="_blank" rel="noopener">Bloomberg.com <span class="ext">↗</span></a><span class="pub">13 Dec, 05:00 UTC</span><span class="read">1 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://www.bloomberg.com/news/articles/2026-12-13/ai-bust-threat-gets-xi-s-attention-as-china-faces-off-against-us" data-save-title="AI Bust Threat Gets Xi’s Attention as China Faces Off Against US" data-save-source="Bloomberg.com" data-save-category="Macro &amp; markets" data-save-rating="5" data-save-date="2026-12-13"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
 </article><article class="item">
 <div class="item-top"><div class="item-tags"><span class="item-beat">Macro</span><span>Reporting</span></div><span class="rating" title="Role relevance 4 of 5" aria-label="Role relevance 4 out of 5"><span class="stars">★</span><span class="rnum">4/5</span></span></div>
 <h3 class="item-title"><a href="https://www.tradingkey.com/analysis/stocks/us-stocks/262346788-week-ahead-us-nov-ppi-micron-oracle-earnings-triple-witching-tradingkey" target="_blank" rel="noopener">The Week Ahead: US November PPI and Retail Sales Due Back-to-Back, Micron and Oracle Earnings and &#39;Triple Witching&#39; to Hit</a></h3>
 <div class="item-body"><p class="item-sum">The upcoming release of US November PPI and retail sales data will serve as a critical test for market expectations regarding the Federal Reserve&#39;s future interest rate trajectory.</p><p class="item-note">Friday&#39;s &#39;Triple Witching&#39; event, combined with quarterly index rebalancing for the S&amp;P 500 and Nasdaq 100, is expected to trigger significant trading volume and end-of-week market volatility.</p></div>
+
 <div class="item-foot"><a class="src-link" href="https://www.tradingkey.com/analysis/stocks/us-stocks/262346788-week-ahead-us-nov-ppi-micron-oracle-earnings-triple-witching-tradingkey" target="_blank" rel="noopener">TradingKey <span class="ext">↗</span></a><span class="pub">13 Dec, 04:07 UTC</span><span class="read">6 min read</span><button class="save-btn" type="button" aria-pressed="false" data-save-url="https://www.tradingkey.com/analysis/stocks/us-stocks/262346788-week-ahead-us-nov-ppi-micron-oracle-earnings-triple-witching-tradingkey" data-save-title="The Week Ahead: US November PPI and Retail Sales Due Back-to-Back, Micron and Oracle Earnings and &#39;Triple Witching&#39; to Hit" data-save-source="TradingKey" data-save-category="Macro &amp; markets" data-save-rating="4" data-save-date="2026-12-13"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="save-label">Save</span></button></div>
 </article>
 </div>
@@ -793,9 +1037,12 @@ html[data-view="quick"] .full-edition{display:none}
 </footer>
 </main>
 
+
+
+
 <div class="popover-backdrop" id="date-backdrop"></div>
-<section class="date-popover" id="date-popover" role="dialog" aria-modal="false" aria-labelledby="dp-title" aria-hidden="true">
-<div class="dp-head"><div class="dp-title-wrap"><h2 class="dp-title" id="dp-title">Editions</h2><span class="dp-total" id="dp-total">138</span></div><button class="icon-btn" id="dp-close" type="button" aria-label="Close editions">×</button></div>
+<section class="date-popover" id="date-popover" role="dialog" aria-modal="false" aria-labelledby="dp-title" aria-hidden="true" inert>
+<div class="dp-head"><div class="dp-title-wrap"><h2 class="dp-title" id="dp-title">Editions</h2><span class="dp-total" id="dp-total">143</span></div><button class="icon-btn" id="dp-close" type="button" aria-label="Close editions">×</button></div>
 <div class="dp-filters" role="group" aria-label="Filter editions by reading status">
 <button class="dp-filter is-on" type="button" data-dp-filter="all" aria-pressed="true"><span>All</span> <b id="dp-cnt-all">0</b></button>
 <button class="dp-filter" type="button" data-dp-filter="red" aria-pressed="false"><span class="read-dot dot-red" aria-hidden="true"></span><span>Unread</span> <b id="dp-cnt-red">0</b></button>
@@ -807,29 +1054,32 @@ html[data-view="quick"] .full-edition{display:none}
 </section>
 
 <div class="modal-backdrop" id="library-backdrop"></div>
-<section class="library-modal" id="library-modal" role="dialog" aria-modal="true" aria-labelledby="library-title" aria-hidden="true">
+<section class="library-modal" id="library-modal" role="dialog" aria-modal="true" aria-labelledby="library-title" aria-hidden="true" inert>
 <div class="library-head"><div><div class="kicker">Browse everything</div><h2 class="library-title" id="library-title">Library</h2></div><button class="icon-btn" id="library-close" type="button" aria-label="Close library">×</button></div>
+<div class="library-scroll">
 <p class="library-sub">The daily page stays your one read. Browse the collections when you need the full archive or calendar.</p>
 <div class="lib-group"><div class="lib-group-label">Collections</div>
-<a class="lib-row" href="../markets.html"><span class="lib-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span><span class="lib-main"><strong>Markets</strong><span>Indicators, 10-year history and central-bank watch</span></span><span class="lib-arrow">→</span></a>
-<a class="lib-row" href="../analytics.html"><span class="lib-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></svg></span><span class="lib-main"><strong>Research &amp; blogs</strong><span>Daily blog digest and full post archive</span></span><span class="lib-arrow">→</span></a>
-<a class="lib-row" href="../repo-radar.html"><span class="lib-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3a2 2 0 0 0-2 2v6a2 2 0 0 1-2 2 2 2 0 0 1 2 2v6a2 2 0 0 0 2 2M16 3a2 2 0 0 1 2 2v6a2 2 0 0 0 2 2 2 2 0 0 0-2 2v6a2 2 0 0 1-2 2"/></svg></span><span class="lib-main"><strong>Repo Radar</strong><span>Daily GitHub picks with filters and history</span></span><span class="lib-arrow">→</span></a>
-<a class="lib-row" href="../calendar.html"><span class="lib-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2v3M17 2v3M3.5 8.5h17M5 4.5h14a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 19 20.5H5A1.5 1.5 0 0 1 3.5 19V6A1.5 1.5 0 0 1 5 4.5z"/></svg></span><span class="lib-main"><strong>Calendar</strong><span>Economic calendar with central-bank decisions</span></span><span class="lib-arrow">→</span></a>
-<a class="lib-row" href="../search.html"><span class="lib-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M16.5 16.5L21 21"/></svg></span><span class="lib-main"><strong>Search</strong><span>Keyword and semantic search across everything covered</span></span><span class="lib-arrow">→</span></a>
+
+<a class="lib-row" data-page="markets" href="../markets.html"><span class="lib-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span><span class="lib-main"><strong>Markets</strong><span>Indicators, 10-year history and central-bank watch</span></span><span class="lib-arrow">→</span></a>
+<a class="lib-row" data-page="analytics" href="../analytics.html"><span class="lib-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></svg></span><span class="lib-main"><strong>Research &amp; blogs</strong><span>Daily blog digest and full post archive</span></span><span class="lib-arrow">→</span></a>
+<a class="lib-row" data-page="repo_radar" href="../repo-radar.html"><span class="lib-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3a2 2 0 0 0-2 2v6a2 2 0 0 1-2 2 2 2 0 0 1 2 2v6a2 2 0 0 0 2 2M16 3a2 2 0 0 1 2 2v6a2 2 0 0 0 2 2 2 2 0 0 0-2 2v6a2 2 0 0 1-2 2"/></svg></span><span class="lib-main"><strong>Repo Radar</strong><span>Daily GitHub picks with filters and history</span></span><span class="lib-arrow">→</span></a>
+<a class="lib-row" data-page="calendar" href="../calendar.html"><span class="lib-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2v3M17 2v3M3.5 8.5h17M5 4.5h14a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 19 20.5H5A1.5 1.5 0 0 1 3.5 19V6A1.5 1.5 0 0 1 5 4.5z"/></svg></span><span class="lib-main"><strong>Calendar</strong><span>Economic calendar with central-bank decisions</span></span><span class="lib-arrow">→</span></a>
+<a class="lib-row" data-page="search" href="../search.html"><span class="lib-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M16.5 16.5L21 21"/></svg></span><span class="lib-main"><strong>Search</strong><span>Keyword and semantic search across everything covered</span></span><span class="lib-arrow">→</span></a>
 </div>
 <div class="lib-group"><div class="lib-group-label">Your reading</div>
 <button class="lib-row" id="library-open-editions" type="button"><span class="lib-ico gold"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2v3M17 2v3M3.5 8.5h17M5 4.5h14a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 19 20.5H5A1.5 1.5 0 0 1 3.5 19V6A1.5 1.5 0 0 1 5 4.5z"/></svg></span><span class="lib-main"><strong>All editions</strong><span id="library-editions-sub">Reading status across every published date</span></span><span class="lib-dots" id="library-editions-dots"></span></button>
-<button class="lib-row" id="library-open-saved" type="button"><span class="lib-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z"/></svg></span><span class="lib-main"><strong>Saved stories</strong><span>Bookmarked from the daily editions — stored on this device</span></span><span class="count-badge" id="library-saved-count">0</span></button>
-<a class="lib-row" href="../archive.html"><span class="lib-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v3H3zM5 10v9h14v-9M9 14h6"/></svg></span><span class="lib-main"><strong>Archive on the site</strong><span>Saved stories grouped and synced from the live site</span></span><span class="lib-arrow">→</span></a>
+<button class="lib-row" id="library-open-saved" type="button"><span class="lib-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z"/></svg></span><span class="lib-main"><strong>Saved stories</strong><span>Quick reading list in the drawer — stored on this device</span></span><span class="count-badge" id="library-saved-count">0</span></button>
+<a class="lib-row" data-page="archive" href="../archive.html"><span class="lib-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v3H3zM5 10v9h14v-9M9 14h6"/></svg></span><span class="lib-main"><strong>Saved archive</strong><span>Open the full Saved Archive page</span></span><span class="lib-arrow">→</span></a>
 </div>
 <div class="lib-group"><div class="lib-group-label">Utilities</div>
-<a class="lib-row" href="../autopilot.html"><span class="lib-ico gold"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm8 6.6L5.5 7.5v9h13v-9z"/></svg></span><span class="lib-main"><strong>Outlook Autopilot</strong><span>Email triage rules and token health — kept outside the daily read</span></span><span class="lib-arrow">→</span></a>
+<a class="lib-row" data-page="autopilot" href="../autopilot.html"><span class="lib-ico gold"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm8 6.6L5.5 7.5v9h13v-9z"/></svg></span><span class="lib-main"><strong>Outlook Autopilot</strong><span>Email triage rules and token health — kept outside the daily read</span></span><span class="lib-arrow">→</span></a>
+</div>
 </div>
 </section>
 
 <div class="drawer-backdrop" id="drawer-backdrop"></div>
-<aside class="drawer" id="saved-drawer" aria-hidden="true" aria-label="Saved stories">
-<div class="drawer-head"><div><div class="kicker">Your reading list</div><h2 class="drawer-title">Saved stories <span class="rnum" id="drawer-count">0</span></h2><div class="sync-status" id="sync-status" aria-live="polite"></div></div><button class="icon-btn" id="drawer-close" type="button" aria-label="Close saved stories">×</button></div>
+<aside class="drawer" id="saved-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true" inert>
+<div class="drawer-head"><div><div class="kicker">Your reading list</div><h2 class="drawer-title" id="drawer-title">Saved stories <span class="rnum" id="drawer-count">0</span></h2><div class="sync-status" id="sync-status" aria-live="polite"></div></div><button class="icon-btn" id="drawer-close" type="button" aria-label="Close saved stories">×</button></div>
 <div class="drawer-body" id="saved-list"></div>
 <div class="drawer-foot"><button class="ghost-btn" id="sync-auth-btn" type="button">Sign in to sync</button><button class="ghost-btn" id="saved-clear" type="button">Clear all</button></div>
 </aside>
@@ -843,7 +1093,36 @@ html[data-view="quick"] .full-edition{display:none}
   var PAGE_DATE = "2026-12-13";
   var BASE = "..";
   var GEN_TS = "13 Dec 2026, 17:38 HKT";
-  var EMBEDDED_DATES = [{"date": "2026-12-18", "label": "Fri 18 Dec", "url": "../days/2026-12-18.html"}, {"date": "2026-12-17", "label": "Thu 17 Dec", "url": "../days/2026-12-17.html"}, {"date": "2026-12-16", "label": "Wed 16 Dec", "url": "../days/2026-12-16.html"}, {"date": "2026-12-14", "label": "Mon 14 Dec", "url": "../days/2026-12-14.html"}, {"date": "2026-12-13", "label": "Sun 13 Dec", "url": "../days/2026-12-13.html"}, {"date": "2026-12-12", "label": "Sat 12 Dec", "url": "../days/2026-12-12.html"}, {"date": "2026-12-11", "label": "Fri 11 Dec", "url": "../days/2026-12-11.html"}, {"date": "2026-12-10", "label": "Thu 10 Dec", "url": "../days/2026-12-10.html"}, {"date": "2026-12-09", "label": "Wed 9 Dec", "url": "../days/2026-12-09.html"}, {"date": "2026-12-08", "label": "Tue 8 Dec", "url": "../days/2026-12-08.html"}, {"date": "2026-12-07", "label": "Mon 7 Dec", "url": "../days/2026-12-07.html"}, {"date": "2026-12-06", "label": "Sun 6 Dec", "url": "../days/2026-12-06.html"}, {"date": "2026-12-05", "label": "Sat 5 Dec", "url": "../days/2026-12-05.html"}, {"date": "2026-12-04", "label": "Fri 4 Dec", "url": "../days/2026-12-04.html"}, {"date": "2026-12-03", "label": "Thu 3 Dec", "url": "../days/2026-12-03.html"}, {"date": "2026-12-02", "label": "Wed 2 Dec", "url": "../days/2026-12-02.html"}, {"date": "2026-12-01", "label": "Tue 1 Dec", "url": "../days/2026-12-01.html"}, {"date": "2026-11-30", "label": "Mon 30 Nov", "url": "../days/2026-11-30.html"}, {"date": "2026-11-29", "label": "Sun 29 Nov", "url": "../days/2026-11-29.html"}, {"date": "2026-11-28", "label": "Sat 28 Nov", "url": "../days/2026-11-28.html"}, {"date": "2026-11-27", "label": "Fri 27 Nov", "url": "../days/2026-11-27.html"}, {"date": "2026-11-26", "label": "Thu 26 Nov", "url": "../days/2026-11-26.html"}, {"date": "2026-11-25", "label": "Wed 25 Nov", "url": "../days/2026-11-25.html"}, {"date": "2026-11-24", "label": "Tue 24 Nov", "url": "../days/2026-11-24.html"}, {"date": "2026-11-23", "label": "Mon 23 Nov", "url": "../days/2026-11-23.html"}, {"date": "2026-11-22", "label": "Sun 22 Nov", "url": "../days/2026-11-22.html"}, {"date": "2026-11-21", "label": "Sat 21 Nov", "url": "../days/2026-11-21.html"}, {"date": "2026-11-20", "label": "Fri 20 Nov", "url": "../days/2026-11-20.html"}, {"date": "2026-11-19", "label": "Thu 19 Nov", "url": "../days/2026-11-19.html"}, {"date": "2026-11-18", "label": "Wed 18 Nov", "url": "../days/2026-11-18.html"}, {"date": "2026-11-17", "label": "Tue 17 Nov", "url": "../days/2026-11-17.html"}, {"date": "2026-11-16", "label": "Mon 16 Nov", "url": "../days/2026-11-16.html"}, {"date": "2026-11-15", "label": "Sun 15 Nov", "url": "../days/2026-11-15.html"}, {"date": "2026-11-14", "label": "Sat 14 Nov", "url": "../days/2026-11-14.html"}, {"date": "2026-11-13", "label": "Fri 13 Nov", "url": "../days/2026-11-13.html"}, {"date": "2026-11-12", "label": "Thu 12 Nov", "url": "../days/2026-11-12.html"}, {"date": "2026-11-11", "label": "Wed 11 Nov", "url": "../days/2026-11-11.html"}, {"date": "2026-11-10", "label": "Tue 10 Nov", "url": "../days/2026-11-10.html"}, {"date": "2026-11-09", "label": "Mon 9 Nov", "url": "../days/2026-11-09.html"}, {"date": "2026-11-08", "label": "Sun 8 Nov", "url": "../days/2026-11-08.html"}, {"date": "2026-11-07", "label": "Sat 7 Nov", "url": "../days/2026-11-07.html"}, {"date": "2026-11-06", "label": "Fri 6 Nov", "url": "../days/2026-11-06.html"}, {"date": "2026-11-05", "label": "Thu 5 Nov", "url": "../days/2026-11-05.html"}, {"date": "2026-11-04", "label": "Wed 4 Nov", "url": "../days/2026-11-04.html"}, {"date": "2026-11-03", "label": "Tue 3 Nov", "url": "../days/2026-11-03.html"}, {"date": "2026-11-02", "label": "Mon 2 Nov", "url": "../days/2026-11-02.html"}, {"date": "2026-11-01", "label": "Sun 1 Nov", "url": "../days/2026-11-01.html"}, {"date": "2026-10-31", "label": "Sat 31 Oct", "url": "../days/2026-10-31.html"}, {"date": "2026-10-30", "label": "Fri 30 Oct", "url": "../days/2026-10-30.html"}, {"date": "2026-10-29", "label": "Thu 29 Oct", "url": "../days/2026-10-29.html"}, {"date": "2026-10-28", "label": "Wed 28 Oct", "url": "../days/2026-10-28.html"}, {"date": "2026-10-27", "label": "Tue 27 Oct", "url": "../days/2026-10-27.html"}, {"date": "2026-10-26", "label": "Mon 26 Oct", "url": "../days/2026-10-26.html"}, {"date": "2026-10-25", "label": "Sun 25 Oct", "url": "../days/2026-10-25.html"}, {"date": "2026-10-24", "label": "Sat 24 Oct", "url": "../days/2026-10-24.html"}, {"date": "2026-10-23", "label": "Fri 23 Oct", "url": "../days/2026-10-23.html"}, {"date": "2026-10-22", "label": "Thu 22 Oct", "url": "../days/2026-10-22.html"}, {"date": "2026-10-21", "label": "Wed 21 Oct", "url": "../days/2026-10-21.html"}, {"date": "2026-10-20", "label": "Tue 20 Oct", "url": "../days/2026-10-20.html"}, {"date": "2026-10-19", "label": "Mon 19 Oct", "url": "../days/2026-10-19.html"}, {"date": "2026-10-18", "label": "Sun 18 Oct", "url": "../days/2026-10-18.html"}, {"date": "2026-10-17", "label": "Sat 17 Oct", "url": "../days/2026-10-17.html"}, {"date": "2026-10-16", "label": "Fri 16 Oct", "url": "../days/2026-10-16.html"}, {"date": "2026-10-15", "label": "Thu 15 Oct", "url": "../days/2026-10-15.html"}, {"date": "2026-10-14", "label": "Wed 14 Oct", "url": "../days/2026-10-14.html"}, {"date": "2026-10-13", "label": "Tue 13 Oct", "url": "../days/2026-10-13.html"}, {"date": "2026-10-12", "label": "Mon 12 Oct", "url": "../days/2026-10-12.html"}, {"date": "2026-10-11", "label": "Sun 11 Oct", "url": "../days/2026-10-11.html"}, {"date": "2026-10-10", "label": "Sat 10 Oct", "url": "../days/2026-10-10.html"}, {"date": "2026-10-09", "label": "Fri 9 Oct", "url": "../days/2026-10-09.html"}, {"date": "2026-10-08", "label": "Thu 8 Oct", "url": "../days/2026-10-08.html"}, {"date": "2026-10-07", "label": "Wed 7 Oct", "url": "../days/2026-10-07.html"}, {"date": "2026-10-06", "label": "Tue 6 Oct", "url": "../days/2026-10-06.html"}, {"date": "2026-10-05", "label": "Mon 5 Oct", "url": "../days/2026-10-05.html"}, {"date": "2026-10-04", "label": "Sun 4 Oct", "url": "../days/2026-10-04.html"}, {"date": "2026-10-03", "label": "Sat 3 Oct", "url": "../days/2026-10-03.html"}, {"date": "2026-10-02", "label": "Fri 2 Oct", "url": "../days/2026-10-02.html"}, {"date": "2026-10-01", "label": "Thu 1 Oct", "url": "../days/2026-10-01.html"}, {"date": "2026-09-29", "label": "Tue 29 Sep", "url": "../days/2026-09-29.html"}, {"date": "2026-09-28", "label": "Mon 28 Sep", "url": "../days/2026-09-28.html"}, {"date": "2026-09-27", "label": "Sun 27 Sep", "url": "../days/2026-09-27.html"}, {"date": "2026-09-26", "label": "Sat 26 Sep", "url": "../days/2026-09-26.html"}, {"date": "2026-09-25", "label": "Fri 25 Sep", "url": "../days/2026-09-25.html"}, {"date": "2026-09-24", "label": "Thu 24 Sep", "url": "../days/2026-09-24.html"}, {"date": "2026-09-23", "label": "Wed 23 Sep", "url": "../days/2026-09-23.html"}, {"date": "2026-09-22", "label": "Tue 22 Sep", "url": "../days/2026-09-22.html"}, {"date": "2026-09-21", "label": "Mon 21 Sep", "url": "../days/2026-09-21.html"}, {"date": "2026-09-20", "label": "Sun 20 Sep", "url": "../days/2026-09-20.html"}, {"date": "2026-09-19", "label": "Sat 19 Sep", "url": "../days/2026-09-19.html"}, {"date": "2026-09-18", "label": "Fri 18 Sep", "url": "../days/2026-09-18.html"}, {"date": "2026-09-17", "label": "Thu 17 Sep", "url": "../days/2026-09-17.html"}, {"date": "2026-09-16", "label": "Wed 16 Sep", "url": "../days/2026-09-16.html"}, {"date": "2026-09-15", "label": "Tue 15 Sep", "url": "../days/2026-09-15.html"}, {"date": "2026-09-14", "label": "Mon 14 Sep", "url": "../days/2026-09-14.html"}, {"date": "2026-09-13", "label": "Sun 13 Sep", "url": "../days/2026-09-13.html"}, {"date": "2026-09-12", "label": "Sat 12 Sep", "url": "../days/2026-09-12.html"}, {"date": "2026-09-11", "label": "Fri 11 Sep", "url": "../days/2026-09-11.html"}, {"date": "2026-09-10", "label": "Thu 10 Sep", "url": "../days/2026-09-10.html"}, {"date": "2026-09-09", "label": "Wed 9 Sep", "url": "../days/2026-09-09.html"}, {"date": "2026-09-08", "label": "Tue 8 Sep", "url": "../days/2026-09-08.html"}, {"date": "2026-09-07", "label": "Mon 7 Sep", "url": "../days/2026-09-07.html"}, {"date": "2026-09-06", "label": "Sun 6 Sep", "url": "../days/2026-09-06.html"}, {"date": "2026-09-05", "label": "Sat 5 Sep", "url": "../days/2026-09-05.html"}, {"date": "2026-09-04", "label": "Fri 4 Sep", "url": "../days/2026-09-04.html"}, {"date": "2026-09-03", "label": "Thu 3 Sep", "url": "../days/2026-09-03.html"}, {"date": "2026-09-02", "label": "Wed 2 Sep", "url": "../days/2026-09-02.html"}, {"date": "2026-09-01", "label": "Tue 1 Sep", "url": "../days/2026-09-01.html"}, {"date": "2026-08-31", "label": "Mon 31 Aug", "url": "../days/2026-08-31.html"}, {"date": "2026-08-30", "label": "Sun 30 Aug", "url": "../days/2026-08-30.html"}, {"date": "2026-08-29", "label": "Sat 29 Aug", "url": "../days/2026-08-29.html"}, {"date": "2026-08-28", "label": "Fri 28 Aug", "url": "../days/2026-08-28.html"}, {"date": "2026-08-27", "label": "Thu 27 Aug", "url": "../days/2026-08-27.html"}, {"date": "2026-08-26", "label": "Wed 26 Aug", "url": "../days/2026-08-26.html"}, {"date": "2026-08-25", "label": "Tue 25 Aug", "url": "../days/2026-08-25.html"}, {"date": "2026-08-24", "label": "Mon 24 Aug", "url": "../days/2026-08-24.html"}, {"date": "2026-08-23", "label": "Sun 23 Aug", "url": "../days/2026-08-23.html"}, {"date": "2026-08-22", "label": "Sat 22 Aug", "url": "../days/2026-08-22.html"}, {"date": "2026-08-21", "label": "Fri 21 Aug", "url": "../days/2026-08-21.html"}, {"date": "2026-08-20", "label": "Thu 20 Aug", "url": "../days/2026-08-20.html"}, {"date": "2026-08-19", "label": "Wed 19 Aug", "url": "../days/2026-08-19.html"}, {"date": "2026-08-18", "label": "Tue 18 Aug", "url": "../days/2026-08-18.html"}, {"date": "2026-08-17", "label": "Mon 17 Aug", "url": "../days/2026-08-17.html"}, {"date": "2026-08-16", "label": "Sun 16 Aug", "url": "../days/2026-08-16.html"}, {"date": "2026-08-15", "label": "Sat 15 Aug", "url": "../days/2026-08-15.html"}, {"date": "2026-08-14", "label": "Fri 14 Aug", "url": "../days/2026-08-14.html"}, {"date": "2026-08-13", "label": "Thu 13 Aug", "url": "../days/2026-08-13.html"}, {"date": "2026-08-12", "label": "Wed 12 Aug", "url": "../days/2026-08-12.html"}, {"date": "2026-08-11", "label": "Tue 11 Aug", "url": "../days/2026-08-11.html"}, {"date": "2026-08-10", "label": "Mon 10 Aug", "url": "../days/2026-08-10.html"}, {"date": "2026-08-09", "label": "Sun 9 Aug", "url": "../days/2026-08-09.html"}, {"date": "2026-08-08", "label": "Sat 8 Aug", "url": "../days/2026-08-08.html"}, {"date": "2026-08-07", "label": "Fri 7 Aug", "url": "../days/2026-08-07.html"}, {"date": "2026-08-06", "label": "Thu 6 Aug", "url": "../days/2026-08-06.html"}, {"date": "2026-08-05", "label": "Wed 5 Aug", "url": "../days/2026-08-05.html"}, {"date": "2026-08-04", "label": "Tue 4 Aug", "url": "../days/2026-08-04.html"}, {"date": "2026-08-03", "label": "Mon 3 Aug", "url": "../days/2026-08-03.html"}, {"date": "2026-08-02", "label": "Sun 2 Aug", "url": "../days/2026-08-02.html"}, {"date": "2026-08-01", "label": "Sat 1 Aug", "url": "../days/2026-08-01.html"}];
+  var EMBEDDED_DATES = [{"date": "2026-12-23", "label": "Wed 23 Dec", "url": "../days/2026-12-23.html"}, {"date": "2026-12-22", "label": "Tue 22 Dec", "url": "../days/2026-12-22.html"}, {"date": "2026-12-21", "label": "Mon 21 Dec", "url": "../days/2026-12-21.html"}, {"date": "2026-12-20", "label": "Sun 20 Dec", "url": "../days/2026-12-20.html"}, {"date": "2026-12-19", "label": "Sat 19 Dec", "url": "../days/2026-12-19.html"}, {"date": "2026-12-18", "label": "Fri 18 Dec", "url": "../days/2026-12-18.html"}, {"date": "2026-12-17", "label": "Thu 17 Dec", "url": "../days/2026-12-17.html"}, {"date": "2026-12-16", "label": "Wed 16 Dec", "url": "../days/2026-12-16.html"}, {"date": "2026-12-14", "label": "Mon 14 Dec", "url": "../days/2026-12-14.html"}, {"date": "2026-12-13", "label": "Sun 13 Dec", "url": "../days/2026-12-13.html"}, {"date": "2026-12-12", "label": "Sat 12 Dec", "url": "../days/2026-12-12.html"}, {"date": "2026-12-11", "label": "Fri 11 Dec", "url": "../days/2026-12-11.html"}, {"date": "2026-12-10", "label": "Thu 10 Dec", "url": "../days/2026-12-10.html"}, {"date": "2026-12-09", "label": "Wed 9 Dec", "url": "../days/2026-12-09.html"}, {"date": "2026-12-08", "label": "Tue 8 Dec", "url": "../days/2026-12-08.html"}, {"date": "2026-12-07", "label": "Mon 7 Dec", "url": "../days/2026-12-07.html"}, {"date": "2026-12-06", "label": "Sun 6 Dec", "url": "../days/2026-12-06.html"}, {"date": "2026-12-05", "label": "Sat 5 Dec", "url": "../days/2026-12-05.html"}, {"date": "2026-12-04", "label": "Fri 4 Dec", "url": "../days/2026-12-04.html"}, {"date": "2026-12-03", "label": "Thu 3 Dec", "url": "../days/2026-12-03.html"}, {"date": "2026-12-02", "label": "Wed 2 Dec", "url": "../days/2026-12-02.html"}, {"date": "2026-12-01", "label": "Tue 1 Dec", "url": "../days/2026-12-01.html"}, {"date": "2026-11-30", "label": "Mon 30 Nov", "url": "../days/2026-11-30.html"}, {"date": "2026-11-29", "label": "Sun 29 Nov", "url": "../days/2026-11-29.html"}, {"date": "2026-11-28", "label": "Sat 28 Nov", "url": "../days/2026-11-28.html"}, {"date": "2026-11-27", "label": "Fri 27 Nov", "url": "../days/2026-11-27.html"}, {"date": "2026-11-26", "label": "Thu 26 Nov", "url": "../days/2026-11-26.html"}, {"date": "2026-11-25", "label": "Wed 25 Nov", "url": "../days/2026-11-25.html"}, {"date": "2026-11-24", "label": "Tue 24 Nov", "url": "../days/2026-11-24.html"}, {"date": "2026-11-23", "label": "Mon 23 Nov", "url": "../days/2026-11-23.html"}, {"date": "2026-11-22", "label": "Sun 22 Nov", "url": "../days/2026-11-22.html"}, {"date": "2026-11-21", "label": "Sat 21 Nov", "url": "../days/2026-11-21.html"}, {"date": "2026-11-20", "label": "Fri 20 Nov", "url": "../days/2026-11-20.html"}, {"date": "2026-11-19", "label": "Thu 19 Nov", "url": "../days/2026-11-19.html"}, {"date": "2026-11-18", "label": "Wed 18 Nov", "url": "../days/2026-11-18.html"}, {"date": "2026-11-17", "label": "Tue 17 Nov", "url": "../days/2026-11-17.html"}, {"date": "2026-11-16", "label": "Mon 16 Nov", "url": "../days/2026-11-16.html"}, {"date": "2026-11-15", "label": "Sun 15 Nov", "url": "../days/2026-11-15.html"}, {"date": "2026-11-14", "label": "Sat 14 Nov", "url": "../days/2026-11-14.html"}, {"date": "2026-11-13", "label": "Fri 13 Nov", "url": "../days/2026-11-13.html"}, {"date": "2026-11-12", "label": "Thu 12 Nov", "url": "../days/2026-11-12.html"}, {"date": "2026-11-11", "label": "Wed 11 Nov", "url": "../days/2026-11-11.html"}, {"date": "2026-11-10", "label": "Tue 10 Nov", "url": "../days/2026-11-10.html"}, {"date": "2026-11-09", "label": "Mon 9 Nov", "url": "../days/2026-11-09.html"}, {"date": "2026-11-08", "label": "Sun 8 Nov", "url": "../days/2026-11-08.html"}, {"date": "2026-11-07", "label": "Sat 7 Nov", "url": "../days/2026-11-07.html"}, {"date": "2026-11-06", "label": "Fri 6 Nov", "url": "../days/2026-11-06.html"}, {"date": "2026-11-05", "label": "Thu 5 Nov", "url": "../days/2026-11-05.html"}, {"date": "2026-11-04", "label": "Wed 4 Nov", "url": "../days/2026-11-04.html"}, {"date": "2026-11-03", "label": "Tue 3 Nov", "url": "../days/2026-11-03.html"}, {"date": "2026-11-02", "label": "Mon 2 Nov", "url": "../days/2026-11-02.html"}, {"date": "2026-11-01", "label": "Sun 1 Nov", "url": "../days/2026-11-01.html"}, {"date": "2026-10-31", "label": "Sat 31 Oct", "url": "../days/2026-10-31.html"}, {"date": "2026-10-30", "label": "Fri 30 Oct", "url": "../days/2026-10-30.html"}, {"date": "2026-10-29", "label": "Thu 29 Oct", "url": "../days/2026-10-29.html"}, {"date": "2026-10-28", "label": "Wed 28 Oct", "url": "../days/2026-10-28.html"}, {"date": "2026-10-27", "label": "Tue 27 Oct", "url": "../days/2026-10-27.html"}, {"date": "2026-10-26", "label": "Mon 26 Oct", "url": "../days/2026-10-26.html"}, {"date": "2026-10-25", "label": "Sun 25 Oct", "url": "../days/2026-10-25.html"}, {"date": "2026-10-24", "label": "Sat 24 Oct", "url": "../days/2026-10-24.html"}, {"date": "2026-10-23", "label": "Fri 23 Oct", "url": "../days/2026-10-23.html"}, {"date": "2026-10-22", "label": "Thu 22 Oct", "url": "../days/2026-10-22.html"}, {"date": "2026-10-21", "label": "Wed 21 Oct", "url": "../days/2026-10-21.html"}, {"date": "2026-10-20", "label": "Tue 20 Oct", "url": "../days/2026-10-20.html"}, {"date": "2026-10-19", "label": "Mon 19 Oct", "url": "../days/2026-10-19.html"}, {"date": "2026-10-18", "label": "Sun 18 Oct", "url": "../days/2026-10-18.html"}, {"date": "2026-10-17", "label": "Sat 17 Oct", "url": "../days/2026-10-17.html"}, {"date": "2026-10-16", "label": "Fri 16 Oct", "url": "../days/2026-10-16.html"}, {"date": "2026-10-15", "label": "Thu 15 Oct", "url": "../days/2026-10-15.html"}, {"date": "2026-10-14", "label": "Wed 14 Oct", "url": "../days/2026-10-14.html"}, {"date": "2026-10-13", "label": "Tue 13 Oct", "url": "../days/2026-10-13.html"}, {"date": "2026-10-12", "label": "Mon 12 Oct", "url": "../days/2026-10-12.html"}, {"date": "2026-10-11", "label": "Sun 11 Oct", "url": "../days/2026-10-11.html"}, {"date": "2026-10-10", "label": "Sat 10 Oct", "url": "../days/2026-10-10.html"}, {"date": "2026-10-09", "label": "Fri 9 Oct", "url": "../days/2026-10-09.html"}, {"date": "2026-10-08", "label": "Thu 8 Oct", "url": "../days/2026-10-08.html"}, {"date": "2026-10-07", "label": "Wed 7 Oct", "url": "../days/2026-10-07.html"}, {"date": "2026-10-06", "label": "Tue 6 Oct", "url": "../days/2026-10-06.html"}, {"date": "2026-10-05", "label": "Mon 5 Oct", "url": "../days/2026-10-05.html"}, {"date": "2026-10-04", "label": "Sun 4 Oct", "url": "../days/2026-10-04.html"}, {"date": "2026-10-03", "label": "Sat 3 Oct", "url": "../days/2026-10-03.html"}, {"date": "2026-10-02", "label": "Fri 2 Oct", "url": "../days/2026-10-02.html"}, {"date": "2026-10-01", "label": "Thu 1 Oct", "url": "../days/2026-10-01.html"}, {"date": "2026-09-29", "label": "Tue 29 Sep", "url": "../days/2026-09-29.html"}, {"date": "2026-09-28", "label": "Mon 28 Sep", "url": "../days/2026-09-28.html"}, {"date": "2026-09-27", "label": "Sun 27 Sep", "url": "../days/2026-09-27.html"}, {"date": "2026-09-26", "label": "Sat 26 Sep", "url": "../days/2026-09-26.html"}, {"date": "2026-09-25", "label": "Fri 25 Sep", "url": "../days/2026-09-25.html"}, {"date": "2026-09-24", "label": "Thu 24 Sep", "url": "../days/2026-09-24.html"}, {"date": "2026-09-23", "label": "Wed 23 Sep", "url": "../days/2026-09-23.html"}, {"date": "2026-09-22", "label": "Tue 22 Sep", "url": "../days/2026-09-22.html"}, {"date": "2026-09-21", "label": "Mon 21 Sep", "url": "../days/2026-09-21.html"}, {"date": "2026-09-20", "label": "Sun 20 Sep", "url": "../days/2026-09-20.html"}, {"date": "2026-09-19", "label": "Sat 19 Sep", "url": "../days/2026-09-19.html"}, {"date": "2026-09-18", "label": "Fri 18 Sep", "url": "../days/2026-09-18.html"}, {"date": "2026-09-17", "label": "Thu 17 Sep", "url": "../days/2026-09-17.html"}, {"date": "2026-09-16", "label": "Wed 16 Sep", "url": "../days/2026-09-16.html"}, {"date": "2026-09-15", "label": "Tue 15 Sep", "url": "../days/2026-09-15.html"}, {"date": "2026-09-14", "label": "Mon 14 Sep", "url": "../days/2026-09-14.html"}, {"date": "2026-09-13", "label": "Sun 13 Sep", "url": "../days/2026-09-13.html"}, {"date": "2026-09-12", "label": "Sat 12 Sep", "url": "../days/2026-09-12.html"}, {"date": "2026-09-11", "label": "Fri 11 Sep", "url": "../days/2026-09-11.html"}, {"date": "2026-09-10", "label": "Thu 10 Sep", "url": "../days/2026-09-10.html"}, {"date": "2026-09-09", "label": "Wed 9 Sep", "url": "../days/2026-09-09.html"}, {"date": "2026-09-08", "label": "Tue 8 Sep", "url": "../days/2026-09-08.html"}, {"date": "2026-09-07", "label": "Mon 7 Sep", "url": "../days/2026-09-07.html"}, {"date": "2026-09-06", "label": "Sun 6 Sep", "url": "../days/2026-09-06.html"}, {"date": "2026-09-05", "label": "Sat 5 Sep", "url": "../days/2026-09-05.html"}, {"date": "2026-09-04", "label": "Fri 4 Sep", "url": "../days/2026-09-04.html"}, {"date": "2026-09-03", "label": "Thu 3 Sep", "url": "../days/2026-09-03.html"}, {"date": "2026-09-02", "label": "Wed 2 Sep", "url": "../days/2026-09-02.html"}, {"date": "2026-09-01", "label": "Tue 1 Sep", "url": "../days/2026-09-01.html"}, {"date": "2026-08-31", "label": "Mon 31 Aug", "url": "../days/2026-08-31.html"}, {"date": "2026-08-30", "label": "Sun 30 Aug", "url": "../days/2026-08-30.html"}, {"date": "2026-08-29", "label": "Sat 29 Aug", "url": "../days/2026-08-29.html"}, {"date": "2026-08-28", "label": "Fri 28 Aug", "url": "../days/2026-08-28.html"}, {"date": "2026-08-27", "label": "Thu 27 Aug", "url": "../days/2026-08-27.html"}, {"date": "2026-08-26", "label": "Wed 26 Aug", "url": "../days/2026-08-26.html"}, {"date": "2026-08-25", "label": "Tue 25 Aug", "url": "../days/2026-08-25.html"}, {"date": "2026-08-24", "label": "Mon 24 Aug", "url": "../days/2026-08-24.html"}, {"date": "2026-08-23", "label": "Sun 23 Aug", "url": "../days/2026-08-23.html"}, {"date": "2026-08-22", "label": "Sat 22 Aug", "url": "../days/2026-08-22.html"}, {"date": "2026-08-21", "label": "Fri 21 Aug", "url": "../days/2026-08-21.html"}, {"date": "2026-08-20", "label": "Thu 20 Aug", "url": "../days/2026-08-20.html"}, {"date": "2026-08-19", "label": "Wed 19 Aug", "url": "../days/2026-08-19.html"}, {"date": "2026-08-18", "label": "Tue 18 Aug", "url": "../days/2026-08-18.html"}, {"date": "2026-08-17", "label": "Mon 17 Aug", "url": "../days/2026-08-17.html"}, {"date": "2026-08-16", "label": "Sun 16 Aug", "url": "../days/2026-08-16.html"}, {"date": "2026-08-15", "label": "Sat 15 Aug", "url": "../days/2026-08-15.html"}, {"date": "2026-08-14", "label": "Fri 14 Aug", "url": "../days/2026-08-14.html"}, {"date": "2026-08-13", "label": "Thu 13 Aug", "url": "../days/2026-08-13.html"}, {"date": "2026-08-12", "label": "Wed 12 Aug", "url": "../days/2026-08-12.html"}, {"date": "2026-08-11", "label": "Tue 11 Aug", "url": "../days/2026-08-11.html"}, {"date": "2026-08-10", "label": "Mon 10 Aug", "url": "../days/2026-08-10.html"}, {"date": "2026-08-09", "label": "Sun 9 Aug", "url": "../days/2026-08-09.html"}, {"date": "2026-08-08", "label": "Sat 8 Aug", "url": "../days/2026-08-08.html"}, {"date": "2026-08-07", "label": "Fri 7 Aug", "url": "../days/2026-08-07.html"}, {"date": "2026-08-06", "label": "Thu 6 Aug", "url": "../days/2026-08-06.html"}, {"date": "2026-08-05", "label": "Wed 5 Aug", "url": "../days/2026-08-05.html"}, {"date": "2026-08-04", "label": "Tue 4 Aug", "url": "../days/2026-08-04.html"}, {"date": "2026-08-03", "label": "Mon 3 Aug", "url": "../days/2026-08-03.html"}, {"date": "2026-08-02", "label": "Sun 2 Aug", "url": "../days/2026-08-02.html"}, {"date": "2026-08-01", "label": "Sat 1 Aug", "url": "../days/2026-08-01.html"}];
+  var ACTIVE_PAGE = "brief";
+  var IS_BRIEF = ACTIVE_PAGE === 'brief';
+  var CTX_KEY = 'dmb_ctx_date';
+  var PER_DAY_COLLECTION = ACTIVE_PAGE === 'analytics' || ACTIVE_PAGE === 'repo_radar';
+
+  function validIsoDate(d) { return /^\d{4}-\d{2}-\d{2}$/.test(String(d || '')); }
+  function readStoredCtx() {
+    try { var v = sessionStorage.getItem(CTX_KEY); return validIsoDate(v) ? v : ''; } catch (e) { return ''; }
+  }
+  function storeCtx(d) { try { sessionStorage.setItem(CTX_KEY, d); } catch (e) {} }
+
+  // One edition context across brief and collections: brief pages record their
+  // date; collection pages follow it (with explicit ?date= / #day- deep links
+  // taking priority on per-day collections) so topbar date, Brief tab link and
+  // Library "Back to the brief you're reading" link always point to the same brief.
+  if (IS_BRIEF) {
+    storeCtx(PAGE_DATE);
+  } else {
+    var urlDate = '';
+    if (PER_DAY_COLLECTION) {
+      try {
+        var hm = /^#day-(\d{4}-\d{2}-\d{2})$/.exec(location.hash || '');
+        var qd = new URLSearchParams(location.search).get('date');
+        if (hm) urlDate = hm[1]; else if (qd && validIsoDate(qd)) urlDate = qd;
+      } catch (e) {}
+    }
+    var initCtx = urlDate || readStoredCtx();
+    if (initCtx) { PAGE_DATE = initCtx; storeCtx(initCtx); }
+  }
 
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
@@ -852,12 +1131,23 @@ html[data-view="quick"] .full-edition{display:none}
   }
 
   // ---------- theme (same key as the rest of the site) ----------
-  function applyTheme(dark) { document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light'); }
+  var themeBtn = document.getElementById('theme-toggle');
+  function syncThemeButton(dark) {
+    if (!themeBtn) return;
+    themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    themeBtn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    themeBtn.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+  }
+  function applyTheme(dark) {
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    syncThemeButton(dark);
+    try { window.dispatchEvent(new CustomEvent('dmb-theme-change', { detail: { dark: dark } })); } catch (e) {}
+  }
   var storedTheme = null;
   try { storedTheme = localStorage.getItem(THEME_KEY); } catch (e) {}
   var darkInit = storedTheme === 'dark' || (storedTheme === null && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
-  applyTheme(darkInit);
-  var themeBtn = document.getElementById('theme-toggle');
+  document.documentElement.setAttribute('data-theme', darkInit ? 'dark' : 'light');
+  syncThemeButton(darkInit);
   if (themeBtn) themeBtn.addEventListener('click', function () {
     var dark = document.documentElement.getAttribute('data-theme') !== 'dark';
     applyTheme(dark);
@@ -869,6 +1159,7 @@ html[data-view="quick"] .full-edition{display:none}
     return document.documentElement.getAttribute('data-view') === 'full' ? 'full' : 'quick';
   }
   function setView(v) {
+    if (!IS_BRIEF) return;
     document.documentElement.setAttribute('data-view', v);
     var btns = document.querySelectorAll('.view-btn');
     for (var i = 0; i < btns.length; i++) {
@@ -960,10 +1251,21 @@ html[data-view="quick"] .full-edition{display:none}
     try { syncPush.saved(); } catch (e) { console.warn('Sync push failed:', e); }
   }
   function syncStatus(msg, kind) {
+    var cls = 'sync-status' + (kind === 'err' ? ' sync-status-err' : (kind === 'ok' ? ' sync-status-ok' : ''));
     var el = document.getElementById('sync-status');
-    if (!el) return;
-    el.textContent = msg || '';
-    el.className = 'sync-status' + (kind === 'err' ? ' sync-status-err' : (kind === 'ok' ? ' sync-status-ok' : ''));
+    if (el) { el.textContent = msg || ''; el.className = cls; }
+    var mirrors = document.querySelectorAll('[data-sync-status]');
+    for (var i = 0; i < mirrors.length; i++) {
+      mirrors[i].textContent = msg || '';
+      mirrors[i].className = cls;
+    }
+  }
+  function mirrorSyncProxy(label) {
+    var nodes = document.querySelectorAll('[data-sync-proxy]');
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].textContent = label;
+      if (nodes[i].tagName === 'BUTTON') nodes[i].title = label;
+    }
   }
 
   function syncSavedButtons() {
@@ -973,6 +1275,7 @@ html[data-view="quick"] .full-edition{display:none}
       var key = b.getAttribute('data-save-url');
       var on = !!(key && Object.prototype.hasOwnProperty.call(savedMap, key));
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.classList.toggle('saved', on);
       var lab = b.querySelector('.save-label');
       if (lab) lab.textContent = on ? 'Saved' : 'Save';
       b.title = on ? 'Remove from saved' : 'Save this story';
@@ -986,11 +1289,13 @@ html[data-view="quick"] .full-edition{display:none}
     if (lc) lc.textContent = String(count);
   }
 
-  var SAVED_ORDER = ['AI in Asset Management', 'AI Investments & Earnings',
+  var SAVED_ORDER = ['AI Launches, Tools & Research',
+    'AI in Asset Management', 'AI Investments & Earnings',
     'AI Research & Evaluation', 'Models & Developer Tools',
     'Chips & AI Infrastructure', 'Research & blogs', 'Repo Radar',
     'Macro & markets'];
   var SAVED_COLORS = {
+    'AI Launches, Tools & Research': '#db2777',
     'AI in Asset Management': '#c026d3',
     'AI Investments & Earnings': '#047857',
     'AI Research & Evaluation': '#0369a1',
@@ -998,21 +1303,39 @@ html[data-view="quick"] .full-edition{display:none}
     'Chips & AI Infrastructure': '#0e7490',
     'Research & blogs': '#4338ca',
     'Repo Radar': '#0f766e',
-    'Macro & markets': '#a16207'
+    'Macro & markets': '#a16207',
+    'Global Technology': '#7c3aed', 'Global AI': '#c026d3',
+    'China AI': '#be185d', 'AI Research': '#0369a1',
+    'Semiconductors': '#0e7490', 'Electric Vehicles': '#65a30d',
+    'Data Centers': '#b45309', 'Space & Aerospace': '#581c87',
+    'Global Economy': '#4338ca', 'Equity Markets': '#047857',
+    'Fixed Income': '#92400e', 'China Economy': '#be123c',
+    'Hong Kong Economy': '#1d4ed8'
   };
+  var CATEGORY_ALIAS = { 'Analytics': 'Research & blogs' };
+  var FALLBACK_CAT_COLORS = ['#4338ca', '#0f766e', '#b45309', '#be185d', '#7c3aed', '#0369a1', '#047857', '#c026d3'];
 
-  function renderSaved() {
-    var list = document.getElementById('saved-list');
-    if (!list) return;
+  function catColor(name) {
+    if (SAVED_COLORS[name]) return SAVED_COLORS[name];
+    var h = 0;
+    for (var i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) >>> 0;
+    return FALLBACK_CAT_COLORS[h % FALLBACK_CAT_COLORS.length];
+  }
+  function starsHtml(it) {
+    var r = Math.max(0, Math.min(5, parseInt(it.rating, 10) || 0));
+    if (!r) return '';
+    var s = '';
+    for (var i = 0; i < 5; i++) s += (i < r ? '★' : '☆');
+    return '<span class="saved-stars" title="Rating ' + r + ' of 5" aria-label="Rated ' + r + ' of 5">' + s + '</span>';
+  }
+
+  function savedGrouped() {
     var keys = Object.keys(savedMap);
-    if (!keys.length) {
-      list.innerHTML = '<p class="drawer-empty">Nothing saved yet. Use Save on any story, repo or macro item — saved items stay on this device until synced.</p>';
-      return;
-    }
     var groups = {};
     for (var i = 0; i < keys.length; i++) {
       var k = keys[i], it = savedMap[k] || {};
-      var cat = it.category || 'Other';
+      var rawCat = it.category || 'Other';
+      var cat = CATEGORY_ALIAS[rawCat] || rawCat;
       (groups[cat] = groups[cat] || []).push({ key: k, it: it });
     }
     var names = Object.keys(groups).sort(function (a, b) {
@@ -1022,28 +1345,85 @@ html[data-view="quick"] .full-edition{display:none}
       }
       return a.localeCompare(b);
     });
+    return names.map(function (name) {
+      return {
+        name: name,
+        color: catColor(name),
+        rows: groups[name].slice().sort(function (a, b) {
+          var da = a.it.pageDate || '', db = b.it.pageDate || '';
+          if (da !== db) return da < db ? 1 : -1;
+          return (b.it.savedAt || 0) - (a.it.savedAt || 0);
+        })
+      };
+    });
+  }
+
+  function renderSaved() {
+    var keysCount = Object.keys(savedMap).length;
+    var drawerClear = document.getElementById('saved-clear');
+    if (drawerClear) drawerClear.disabled = !keysCount;
+    var list = document.getElementById('saved-list');
+    if (list) {
+      if (!keysCount) {
+        list.innerHTML = '<p class="drawer-empty">Nothing saved yet. Use Save on any story, repo or macro item — saved items stay on this device until synced.</p>';
+      } else {
+        var out = [];
+        savedGrouped().forEach(function (g) {
+          var rows = g.rows;
+          out.push('<div class="saved-group"><div class="saved-group-head" style="--gc:' + esc(g.color) + '">' +
+            '<span class="sg-dot"></span><span>' + esc(g.name) + '</span>' +
+            '<span class="sg-count">' + rows.length + '</span></div>');
+          rows.forEach(function (row) {
+            var it = row.it;
+            var meta = [it.source || '', it.pageDate || ''].filter(Boolean).join(' · ');
+            out.push('<div class="saved-row" data-url="' + esc(row.key) + '"><div class="saved-row-main">' +
+              '<a class="saved-title" href="' + esc(it.url || row.key) + '" target="_blank" rel="noopener">' + esc(it.title || row.key) + '</a>' +
+              '<div class="saved-meta">' + (meta ? '<span>' + esc(meta) + '</span>' : '') + starsHtml(it) + '</div></div>' +
+              '<button class="saved-remove" type="button" data-remove-key="' + esc(row.key) + '" title="Remove" aria-label="' + esc('Remove ' + String(it.title || row.key).slice(0, 80)) + '">×</button></div>');
+          });
+          out.push('</div>');
+        });
+        list.innerHTML = out.join('');
+      }
+    }
+    renderArchiveList();
+  }
+
+  function renderArchiveList() {
+    var wrap = document.getElementById('archive-list');
+    if (!wrap) return;
+    var keys = Object.keys(savedMap);
+    var countEl = document.getElementById('archive-count');
+    if (countEl) countEl.textContent = String(keys.length);
+    var emptyEl = document.getElementById('archive-empty');
+    if (emptyEl) emptyEl.style.display = keys.length ? 'none' : '';
+    var archiveClear = document.getElementById('archive-clear');
+    if (archiveClear) archiveClear.disabled = !keys.length;
+    if (!keys.length) { wrap.innerHTML = ''; return; }
     var out = [];
-    names.forEach(function (name) {
-      var rows = groups[name].slice().sort(function (a, b) {
-        var da = a.it.pageDate || '', db = b.it.pageDate || '';
-        if (da !== db) return da < db ? 1 : -1;
-        return (b.it.savedAt || 0) - (a.it.savedAt || 0);
-      });
-      var color = SAVED_COLORS[name] || '#4338ca';
-      out.push('<div class="saved-group"><div class="saved-group-head" style="--gc:' + esc(color) + '">' +
-        '<span class="sg-dot"></span><span>' + esc(name) + '</span>' +
+    savedGrouped().forEach(function (g) {
+      var rows = g.rows;
+      out.push('<div class="saved-group"><div class="saved-group-head" style="--gc:' + esc(g.color) + '">' +
+        '<span class="sg-dot"></span><span>' + esc(g.name) + '</span>' +
         '<span class="sg-count">' + rows.length + '</span></div>');
       rows.forEach(function (row) {
         var it = row.it;
-        var meta = [it.source || '', it.pageDate || ''].filter(Boolean).join(' · ');
+        var link = '';
+        if (/^\d{4}-\d{2}-\d{2}$/.test(String(it.pageDate || ''))) {
+          var href = BASE + '/days/' + it.pageDate + '.html';
+          link = '<a class="archive-brief-link" href="' + esc(href) + '">From ' + esc(it.pageDate) + ' brief →</a>';
+        }
+        var metaBits = [];
+        if (it.source) metaBits.push('<span>' + esc(it.source) + '</span>');
+        if (it.pageDate && !link) metaBits.push('<span>' + esc(it.pageDate) + '</span>');
         out.push('<div class="saved-row" data-url="' + esc(row.key) + '"><div class="saved-row-main">' +
           '<a class="saved-title" href="' + esc(it.url || row.key) + '" target="_blank" rel="noopener">' + esc(it.title || row.key) + '</a>' +
-          '<div class="saved-meta">' + esc(meta) + '</div></div>' +
-          '<button class="saved-remove" type="button" data-remove-key="' + esc(row.key) + '" aria-label="Remove saved item">×</button></div>');
+          '<div class="saved-meta">' + metaBits.join('') + starsHtml(it) + link + '</div></div>' +
+          '<button class="saved-remove" type="button" data-remove-key="' + esc(row.key) + '" title="Remove" aria-label="' + esc('Remove ' + String(it.title || row.key).slice(0, 80)) + '">×</button></div>');
       });
       out.push('</div>');
     });
-    list.innerHTML = out.join('');
+    wrap.innerHTML = out.join('');
   }
 
   function toggleSave(b) {
@@ -1071,6 +1451,21 @@ html[data-view="quick"] .full-edition{display:none}
     var t = ev.target;
     if (t && t.nodeType !== 1) t = t.parentElement;
     if (!t || !t.closest) return;
+    var proxy = t.closest('[data-sync-proxy]');
+    if (proxy) {
+      ev.preventDefault();
+      var authEl = document.getElementById('sync-auth-btn');
+      var authHidden = !authEl || authEl.style.display === 'none' ||
+        (authEl.hidden === true) ||
+        (typeof window.getComputedStyle === 'function' && window.getComputedStyle(authEl).display === 'none');
+      if (!authHidden) {
+        authEl.click();
+      } else {
+        renderSaved();
+        openDrawer(true);
+      }
+      return;
+    }
     var btn = t.closest('.save-btn');
     if (btn) { toggleSave(btn); return; }
     var rm = t.closest('[data-remove-key]');
@@ -1083,28 +1478,122 @@ html[data-view="quick"] .full-edition{display:none}
     }
   });
 
-  // ---------- saved drawer ----------
+  // ---------- overlays: focus trap, inert, scroll lock & focus restore ----------
   var drawer = document.getElementById('saved-drawer');
   var backdrop = document.getElementById('drawer-backdrop');
-  function openDrawer(open) {
-    if (!drawer || !backdrop) return;
-    if (open && typeof openDatePopover === 'function') openDatePopover(false);
-    drawer.classList.toggle('open', open);
-    backdrop.classList.toggle('open', open);
-    drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
-    if (open) {
-      document.body.style.overflow = 'hidden';
-    } else if (!(typeof libModal !== 'undefined' && libModal && libModal.classList.contains('open'))) {
-      document.body.style.overflow = '';
+  var libModal = document.getElementById('library-modal');
+  var libBackdrop = document.getElementById('library-backdrop');
+  var libTrigger = null, drawerTrigger = null;
+
+  function isOverlayOpen(el) { return !!(el && el.classList && el.classList.contains('open')); }
+  function isElUsable(el) {
+    if (!el || !document.contains(el)) return false;
+    var node = el;
+    while (node && node.nodeType === 1) {
+      if (node.getAttribute && node.getAttribute('aria-hidden') === 'true') return false;
+      node = node.parentElement;
+    }
+    if (typeof window.getComputedStyle === 'function') {
+      var cs = window.getComputedStyle(el);
+      if (cs.display === 'none' || cs.visibility === 'hidden') return false;
+    }
+    return true;
+  }
+  function focusSafely(el) {
+    if (!el || !el.focus) return;
+    try { el.focus({ preventScroll: true }); } catch (e) { try { el.focus(); } catch (e2) {} }
+  }
+  function focusInOverlay(el, getOpenEl) {
+    focusSafely(el);
+    if (el && document.activeElement !== el && typeof window.setTimeout === 'function') {
+      window.setTimeout(function () {
+        var root = getOpenEl();
+        if (root && isOverlayOpen(root) && !root.contains(document.activeElement)) focusSafely(el);
+      }, 40);
     }
   }
+  function overlayFocusables(root) {
+    if (!root) return [];
+    var sel = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),summary,[tabindex]:not([tabindex="-1"])';
+    var nodes = root.querySelectorAll(sel), out = [];
+    for (var i = 0; i < nodes.length; i++) {
+      if (isElUsable(nodes[i])) out.push(nodes[i]);
+    }
+    return out;
+  }
+  function rememberTrigger(excludeEls, fallbackId) {
+    var ae = document.activeElement, ok = ae && ae !== document.body && ae !== document.documentElement;
+    if (ok) {
+      for (var i = 0; i < excludeEls.length; i++) {
+        if (excludeEls[i] && excludeEls[i].contains(ae)) { ok = false; break; }
+      }
+    }
+    if (ok && isElUsable(ae)) return ae;
+    return document.getElementById(fallbackId);
+  }
+  function restoreTrigger(saved, fallbackId) {
+    var target = (saved && isElUsable(saved)) ? saved : document.getElementById(fallbackId);
+    focusSafely(target);
+  }
+  function setOverlayState(el, backdropEl, open) {
+    if (!el) return;
+    el.classList.toggle('open', open);
+    if (backdropEl) backdropEl.classList.toggle('open', open);
+    el.setAttribute('aria-hidden', open ? 'false' : 'true');
+    if ('inert' in el) {
+      el.inert = !open;
+    } else if (!open) {
+      el.setAttribute('inert', '');
+    } else {
+      el.removeAttribute('inert');
+    }
+  }
+  function syncBodyOverflow() {
+    var any = isOverlayOpen(drawer) || isOverlayOpen(libModal) || isOverlayOpen(datePopover);
+    document.body.style.overflow = any ? 'hidden' : '';
+  }
+
+  function openDrawer(open, restoreFocus) {
+    if (!drawer || !backdrop) return;
+    if (open) {
+      drawerTrigger = rememberTrigger([drawer, libModal, datePopover], 'open-saved');
+      openLibrary(false, false);
+      openDatePopover(false, false);
+      setOverlayState(drawer, backdrop, true);
+      renderSaved();
+      syncBodyOverflow();
+      focusSafely(document.getElementById('drawer-close'));
+    } else {
+      var wasOpen = isOverlayOpen(drawer);
+      setOverlayState(drawer, backdrop, false);
+      syncBodyOverflow();
+      if (wasOpen && restoreFocus !== false) restoreTrigger(drawerTrigger, 'open-saved');
+    }
+  }
+
+  function openLibrary(open, restoreFocus) {
+    if (!libModal || !libBackdrop) return;
+    if (open) {
+      libTrigger = rememberTrigger([drawer, libModal, datePopover], 'open-library');
+      openDrawer(false, false);
+      openDatePopover(false, false);
+      setOverlayState(libModal, libBackdrop, true);
+      syncBodyOverflow();
+      focusSafely(document.getElementById('library-close'));
+    } else {
+      var wasOpen = isOverlayOpen(libModal);
+      setOverlayState(libModal, libBackdrop, false);
+      syncBodyOverflow();
+      if (wasOpen && restoreFocus !== false) restoreTrigger(libTrigger, 'open-library');
+    }
+  }
+
   var openBtn = document.getElementById('open-saved');
   if (openBtn) openBtn.addEventListener('click', function () { renderSaved(); openDrawer(true); });
   var closeBtn = document.getElementById('drawer-close');
   if (closeBtn) closeBtn.addEventListener('click', function () { openDrawer(false); });
   if (backdrop) backdrop.addEventListener('click', function () { openDrawer(false); });
-  var clearBtn = document.getElementById('saved-clear');
-  if (clearBtn) clearBtn.addEventListener('click', function () {
+  function clearSavedAll() {
     if (!Object.keys(savedMap).length) return;
     if (confirm('Remove all saved items?')) {
       savedMap = {};
@@ -1112,23 +1601,12 @@ html[data-view="quick"] .full-edition{display:none}
       syncSavedButtons();
       renderSaved();
     }
-  });
-
-  // ---------- library modal ----------
-  var libModal = document.getElementById('library-modal');
-  var libBackdrop = document.getElementById('library-backdrop');
-  function openLibrary(open) {
-    if (!libModal || !libBackdrop) return;
-    if (open && typeof openDatePopover === 'function') openDatePopover(false);
-    libModal.classList.toggle('open', open);
-    libBackdrop.classList.toggle('open', open);
-    libModal.setAttribute('aria-hidden', open ? 'false' : 'true');
-    if (open) {
-      document.body.style.overflow = 'hidden';
-    } else if (!(drawer && drawer.classList.contains('open'))) {
-      document.body.style.overflow = '';
-    }
   }
+  var clearBtn = document.getElementById('saved-clear');
+  if (clearBtn) clearBtn.addEventListener('click', clearSavedAll);
+  var archiveClearBtn = document.getElementById('archive-clear');
+  if (archiveClearBtn) archiveClearBtn.addEventListener('click', clearSavedAll);
+
   var libBtn = document.getElementById('open-library');
   if (libBtn) libBtn.addEventListener('click', function () { openLibrary(true); });
   var libClose = document.getElementById('library-close');
@@ -1136,17 +1614,40 @@ html[data-view="quick"] .full-edition{display:none}
   if (libBackdrop) libBackdrop.addEventListener('click', function () { openLibrary(false); });
   var libEditions = document.getElementById('library-open-editions');
   if (libEditions) libEditions.addEventListener('click', function () {
-    openLibrary(false);
+    openLibrary(false, false);
     openDatePopover(true);
   });
   var libSaved = document.getElementById('library-open-saved');
   if (libSaved) libSaved.addEventListener('click', function () {
-    openLibrary(false);
+    openLibrary(false, false);
     renderSaved();
     openDrawer(true);
   });
+
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { openDrawer(false); openLibrary(false); openDatePopover(false); }
+    if (e.key === 'Escape') {
+      if (isOverlayOpen(libModal)) { openLibrary(false); e.preventDefault(); }
+      else if (isOverlayOpen(drawer)) { openDrawer(false); e.preventDefault(); }
+      else if (isOverlayOpen(datePopover)) { openDatePopover(false); e.preventDefault(); }
+      return;
+    }
+    if (e.key !== 'Tab') return;
+    var activeOverlay = isOverlayOpen(libModal) ? libModal
+      : (isOverlayOpen(drawer) ? drawer : (isOverlayOpen(datePopover) ? datePopover : null));
+    if (!activeOverlay) return;
+    var f = overlayFocusables(activeOverlay);
+    if (!f.length) { e.preventDefault(); return; }
+    var first = f[0], last = f[f.length - 1], active = document.activeElement;
+    if (!activeOverlay.contains(active)) {
+      e.preventDefault();
+      focusSafely(e.shiftKey ? last : first);
+    } else if (e.shiftKey && (active === first || active === activeOverlay)) {
+      e.preventDefault();
+      focusSafely(last);
+    } else if (!e.shiftKey && active === last) {
+      e.preventDefault();
+      focusSafely(first);
+    }
   });
 
   // ---------- per-date read status tracking + Editions popover ----------
@@ -1179,17 +1680,57 @@ html[data-view="quick"] .full-edition{display:none}
       url: BASE + '/days/' + d.date + '.html'
     };
   });
+
+  var localDaySet = {};
+  if (PER_DAY_COLLECTION) {
+    var ldNodes = document.querySelectorAll('details.day-group[data-day]');
+    for (var li = 0; li < ldNodes.length; li++) localDaySet[ldNodes[li].getAttribute('data-day')] = true;
+  }
+  function localNavDates() {
+    var out = [];
+    for (var d in localDaySet) {
+      if (!Object.prototype.hasOwnProperty.call(localDaySet, d)) continue;
+      var el = document.getElementById('day-' + d);
+      if (el && el.hasAttribute('hidden')) continue;
+      out.push(d);
+    }
+    out.sort();
+    return out;
+  }
+
+  // Collection pages follow the edition context remembered from the last
+  // brief page they visited: the topbar label/dot, popover highlight and
+  // Brief tab, Library brief link and colophon brief link all point back to it.
+  function syncBriefLinks() {
+    if (IS_BRIEF) return;
+    var lbl = '';
+    for (var i = 0; i < allDates.length; i++) {
+      if (allDates[i].date === PAGE_DATE) { lbl = allDates[i].label; break; }
+    }
+    if (!lbl) lbl = fmtDateLabel(PAGE_DATE);
+    if (dateTrigger) {
+      var dot = dateTrigger.querySelector('[data-dot-date]');
+      if (dot) dot.setAttribute('data-dot-date', PAGE_DATE);
+      var lab = dateTrigger.querySelector('.date-trigger-label');
+      if (lab) lab.textContent = lbl;
+    }
+    var briefUrl = BASE + ((allDates.length && allDates[0].date === PAGE_DATE) ? '/index.html' : '/days/' + PAGE_DATE + '.html');
+    var nbl = document.getElementById('nav-brief-link');
+    if (nbl) nbl.href = briefUrl;
+    var briefLinks = document.querySelectorAll('[data-lib-brief-link],[data-ctx-brief-link]');
+    for (var j = 0; j < briefLinks.length; j++) briefLinks[j].href = briefUrl;
+  }
   var dpFilter = 'all';
 
-  var allReadEls = Array.prototype.slice.call(document.querySelectorAll('[data-read-sec]'));
-  var quickReadEls = Array.prototype.slice.call(document.querySelectorAll('[data-read-sec][data-read-scope="quick"]'));
-  if (!quickReadEls.length) {
+  var allReadEls = IS_BRIEF ? Array.prototype.slice.call(document.querySelectorAll('[data-read-sec]')) : [];
+  var quickReadEls = IS_BRIEF ? Array.prototype.slice.call(document.querySelectorAll('[data-read-sec][data-read-scope="quick"]')) : [];
+  if (IS_BRIEF && !quickReadEls.length) {
     var mktFallback = document.getElementById('markets');
     quickReadEls = mktFallback ? [mktFallback] : allReadEls.slice();
   }
-  var quickReadIds = quickReadEls.map(function (el) { return el.getAttribute('data-read-sec') || el.id; }).filter(Boolean);
-  var allReadIds = allReadEls.map(function (el) { return el.getAttribute('data-read-sec') || el.id; }).filter(Boolean);
-  if (!allReadIds.length && quickReadIds.length) allReadIds = quickReadIds.slice();
+  var quickReadIds = IS_BRIEF ? quickReadEls.map(function (el) { return el.getAttribute('data-read-sec') || el.id; }).filter(Boolean) : [];
+  var allReadIds = IS_BRIEF ? allReadEls.map(function (el) { return el.getAttribute('data-read-sec') || el.id; }).filter(Boolean) : [];
+  if (IS_BRIEF && !allReadIds.length && quickReadIds.length) allReadIds = quickReadIds.slice();
 
   var datePopover = document.getElementById('date-popover');
   var dateBackdrop = document.getElementById('date-backdrop');
@@ -1199,37 +1740,48 @@ html[data-view="quick"] .full-edition{display:none}
   function updateNavArrows(map) {
     var olderEl = document.getElementById('date-older');
     var newerEl = document.getElementById('date-newer');
+    function setArrow(el, href, title) {
+      if (!el) return;
+      if (href) {
+        el.href = href;
+        el.classList.remove('disabled');
+        el.removeAttribute('aria-disabled');
+      } else {
+        el.removeAttribute('href');
+        el.classList.add('disabled');
+        el.setAttribute('aria-disabled', 'true');
+      }
+      el.title = title;
+      el.setAttribute('aria-label', title);
+    }
+    if (PER_DAY_COLLECTION) {
+      var vis = localNavDates(), olderD = null, newerD = null;
+      for (var vi = 0; vi < vis.length; vi++) {
+        if (vis[vi] < PAGE_DATE) olderD = vis[vi];
+        if (vis[vi] > PAGE_DATE) { newerD = vis[vi]; break; }
+      }
+      setArrow(olderEl, olderD ? '#day-' + olderD : null,
+        olderD ? ('Older day (' + olderD + ') — stays on this page') : 'No older day');
+      setArrow(newerEl, newerD ? '#day-' + newerD : null,
+        newerD ? ('Newer day (' + newerD + ') — stays on this page') : 'No newer day');
+      return;
+    }
     var idx = -1;
     for (var i = 0; i < allDates.length; i++) {
       if (allDates[i].date === PAGE_DATE) { idx = i; break; }
     }
-    if (olderEl) {
-      if (idx >= 0 && idx + 1 < allDates.length) {
-        var o = allDates[idx + 1];
-        olderEl.href = o.url;
-        olderEl.classList.remove('disabled');
-        olderEl.removeAttribute('aria-disabled');
-        olderEl.title = 'Older edition (' + o.date + ' · ' + READ_TITLES[readStatusFor(o.date, map)] + ')';
-      } else {
-        olderEl.removeAttribute('href');
-        olderEl.classList.add('disabled');
-        olderEl.setAttribute('aria-disabled', 'true');
-        olderEl.title = 'Older edition';
-      }
+    var labelPrefix = IS_BRIEF ? 'Older edition (' : 'Older brief edition (';
+    if (idx >= 0 && idx + 1 < allDates.length) {
+      var o = allDates[idx + 1];
+      setArrow(olderEl, o.url, labelPrefix + o.date + ' · ' + READ_TITLES[readStatusFor(o.date, map)] + ')');
+    } else {
+      setArrow(olderEl, null, IS_BRIEF ? 'Older edition' : 'No older brief edition');
     }
-    if (newerEl) {
-      if (idx > 0) {
-        var n = allDates[idx - 1];
-        newerEl.href = n.url;
-        newerEl.classList.remove('disabled');
-        newerEl.removeAttribute('aria-disabled');
-        newerEl.title = 'Newer edition (' + n.date + ' · ' + READ_TITLES[readStatusFor(n.date, map)] + ')';
-      } else {
-        newerEl.removeAttribute('href');
-        newerEl.classList.add('disabled');
-        newerEl.setAttribute('aria-disabled', 'true');
-        newerEl.title = 'Newer edition';
-      }
+    if (idx > 0) {
+      var n = allDates[idx - 1];
+      setArrow(newerEl, n.url, (IS_BRIEF ? 'Newer edition (' : 'Newer brief edition (') + n.date + ' · ' + READ_TITLES[readStatusFor(n.date, map)] + ')');
+    } else {
+      setArrow(newerEl, null, IS_BRIEF ? 'Newer edition' : 'No newer brief edition');
     }
   }
 
@@ -1241,7 +1793,8 @@ html[data-view="quick"] .full-edition{display:none}
       var st = readStatusFor(d.date, map);
       counts[st]++;
       if (dpFilter === 'all' || dpFilter === st) {
-        rows.push({ date: d.date, label: d.label, url: d.url, st: st });
+        var localRow = PER_DAY_COLLECTION && localDaySet[d.date];
+        rows.push({ date: d.date, label: d.label, url: localRow ? ('#day-' + d.date) : d.url, st: st, local: !!localRow });
       }
     }
     var totalEl = document.getElementById('dp-total');
@@ -1277,9 +1830,11 @@ html[data-view="quick"] .full-edition{display:none}
             html.push('<div class="dp-month">' + esc(fmtMonthLabel(row.date)) + '</div>');
           }
           var isCur = row.date === PAGE_DATE;
-          var stLabel = isCur ? 'Current' : (row.st === 'yellow' ? 'Partial' : READ_TITLES[row.st]);
-          html.push('<a class="dp-row' + (isCur ? ' is-current' : '') + '" href="' + esc(row.url) + '"' +
-            (isCur ? ' aria-current="page"' : '') + '>' +
+          var stLabel = (isCur && IS_BRIEF) ? 'Current'
+            : (isCur && !IS_BRIEF ? 'Selected' : (row.st === 'yellow' ? 'Partial' : READ_TITLES[row.st]));
+          var rowTitle = IS_BRIEF ? '' : (' title="' + esc(row.local ? ('View ' + row.label + ' on this page') : ('Open ' + row.label + ' daily brief')) + '"');
+          html.push('<a class="dp-row' + (isCur ? ' is-current' : '') + '" href="' + esc(row.url) + '"' + rowTitle +
+            (isCur && IS_BRIEF ? ' aria-current="page"' : '') + '>' +
             '<span class="read-dot dot-' + row.st + '" data-dot-date="' + esc(row.date) + '" title="' + esc(READ_TITLES[row.st]) + '" aria-hidden="true"></span>' +
             '<span class="dp-label">' + esc(row.label) + '</span>' +
             '<span class="dp-iso">' + esc(row.date) + '</span>' +
@@ -1293,7 +1848,9 @@ html[data-view="quick"] .full-edition{display:none}
     var rec = map[PAGE_DATE];
     var curEl = document.getElementById('dp-cur-status');
     if (curEl) {
-      if (rec && rec.v && rec.v.length && rec.t) {
+      if (!IS_BRIEF) {
+        curEl.textContent = fmtDateLabel(PAGE_DATE) + ' brief · ' + READ_TITLES[curSt];
+      } else if (rec && rec.v && rec.v.length && rec.t) {
         curEl.textContent = curSt === 'green'
           ? 'This edition: Read'
           : ('This edition: Partially read (' + rec.v.length + '/' + rec.t + ')');
@@ -1302,7 +1859,7 @@ html[data-view="quick"] .full-edition{display:none}
       }
     }
     var markBtn = document.getElementById('dp-mark-read');
-    if (markBtn) markBtn.style.display = curSt === 'green' ? 'none' : '';
+    if (markBtn) markBtn.style.display = (!IS_BRIEF || curSt === 'green') ? 'none' : '';
 
     var libSub = document.getElementById('library-editions-sub');
     if (libSub) libSub.textContent = counts.green + ' read · ' + counts.yellow + ' partial · ' + counts.red + ' unread';
@@ -1315,6 +1872,7 @@ html[data-view="quick"] .full-edition{display:none}
   }
 
   var editionStrip = document.getElementById('edition-strip');
+  var lastStripScrollDate = '';
 
   function renderEditionStrip(map) {
     if (!editionStrip) return;
@@ -1346,9 +1904,22 @@ html[data-view="quick"] .full-edition{display:none}
     }
     html.push('<button class="strip-chip strip-all" type="button" id="strip-open-all" aria-haspopup="dialog" aria-controls="date-popover">All ' + allDates.length + ' ▾</button>');
     editionStrip.innerHTML = html.join('');
+    if (lastStripScrollDate !== PAGE_DATE) {
+      lastStripScrollDate = PAGE_DATE;
+      var curChip = editionStrip.querySelector('.strip-chip.is-current');
+      if (curChip) {
+        var stripRect = editionStrip.getBoundingClientRect();
+        var chipRect = curChip.getBoundingClientRect();
+        if (chipRect.left < stripRect.left + 8 || chipRect.right > stripRect.right - 72) {
+          var chipLeft = chipRect.left - stripRect.left + editionStrip.scrollLeft;
+          editionStrip.scrollLeft = Math.max(0, chipLeft - Math.max(20, (editionStrip.clientWidth - curChip.offsetWidth) / 3));
+        }
+      }
+    }
   }
 
   function updateReadUI() {
+    syncBriefLinks();
     var map = loadRead();
     var dots = document.querySelectorAll('[data-dot-date]');
     for (var i = 0; i < dots.length; i++) {
@@ -1365,7 +1936,11 @@ html[data-view="quick"] .full-edition{display:none}
       for (var j = 0; j < allDates.length; j++) {
         if (allDates[j].date === PAGE_DATE) { lbl = allDates[j].label; break; }
       }
-      dateTrigger.title = (lbl || PAGE_DATE) + ' · ' + READ_TITLES[curSt];
+      var baseTip = (lbl || PAGE_DATE) + ' · ' + READ_TITLES[curSt];
+      dateTrigger.title = IS_BRIEF ? baseTip : (baseTip + ' — brief context date');
+      dateTrigger.setAttribute('aria-label', IS_BRIEF
+        ? ('Choose edition date and view reading status: ' + baseTip)
+        : ('Brief context date: ' + baseTip + ' — choose date'));
     }
     updateNavArrows(map);
     renderEditionStrip(map);
@@ -1373,53 +1948,58 @@ html[data-view="quick"] .full-edition{display:none}
   }
 
   function positionDatePopover() {
-    if (!datePopover || window.innerWidth <= 640) return;
+    if (!datePopover) return;
     var anchor = document.getElementById('date-nav') || dateTrigger;
     var topbar = document.querySelector('.topbar');
-    var rect = anchor ? anchor.getBoundingClientRect() : null;
-    var topbarRect = topbar ? topbar.getBoundingClientRect() : null;
-    var top = Math.max(8, (rect ? rect.bottom : (topbarRect ? topbarRect.bottom : 48)) + 8);
-    var popW = 330;
-    var left = rect ? rect.left : 16;
-    if (left + popW > window.innerWidth - 12) left = window.innerWidth - popW - 12;
-    if (left < 12) left = 12;
+    var secNav = document.querySelector('.section-nav-bar');
+    var tbBottom = topbar ? topbar.getBoundingClientRect().bottom : 48;
+    var snBottom = secNav ? secNav.getBoundingClientRect().bottom : tbBottom;
+    var isMobile = window.innerWidth <= 640;
+    // Desktop: sit below both sticky bars so tabs stay uncovered and clickable.
+    // Mobile: sit just below topbar with dim backdrop below section nav.
+    var chromeBottom = isMobile ? tbBottom : Math.max(tbBottom, snBottom);
+    var top = Math.max(8, chromeBottom + 8);
     datePopover.style.top = top + 'px';
-    datePopover.style.left = left + 'px';
-    datePopover.style.maxHeight = Math.max(220, window.innerHeight - top - 16) + 'px';
+    if (isMobile) {
+      datePopover.style.left = '';
+    } else {
+      var popW = datePopover.offsetWidth || 330;
+      var left = anchor ? anchor.getBoundingClientRect().left : 16;
+      if (left + popW > window.innerWidth - 12) left = window.innerWidth - popW - 12;
+      if (left < 12) left = 12;
+      datePopover.style.left = left + 'px';
+    }
+    var maxH = Math.min(500, window.innerHeight - top - 16);
+    datePopover.style.maxHeight = Math.max(200, maxH) + 'px';
   }
 
-  function openDatePopover(open) {
+  function openDatePopover(open, restoreFocus) {
     if (!datePopover || !dateBackdrop) return;
     if (open) {
-      openDrawer(false);
-      openLibrary(false);
+      openDrawer(false, false);
+      openLibrary(false, false);
       renderDatePopover(loadRead());
-      if (window.innerWidth <= 640) {
-        var topbar = document.querySelector('.topbar');
-        var tbRect = topbar ? topbar.getBoundingClientRect() : null;
-        var mTop = Math.max(12, (tbRect ? tbRect.bottom : 56) + 8);
-        datePopover.style.top = mTop + 'px';
-        datePopover.style.left = '';
-        datePopover.style.maxHeight = Math.max(220, window.innerHeight - mTop - 16) + 'px';
-      } else {
-        positionDatePopover();
-      }
-    }
-    datePopover.classList.toggle('open', open);
-    dateBackdrop.classList.toggle('open', open);
-    datePopover.setAttribute('aria-hidden', open ? 'false' : 'true');
-    if (dateTrigger) dateTrigger.setAttribute('aria-expanded', open ? 'true' : 'false');
-    if (open) {
+      setOverlayState(datePopover, dateBackdrop, true);
+      if (dateTrigger) dateTrigger.setAttribute('aria-expanded', 'true');
+      positionDatePopover();
       var list = document.getElementById('dp-list');
       var cur = list ? list.querySelector('.dp-row.is-current') : null;
       if (list && cur) {
         list.scrollTop = Math.max(0, cur.offsetTop - list.clientHeight / 2 + cur.offsetHeight / 2);
       }
+      syncBodyOverflow();
+      focusInOverlay(document.getElementById('dp-close'), function () { return datePopover; });
+    } else {
+      var wasOpen = isOverlayOpen(datePopover);
+      setOverlayState(datePopover, dateBackdrop, false);
+      if (dateTrigger) dateTrigger.setAttribute('aria-expanded', 'false');
+      syncBodyOverflow();
+      if (wasOpen && restoreFocus !== false) focusSafely(document.getElementById('date-trigger'));
     }
   }
 
   function markViewed(id) {
-    if (!id || !PAGE_DATE) return;
+    if (!IS_BRIEF || !id || !PAGE_DATE) return;
     var map = loadRead();
     var rec = map[PAGE_DATE] || { v: [], t: 0 };
     if (!Array.isArray(rec.v)) rec.v = [];
@@ -1441,7 +2021,7 @@ html[data-view="quick"] .full-edition{display:none}
   }
 
   function markCurrentRead() {
-    if (!PAGE_DATE || !allReadIds.length) return;
+    if (!IS_BRIEF || !PAGE_DATE || !allReadIds.length) return;
     var map = loadRead();
     var rec = map[PAGE_DATE] || { v: [], t: allReadIds.length };
     if (!Array.isArray(rec.v)) rec.v = [];
@@ -1458,7 +2038,7 @@ html[data-view="quick"] .full-edition{display:none}
   var readObserver = null;
   var readTrackingReady = true;
   function observeVisibleReadSections() {
-    if (!readTrackingReady || !('IntersectionObserver' in window)) return;
+    if (!IS_BRIEF || !readTrackingReady || !('IntersectionObserver' in window)) return;
     if (!readObserver) {
       readObserver = new IntersectionObserver(function (entries) {
         for (var i = 0; i < entries.length; i++) {
@@ -1486,6 +2066,20 @@ html[data-view="quick"] .full-edition{display:none}
   if (dateTrigger) dateTrigger.addEventListener('click', function () {
     openDatePopover(!datePopover.classList.contains('open'));
   });
+  // Same-page #day- links on per-day collections (arrows, popover rows): route
+  // through collection.js so target day opens even if hash is unchanged, and
+  // close the popover cleanly when picking a day from it.
+  document.addEventListener('click', function (ev) {
+    if (IS_BRIEF || typeof window.DMBOpenDay !== 'function') return;
+    if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button !== 0) return;
+    var t = ev.target && ev.target.closest ? ev.target.closest('a[href^="#day-"]') : null;
+    if (!t) return;
+    var m = /^#day-(\d{4}-\d{2}-\d{2})$/.exec(t.getAttribute('href') || '');
+    if (!m) return;
+    ev.preventDefault();
+    if (isOverlayOpen(datePopover)) openDatePopover(false, false);
+    window.DMBOpenDay(m[1]);
+  });
   if (editionReadPill) editionReadPill.addEventListener('click', function () {
     openDatePopover(true);
   });
@@ -1502,7 +2096,15 @@ html[data-view="quick"] .full-edition{display:none}
   var dpMarkRead = document.getElementById('dp-mark-read');
   if (dpMarkRead) dpMarkRead.addEventListener('click', markCurrentRead);
   window.addEventListener('resize', function () {
-    if (datePopover && datePopover.classList.contains('open')) positionDatePopover();
+    if (datePopover && datePopover.classList.contains('open')) {
+      syncTopbarHeight();
+      positionDatePopover();
+      if (window.requestAnimationFrame) {
+        window.requestAnimationFrame(function () {
+          if (datePopover && datePopover.classList.contains('open')) positionDatePopover();
+        });
+      }
+    }
   });
 
   if (window.fetch) {
@@ -1524,6 +2126,7 @@ html[data-view="quick"] .full-edition{display:none}
           };
         });
         updateReadUI();
+        if (document.getElementById('archive-list')) renderArchiveList();
       })
       .catch(function () {});
   }
@@ -1605,6 +2208,7 @@ html[data-view="quick"] .full-edition{display:none}
       syncStatus('Local only — cloud sync unavailable');
       var unavailableBtn = document.getElementById('sync-auth-btn');
       if (unavailableBtn) unavailableBtn.style.display = 'none';
+      mirrorSyncProxy('Cloud sync unavailable');
       return;
     }
     try {
@@ -1622,9 +2226,12 @@ html[data-view="quick"] .full-edition{display:none}
       function serverTs() { return firebase.firestore.FieldValue.serverTimestamp(); }
 
       function updateAuthButton(user) {
-        if (!authBtn) return;
-        authBtn.textContent = user ? 'Sign out' : 'Sign in to sync';
-        authBtn.title = user ? 'Sign out (' + (user.email || '') + ')' : 'Sign in with Google to sync saved stories';
+        var label = user ? 'Sign out' : 'Sign in to sync';
+        if (authBtn) {
+          authBtn.textContent = label;
+          authBtn.title = user ? 'Sign out (' + (user.email || '') + ')' : 'Sign in with Google to sync saved stories';
+        }
+        mirrorSyncProxy(label);
       }
 
       function pushSaved() {
@@ -1803,8 +2410,76 @@ html[data-view="quick"] .full-edition{display:none}
     } catch (e) {
       console.warn('Firebase sync disabled:', e);
       syncStatus('Local only — cloud sync unavailable');
+      var failedAuthBtn = document.getElementById('sync-auth-btn');
+      if (failedAuthBtn) failedAuthBtn.style.display = 'none';
+      mirrorSyncProxy('Cloud sync unavailable');
     }
   }
+
+  window.addEventListener('dmb-saved-change', function () {
+    savedMap = loadSaved();
+    syncSavedButtons();
+    renderSaved();
+  });
+
+  (function () {
+    var authEl = document.getElementById('sync-auth-btn');
+    mirrorSyncProxy((authEl && authEl.textContent) ? authEl.textContent.trim() : 'Sign in to sync');
+  })();
+
+  function syncTopbarHeight() {
+    var tb = document.querySelector('.topbar');
+    if (tb) document.documentElement.style.setProperty('--topbar-h', tb.offsetHeight + 'px');
+  }
+  syncTopbarHeight();
+  window.addEventListener('resize', syncTopbarHeight);
+  window.addEventListener('load', syncTopbarHeight);
+  (function () {
+    var tb = document.querySelector('.topbar');
+    if (tb && window.ResizeObserver) {
+      try { new ResizeObserver(syncTopbarHeight).observe(tb); } catch (e) {}
+    }
+  })();
+
+  // ---------- section nav: keep active tab visible + edge fade affordance ----------
+  (function initSectionNav() {
+    var sn = document.querySelector('.section-nav');
+    var snBar = document.querySelector('.section-nav-bar');
+    if (!sn) return;
+    function updateSnFades() {
+      if (!snBar) return;
+      var max = sn.scrollWidth - sn.clientWidth;
+      snBar.classList.toggle('has-prev', sn.scrollLeft > 4);
+      snBar.classList.toggle('has-next', max - sn.scrollLeft > 4);
+    }
+    var onTab = sn.querySelector('.sec-tab.is-on');
+    if (onTab && sn.scrollWidth > sn.clientWidth) {
+      var snRect = sn.getBoundingClientRect();
+      var tabRect = onTab.getBoundingClientRect();
+      var tabLeft = tabRect.left - snRect.left + sn.scrollLeft;
+      if (tabLeft < sn.scrollLeft + 8 || tabLeft + tabRect.width > sn.scrollLeft + sn.clientWidth - 8) {
+        sn.scrollLeft = Math.max(0, tabLeft - (sn.clientWidth - tabRect.width) / 2);
+      }
+    }
+    sn.addEventListener('scroll', updateSnFades, { passive: true });
+    window.addEventListener('resize', updateSnFades);
+    window.addEventListener('load', updateSnFades);
+    updateSnFades();
+  })();
+
+  window.DMBShell = {
+    base: BASE,
+    isBrief: IS_BRIEF,
+    perDayCollection: PER_DAY_COLLECTION,
+    getContextDate: function () { return PAGE_DATE; },
+    setContextDate: function (date) {
+      if (!validIsoDate(date)) return;
+      PAGE_DATE = date;
+      storeCtx(date);
+      updateReadUI();
+    },
+    refresh: function () { updateReadUI(); }
+  };
 
   syncSavedButtons();
   renderSaved();
@@ -1812,7 +2487,6 @@ html[data-view="quick"] .full-edition{display:none}
   observeVisibleReadSections();
   window.addEventListener('load', initFirebaseSync);
 })();
-
 </script>
 </body>
 </html>

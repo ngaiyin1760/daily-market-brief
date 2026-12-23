@@ -1,0 +1,48 @@
+{% set _ov_base = base|default('.') %}
+{% set _ov_ap = active_page|default('brief') %}
+{% set _ov_dates = dates|default([]) %}
+<div class="popover-backdrop" id="date-backdrop"></div>
+<section class="date-popover" id="date-popover" role="dialog" aria-modal="false" aria-labelledby="dp-title" aria-hidden="true" inert>
+<div class="dp-head"><div class="dp-title-wrap"><h2 class="dp-title" id="dp-title">Editions</h2><span class="dp-total" id="dp-total">{{ _ov_dates|length }}</span></div><button class="icon-btn" id="dp-close" type="button" aria-label="Close editions">×</button></div>
+<div class="dp-filters" role="group" aria-label="Filter editions by reading status">
+<button class="dp-filter is-on" type="button" data-dp-filter="all" aria-pressed="true"><span>All</span> <b id="dp-cnt-all">0</b></button>
+<button class="dp-filter" type="button" data-dp-filter="red" aria-pressed="false"><span class="read-dot dot-red" aria-hidden="true"></span><span>Unread</span> <b id="dp-cnt-red">0</b></button>
+<button class="dp-filter" type="button" data-dp-filter="yellow" aria-pressed="false"><span class="read-dot dot-yellow" aria-hidden="true"></span><span>Partial</span> <b id="dp-cnt-yellow">0</b></button>
+<button class="dp-filter" type="button" data-dp-filter="green" aria-pressed="false"><span class="read-dot dot-green" aria-hidden="true"></span><span>Read</span> <b id="dp-cnt-green">0</b></button>
+</div>
+<div class="dp-list" id="dp-list"></div>
+<div class="dp-foot"><span id="dp-cur-status">This edition: Unread</span><button class="ghost-btn" id="dp-mark-read" type="button">Mark read</button></div>
+</section>
+
+<div class="modal-backdrop" id="library-backdrop"></div>
+<section class="library-modal" id="library-modal" role="dialog" aria-modal="true" aria-labelledby="library-title" aria-hidden="true" inert>
+<div class="library-head"><div><div class="kicker">Browse everything</div><h2 class="library-title" id="library-title">Library</h2></div><button class="icon-btn" id="library-close" type="button" aria-label="Close library">×</button></div>
+<div class="library-scroll">
+<p class="library-sub">The daily page stays your one read. Browse the collections when you need the full archive or calendar.</p>
+<div class="lib-group"><div class="lib-group-label">Collections</div>
+{% if _ov_ap != 'brief' %}
+<a class="lib-row" data-lib-brief-link href="{{ _ov_base }}/index.html"><span class="lib-ico gold"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h14a1.5 1.5 0 0 1 1.5 1.5v12A1.5 1.5 0 0 1 19 19.5H5A1.5 1.5 0 0 1 3.5 18V6A1.5 1.5 0 0 1 5 4.5z"/><path d="M8 9h8M8 12.5h8M8 16h5"/></svg></span><span class="lib-main"><strong>Daily brief</strong><span>Back to the brief you're reading</span></span><span class="lib-arrow">→</span></a>
+{% endif %}
+<a class="lib-row{% if _ov_ap == 'markets' %} is-current{% endif %}" data-page="markets" href="{{ _ov_base }}/markets.html"{% if _ov_ap == 'markets' %} aria-current="page"{% endif %}><span class="lib-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span><span class="lib-main"><strong>Markets</strong><span>Indicators, 10-year history and central-bank watch</span></span><span class="lib-arrow">→</span></a>
+<a class="lib-row{% if _ov_ap == 'analytics' %} is-current{% endif %}" data-page="analytics" href="{{ _ov_base }}/analytics.html"{% if _ov_ap == 'analytics' %} aria-current="page"{% endif %}><span class="lib-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></svg></span><span class="lib-main"><strong>Research &amp; blogs</strong><span>Daily blog digest and full post archive</span></span><span class="lib-arrow">→</span></a>
+<a class="lib-row{% if _ov_ap == 'repo_radar' %} is-current{% endif %}" data-page="repo_radar" href="{{ _ov_base }}/repo-radar.html"{% if _ov_ap == 'repo_radar' %} aria-current="page"{% endif %}><span class="lib-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3a2 2 0 0 0-2 2v6a2 2 0 0 1-2 2 2 2 0 0 1 2 2v6a2 2 0 0 0 2 2M16 3a2 2 0 0 1 2 2v6a2 2 0 0 0 2 2 2 2 0 0 0-2 2v6a2 2 0 0 1-2 2"/></svg></span><span class="lib-main"><strong>Repo Radar</strong><span>Daily GitHub picks with filters and history</span></span><span class="lib-arrow">→</span></a>
+<a class="lib-row{% if _ov_ap == 'calendar' %} is-current{% endif %}" data-page="calendar" href="{{ _ov_base }}/calendar.html"{% if _ov_ap == 'calendar' %} aria-current="page"{% endif %}><span class="lib-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2v3M17 2v3M3.5 8.5h17M5 4.5h14a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 19 20.5H5A1.5 1.5 0 0 1 3.5 19V6A1.5 1.5 0 0 1 5 4.5z"/></svg></span><span class="lib-main"><strong>Calendar</strong><span>Economic calendar with central-bank decisions</span></span><span class="lib-arrow">→</span></a>
+<a class="lib-row{% if _ov_ap == 'search' %} is-current{% endif %}" data-page="search" href="{{ _ov_base }}/search.html"{% if _ov_ap == 'search' %} aria-current="page"{% endif %}><span class="lib-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M16.5 16.5L21 21"/></svg></span><span class="lib-main"><strong>Search</strong><span>Keyword and semantic search across everything covered</span></span><span class="lib-arrow">→</span></a>
+</div>
+<div class="lib-group"><div class="lib-group-label">Your reading</div>
+<button class="lib-row" id="library-open-editions" type="button"><span class="lib-ico gold"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2v3M17 2v3M3.5 8.5h17M5 4.5h14a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 19 20.5H5A1.5 1.5 0 0 1 3.5 19V6A1.5 1.5 0 0 1 5 4.5z"/></svg></span><span class="lib-main"><strong>All editions</strong><span id="library-editions-sub">Reading status across every published date</span></span><span class="lib-dots" id="library-editions-dots"></span></button>
+<button class="lib-row" id="library-open-saved" type="button"><span class="lib-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z"/></svg></span><span class="lib-main"><strong>Saved stories</strong><span>Quick reading list in the drawer — stored on this device</span></span><span class="count-badge" id="library-saved-count">0</span></button>
+<a class="lib-row{% if _ov_ap == 'archive' %} is-current{% endif %}" data-page="archive" href="{{ _ov_base }}/archive.html"{% if _ov_ap == 'archive' %} aria-current="page"{% endif %}><span class="lib-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v3H3zM5 10v9h14v-9M9 14h6"/></svg></span><span class="lib-main"><strong>Saved archive</strong><span>Open the full Saved Archive page</span></span><span class="lib-arrow">→</span></a>
+</div>
+<div class="lib-group"><div class="lib-group-label">Utilities</div>
+<a class="lib-row{% if _ov_ap == 'autopilot' %} is-current{% endif %}" data-page="autopilot" href="{{ _ov_base }}/autopilot.html"{% if _ov_ap == 'autopilot' %} aria-current="page"{% endif %}><span class="lib-ico gold"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm8 6.6L5.5 7.5v9h13v-9z"/></svg></span><span class="lib-main"><strong>Outlook Autopilot</strong><span>Email triage rules and token health — kept outside the daily read</span></span><span class="lib-arrow">→</span></a>
+</div>
+</div>
+</section>
+
+<div class="drawer-backdrop" id="drawer-backdrop"></div>
+<aside class="drawer" id="saved-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true" inert>
+<div class="drawer-head"><div><div class="kicker">Your reading list</div><h2 class="drawer-title" id="drawer-title">Saved stories <span class="rnum" id="drawer-count">0</span></h2><div class="sync-status" id="sync-status" aria-live="polite"></div></div><button class="icon-btn" id="drawer-close" type="button" aria-label="Close saved stories">×</button></div>
+<div class="drawer-body" id="saved-list"></div>
+<div class="drawer-foot"><button class="ghost-btn" id="sync-auth-btn" type="button">Sign in to sync</button><button class="ghost-btn" id="saved-clear" type="button">Clear all</button></div>
+</aside>

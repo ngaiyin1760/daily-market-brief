@@ -1,21 +1,39 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Analytics — Daily Market Brief</title>
+<title>Research &amp; blogs — Daily Market Brief</title>
 {% include "partials/head.j2" %}
+<script>(function(){try{var t=localStorage.getItem('dmb_theme');if(t==='dark'||(t===null&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+<style>
+{% include "partials/v7/base.css.j2" %}
+{% include "partials/v7/collection.css.j2" %}
+</style>
 </head>
 <body>
 <div class="reading-bar" id="reading-bar" aria-hidden="true"></div>
-{% set is_analytics = true %}
-{% include "partials/sidebar.j2" %}
-
-<div class="content">
-  <header class="masthead">
-    <div class="kicker">Daily Market Brief</div>
-    <h1>Analytics</h1>
-    <div class="generated">Today's top {{ daily_max }} from your blogs · tech &amp; engineering scope · updated {{ generated_at|e }}</div>
+{% set active_page = 'analytics' %}
+{% set page_date = page_date|default('') %}
+{% set dates = dates|default([]) %}
+{% set gen_label = gen_label|default(generated_at|default('')) %}
+{% include "partials/v7/topbar.j2" %}
+{% include "partials/v7/section_nav.j2" %}
+<main class="page collection-page" data-page="analytics" id="main-content" tabindex="-1">
+  <header class="edition-head collection-head">
+    <div>
+      <div class="eyebrow">Research &amp; blogs · Daily blog digest</div>
+      <h1 class="edition-title">Research &amp; blogs</h1>
+      <div class="edition-sub">
+        <span>Daily digest from your blogs</span>
+        <span class="sep">·</span>
+        <span>Tech &amp; engineering scope</span>
+        <span class="sep">·</span>
+        <span>Top {{ daily_max }} per day</span>
+        <span class="sep">·</span>
+        <span>Updated {{ generated_at|e }}</span>
+      </div>
+    </div>
   </header>
 
   {% if days %}
@@ -50,8 +68,8 @@
     <summary class="day-bar">
       <svg class="day-chevron" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span class="day-date">{{ d.date|e }}</span>
-      {% if loop.first %}<span class="day-tag">Today</span>{% endif %}
-      <span class="day-meta">{{ d.post_count }} post(s) · {{ d.blogs|length }} blog(s)</span>
+      {% if loop.first %}<span class="day-tag">Latest</span>{% endif %}
+      <span class="day-meta">{{ d.post_count }} {{ 'post' if d.post_count == 1 else 'posts' }} · {{ d.blogs|length }} {{ 'blog' if d.blogs|length == 1 else 'blogs' }}</span>
     </summary>
     <div class="day-body">
       {% for b in d.blogs %}
@@ -66,24 +84,32 @@
           </div>
           <h3><a href="{{ post.link|e }}" target="_blank" rel="noopener">{{ post.title|e }}</a></h3>
           {% if post.published %}<div class="pub">{{ post.published|e }}</div>{% endif %}
-          {% if post.bullets %}
+          {% set _bl_ns = namespace(items=[]) %}
+          {% for bl in (post.bullets or []) %}
+            {% set _bl_trim = (bl|trim) %}
+            {% if _bl_trim and not (_bl_trim|lower).startswith('home >') and '|--' not in _bl_trim and '||' not in _bl_trim %}
+              {% set _ = _bl_ns.items.append(_bl_trim) %}
+            {% endif %}
+          {% endfor %}
+          {% if _bl_ns.items %}
           <ul class="bc-bullets">
-            {% for bl in post.bullets %}<li>{{ bl|e }}</li>{% endfor %}
+            {% for bl in _bl_ns.items %}<li>{{ bl|e }}</li>{% endfor %}
           </ul>
           {% endif %}
           <div class="bc-footer">
             <div class="bc-url"><a href="{{ post.link|e }}" target="_blank" rel="noopener">{{ post.link|e }}</a></div>
-            <button type="button" class="save-btn" aria-label="Save this post" title="Save this post"
+            <button type="button" class="save-btn" aria-pressed="false" aria-label="Save this post" title="Save this post"
                     data-save-url="{{ post.link|e }}"
                     data-save-title="{{ post.title|e }}"
                     data-save-source="{{ post.blog|e }}"
-                    data-save-category="Analytics"
+                    data-save-category="Research &amp; blogs"
                     data-save-rating="{{ post.rating }}"
                     data-save-date="{{ d.date|e }}">
-              <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
-                <path d="M6.5 2.5h11a1 1 0 0 1 1 1v18l-6.5-4.2-6.5 4.2v-18a1 1 0 0 1 1-1z"
-                      fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true">
+                <path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z"
+                      fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
               </svg>
+              <span class="save-label">Save</span>
             </button>
           </div>
         </article>
@@ -98,10 +124,16 @@
   {% endif %}
 
   <footer class="colophon">
-    Daily Market Brief — generated automatically from public news feeds and market data. For information only; not investment advice.
+    <span>Daily Market Brief — generated automatically from public news feeds and market data. For information only; not investment advice.</span>
+    <span><a class="col-link" data-ctx-brief-link href="{{ base }}/index.html">Daily brief</a> · <a class="col-link" href="{{ base }}/autopilot.html">Outlook Autopilot</a></span>
   </footer>
-</div>
-
-{% include "partials/core.js.j2" %}
+</main>
+{% include "partials/v7/overlays.j2" %}
+<script>
+{% include "partials/v7/shell.js.j2" %}
+</script>
+<script>
+{% include "partials/v7/collection.js.j2" %}
+</script>
 </body>
 </html>

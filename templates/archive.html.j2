@@ -1,81 +1,82 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Saved Archive — Daily Market Brief</title>
 {% include "partials/head.j2" %}
+<script>(function(){try{var t=localStorage.getItem('dmb_theme');if(t==='dark'||(t===null&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+<style>
+{% include "partials/v7/base.css.j2" %}
+{% include "partials/v7/collection.css.j2" %}
+</style>
+<style>
+.collection-page .archive-toolbar-meta{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;min-width:0}
+.collection-page .archive-toolbar .sync-status{margin-top:0;min-height:0}
+.collection-page .archive-toolbar .sync-status:empty{display:none}
+.collection-page .ghost-btn:disabled{opacity:.45;cursor:default;background:var(--card)}
+.collection-page .ghost-btn:disabled:hover{background:var(--card);color:var(--ink-soft)}
+.collection-page .archive-empty{display:block;max-width:none}
+.collection-page .archive-empty p{margin:0}
+.archive-empty .archive-brief-link{display:inline-block;margin-top:10px;font-size:13px;font-weight:600;color:var(--accent);text-decoration:none}
+.archive-empty .archive-brief-link:hover{text-decoration:underline}
+.collection-page .saved-meta .archive-brief-link{color:var(--accent);font-weight:600;text-decoration:none}
+.collection-page .saved-meta .archive-brief-link:hover{text-decoration:underline}
+@media (max-width:640px){
+  .collection-page .archive-toolbar-meta{flex:1 1 100%}
+}
+</style>
 </head>
 <body>
 <div class="reading-bar" id="reading-bar" aria-hidden="true"></div>
-{% set is_archive = true %}
-{% set cat_colors = {
-  "ai-launches": "#db2777",
-  "ai-asset-mgmt": "#c026d3",
-  "ai-investments": "#047857",
-  "ai-research": "#0369a1",
-  "models-tools": "#7c3aed",
-  "chips-infra": "#0e7490",
-  "macro": "#a16207",
-  "global-macro": "#4338ca",
-  "equity": "#047857",
-  "fixed-income": "#92400e",
-  "china": "#be123c",
-  "hk": "#1d4ed8",
-  "tech": "#7c3aed",
-  "ai": "#c026d3",
-  "china-ai": "#be185d",
-  "ai-research": "#0369a1",
-  "semis": "#0e7490",
-  "ev": "#65a30d",
-  "data-center": "#b45309",
-  "space": "#581c87"
-} %}
-{% include "partials/sidebar.j2" %}
-
-<div class="content">
-  <header class="masthead">
-    <div class="kicker">Daily Market Brief</div>
-    <h1>Saved Archive</h1>
-    <div class="generated">Your saved stories across all briefs</div>
+{% set active_page = 'archive' %}
+{% set page_date = page_date|default('') %}
+{% set dates = dates|default([]) %}
+{% set gen_label = gen_label|default(generated_at|default('')) %}
+{% include "partials/v7/topbar.j2" %}
+{% include "partials/v7/section_nav.j2" %}
+<main class="page collection-page" data-page="archive" id="main-content" tabindex="-1">
+  <header class="edition-head collection-head">
+    <div>
+      <div class="eyebrow">Your reading list</div>
+      <h1 class="edition-title">Saved Archive</h1>
+      <div class="edition-sub">
+        <span>Stories, posts and repos you bookmarked across every edition</span>
+        <span class="sep">·</span>
+        <span>Synced across devices when signed in</span>
+      </div>
+    </div>
   </header>
 
-    <section class="saved" id="saved">
-      <div class="saved-header">
-        <div class="archive-title">
-          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" class="saved-icon">
-            <path d="M6.5 2.5h11a1 1 0 0 1 1 1v18l-6.5-4.2-6.5 4.2v-18a1 1 0 0 1 1-1z"
-                  fill="currentColor"/>
-          </svg>
-          <span class="saved-title">Saved Archive</span>
-          <span class="saved-count" id="saved-count">0</span>
-        </div>
-        <div class="saved-header-right">
-          <span class="sync-status" id="sync-status"></span>
-          <div class="sync-area" id="sync-area">
-            <button type="button" class="sync-signin" id="sync-signin">
-              <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
-                <path fill="currentColor" d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81z"/>
-              </svg>
-              Sign in to sync
-            </button>
-            <div class="sync-user" id="sync-user" style="display:none">
-              <img class="sync-avatar" id="sync-avatar" alt="" referrerpolicy="no-referrer" style="display:none">
-              <span class="sync-initial" id="sync-initial" style="display:none"></span>
-              <span class="sync-label">Synced</span>
-              <button type="button" class="sync-signout" id="sync-signout">Sign out</button>
-            </div>
-          </div>
-          <button type="button" class="saved-clear" id="saved-clear">Clear all</button>
-        </div>
-      </div>
-      <div class="saved-body" id="saved-body">
-        <p class="saved-empty" id="saved-empty">No saved news yet — tap the bookmark on any story to pin it here.</p>
-        <div id="saved-list"></div>
-      </div>
-    </section>
-</div>
+  <div class="archive-toolbar">
+    <div class="archive-toolbar-meta">
+      <span class="archive-count-pill"><strong id="archive-count">0</strong> saved</span>
+      <span class="sync-status" data-sync-status aria-live="polite" style="margin-top:0"></span>
+    </div>
+    <div class="archive-btns">
+      <button type="button" class="ghost-btn" data-sync-proxy>Sign in to sync</button>
+      <button type="button" class="ghost-btn" id="archive-clear" disabled>Clear all</button>
+    </div>
+  </div>
+  <div id="archive-empty" class="archive-empty">
+    <div class="archive-empty-body">
+      <p>No saved stories yet — tap Save on any story, repo or blog post to pin it here.</p>
+      <a class="archive-brief-link" data-ctx-brief-link href="{{ base }}/index.html">Open the daily brief →</a>
+    </div>
+  </div>
+  <div id="archive-list"></div>
 
-{% include "partials/core.js.j2" %}
+  <footer class="colophon">
+    <span>Daily Market Brief — generated automatically from public news feeds and market data. For information only; not investment advice.</span>
+    <span><a class="col-link" data-ctx-brief-link href="{{ base }}/index.html">Daily brief</a> · <a class="col-link" href="{{ base }}/autopilot.html">Outlook Autopilot</a></span>
+  </footer>
+</main>
+{% include "partials/v7/overlays.j2" %}
+<script>
+{% include "partials/v7/shell.js.j2" %}
+</script>
+<script>
+{% include "partials/v7/collection.js.j2" %}
+</script>
 </body>
 </html>

@@ -1,0 +1,29 @@
+{% set _tp_base = base|default('.') %}
+{% set _tp_ap = active_page|default('brief') %}
+{% set _tp_dates = dates|default([]) %}
+{% set _tp_older = older_url|default(none) %}
+{% set _tp_newer = newer_url|default(none) %}
+<a class="skip-link" href="{% if _tp_ap == 'brief' %}#edition-root{% else %}#main-content{% endif %}">Skip to content</a>
+<header class="topbar"><div class="topbar-in">
+<a class="brand" href="{{ _tp_base }}/index.html" aria-label="Daily Market Brief — latest edition">
+<span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 16.5l5-5 3.5 3 7.5-8" stroke="#f2cd6b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 6.5h5v5" stroke="#f2cd6b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<span class="brand-text"><span class="brand-name">Daily Market Brief</span><span class="brand-sub">Investment AI edition</span></span></a>
+<div class="top-actions">
+{% set cur_date_label = (_tp_dates | selectattr('date', 'equalto', page_date) | map(attribute='label') | list | first) or page_date %}
+<div class="date-nav" id="date-nav" role="group" aria-label="Edition date">
+{% if _tp_older %}<a class="date-arrow" id="date-older" href="{{ _tp_older|e }}" aria-label="Older edition" title="Older edition">‹</a>{% else %}<a class="date-arrow disabled" id="date-older" aria-label="Older edition" aria-disabled="true">‹</a>{% endif %}
+<button class="date-trigger" id="date-trigger" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="date-popover" aria-label="Choose edition date and view reading status"><span class="read-dot dot-red" data-dot-date="{{ page_date|e }}" title="Unread" aria-hidden="true"></span><span class="date-trigger-label">{{ cur_date_label|e }}</span><svg class="date-caret" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2.5 4.25L6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+{% if _tp_newer %}<a class="date-arrow" id="date-newer" href="{{ _tp_newer|e }}" aria-label="Newer edition" title="Newer edition">›</a>{% else %}<a class="date-arrow disabled" id="date-newer" aria-label="Newer edition" aria-disabled="true">›</a>{% endif %}
+</div>
+{% if _tp_ap == 'brief' %}
+<div class="view-switch" role="group" aria-label="Reading view">
+<button class="view-btn is-on" data-view="quick" type="button" aria-pressed="true">Quick read</button>
+<button class="view-btn" data-view="full" type="button" aria-pressed="false">Full edition</button>
+</div>
+{% elif _tp_ap != 'search' %}
+<a class="top-btn" href="{{ _tp_base }}/search.html" aria-label="Search"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search</span></a>
+{% endif %}
+<button class="top-btn" id="open-library" type="button" aria-label="Open library"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="3" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="14" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="14" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Library</span></button>
+<button class="top-btn" id="open-saved" type="button" aria-label="Open saved stories"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Saved</span><span class="count-badge" id="saved-count-top">0</span></button>
+<button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle dark mode"><svg class="theme-icon icon-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0-5v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="theme-icon icon-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.4 5.4 0 0 1-3.77-9.22A8.97 8.97 0 0 0 12 3z" fill="currentColor"/></svg></button>
+</div></div></header>

@@ -1,26 +1,54 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Search — Daily Market Brief</title>
 {% include "partials/head.j2" %}
+<script>(function(){try{var t=localStorage.getItem('dmb_theme');if(t==='dark'||(t===null&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+<style>
+{% include "partials/v7/base.css.j2" %}
+{% include "partials/v7/collection.css.j2" %}
+</style>
+<style>
+.collection-page .search-btn{color:var(--on-accent)}
+.search-btn:disabled{opacity:.6;cursor:default;filter:none}
+.search-status.is-error{color:var(--red);font-weight:600}
+.search-status.is-busy{color:var(--accent)}
+.search-notice{grid-column:1/-1;background:var(--tint-gold);border:1px solid var(--rule);border-left:4px solid var(--amber);border-radius:12px;padding:11px 14px;font-size:13px;line-height:1.45;color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0}
+.notice-btn{border:1px solid var(--rule);background:var(--card);color:var(--accent);font:600 12px var(--sans);padding:5px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.notice-btn:hover{border-color:var(--accent)}
+.search-source{color:var(--muted,#666);font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;max-width:55%}
+.search-result-card .bc-head .search-edition-link,.search-result-card .bc-head .day-meta{margin-left:auto}
+.search-empty{grid-column:1/-1;background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:22px 20px;color:var(--ink);display:flex;flex-direction:column;gap:6px;margin:0}
+.search-empty strong{font-size:15px}
+.search-empty span{font-size:13px;color:var(--muted,#666)}
+.suggest-bar{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:14px 16px;background:var(--card);border:1px dashed var(--rule);border-radius:12px;color:var(--ink-soft);font-size:13px;margin:0}
+.suggest-label{font-weight:600;margin-right:4px}
+.suggest-chip{border:1px solid var(--rule);background:var(--paper);color:var(--accent);font:600 12.5px var(--sans);padding:5px 13px;border-radius:999px;cursor:pointer}
+.suggest-chip:hover{background:var(--tint-accent);border-color:var(--accent)}
+.search-results .rag-answer{grid-column:1/-1;margin:0}
+</style>
 </head>
 <body>
 <div class="reading-bar" id="reading-bar" aria-hidden="true"></div>
-{% set is_search = true %}
-{% include "partials/sidebar.j2" %}
-
-<div class="content">
-  <header class="masthead">
-    <div class="kicker">Daily Market Brief</div>
-    <h1>Search</h1>
-    <div class="generated">Search everything we've covered — news, blog digests, and repos</div>
+{% set active_page = 'search' %}
+{% set page_date = page_date|default('') %}
+{% set dates = dates|default([]) %}
+{% include "partials/v7/topbar.j2" %}
+{% include "partials/v7/section_nav.j2" %}
+<main class="page collection-page" data-page="search" id="main-content" tabindex="-1">
+  <header class="edition-head collection-head">
+    <div>
+      <div class="eyebrow">Search everything</div>
+      <h1 class="edition-title">Search</h1>
+      <div class="edition-sub"><span>Keyword and semantic search across news, blog digests and repos</span></div>
+    </div>
   </header>
 
   <div class="search-box">
     <input type="search" id="search-input" placeholder="Try 'TSMC', 'Fed rate cut', 'BYD', 'EV exports'…"
-           autocomplete="off" spellcheck="false">
+           autocomplete="off" spellcheck="false" aria-label="Search briefs, research and repos">
     <div class="search-mode">
       <label><input type="radio" name="mode" value="keyword" checked> Keyword</label>
       <label><input type="radio" name="mode" value="rag"> Semantic (AI)</label>
@@ -29,33 +57,46 @@
   </div>
 
   <div class="search-status" id="search-status" aria-live="polite"></div>
-  <div id="search-results" class="search-results"></div>
+  <div id="search-results" class="search-results">
+    <div class="suggest-bar"><span class="suggest-label">Try a search:</span><button type="button" class="suggest-chip" data-suggest="TSMC">TSMC</button><button type="button" class="suggest-chip" data-suggest="Fed">Fed</button><button type="button" class="suggest-chip" data-suggest="Nvidia">Nvidia</button><button type="button" class="suggest-chip" data-suggest="AI">AI</button><button type="button" class="suggest-chip" data-suggest="C++">C++</button></div>
+  </div>
 
   <footer class="colophon">
-    Daily Market Brief — generated automatically from public news feeds and market data. For information only; not investment advice.
+    <span>Daily Market Brief — generated automatically from public news feeds and market data. For information only; not investment advice.</span>
+    <span><a class="col-link" data-ctx-brief-link href="{{ base }}/index.html">Daily brief</a> · <a class="col-link" href="{{ base }}/autopilot.html">Outlook Autopilot</a></span>
   </footer>
-</div>
+</main>
 
-{% include "partials/core.js.j2" %}
+{% include "partials/v7/overlays.j2" %}
+<script>
+{% include "partials/v7/shell.js.j2" %}
+</script>
+<script>
+{% include "partials/v7/collection.js.j2" %}
+</script>
 <script>
 (function () {
   var base = {{ base|tojson }};
   // Cloudflare Worker proxy URL — set via the WORKER_URL env var at build time
-  // (e.g. "https://your-worker.workers.dev"). When empty, semantic mode calls
-  // Gemini directly (needs a non-HK IP / VPN).
+  // (e.g. "https://your-worker.workers.dev"). When empty, semantic mode is unavailable.
   var WORKER_URL = {{ worker_url | default("") | tojson }};
   var EMBED_MODEL = "gemini-embedding-001";
   // Must match SEARCH_EMBED_DIM in generate.py — the query vector has to be
   // the same width as the stored ones or every item is filtered out.
   var EMBED_DIM = 768;
-  var GENERATION_MODEL = "gemini-3.1-flash-lite";
+  var INDEX_URL = base + "/data/search_index.json?v=" + {{ generated_at|default('')|tojson }};
 
   var input = document.getElementById("search-input");
   var btn = document.getElementById("search-btn");
   var status = document.getElementById("search-status");
   var results = document.getElementById("search-results");
+  var initialSuggestHTML = results.innerHTML;
   var index = null;
   var indexPromise = null;
+  var lastPrefetchError = null;
+  var prefetchStarted = false;
+  var reqSeq = 0;
+  var activeAbort = null;
 
   function esc(s) {
     return String(s == null ? "" : s)
@@ -66,11 +107,14 @@
   function kindLabel(k) {
     return k === "news" ? "News" : k === "analytics" ? "Analytics" : "Repo Radar";
   }
+  function saveCategory(k) {
+    return k === "analytics" ? "Research & blogs" : k === "repo" ? "Repo Radar" : "News";
+  }
 
   // Stored embeddings ship as base64 int8 (see quantize_embedding in
-  // generate.py) — 768 bytes per item instead of ~40 KB of float JSON, which
-  // is what pushed the index past GitHub's push limit. Cosine similarity is
-  // scale-invariant, so the per-vector scale is neither stored nor needed.
+  // generate.py) — 768 bytes per item instead of ~40 KB of float JSON.
+  // Cosine similarity is scale-invariant, so the per-vector scale is not needed.
+  // Decode lazily on first semantic search; keyword search never touches base64.
   function decodeEmbedding(s) {
     var bin = atob(s);
     var out = new Int8Array(bin.length);
@@ -82,30 +126,78 @@
   }
   function prepareItem(it) {
     if (typeof it.embedding === "string" && it.embedding) {
-      try { it.embedding = decodeEmbedding(it.embedding); }
-      catch (e) { it.embedding = null; }
-    } else if (!it.embedding) {
+      it._vecB64 = it.embedding;
+      it.embedding = null;
+    } else if (it.embedding && it.embedding.length) {
+      it._vec = it.embedding;
+      it.embedding = null;
+    } else {
       it.embedding = null;
     }
     return it;
   }
+  function vectorFor(it) {
+    if (it._vec && it._vec.length) return it._vec;
+    if (!it._vecB64) return null;
+    var b64 = it._vecB64;
+    it._vecB64 = null;
+    try {
+      it._vec = decodeEmbedding(b64);
+      return it._vec;
+    } catch (e) {
+      it._vec = null;
+      return null;
+    }
+  }
 
   function loadIndex() {
+    if (index) return Promise.resolve(index);
     if (indexPromise) return indexPromise;
-    indexPromise = fetch(base + "/data/search_index.json?v=" + Date.now())
+    indexPromise = fetch(INDEX_URL, { credentials: "same-origin" })
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then(function (d) {
-        index = ((d && d.items) || []).map(prepareItem);
-        status.textContent = index.length + " items indexed";
+        var items = d && d.items;
+        if (!items || typeof items.length !== "number") throw new Error("Invalid search index");
+        index = (typeof items.map === "function" ? items.map(prepareItem) : Array.prototype.map.call(items, prepareItem));
+        indexPromise = null;
+        lastPrefetchError = null;
+        return index;
       })
-      .catch(function () { status.textContent = "Search index unavailable — try again later."; });
+      .catch(function (err) {
+        indexPromise = null;
+        index = null;
+        throw err;
+      });
     return indexPromise;
+  }
+  function loadIndexForSearch() {
+    if (index) return Promise.resolve(index);
+    if (!indexPromise && lastPrefetchError) {
+      var preErr = lastPrefetchError;
+      lastPrefetchError = null;
+      return Promise.reject(preErr);
+    }
+    return loadIndex().then(function (idx) {
+      lastPrefetchError = null;
+      return idx;
+    }, function (err) {
+      lastPrefetchError = null;
+      throw err;
+    });
+  }
+  function prefetchIndex() {
+    if (index || prefetchStarted) return;
+    prefetchStarted = true;
+    loadIndex().then(function () {
+      lastPrefetchError = null;
+    }, function (err) {
+      lastPrefetchError = err || new Error("Index load failed");
+    });
   }
 
   // ---------- Keyword search ----------
   // Stopwords + single chars are dropped: a query like "how's China EV
-  // development" becomes ["china","ev","development"] — the stray "s" from
-  // "how's" and filler words never match broadly.
+  // development" becomes ["china","ev","development"]. CJK runs stay intact.
   var STOPWORDS = {
     "a":1,"an":1,"the":1,"and":1,"or":1,"of":1,"to":1,"in":1,"on":1,"for":1,
     "is":1,"are":1,"was":1,"were":1,"be":1,"been":1,"how":1,"what":1,"when":1,
@@ -118,42 +210,153 @@
   };
   function tokenize(s) {
     return String(s || "").toLowerCase()
-      .split(/[^a-z0-9\u4e00-\u9fff]+/)
-      .filter(function (t) { return t.length >= 2 && !STOPWORDS[t]; });
+      .split(/[^a-z0-9\u4e00-\u9fff+#]+/)
+      .filter(function (t) { return (t.length >= 2 || /[+#]$/.test(t)) && !STOPWORDS[t]; });
   }
-  function scoreKeyword(item, terms) {
-    var title = String(item.title || "").toLowerCase();
-    var text = String(item.text || "").toLowerCase();
-    var score = 0;
-    terms.forEach(function (t) {
-      if (title.indexOf(t) !== -1) score += 3;
-      if (text.indexOf(t) !== -1) score += 1;
+  function escapeRegExp(s) {
+    return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+  // Compile matchers ONCE per search — non-global testRe has no lastIndex state.
+  function buildMatchers(terms) {
+    var out = [];
+    var seen = {};
+    (terms || []).forEach(function (t) {
+      t = String(t || "");
+      if (!t || seen[t]) return;
+      seen[t] = true;
+      var ascii = /^[\x00-\x7f]+$/.test(t);
+      var source = ascii ? "(?:^|[^A-Za-z0-9])(" + escapeRegExp(t) + ")(?![A-Za-z0-9])" : null;
+      out.push({
+        term: t,
+        ascii: ascii,
+        source: source,
+        testRe: ascii ? new RegExp(source, "i") : null
+      });
     });
-    // recency boost: newer items rank slightly higher
-    var date = Date.parse(item.date || "2000-01-01");
-    if (date) score += (Date.now() - date) / 1000 / 86400 / 30 * 0.2;
-    return score;
+    return out;
   }
-  function keywordSearch(q) {
-    var terms = tokenize(q);
-    if (!terms.length) return [];
-    var scored = index.map(function (it) {
-      var s = scoreKeyword(it, terms);
-      it._score = s / 10;   // normalize ~0-1 for the relevance bar
-      return { item: it, score: s };
-    }).filter(function (r) { return r.score > 0; });
-    scored.sort(function (a, b) { return b.score - a.score; });
-    return scored.slice(0, 50).map(function (r) { return r.item; });
+  function matchIn(text, m) {
+    return m.ascii ? m.testRe.test(text) : text.indexOf(m.term) !== -1;
+  }
+  // Every term must match title, body, or source (AND across terms).
+  // Field weight per term = best field weight (title 12, body 4, source 2).
+  function termScore(title, text, source, matchers) {
+    var sum = 0;
+    for (var i = 0; i < matchers.length; i++) {
+      var m = matchers[i];
+      var w = 0;
+      if (matchIn(title, m)) w = 12;
+      else if (matchIn(text, m)) w = 4;
+      else if (source && matchIn(source, m)) w = 2;
+      if (!w) return 0;
+      sum += w;
+    }
+    return sum;
+  }
+  function countText(total) {
+    if (!total) return "";
+    if (total > 50) return "Showing 50 of " + total.toLocaleString() + " matches";
+    return total + " result" + (total === 1 ? "" : "s");
+  }
+  function keywordSearch(q, matchers) {
+    matchers = matchers || buildMatchers(tokenize(q));
+    if (!index || !matchers.length) return { items: [], total: 0 };
+    var now = Date.now();
+    var scored = [];
+    for (var i = 0; i < index.length; i++) {
+      var it = index[i];
+      var ts = termScore(String(it.title || ""), String(it.text || ""), String(it.source || ""), matchers);
+      if (ts <= 0) continue;
+      var dateMs = Date.parse(it.date || "");
+      if (!isFinite(dateMs)) dateMs = 0;
+      var ageDays = Math.max(0, (now - dateMs) / 86400000);
+      var boost = 1 + 0.3 / (1 + ageDays / 30);
+      scored.push({ item: it, score: ts * boost, dateMs: dateMs });
+    }
+    scored.sort(function (a, b) { return b.score - a.score || b.dateMs - a.dateMs; });
+    return {
+      items: scored.slice(0, 50).map(function (r) { return r.item; }),
+      total: scored.length
+    };
   }
 
   // ---------- Semantic (RAG) ----------
-  // All semantic calls go through the Cloudflare Worker proxy (WORKER_URL),
-  // which forwards to Gemini from a US edge — so it works from HK without a
-  // VPN, and no API key ever ships to the browser.
-  function embedQuery(q) {
+  // All semantic calls go through the Cloudflare Worker proxy (WORKER_URL).
+  function fetchJson(url, opts, signal, timeoutMs) {
+    var ctrl = new AbortController();
+    var timedOut = false;
+    var init = {};
+    if (opts) {
+      for (var k in opts) {
+        if (Object.prototype.hasOwnProperty.call(opts, k)) init[k] = opts[k];
+      }
+    }
+    init.signal = ctrl.signal;
+    function onParentAbort() { try { ctrl.abort(); } catch (e) {} }
+    if (signal) {
+      if (signal.aborted) onParentAbort();
+      else if (signal.addEventListener) signal.addEventListener("abort", onParentAbort, { once: true });
+    }
+    var timer = setTimeout(function () {
+      timedOut = true;
+      try { ctrl.abort(); } catch (e) {}
+    }, timeoutMs || 20000);
+    function cleanup() {
+      clearTimeout(timer);
+      if (signal && signal.removeEventListener) signal.removeEventListener("abort", onParentAbort);
+    }
+    var p = fetch(url, init).then(function (r) {
+      return r.text().then(function (txt) {
+        var body = {};
+        try { body = txt ? JSON.parse(txt) : {}; } catch (e) { body = {}; }
+        if (!r.ok) {
+          var msg = body && body.error && body.error.message ? body.error.message
+            : (body && typeof body.error === "string" ? body.error : (body && body.message ? body.message : ""));
+          var err = new Error("HTTP " + r.status + (msg ? ": " + msg : ""));
+          err.httpStatus = r.status;
+          err.rawMessage = msg || err.message;
+          throw err;
+        }
+        return body || {};
+      });
+    });
+    return p.then(function (val) {
+      cleanup();
+      return val;
+    }, function (err) {
+      cleanup();
+      if (timedOut) {
+        var te = new Error("AI semantic request timed out.");
+        te.timedOut = true;
+        te.aborted = true;
+        throw te;
+      }
+      if (signal && signal.aborted) {
+        var ae = err || new Error("Aborted");
+        ae.aborted = true;
+        throw ae;
+      }
+      throw err;
+    });
+  }
+  function friendlyAiError(e) {
+    e = e || {};
+    if (!WORKER_URL) return "AI semantic service is not configured.";
+    var raw = String(e.rawMessage || e.message || "");
+    var low = raw.toLowerCase();
+    if (e.timedOut || e.aborted || e.name === "AbortError") return "AI semantic request timed out.";
+    if (low.indexOf("location is not supported") !== -1) return "AI semantic service is temporarily unavailable from your region.";
+    if (e.httpStatus) return "AI semantic service returned an error (HTTP " + e.httpStatus + ").";
+    if (low.indexOf("failed to fetch") !== -1 || low.indexOf("networkerror") !== -1 || low.indexOf("load failed") !== -1 || low.indexOf("cors") !== -1 || e.name === "TypeError") {
+      return "AI semantic service is unreachable (network or CORS error).";
+    }
+    return "AI semantic service is temporarily unavailable.";
+  }
+  function trimPeriod(s) { return String(s || "").replace(/\.\s*$/, ""); }
+
+  function embedQuery(q, signal) {
     if (!WORKER_URL) return Promise.reject(new Error("Semantic search not configured (no WORKER_URL)."));
-    var url = WORKER_URL + "/embed";
-    var init = {
+    return fetchJson(WORKER_URL + "/embed", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       referrerPolicy: "no-referrer",
@@ -162,16 +365,9 @@
         content: { parts: [{ text: q }] },
         outputDimensionality: EMBED_DIM
       })
-    };
-    return fetch(url, init).then(function (r) {
-      return r.json().catch(function () { return {}; }).then(function (body) {
-        if (!r.ok) {
-          var msg = body && body.error && body.error.message ? body.error.message : "";
-          throw new Error("HTTP " + r.status + (msg ? ": " + msg : ""));
-        }
-        return body;
-      });
-    }).then(function (d) { return d.embedding && d.embedding.values; });
+    }, signal, 20000).then(function (d) {
+      return d.embedding && d.embedding.values;
+    });
   }
   function dot(a, b) {
     var s = 0; for (var i = 0; i < a.length; i++) s += a[i] * b[i]; return s;
@@ -182,37 +378,52 @@
     if (!na || !nb) return 0;
     return dot(a, b) / (na * nb);
   }
-  var SIM_THRESHOLD = 0.26;   // cosine floor — below this, drop the match
-  function semanticSearch(q, topN) {
-    return embedQuery(q).then(function (qv) {
-      if (!qv) return [];
-      var terms = tokenize(q);   // query tokens (stopwords stripped)
-      var scored = index.filter(function (it) { return it.embedding && it.embedding.length === qv.length; })
-        .map(function (it) {
-          // Hybrid: cosine similarity PLUS a keyword bonus when the item's
-          // title/body actually contains a query term. A post that says "EV"
-          // or "China" ranks above one that only scores semantically close.
-          var kw = scoreKeyword(it, terms);
-          var s = cosine(it.embedding, qv) + kw * 0.04;
-          it._score = s;   // for the relevance bar
-          return { item: it, score: s };
-        })
-        .filter(function (r) { return r.score >= SIM_THRESHOLD; });   // cut the noise
-      scored.sort(function (a, b) { return b.score - a.score; });
-      // If semantic is thin, blend in keyword matches (which are exact) to
-      // fill the result list with genuinely relevant items.
-      if (scored.length < topN) {
-        var key = keywordSearch(q);
-        var have = {};
-        scored.forEach(function (r) { have[r.item.url] = true; });
-        key.forEach(function (it) {
-          if (!have[it.url]) { it._score = 0.3; scored.push({ item: it, score: 0.3 }); have[it.url] = true; }
-        });
+  var SIM_THRESHOLD = 0.26;
+  function semanticSearch(q, topN, signal, matchers) {
+    matchers = matchers || buildMatchers(tokenize(q));
+    return embedQuery(q, signal).then(function (qv) {
+      if (!qv || !qv.length) throw new Error("No query embedding returned");
+      var qvLen = qv.length;
+      var scored = [];
+      for (var i = 0; i < index.length; i++) {
+        var it = index[i];
+        var vec = vectorFor(it);
+        if (!vec || vec.length !== qvLen) continue;
+        var sim = cosine(vec, qv);
+        if (sim < SIM_THRESHOLD) continue;
+        var bonus = 0;
+        if (matchers.length) {
+          var title = String(it.title || "");
+          var text = String(it.text || "");
+          var hits = 0;
+          for (var j = 0; j < matchers.length; j++) {
+            if (matchIn(title, matchers[j]) || matchIn(text, matchers[j])) hits++;
+          }
+          bonus = (hits / matchers.length) * 0.04;
+        }
+        it._sim = Math.max(0, Math.min(1, sim));
+        scored.push({ item: it, score: sim + bonus });
       }
-      return scored.slice(0, topN).map(function (r) { return r.item; });
+      scored.sort(function (a, b) { return b.score - a.score; });
+      var items = scored.slice(0, topN).map(function (r) { return r.item; });
+      if (items.length < topN) {
+        var kw = keywordSearch(q, matchers);
+        var have = {};
+        items.forEach(function (it) { have[it.url] = true; });
+        for (var k = 0; k < kw.items.length && items.length < topN; k++) {
+          var extra = kw.items[k];
+          if (!have[extra.url]) {
+            extra._sim = null;
+            items.push(extra);
+            have[extra.url] = true;
+          }
+        }
+      }
+      return items;
     });
   }
-  function ragAnswer(q, items) {
+  function ragAnswer(q, items, signal) {
+    if (!WORKER_URL) return Promise.reject(new Error("Semantic search not configured (no WORKER_URL)."));
     var ctx = items.slice(0, 8).map(function (it, i) {
       return (i + 1) + ". [" + kindLabel(it.kind) + " · " + fmtDate(it.date) + "] "
         + it.title + " — " + (it.text || "");
@@ -220,9 +431,7 @@
     var prompt = "Answer the question based ONLY on the notes below. Be concise (2-5 sentences). "
       + "Cite sources inline like [1], [2]. If the notes don't cover it, say so.\n\n"
       + "Notes:\n" + ctx + "\n\nQuestion: " + q;
-    if (!WORKER_URL) return Promise.reject(new Error("Semantic search not configured (no WORKER_URL)."));
-    var url = WORKER_URL + "/gen";
-    var init = {
+    return fetchJson(WORKER_URL + "/gen", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       referrerPolicy: "no-referrer",
@@ -230,94 +439,324 @@
         contents: [{ role: "user", parts: [{ text: prompt }] }],
         generationConfig: { temperature: 0.2, maxOutputTokens: 500 }
       })
-    };
-    return fetch(url, init).then(function (r) {
-      return r.json().catch(function () { return {}; }).then(function (body) {
-        if (!r.ok) {
-          var msg = body && body.error && body.error.message ? body.error.message : "";
-          throw new Error("HTTP " + r.status + (msg ? ": " + msg : ""));
-        }
-        return body;
-      });
-    }).then(function (d) {
-        var t = d.candidates && d.candidates[0] && d.candidates[0].content
-          && d.candidates[0].content.parts && d.candidates[0].content.parts[0].text;
-        return t || "";
-      });
+    }, signal, 20000).then(function (d) {
+      var t = d.candidates && d.candidates[0] && d.candidates[0].content
+        && d.candidates[0].content.parts && d.candidates[0].content.parts[0].text;
+      return t || "";
+    });
   }
 
   // ---------- Render ----------
-  // Highlight query terms in a text (case-insensitive) — returns HTML.
+  // Build highlighted HTML from match offsets on raw text and escape each
+  // segment — no double-escaping, no replacement-string or regex injection,
+  // and ASCII terms never slice inside words like painful / retail.
   function highlight(text, terms) {
-    var s = esc(text || "");
-    if (!terms || !terms.length) return s;
-    var re = new RegExp("(" + terms.map(function (t) {
-      return t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    }).join("|") + ")", "gi");
-    return s.replace(re, '<mark class="hl">$1</mark>');
+    var raw = String(text == null ? "" : text);
+    var matchers = buildMatchers(terms);
+    if (!raw || !matchers.length) return esc(raw);
+    var ranges = [];
+    matchers.forEach(function (m) {
+      if (m.ascii) {
+        var re = new RegExp(m.source, "gi");
+        var match;
+        while ((match = re.exec(raw)) !== null) {
+          var sIdx = match.index + match[0].length - match[1].length;
+          ranges.push({ s: sIdx, e: sIdx + match[1].length });
+          if (re.lastIndex === match.index) re.lastIndex++;
+        }
+      } else {
+        var pos = 0;
+        while ((pos = raw.indexOf(m.term, pos)) !== -1) {
+          ranges.push({ s: pos, e: pos + m.term.length });
+          pos += m.term.length;
+        }
+      }
+    });
+    if (!ranges.length) return esc(raw);
+    ranges.sort(function (a, b) { return a.s - b.s || b.e - a.e; });
+    var merged = [];
+    ranges.forEach(function (r) {
+      var last = merged[merged.length - 1];
+      if (last && r.s <= last.e) {
+        if (r.e > last.e) last.e = r.e;
+      } else {
+        merged.push({ s: r.s, e: r.e });
+      }
+    });
+    var out = "";
+    var cur = 0;
+    merged.forEach(function (r) {
+      out += esc(raw.slice(cur, r.s)) + '<mark class="hl">' + esc(raw.slice(r.s, r.e)) + "</mark>";
+      cur = r.e;
+    });
+    out += esc(raw.slice(cur));
+    return out;
+  }
+
+  function makeSnippet(text, matchers) {
+    var clean = String(text || "").replace(/\s+/g, " ").trim();
+    if (clean.length < 280 || !matchers.length) return clean;
+    var idx = -1;
+    for (var i = 0; i < matchers.length; i++) {
+      var m = matchers[i];
+      var pos = m.ascii ? clean.search(m.testRe) : clean.indexOf(m.term);
+      if (pos !== -1 && (idx === -1 || pos < idx)) idx = pos;
+    }
+    if (idx === -1) idx = 0;
+    var start = Math.max(0, idx - 70);
+    if (start > 0) {
+      var nextSpace = clean.indexOf(" ", start);
+      if (nextSpace !== -1 && nextSpace < idx) start = nextSpace + 1;
+    }
+    var end = Math.min(clean.length, start + 240);
+    if (end < clean.length) {
+      var lastSpace = clean.lastIndexOf(" ", end);
+      if (lastSpace > start + 120 && lastSpace > end - 40) end = lastSpace;
+    }
+    return (start > 0 ? "…" : "") + clean.slice(start, end) + (end < clean.length ? "…" : "");
+  }
+
+  // Internal edition link for an indexed item: news -> that day's brief,
+  // blog digests -> the analytics day group, repos -> the repo-radar day group.
+  function editionLink(it, d) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) {
+      return '<span class="day-meta">' + esc(d) + "</span>";
+    }
+    if (it.kind === "analytics") {
+      return '<a class="search-edition-link" href="' + esc(base + "/analytics.html#day-" + d)
+        + '">Blog digest · ' + esc(d) + "</a>";
+    }
+    if (it.kind === "repo") {
+      return '<a class="search-edition-link" href="' + esc(base + "/repo-radar.html#day-" + d)
+        + '">Repo Radar · ' + esc(d) + "</a>";
+    }
+    return '<a class="search-edition-link" href="' + esc(base + "/days/" + d + ".html")
+      + '">Brief of ' + esc(d) + "</a>";
+  }
+
+  function saveButton(it, d) {
+    var rating = parseInt(it.rating, 10) || 0;
+    return '<button class="save-btn" type="button" aria-pressed="false"'
+      + ' data-save-url="' + esc(it.url) + '"'
+      + ' data-save-title="' + esc(it.title) + '"'
+      + ' data-save-source="' + esc(it.source || "") + '"'
+      + ' data-save-category="' + esc(saveCategory(it.kind)) + '"'
+      + ' data-save-rating="' + rating + '"'
+      + ' data-save-date="' + esc(d) + '">'
+      + '<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>'
+      + '<span class="save-label">Save</span></button>';
   }
 
   function renderCards(items, terms, withScore) {
     results.innerHTML = "";
     if (!items.length) {
-      results.innerHTML = '<p class="empty-note">No matches found.</p>';
+      results.innerHTML = '<div class="empty-note search-empty"><strong>No matches found.</strong>'
+        + '<span>Try fewer or different keywords, or check spelling.</span></div>';
       return;
     }
+    var snippetMatchers = buildMatchers(terms);
     items.forEach(function (it) {
       var card = document.createElement("article");
-      card.className = "blog-card";
+      card.className = "blog-card search-result-card";
+      var d = fmtDate(it.date);
+      var source = it.source
+        ? '<span class="search-source">' + esc(it.source) + "</span>" : "";
       var head = '<div class="bc-head"><span class="chip">' + esc(kindLabel(it.kind))
-        + '</span><span class="day-meta">' + esc(fmtDate(it.date)) + "</span></div>";
-      // Relevance indicator (semantic mode): a small % bar from the score.
+        + "</span>" + source + editionLink(it, d) + "</div>";
       var rel = "";
-      if (withScore && it._score) {
-        var pct = Math.max(0, Math.min(100, Math.round(it._score * 100)));
-        rel = '<div class="rel-bar" title="Relevance ' + pct + '%">'
-          + '<span style="width:' + pct + '%"></span></div>';
+      if (withScore && typeof it._sim === "number" && isFinite(it._sim)) {
+        var pct = Math.round(Math.max(0, Math.min(1, it._sim)) * 100);
+        rel = '<div class="rel-bar" title="Semantic similarity ' + pct + '%" aria-label="Semantic similarity '
+          + pct + '%"><span style="width:' + pct + '%"></span></div>';
       }
       var title = '<h3><a href="' + esc(it.url) + '" target="_blank" rel="noopener">'
         + highlight(it.title, terms) + "</a></h3>";
-      var body = '<p class="rc-oneliner">' + highlight(it.text || "", terms) + "</p>";
-      card.innerHTML = head + title + body + rel;
+      var snippet = makeSnippet(it.text || "", snippetMatchers);
+      var body = '<p class="rc-oneliner">' + highlight(snippet, terms) + "</p>";
+      var foot = '<div class="search-card-foot">'
+        + '<a class="src-link" href="' + esc(it.url) + '" target="_blank" rel="noopener">Read original ↗</a>'
+        + saveButton(it, d)
+        + "</div>";
+      card.innerHTML = head + title + body + rel + foot;
       results.appendChild(card);
     });
+    // shell.js listens for this to paint saved state on the freshly rendered cards.
+    try { window.dispatchEvent(new CustomEvent("dmb-saved-change")); } catch (e) {}
+  }
+
+  function showNotice(message, action, label) {
+    var box = document.createElement("div");
+    box.className = "search-notice";
+    box.setAttribute("role", "status");
+    var text = document.createElement("span");
+    text.textContent = message;
+    box.appendChild(text);
+    if (action) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "notice-btn";
+      b.setAttribute("data-action", action);
+      b.textContent = label || "Retry semantic";
+      box.appendChild(b);
+    }
+    results.insertBefore(box, results.firstChild);
+  }
+  function setStatus(text, kind) {
+    status.textContent = text || "";
+    status.classList.remove("is-error", "is-busy");
+    if (kind === "error") {
+      status.classList.add("is-error");
+      status.setAttribute("role", "alert");
+    } else {
+      status.removeAttribute("role");
+      if (kind === "busy") status.classList.add("is-busy");
+    }
+  }
+
+  // Keep the query in the URL (?q=...) so a search is shareable / reloadable.
+  function syncUrl(q) {
+    try {
+      var u = new URL(location.href);
+      if (q) u.searchParams.set("q", q); else u.searchParams.delete("q");
+      history.replaceState(null, "", u.pathname + u.search + u.hash);
+    } catch (e) {}
+  }
+  function currentMode() {
+    var el = document.querySelector('input[name="mode"]:checked');
+    return el ? el.value : "keyword";
+  }
+  function finishSearch(mySeq, ctrl) {
+    if (mySeq !== reqSeq) return;
+    btn.disabled = false;
+    if (activeAbort === ctrl) activeAbort = null;
   }
 
   function doSearch(q) {
-    q = (q || "").trim();
-    if (!q) { results.innerHTML = ""; return; }
-    loadIndex().then(function () {
-      var mode = document.querySelector('input[name="mode"]:checked').value;
+    q = String(q == null ? "" : q).trim();
+    var mySeq = ++reqSeq;
+    if (activeAbort) {
+      try { activeAbort.abort(); } catch (e) {}
+      activeAbort = null;
+    }
+    if (!q) {
+      input.value = "";
+      syncUrl("");
+      results.innerHTML = initialSuggestHTML;
+      setStatus("", "");
+      btn.disabled = false;
+      return;
+    }
+    syncUrl(q);
+    results.innerHTML = "";
+    var mode = currentMode();
+    var terms = tokenize(q);
+    var matchers = buildMatchers(terms);
+    btn.disabled = true;
+    setStatus(!index ? "Loading search index…" : (mode === "keyword" ? "Searching…" : "Searching semantically…"), "busy");
+    var ctrl = new AbortController();
+    activeAbort = ctrl;
+
+    loadIndexForSearch().then(function (idx) {
+      if (mySeq !== reqSeq) return;
+      if (!idx || !idx.length) {
+        btn.disabled = false;
+        if (activeAbort === ctrl) activeAbort = null;
+        setStatus("Search index unavailable — try again", "error");
+        showNotice("We couldn't download the search index. Check your connection and retry.", "retry-index", "Retry");
+        return;
+      }
       if (mode === "keyword") {
-        status.textContent = "Searching…";
-        var items = keywordSearch(q);
-        status.textContent = items.length + " result(s)";
-        renderCards(items, tokenize(q), true);
-      } else {
-        status.textContent = "Embedding query…";
-        semanticSearch(q, 20).then(function (items) {
-          renderCards(items, tokenize(q), true);
-          if (!items.length) { status.textContent = "No semantic matches."; return; }
-          status.textContent = "Writing answer…";
-          ragAnswer(q, items).then(function (ans) {
+        var kw = keywordSearch(q, matchers);
+        if (mySeq !== reqSeq) return;
+        renderCards(kw.items, terms, false);
+        setStatus(countText(kw.total), "");
+        finishSearch(mySeq, ctrl);
+        return;
+      }
+      setStatus("Searching semantically…", "busy");
+      semanticSearch(q, 20, ctrl.signal, matchers).then(function (items) {
+        if (mySeq !== reqSeq) return;
+        renderCards(items, terms, true);
+        var doneStatus = items.length
+          ? items.length + " semantic match" + (items.length === 1 ? "" : "es")
+          : "";
+        if (!items.length) {
+          setStatus(doneStatus, "");
+          finishSearch(mySeq, ctrl);
+          return;
+        }
+        setStatus("Generating answer…", "busy");
+        ragAnswer(q, items, ctrl.signal).then(function (ans) {
+          if (mySeq !== reqSeq) return;
+          if (ans) {
             var box = document.createElement("div");
             box.className = "rag-answer";
             box.innerHTML = "<strong>Answer</strong><p>" + esc(ans).replace(/\n/g, "<br>") + "</p>";
             results.insertBefore(box, results.firstChild);
-            status.textContent = "Done";
-          }).catch(function (e) {
-            status.textContent = "Answer failed (" + e.message + ") — showing matches only.";
-          });
-        }).catch(function (e) {
-          status.textContent = "Semantic search failed (" + e.message + ").";
+          }
+          setStatus(doneStatus, "");
+          finishSearch(mySeq, ctrl);
+        }, function (err) {
+          if (mySeq !== reqSeq) return;
+          setStatus(doneStatus, "");
+          showNotice("Answer generation unavailable (" + trimPeriod(friendlyAiError(err))
+            + ") — showing semantic matches only.", "retry-semantic", "Retry semantic");
+          finishSearch(mySeq, ctrl);
         });
-      }
+      }, function (err) {
+        if (mySeq !== reqSeq) return;
+        var reason = trimPeriod(friendlyAiError(err));
+        var fb = keywordSearch(q, matchers);
+        renderCards(fb.items, terms, false);
+        setStatus(countText(fb.total), "");
+        showNotice("Semantic search is unavailable right now (" + reason
+          + ") — showing keyword matches instead.", "retry-semantic", "Retry semantic");
+        finishSearch(mySeq, ctrl);
+      });
+    }, function () {
+      if (mySeq !== reqSeq) return;
+      btn.disabled = false;
+      if (activeAbort === ctrl) activeAbort = null;
+      setStatus("Search index unavailable — try again", "error");
+      showNotice("We couldn't download the search index. Check your connection and retry.", "retry-index", "Retry");
     });
   }
 
   btn.addEventListener("click", function () { doSearch(input.value); });
   input.addEventListener("keydown", function (e) { if (e.key === "Enter") doSearch(input.value); });
-  loadIndex();
+  input.addEventListener("input", function () { if (!input.value.trim()) doSearch(""); });
+  input.addEventListener("focus", prefetchIndex, { once: true });
+  input.addEventListener("pointerenter", prefetchIndex, { once: true });
+
+  var modeRadios = document.querySelectorAll('input[name="mode"]');
+  for (var i = 0; i < modeRadios.length; i++) {
+    modeRadios[i].addEventListener("change", function () { doSearch(input.value); });
+  }
+
+  results.addEventListener("click", function (e) {
+    var t = e.target;
+    while (t && t !== results && !(t.getAttribute && (t.getAttribute("data-action") || t.getAttribute("data-suggest")))) t = t.parentNode;
+    if (!t || t === results || !t.getAttribute) return;
+    var sug = t.getAttribute("data-suggest");
+    if (sug) { input.value = sug; doSearch(sug); return; }
+    var action = t.getAttribute("data-action");
+    if (action === "retry-semantic") {
+      for (var i = 0; i < modeRadios.length; i++) {
+        if (modeRadios[i].value !== "keyword") modeRadios[i].checked = true;
+      }
+      doSearch(input.value);
+    } else if (action === "retry-index") {
+      lastPrefetchError = null;
+      doSearch(input.value);
+    }
+  });
+
+  var initialQ = "";
+  try { initialQ = new URLSearchParams(location.search).get("q") || ""; } catch (e) {}
+  if (initialQ) {
+    input.value = initialQ;
+    doSearch(initialQ);
+  }
 })();
 </script>
 </body>

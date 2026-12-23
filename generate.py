@@ -26,6 +26,7 @@ import urllib.parse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
 from html import unescape
+from markupsafe import Markup, escape
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -4477,10 +4478,12 @@ def render_econ_page(generated_at, page_date):
         loader=FileSystemLoader(str(TEMPLATE_PATH.parent)),
         autoescape=select_autoescape(["html", "j2"]),
     )
-    html = env.get_template("calendar.html.j2").render(
-        base=".", generated_at=generated_at, page_date=page_date,
-        months=months, current_month=current, noscript_groups=groups,
-        is_calendar=True)
+    cctx = _collection_ctx(".", page_date, generated_at, "calendar")
+    cctx.update({
+        "months": months, "current_month": current,
+        "noscript_groups": groups, "is_calendar": True,
+    })
+    html = env.get_template("calendar.html.j2").render(**cctx)
     (DOCS_DIR / "calendar.html").write_text(html, encoding="utf-8")
     log.info("Wrote %s", DOCS_DIR / "calendar.html")
 
@@ -4499,6 +4502,46 @@ def load_econ_current(months, current):
 # ---------------------------------------------------------------------------
 # Rendering
 # ---------------------------------------------------------------------------
+
+def _load_manifest_dates():
+    """Return the dates list from docs/manifest.json, falling back to the
+    archive of per-day JSON files (newest first)."""
+    try:
+        data = json.loads((DOCS_DIR / "manifest.json").read_text(encoding="utf-8"))
+        dates = data.get("dates", [])
+        if isinstance(dates, list):
+            return dates
+    except Exception:
+        pass
+    return sorted({p.stem for p in DATA_DIR.glob("????-??-??.json")},
+                  reverse=True)
+
+
+def _collection_ctx(base, page_date, generated_at, active_page):
+    """Shared render context for the v7 shell on collection pages."""
+    dates = list(_load_manifest_dates())
+    if page_date:
+        if page_date not in dates:
+            dates.append(page_date)
+    elif dates:
+        page_date = dates[0]
+    else:
+        page_date = datetime.now(HK_TZ).strftime("%Y-%m-%d")
+        dates = [page_date]
+    dates = sorted(set(dates), reverse=True)
+    entries, older_url, newer_url = _brief_dates_context(dates, page_date,
+                                                         base)
+    return {
+        "base": base,
+        "page_date": page_date,
+        "dates": entries,
+        "older_url": older_url,
+        "newer_url": newer_url,
+        "generated_at": generated_at,
+        "gen_label": generated_at,
+        "active_page": active_page,
+    }
+
 
 def _brief_dates_context(dates, page_date, base):
     entries = []
@@ -4521,12 +4564,48 @@ def _brief_dates_context(dates, page_date, base):
     return entries, older_url, newer_url
 
 
+_COLL_DAY_SETS_CACHE = None
+
+
+def _email_wbr(value):
+    """Escape an email address and insert real <wbr> break hints after '@' and
+    '-' and before '.' so '.com' never splits from its dot on narrow screens."""
+    text = str(value or "")
+    out = []
+    first = True
+    for tok in re.split(r"(?<=[@-])|(?=\.)", text):
+        if not tok:
+            continue
+        if not first:
+            out.append("<wbr>")
+        out.append(str(escape(tok)))
+        first = False
+    return Markup("".join(out))
+
+
+def _brief_collection_day_sets():
+    """Dates that actually have day sections on Analytics / Repo Radar so
+    brief deep links never point to a non-existent #day-YYYY-MM-DD anchor."""
+    global _COLL_DAY_SETS_CACHE
+    if _COLL_DAY_SETS_CACHE is None:
+        analytics_days = _load_history_days(ANALYTICS_HISTORY_PATH)
+        repo_days = _load_history_days(REPO_RADAR_HISTORY_PATH)
+        _COLL_DAY_SETS_CACHE = {
+            "analytics": set(analytics_days.keys()),
+            "repo_radar": set(repo_days.keys()),
+        }
+    return _COLL_DAY_SETS_CACHE
+
+
 def render_brief_page(tpl, page_date, base, edition, dates):
     entries, older_url, newer_url = _brief_dates_context(dates, page_date,
                                                          base)
+    gen_label = (edition.get("generated_label", "")
+                 if isinstance(edition, dict) else "")
     return tpl.render(page_date=page_date, base=base, edition=edition,
                       dates=entries, older_url=older_url,
-                      newer_url=newer_url)
+                      newer_url=newer_url, gen_label=gen_label,
+                      collection_dates=_brief_collection_day_sets())
 
 
 def build_live_brief_inputs(news, analytics_blogs, repos, page_date):
@@ -4565,6 +4644,8 @@ def render_pages(template, page_date, generated_at, snapshot, takeaways,
         loader=FileSystemLoader(str(TEMPLATE_PATH.parent)),
         autoescape=select_autoescape(["html", "j2"]),
     )
+    global _COLL_DAY_SETS_CACHE
+    _COLL_DAY_SETS_CACHE = None
     tpl = env.get_template(template)
 
     DOCS_DIR.mkdir(exist_ok=True)
@@ -4627,16 +4708,18 @@ def render_pages(template, page_date, generated_at, snapshot, takeaways,
     # Standalone saved-news archive page (static shell; content is
     # client-side from localStorage/Firebase).
     archive_tpl = env.get_template("archive.html.j2")
-    archive_html = archive_tpl.render(base=".", generated_at=generated_at,
-                                      categories=news)
+    cctx = _collection_ctx(".", page_date, generated_at, "archive")
+    cctx["categories"] = news
+    archive_html = archive_tpl.render(**cctx)
     (DOCS_DIR / "archive.html").write_text(archive_html, encoding="utf-8")
     log.info("Wrote %s", DOCS_DIR / "archive.html")
 
     # Markets tab: all indicator charts + figures, loaded client-side from
     # data/indicators.json so every page share one 10y dataset.
     markets_tpl = env.get_template("markets.html.j2")
-    markets_html = markets_tpl.render(base=".", generated_at=generated_at,
-                                      categories=[], is_markets=True)
+    cctx = _collection_ctx(".", page_date, generated_at, "markets")
+    cctx.update({"categories": [], "is_markets": True})
+    markets_html = markets_tpl.render(**cctx)
     (DOCS_DIR / "markets.html").write_text(markets_html, encoding="utf-8")
     log.info("Wrote %s", DOCS_DIR / "markets.html")
 
@@ -4684,6 +4767,8 @@ def _load_history_days(path):
 def rebuild_briefs(from_date):
     """Offline rebuild: re-render brief pages >= from_date from archived day
     JSON + histories (no network, no model calls), then index.html."""
+    global _COLL_DAY_SETS_CACHE
+    _COLL_DAY_SETS_CACHE = None
     from jinja2 import Environment, FileSystemLoader, select_autoescape
 
     env = Environment(
@@ -4759,7 +4844,103 @@ def rebuild_briefs(from_date):
         index_html = render_brief_page(tpl, page_date, ".", edition, dates)
         (DOCS_DIR / "index.html").write_text(index_html, encoding="utf-8")
         log.info("Wrote index.html from %s", page_date)
+
+    rebuild_collection_pages(dates[0] if dates else from_date)
     return built
+
+
+def _archive_worker_url():
+    """WORKER_URL, or the value already embedded in docs/search.html so an
+    offline rebuild keeps the Cloudflare proxy URL when the env var is unset."""
+    if WORKER_URL:
+        return WORKER_URL
+    try:
+        text = (DOCS_DIR / "search.html").read_text(encoding="utf-8")
+    except Exception:
+        return ""
+    m = re.search(r'var\s+WORKER_URL\s*=\s*"([^"]*)"', text)
+    return m.group(1) if m else ""
+
+
+def rebuild_collection_pages(page_date=None, generated_at=None):
+    """Offline: re-render every collection page from local data/histories.
+    Pure local file reads; never touches histories, day pages or the network."""
+    from jinja2 import Environment, FileSystemLoader, select_autoescape
+
+    if not page_date:
+        dates = _load_manifest_dates()
+        page_date = (dates or [datetime.now(HK_TZ).strftime("%Y-%m-%d")])[0]
+    if generated_at is None:
+        generated_at = ""
+        try:
+            day_json = json.loads(
+                (DATA_DIR / f"{page_date}.json").read_text(encoding="utf-8"))
+            generated_at = day_json.get("generated_at", "") or ""
+        except Exception:
+            generated_at = ""
+
+    env = Environment(
+        loader=FileSystemLoader(str(TEMPLATE_PATH.parent)),
+        autoescape=select_autoescape(["html", "j2"]),
+    )
+    written = []
+
+    def emit(name, html):
+        path = DOCS_DIR / name
+        path.write_text(html, encoding="utf-8")
+        log.info("Wrote %s", path)
+        written.append(path)
+
+    cctx = _collection_ctx(".", page_date, generated_at, "archive")
+    cctx["categories"] = []
+    emit("archive.html", env.get_template("archive.html.j2").render(**cctx))
+
+    cctx = _collection_ctx(".", page_date, generated_at, "markets")
+    cctx.update({"categories": [], "is_markets": True})
+    emit("markets.html", env.get_template("markets.html.j2").render(**cctx))
+
+    history_days, sources, ratings, total_posts = build_analytics_context()
+    cctx = _collection_ctx(".", page_date, generated_at, "analytics")
+    cctx.update({
+        "days": history_days, "sources": sources, "ratings": ratings,
+        "total_posts": total_posts, "daily_max": ANALYTICS_DAILY_MAX,
+        "is_analytics": True,
+    })
+    emit("analytics.html",
+         env.get_template("analytics.html.j2").render(**cctx))
+
+    (history_days, categories, languages,
+     star_tiers, total_repos) = build_repo_radar_context()
+    cctx = _collection_ctx(".", page_date, generated_at, "repo_radar")
+    cctx.update({
+        "days": history_days, "facet_categories": categories,
+        "facet_languages": languages, "facet_star_tiers": star_tiers,
+        "total_repos": total_repos, "is_repo_radar": True,
+    })
+    emit("repo-radar.html",
+         env.get_template("repo_radar.html.j2").render(**cctx))
+
+    cctx = _collection_ctx(".", page_date, generated_at, "search")
+    cctx.update({"is_search": True, "worker_url": _archive_worker_url()})
+    emit("search.html", env.get_template("search.html.j2").render(**cctx))
+
+    rules = None
+    if AUTOPILOT_DATA.exists():
+        try:
+            rules = json.loads(AUTOPILOT_DATA.read_text(encoding="utf-8"))
+        except Exception:
+            log.warning("autopilot_rules.json unreadable; rendering empty page")
+            rules = None
+    cctx = _collection_ctx(".", page_date, generated_at, "autopilot")
+    cctx.update({"autopilot_rules": rules, "is_autopilot": True})
+    env.filters["email_wbr"] = _email_wbr
+    emit("autopilot.html",
+         env.get_template("autopilot.html.j2").render(**cctx))
+
+    render_econ_page(generated_at, page_date)
+    written.append(DOCS_DIR / "calendar.html")
+
+    return written
 
 
 def render_analytics_page(page_date, generated_at, blogs_meta):
@@ -4778,10 +4959,13 @@ def render_analytics_page(page_date, generated_at, blogs_meta):
         loader=FileSystemLoader(str(TEMPLATE_PATH.parent)),
         autoescape=select_autoescape(["html", "j2"]),
     )
-    html = env.get_template("analytics.html.j2").render(
-        base=".", page_date=page_date, generated_at=generated_at,
-        days=history_days, sources=sources, ratings=ratings,
-        total_posts=total_posts, daily_max=ANALYTICS_DAILY_MAX, is_analytics=True)
+    cctx = _collection_ctx(".", page_date, generated_at, "analytics")
+    cctx.update({
+        "days": history_days, "sources": sources, "ratings": ratings,
+        "total_posts": total_posts, "daily_max": ANALYTICS_DAILY_MAX,
+        "is_analytics": True,
+    })
+    html = env.get_template("analytics.html.j2").render(**cctx)
     (DOCS_DIR / "analytics.html").write_text(html, encoding="utf-8")
     log.info("Wrote %s", DOCS_DIR / "analytics.html")
     payload = {"generated_at": generated_at, "blogs": blogs_meta}
@@ -4807,14 +4991,16 @@ def render_repo_radar_page(page_date, generated_at, repos):
         loader=FileSystemLoader(str(TEMPLATE_PATH.parent)),
         autoescape=select_autoescape(["html", "j2"]),
     )
-    # Prefixed facet names on purpose: core.js.j2 reads a `categories` context
-    # variable (the brief's configured categories, for Archive grouping), so
-    # binding the Category facet's aggregates to that name breaks the shared JS.
-    html = env.get_template("repo_radar.html.j2").render(
-        base=".", page_date=page_date, generated_at=generated_at,
-        days=history_days, facet_categories=categories,
-        facet_languages=languages, facet_star_tiers=star_tiers,
-        total_repos=total_repos, is_repo_radar=True)
+    # Prefixed facet names on purpose: the Category facet aggregates are bound
+    # to `facet_categories` so they never collide with the brief's `categories`
+    # context variable (used for category labels/ordering).
+    cctx = _collection_ctx(".", page_date, generated_at, "repo_radar")
+    cctx.update({
+        "days": history_days, "facet_categories": categories,
+        "facet_languages": languages, "facet_star_tiers": star_tiers,
+        "total_repos": total_repos, "is_repo_radar": True,
+    })
+    html = env.get_template("repo_radar.html.j2").render(**cctx)
     (DOCS_DIR / "repo-radar.html").write_text(html, encoding="utf-8")
     log.info("Wrote %s", DOCS_DIR / "repo-radar.html")
     payload = {"generated_at": generated_at, "repos": repos}
@@ -4823,16 +5009,16 @@ def render_repo_radar_page(page_date, generated_at, repos):
     log.info("Wrote %s", REPO_RADAR_DATA_PATH)
 
 
-def render_search_page(generated_at):
+def render_search_page(generated_at, page_date=None):
     """Render the Search page (keyword + semantic RAG)."""
     from jinja2 import Environment, FileSystemLoader, select_autoescape
     env = Environment(
         loader=FileSystemLoader(str(TEMPLATE_PATH.parent)),
         autoescape=select_autoescape(["html", "j2"]),
     )
-    html = env.get_template("search.html.j2").render(
-        base=".", generated_at=generated_at, is_search=True,
-        worker_url=WORKER_URL)
+    cctx = _collection_ctx(".", page_date, generated_at, "search")
+    cctx.update({"is_search": True, "worker_url": _archive_worker_url()})
+    html = env.get_template("search.html.j2").render(**cctx)
     (DOCS_DIR / "search.html").write_text(html, encoding="utf-8")
     log.info("Wrote %s", DOCS_DIR / "search.html")
 
@@ -4840,7 +5026,7 @@ def render_search_page(generated_at):
 AUTOPILOT_DATA = ROOT / "data" / "autopilot_rules.json"
 
 
-def render_autopilot_page(generated_at):
+def render_autopilot_page(generated_at, page_date=None):
     """Render the Outlook Autopilot rules page (auto-read list + whitelist).
 
     Data comes from `data/autopilot_rules.json`, refreshed by
@@ -4859,9 +5045,10 @@ def render_autopilot_page(generated_at):
         except Exception:
             log.warning("autopilot_rules.json unreadable; rendering empty page")
             rules = None
-    html = env.get_template("autopilot.html.j2").render(
-        base=".", generated_at=generated_at, is_autopilot=True,
-        autopilot_rules=rules)
+    cctx = _collection_ctx(".", page_date, generated_at, "autopilot")
+    cctx.update({"autopilot_rules": rules, "is_autopilot": True})
+    env.filters["email_wbr"] = _email_wbr
+    html = env.get_template("autopilot.html.j2").render(**cctx)
     (DOCS_DIR / "autopilot.html").write_text(html, encoding="utf-8")
     log.info("Wrote %s", DOCS_DIR / "autopilot.html")
 
@@ -4888,6 +5075,22 @@ def check_outputs(page_date, generated_at, news, groups):
     for p in required:
         if not p.exists() or p.stat().st_size == 0:
             problems.append(f"missing or empty output: {p.name}")
+
+    # Every page (brief + collections) must use the shared v7 shell.
+    for html_name in ("index.html", "markets.html", "archive.html",
+                      "analytics.html", "repo-radar.html", "calendar.html",
+                      "search.html", "autopilot.html"):
+        p = DOCS_DIR / html_name
+        if p.exists() and p.stat().st_size:
+            txt = p.read_text(encoding="utf-8", errors="ignore")
+            if 'class="topbar"' not in txt:
+                problems.append(f"{html_name} is missing the v7 topbar")
+            if 'id="library-modal"' not in txt:
+                problems.append(f"{html_name} is missing the v7 library modal")
+            if 'class="section-nav"' not in txt:
+                problems.append(f"{html_name} is missing the v7 section nav")
+            if 'class="sidebar"' in txt:
+                problems.append(f"{html_name} still contains the legacy sidebar")
 
     # The v7 brief page must be the real layout, not a stale/fallback page.
     for html_name in ("index.html", f"days/{page_date}.html"):
@@ -5176,12 +5379,22 @@ def main():
                         help="validate outputs and exit non-zero on problems")
     parser.add_argument("--rebuild-from", metavar="YYYY-MM-DD", default=None,
                         help="offline: re-render brief pages from archived "
-                             "data for dates >= this, plus index.html")
+                             "data for dates >= this, plus index.html and "
+                             "the collection pages")
+    parser.add_argument("--rebuild-collections", action="store_true",
+                        help="offline: re-render collection pages from local "
+                             "data/histories without touching histories or "
+                             "day pages")
     args = parser.parse_args()
+
+    if args.rebuild_collections:
+        written = rebuild_collection_pages()
+        log.info("Rebuilt %d collection page(s)", len(written))
+        return 0
 
     if args.rebuild_from:
         built = rebuild_briefs(args.rebuild_from)
-        log.info("Rebuilt %d day page(s) and index.html from %s",
+        log.info("Rebuilt %d day page(s), index.html and collection pages from %s",
                  built, args.rebuild_from)
         return 0
 
@@ -5445,8 +5658,8 @@ def main():
                  day_trends=day_trends)
     render_analytics_page(page_date, generated_at, analytics_blogs)
     render_repo_radar_page(page_date, generated_at, repos)
-    render_search_page(generated_at)
-    render_autopilot_page(generated_at)
+    render_search_page(generated_at, page_date)
+    render_autopilot_page(generated_at, page_date)
 
     problems = check_outputs(page_date, generated_at, news, groups)
     print_summary(page_date, generated_at, news, takeaways, groups, snapshot,

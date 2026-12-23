@@ -1,0 +1,13 @@
+{% set _sn_base = base|default('.') %}
+{% set _sn_ap = active_page|default('brief') %}
+<div class="section-nav-bar">
+<nav class="section-nav" aria-label="Sections">
+<a class="sec-tab{% if _sn_ap == 'brief' %} is-on{% endif %}" data-page="brief" id="nav-brief-link" href="{% if _sn_ap == 'brief' %}#edition-root{% else %}{{ _sn_base }}/index.html{% endif %}"{% if _sn_ap == 'brief' %} aria-current="page"{% endif %}>Brief</a>
+<a class="sec-tab{% if _sn_ap == 'markets' %} is-on{% endif %}" data-page="markets" href="{{ _sn_base }}/markets.html"{% if _sn_ap == 'markets' %} aria-current="page"{% endif %}>Markets</a>
+<a class="sec-tab{% if _sn_ap == 'analytics' %} is-on{% endif %}" data-page="analytics" href="{{ _sn_base }}/analytics.html"{% if _sn_ap == 'analytics' %} aria-current="page"{% endif %}>Research &amp; blogs</a>
+<a class="sec-tab{% if _sn_ap == 'repo_radar' %} is-on{% endif %}" data-page="repo_radar" href="{{ _sn_base }}/repo-radar.html"{% if _sn_ap == 'repo_radar' %} aria-current="page"{% endif %}>Repo Radar</a>
+<a class="sec-tab{% if _sn_ap == 'calendar' %} is-on{% endif %}" data-page="calendar" href="{{ _sn_base }}/calendar.html"{% if _sn_ap == 'calendar' %} aria-current="page"{% endif %}>Calendar</a>
+<a class="sec-tab{% if _sn_ap == 'search' %} is-on{% endif %}" data-page="search" href="{{ _sn_base }}/search.html"{% if _sn_ap == 'search' %} aria-current="page"{% endif %}>Search</a>
+<a class="sec-tab{% if _sn_ap == 'archive' %} is-on{% endif %}" data-page="archive" href="{{ _sn_base }}/archive.html"{% if _sn_ap == 'archive' %} aria-current="page"{% endif %}>Saved archive</a>
+</nav>
+</div>
