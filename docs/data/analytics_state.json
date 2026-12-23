@@ -1,91 +1,6 @@
 {
  "backlog": [
   {
-   "_key": "SemiEngineering|https://semiengineering.com/gain-cell-memory-for-energy-efficient-llm-inference-on-2-5d-chiplet-architectures-usc-stanford-yale/",
-   "blog": "SemiEngineering",
-   "title": "Gain-Cell Memory For Energy-Efficient LLM Inference On 2.5D Chiplet Architectures (USC, Stanford, Yale)",
-   "link": "https://semiengineering.com/gain-cell-memory-for-energy-efficient-llm-inference-on-2-5d-chiplet-architectures-usc-stanford-yale/",
-   "summary": "Researchers at University of Southern California (USC), Stanford University, and Yale University published “Let2Gain: Efficient LLM Inference on 2.5D Chiplet Architecture using 2T Gain-Cell Memory.” Abstract “As computation and memory demands for AI workloads grow, 2.5D accelerators offer a scalable alternative to low-yield monolithic dies. While prior work has focused on reducing data communication, on-chip... » read more\nThe post Gain-Cell Memory For Energy-Efficient LLM Inference On 2.5D Chiplet Architectures (USC, Stanford, Yale) appeared first on Semiconductor Engineering.",
-   "published": "2026-12-14 21:36 UTC",
-   "_ts": 1797284202,
-   "preview": false,
-   "bullets": [
-    "Researchers have introduced 'Let2Gain,' a framework that replaces traditional SRAM with 2T Gain-Cell (GC) memory to address the high energy and area costs of on-chip cache in LLM accelerators.",
-    "The study demonstrates that a pure Gain-Cell cache hierarchy can reduce inference energy by up to 2.15x and improve efficiency by up to 2.83x, albeit with a slight throughput penalty.",
-    "Design space exploration suggests that hybrid GC-SRAM configurations can achieve optimal performance, providing a viable path for scaling 2.5D chiplet-based AI hardware without the overhead of standard SRAM."
-   ],
-   "rating": 4,
-   "read_time": 2
-  },
-  {
-   "_key": "CNEVPOST|https://cnevpost.com/2026/12/15/byd-brings-1500-kw-flash-chargers-to-uk/",
-   "blog": "CNEVPOST",
-   "title": "BYD teams up with local operator to bring 1,500 kW flash chargers to UK",
-   "link": "https://cnevpost.com/2026/12/15/byd-brings-1500-kw-flash-chargers-to-uk/",
-   "summary": "BYD has signed a deal with UK public charging network operator Be.EV to deploy flash chargers capable of delivering up to 1,500 kW per connector.\nRead the full article on CnEVPost.",
-   "published": "2026-12-15 05:07 UTC",
-   "_ts": 1797311250,
-   "preview": false,
-   "bullets": [
-    "BYD has partnered with UK operator Be.EV to deploy ultra-fast 1,500 kW flash chargers, with an initial goal of 12 sites operational by April 2027.",
-    "The technology utilizes integrated energy storage to bypass local grid capacity constraints, allowing for significantly higher charging speeds than current UK infrastructure.",
-    "Compatible BYD and Denza models are expected to achieve 10% to 70% charge in just five minutes, addressing a key barrier to EV adoption in the UK market."
-   ],
-   "rating": 4,
-   "read_time": 3
-  },
-  {
-   "_key": "CNEVPOST|https://cnevpost.com/2026/12/15/china-ev-battery-installations-exceed-100-gwh-first-time/",
-   "blog": "CNEVPOST",
-   "title": "China's monthly EV battery installations exceed 100 GWh for first time",
-   "link": "https://cnevpost.com/2026/12/15/china-ev-battery-installations-exceed-100-gwh-first-time/",
-   "summary": "China's domestic EV battery installations rose 31.8% year-on-year to 123.3 GWh in November, setting a record for the second consecutive month.\nRead the full article on CnEVPost.",
-   "published": "2026-12-15 07:32 UTC",
-   "_ts": 1797319964,
-   "preview": false,
-   "bullets": [
-    "China's monthly EV battery installations surpassed the 100 GWh milestone for the first time in November, reaching 123.3 GWh.",
-    "Lithium iron phosphate (LFP) batteries continue to dominate the market, accounting for 88.2% of total installations with 108.8 GWh deployed.",
-    "The rapid growth in battery capacity highlights the accelerating scale of China's domestic NEV production and the increasing reliance on cost-effective LFP chemistry."
-   ],
-   "rating": 4,
-   "read_time": 5
-  },
-  {
-   "_key": "CNEVPOST|https://cnevpost.com/2026/12/15/nio-es9-cleared-l3-tests-maximum-highway-speed-limit/",
-   "blog": "CNEVPOST",
-   "title": "Nio ES9 cleared for L3 autonomous driving tests at China's maximum highway speed limit",
-   "link": "https://cnevpost.com/2026/12/15/nio-es9-cleared-l3-tests-maximum-highway-speed-limit/",
-   "summary": "Shanghai and Hefei allow the Nio ES9 to test automated lane changes and ramp navigation on highways and urban expressways.\nRead the full article on CnEVPost.",
-   "published": "2026-12-15 07:58 UTC",
-   "_ts": 1797321481,
-   "preview": false,
-   "bullets": [
-    "Nio's flagship ES9 SUV has received permits to conduct L3 autonomous driving tests at speeds up to 120 km/h in Shanghai and Hefei.",
-    "The testing scope includes complex maneuvers such as lane changes and ramp navigation on highways and urban expressways.",
-    "Nio intends to transition these validated autonomous capabilities to production vehicles pending final regulatory approval and safety certification."
-   ],
-   "rating": 4,
-   "read_time": 3
-  },
-  {
-   "_key": "SemiEngineering|https://semiengineering.com/what-comes-after-axi-bridges/",
-   "blog": "SemiEngineering",
-   "title": "What Comes After AXI Bridges",
-   "link": "https://semiengineering.com/what-comes-after-axi-bridges/",
-   "summary": "Simplifying and speeding up data movement in multi-die assemblies.\nThe post What Comes After AXI Bridges appeared first on Semiconductor Engineering.",
-   "published": "2026-12-15 08:15 UTC",
-   "_ts": 1797322533,
-   "preview": false,
-   "bullets": [
-    "The transition to multi-chiplet architectures is straining traditional AXI-to-UCIe bridges, which struggle to maintain efficiency and coherency as chiplet counts increase.",
-    "Arteris highlights that Network-on-Chip (NoC) technology is becoming essential to manage complex, bi-directional data movement across heterogeneous chiplet designs.",
-    "NoC implementations offer a more scalable solution than simple bridges, allowing designers to optimize silicon real estate while maintaining the high-performance interconnects required for modern AI and data-centric workloads."
-   ],
-   "rating": 4,
-   "read_time": 1
-  },
-  {
    "_key": "CNEVPOST|https://cnevpost.com/2026/12/16/byd-challenges-land-rover-defender-design-rights-uk/",
    "blog": "CNEVPOST",
    "title": "BYD challenges Land Rover Defender design rights in UK after EU sales ban on Ti 7",
@@ -467,74 +382,6 @@
    ],
    "rating": 4,
    "read_time": 2
-  },
-  {
-   "_key": "SemiEngineering|https://semiengineering.com/room-temp-deposition-of-low-k-boron-nitride-dielectrics-for-advanced-interconnects-ut-austin-tel/",
-   "blog": "SemiEngineering",
-   "title": "Room-Temp Deposition Of Low-k Boron Nitride Dielectrics For Advanced Interconnects (UT Austin, TEL)",
-   "link": "https://semiengineering.com/room-temp-deposition-of-low-k-boron-nitride-dielectrics-for-advanced-interconnects-ut-austin-tel/",
-   "summary": "Researchers at The University of Texas at Austin and Tokyo Electron published “Room-temperature plasma-enhanced growth of low-κ amorphous boron nitride thin films integrated on silicon.” Abstract excerpt “Here, we show that plasma-enhanced growth with borazine at 25 °C produces stoichiometric a-BN films with tunable thicknesses from 1 to 50 nm and low impurity content.” Find the technical... » read more\nThe post Room-Temp Deposition Of Low-k Boron Nitride Dielectrics For Advanced Interconnects (UT Austin, TEL) appeared first on Semiconductor Engineering.",
-   "published": "2026-12-14 21:11 UTC",
-   "_ts": 1797282668,
-   "preview": false,
-   "bullets": [
-    "Researchers from UT Austin and Tokyo Electron have developed a room-temperature plasma-enhanced growth process for stoichiometric amorphous boron nitride (a-BN) thin films.",
-    "This breakthrough allows for the deposition of low-k dielectric layers with tunable thicknesses (1 to 50 nm) and low impurity content, which is critical for mitigating RC delay in advanced interconnects.",
-    "The ability to deposit these films at 25 °C simplifies integration on silicon, offering a potential solution to the scaling challenges faced by next-generation logic and memory devices."
-   ],
-   "rating": 3,
-   "read_time": 1
-  },
-  {
-   "_key": "SemiEngineering|https://semiengineering.com/chip-industry-technical-paper-roundup-dec-15/",
-   "blog": "SemiEngineering",
-   "title": "Chip Industry Technical Paper Roundup: Dec. 15",
-   "link": "https://semiengineering.com/chip-industry-technical-paper-roundup-dec-15/",
-   "summary": "Gain-cell memory for 2.5D AI accelerators; low-k boron nitride dielectrics; wafer-scale RTL simulation; HBF for LLM inference; faster processing-using-DRAM;  microLED chiplet self-assembly; GPU hardware side channels.\nThe post Chip Industry Technical Paper Roundup: Dec. 15 appeared first on Semiconductor Engineering.",
-   "published": "2026-12-15 08:01 UTC",
-   "_ts": 1797321712,
-   "preview": false,
-   "bullets": [
-    "The December 15 roundup highlights significant research in 2.5D chiplet architectures, specifically focusing on energy-efficient memory alternatives like gain-cell memory for LLM inference.",
-    "New findings in material science, such as low-k amorphous boron nitride dielectrics, address critical interconnect bottlenecks in advanced semiconductor nodes.",
-    "Security research continues to evolve, with new studies demonstrating how autonomous AI agents can discover hardware side channels in GPUs, posing potential risks for future AI infrastructure."
-   ],
-   "rating": 3,
-   "read_time": 9
-  },
-  {
-   "_key": "CNEVPOST|https://cnevpost.com/2026/12/15/voyah-launches-right-hand-drive-mpv-hk/",
-   "blog": "CNEVPOST",
-   "title": "Voyah follows Li Auto in launching right-hand-drive flagship MPV in Hong Kong",
-   "link": "https://cnevpost.com/2026/12/15/voyah-launches-right-hand-drive-mpv-hk/",
-   "summary": "The Voyah Dream 9 starts at HK$1,099,000 ($140,290) in Hong Kong, about 5% higher than the right-hand-drive Li Mega launched by Li Auto last week.\nRead the full article on CnEVPost.",
-   "published": "2026-12-15 12:57 UTC",
-   "_ts": 1797339455,
-   "preview": false,
-   "bullets": [
-    "Dongfeng's Voyah brand has launched a right-hand-drive version of its Dream 9 MPV in Hong Kong, with pricing starting at HK$1,099,000.",
-    "The company intends to use Hong Kong as a strategic hub for its global right-hand-drive expansion, targeting 160 sales and service outlets across multiple markets by 2030.",
-    "Voyah plans to develop six new models specifically for right-hand-drive regions, including upcoming entries into Singapore, Indonesia, and Malaysia."
-   ],
-   "rating": 3,
-   "read_time": 3
-  },
-  {
-   "_key": "CNEVPOST|https://cnevpost.com/2026/12/15/gm-takes-china-developed-buick-electra-e7-overseas/",
-   "blog": "CNEVPOST",
-   "title": "GM takes China-developed Buick Electra E7 overseas, starting with South Korea",
-   "link": "https://cnevpost.com/2026/12/15/gm-takes-china-developed-buick-electra-e7-overseas/",
-   "summary": "South Korea is the Buick Electra E7's first overseas market, marking the first expansion beyond China for Buick's premium NEV sub-brand Electra.\nRead the full article on CnEVPost.",
-   "published": "2026-12-15 13:24 UTC",
-   "_ts": 1797341056,
-   "preview": false,
-   "bullets": [
-    "General Motors has begun exporting the China-developed Buick Electra E7 plug-in hybrid SUV to South Korea, marking the first international expansion for the Electra sub-brand.",
-    "The vehicle was independently developed by the Pan Asia Technical Automotive Center (PATAC) and features a flexible electrical architecture designed to meet diverse global regulatory and digital requirements.",
-    "Since its April 2025 launch in China, the Electra E7 has achieved over 40,000 cumulative deliveries, competing in the mainstream NEV segment against models like BYD's Sealion 06."
-   ],
-   "rating": 3,
-   "read_time": 3
   },
   {
    "_key": "SemiEngineering|https://semiengineering.com/blog-review-dec-16-3/",
@@ -935,40 +782,6 @@
    "read_time": 2
   },
   {
-   "_key": "CNEVPOST|https://cnevpost.com/2026/12/15/nio-firefly-allows-upgrade-standard-range-batteries-long-range/",
-   "blog": "CNEVPOST",
-   "title": "Nio Firefly now allows existing owners to upgrade standard-range batteries to long-range packs",
-   "link": "https://cnevpost.com/2026/12/15/nio-firefly-allows-upgrade-standard-range-batteries-long-range/",
-   "summary": "BaaS battery rental owners must pay a one-time service fee of 3,000 yuan ($447) to upgrade to a 60-kWh battery, with monthly rent rising from 399 yuan to 599 yuan.\nRead the full article on CnEVPost.",
-   "published": "2026-12-15 02:46 UTC",
-   "_ts": 1797302775,
-   "preview": true,
-   "bullets": [
-    "Nio's Firefly brand is introducing a battery upgrade program allowing owners to transition from standard-range to long-range battery packs.",
-    "The upgrade requires a one-time service fee of 3,000 yuan, with a subsequent increase in monthly battery-as-a-service (BaaS) rental costs from 399 yuan to 599 yuan.",
-    "This policy provides existing users with greater flexibility to adjust their vehicle range based on changing travel needs."
-   ],
-   "rating": 2,
-   "read_time": 1
-  },
-  {
-   "_key": "CNEVPOST|https://cnevpost.com/2026/12/15/seres-launches-airob-robotics-brand/",
-   "blog": "CNEVPOST",
-   "title": "Seres launches AIROB brand to enter consumer robotics market",
-   "link": "https://cnevpost.com/2026/12/15/seres-launches-airob-robotics-brand/",
-   "summary": "AIROB's humanoid robots are already performing production tasks at a Seres factory.\nRead the full article on CnEVPost.",
-   "published": "2026-12-15 06:34 UTC",
-   "_ts": 1797316475,
-   "preview": false,
-   "bullets": [
-    "Automaker Seres has officially launched its robotics brand, AIROB, aiming to leverage its automotive engineering and perception expertise for industrial and consumer robotics.",
-    "The company is already utilizing its proprietary humanoid robots for production tasks within its own manufacturing facilities.",
-    "AIROB plans to debut its first consumer-facing quadruped robot, Brio, on December 17, following a strategic partnership with ByteDance's Volcengine."
-   ],
-   "rating": 2,
-   "read_time": 3
-  },
-  {
    "_key": "MIT Technology Review|https://www.technologyreview.com/2026/12/16/1153290/introducing-ai-work/",
    "blog": "MIT Technology Review",
    "title": "Introducing AI @ Work",
@@ -1199,23 +1012,6 @@
    "read_time": 9
   },
   {
-   "_key": "CNEVPOST|https://cnevpost.com/2026/12/15/nio-previews-all-new-et5-tourings-interior/",
-   "blog": "CNEVPOST",
-   "title": "Nio previews all-new ET5 Touring's interior with design cues from ES8",
-   "link": "https://cnevpost.com/2026/12/15/nio-previews-all-new-et5-tourings-interior/",
-   "summary": "The all-new ET5T's interior takes design cues from the ES8 large SUV, including the dashboard layout and door-mounted seat controls.\nRead the full article on CnEVPost.",
-   "published": "2026-12-15 03:31 UTC",
-   "_ts": 1797305487,
-   "preview": true,
-   "bullets": [
-    "Nio has revealed the interior design of the upcoming ET5 Touring, which incorporates aesthetic and functional elements from the larger ES8 SUV.",
-    "Key design updates include a revised dashboard layout and the integration of door-mounted seat controls to enhance cabin ergonomics.",
-    "The preview suggests a continued effort by Nio to standardize premium interior features across its diverse vehicle lineup."
-   ],
-   "rating": 1,
-   "read_time": 1
-  },
-  {
    "_key": "SemiEngineering|https://semiengineering.com/so-long-and-thanks-for-all-the-mips/",
    "blog": "SemiEngineering",
    "title": "So Long And Thanks For All The MIPs",
@@ -1231,6 +1027,227 @@
    ],
    "rating": 1,
    "read_time": 6
+  },
+  {
+   "_key": "SemiEngineering|https://semiengineering.com/can-ai-capture-chip-design-expertise/",
+   "blog": "SemiEngineering",
+   "title": "Can AI Capture Chip Design Expertise?",
+   "link": "https://semiengineering.com/can-ai-capture-chip-design-expertise/",
+   "summary": "AI offers tremendous optimization potential, both in terms of finished product and time to market, but can it replace experts?\nThe post Can AI Capture Chip Design Expertise? appeared first on Semiconductor Engineering.",
+   "published": "2026-12-22 08:03 UTC",
+   "_ts": 1797926590,
+   "preview": false,
+   "bullets": [
+    "AI currently lacks the 'why' behind design decisions, as critical engineering reasoning is rarely captured in design files, RTL, or bug databases.",
+    "The industry faces a knowledge gap where expert intuition—such as why specific redundancies are included or why certain waivers were granted—is lost when senior architects retire.",
+    "To enable AI to take more control, companies must find ways to document the reasoning behind design choices, moving beyond just the final output files."
+   ],
+   "rating": 4,
+   "read_time": 12
+  },
+  {
+   "_key": "SemiEngineering|https://semiengineering.com/ai-interconnect-scale-up-vs-scale-out-explained/",
+   "blog": "SemiEngineering",
+   "title": "AI Interconnect: Scale-Up Vs. Scale-Out Explained",
+   "link": "https://semiengineering.com/ai-interconnect-scale-up-vs-scale-out-explained/",
+   "summary": "Communication between agents is not necessarily what drives the most demanding accelerator interconnect requirements.\nThe post AI Interconnect: Scale-Up Vs. Scale-Out Explained appeared first on Semiconductor Engineering.",
+   "published": "2026-12-22 08:02 UTC",
+   "_ts": 1797926543,
+   "preview": false,
+   "bullets": [
+    "AI infrastructure requires a hierarchical interconnect strategy, distinguishing between scale-up networking for tightly coupled accelerators and scale-out networking for distributed clusters.",
+    "Scale-up networking focuses on minimizing communication overhead within a pod, while scale-out networking prioritizes congestion management and reach across data centers.",
+    "As models grow and inference becomes more distributed, the choice of interconnect (e.g., UALink, Ultra Ethernet, UCIe) has become a primary determinant of AI factory performance."
+   ],
+   "rating": 4,
+   "read_time": 10
+  },
+  {
+   "_key": "SemiEngineering|https://semiengineering.com/physics-matters-more-in-ai-driven-eda/",
+   "blog": "SemiEngineering",
+   "title": "Physics Matters More In AI-Driven EDA",
+   "link": "https://semiengineering.com/physics-matters-more-in-ai-driven-eda/",
+   "summary": "As AI accelerates design generation, evaluating the physical viability of designs becomes increasingly critical.\nThe post Physics Matters More In AI-Driven EDA appeared first on Semiconductor Engineering.",
+   "published": "2026-12-22 08:01 UTC",
+   "_ts": 1797926468,
+   "preview": false,
+   "bullets": [
+    "AI-driven design generation is shifting the engineering bottleneck from creating design alternatives to evaluating their physical viability.",
+    "Heterogeneous integration and 3D-IC stacking require tightly coupled electrical, thermal, and mechanical simulation to ensure designs are physically sound.",
+    "Physics-based EDA engines must evolve to provide rapid quantitative feedback to AI agents, otherwise, the speed advantage of automated design generation will be negated."
+   ],
+   "rating": 4,
+   "read_time": 20
+  },
+  {
+   "_key": "CNEVPOST|https://cnevpost.com/2026/12/22/xpeng-exec-hints-major-robotaxi-commercialization-news/?ref=rss",
+   "blog": "CNEVPOST",
+   "title": "Xpeng exec hints at major robotaxi commercialization news, vows to 'make big money'",
+   "link": "https://cnevpost.com/2026/12/22/xpeng-exec-hints-major-robotaxi-commercialization-news/?ref=rss",
+   "summary": "An Xpeng vice president said the company's robotaxi business aims not just to make money, but to make big money.\nRead the full article on CnEVPost.",
+   "published": "2026-12-22 05:43 UTC",
+   "_ts": 1797918236,
+   "preview": false,
+   "bullets": [
+    "Xpeng has officially launched its 'Yoyo' robotaxi service to the public in Guangzhou, utilizing a pure-vision autonomous driving stack powered by VLA 2.0 models.",
+    "The company is utilizing its flagship GX SUV platform equipped with four in-house Turing AI chips to deliver 3,000 TOPS of computing power.",
+    "Management has signaled that the business model is shifting toward aggressive commercialization, aiming to move beyond testing to generate significant revenue."
+   ],
+   "rating": 4,
+   "read_time": 2
+  },
+  {
+   "_key": "CNEVPOST|https://cnevpost.com/2026/12/23/geely-e5-arrive-port-of-vancouver-canada-2027-launch/?ref=rss",
+   "blog": "CNEVPOST",
+   "title": "Geely's first Canadian-spec E5 electric SUVs arrive at Port of Vancouver ahead of 2027 launch",
+   "link": "https://cnevpost.com/2026/12/23/geely-e5-arrive-port-of-vancouver-canada-2027-launch/?ref=rss",
+   "summary": "The Geely E5 is Geely's first model for the Canadian market, with more than 1,000 units expected to arrive in Canada by year-end.\nRead the full article on CnEVPost.",
+   "published": "2026-12-23 01:50 UTC",
+   "_ts": 1797990633,
+   "preview": false,
+   "bullets": [
+    "Geely has imported over 1,000 units of its E5 electric SUV into Canada, marking the brand's official entry into the North American market.",
+    "The vehicle is scheduled for a public debut at the Montreal International Auto Show in January 2027, with commercial sales following later that year.",
+    "Geely is leveraging a new China-Canada trade agreement that allows for a quota of 49,000 Chinese-made EVs annually at a 6.1% tariff rate."
+   ],
+   "rating": 3,
+   "read_time": 3
+  },
+  {
+   "_key": "CNEVPOST|https://cnevpost.com/2026/12/22/autoflight-breaks-ground-evtol-production-base/?ref=rss",
+   "blog": "CNEVPOST",
+   "title": "CATL-backed AutoFlight breaks ground on eVTOL production base with annual capacity of 2,000 aircraft",
+   "link": "https://cnevpost.com/2026/12/22/autoflight-breaks-ground-evtol-production-base/?ref=rss",
+   "summary": "Construction of the base began in Kunshan, Jiangsu province, focusing on the R&D and mass production of large eVTOL aircraft.\nRead the full article on CnEVPost.",
+   "published": "2026-12-22 10:41 UTC",
+   "_ts": 1797936091,
+   "preview": false,
+   "bullets": [
+    "AutoFlight has commenced construction on a new eVTOL production facility in Kunshan, Jiangsu, designed for an annual capacity of 2,000 aircraft.",
+    "CATL, which holds a 30.4% stake in the company, is providing technical oversight by integrating its safety and reliability management systems into the aircraft manufacturing process.",
+    "The facility will serve as a comprehensive hub for R&D, prototyping, and full-scale manufacturing of large eVTOL aircraft."
+   ],
+   "rating": 3,
+   "read_time": 3
+  },
+  {
+   "_key": "MIT Technology Review|https://www.technologyreview.com/2026/12/22/1151371/ai-science-5-existential-questions-answered/",
+   "blog": "MIT Technology Review",
+   "title": "AI in science: 5 existential questions, answered",
+   "link": "https://www.technologyreview.com/2026/12/22/1151371/ai-science-5-existential-questions-answered/",
+   "summary": "The first robot designed to perform scientific research all on its own was called Adam. Not exactly an android with a fig leaf, it had three mechanical arms, a centrifuge, and an AI brain loaded with scientific facts. Back in the mid-aughts, asked to study unknown facets of yeast genetics, Adam performed admirably: It generated…",
+   "published": "2026-12-22 10:00 UTC",
+   "_ts": 1797933600,
+   "preview": false,
+   "bullets": [
+    "The 'Nobel Turing Challenge,' which aims to create an AI capable of producing Nobel-level scientific research, has seen its timeline accelerate, with experts now predicting success before 2040.",
+    "AI is increasingly capable of generating scientific solutions that confound human creators, raising fundamental questions about the future role of human researchers in discovery.",
+    "While AI has demonstrated success in specific tasks like yeast genetics and gravitational-wave observatory tuning, experts note that current models still lack the 'big picture' understanding required for top-tier scientific breakthroughs."
+   ],
+   "rating": 3,
+   "read_time": 13
+  },
+  {
+   "_key": "SemiEngineering|https://semiengineering.com/a-link-is-not-architecture/",
+   "blog": "SemiEngineering",
+   "title": "A Link Is Not Architecture",
+   "link": "https://semiengineering.com/a-link-is-not-architecture/",
+   "summary": "Why multi-die systems need more than die-to-die connectivity.\nThe post A Link Is Not Architecture appeared first on Semiconductor Engineering.",
+   "published": "2026-12-22 08:05 UTC",
+   "_ts": 1797926701,
+   "preview": false,
+   "bullets": [
+    "Multi-die architectures require a robust system-level communication architecture beyond simple die-to-die physical links to manage data movement efficiently.",
+    "Effective chiplet integration necessitates end-to-end Quality of Service (QoS) and Network-on-Chip (NoC) management to handle competing bandwidth requirements across die boundaries.",
+    "Decoupling the physical interface (PHY/controller) from the system architecture allows for greater flexibility in repartitioning and scaling high-performance computing designs."
+   ],
+   "rating": 3,
+   "read_time": 4
+  },
+  {
+   "_key": "MIT Technology Review|https://www.technologyreview.com/2026/12/22/1154348/mit-technology-reviews-most-popular-stories-2026/",
+   "blog": "MIT Technology Review",
+   "title": "MIT Technology Review’s most popular stories of 2026",
+   "link": "https://www.technologyreview.com/2026/12/22/1154348/mit-technology-reviews-most-popular-stories-2026/",
+   "summary": "As a newsroom covering emerging technology, we were relentlessly busy in 2026. We published magazine issues on innovation, crime, nature, engineering, kids, and impossible ideas. We hosted 13 exclusive virtual conversations with reporters and editors in our subscriber-only series, Roundtables, and hosted two events on MIT’s campus.    Before we dive into whatever 2027 may hold,…",
+   "published": "2026-12-22 10:00 UTC",
+   "_ts": 1797933600,
+   "preview": false,
+   "bullets": [
+    "Public opposition to hyperscale data centers reached a tipping point in 2026, culminating in significant electoral pushback during US midterm elections.",
+    "Leading AI researchers, including members of the original AlphaGo team, argue that current Large Language Models lack the genuine reasoning capabilities demonstrated by earlier specialized AI systems.",
+    "The 2026 technological agenda was dominated by debates over mechanistic interpretability, embryo scoring, and the societal friction caused by the rapid expansion of physical AI infrastructure."
+   ],
+   "rating": 2,
+   "read_time": 6
+  },
+  {
+   "_key": "CNEVPOST|https://cnevpost.com/2026/12/22/zeekr-2027-south-korea-product-plan/?ref=rss",
+   "blog": "CNEVPOST",
+   "title": "Zeekr unveils 2027 South Korea product plan with 3 new models",
+   "link": "https://cnevpost.com/2026/12/22/zeekr-2027-south-korea-product-plan/?ref=rss",
+   "summary": "The Zeekr 7GT will go on sale first in South Korea in early 2027, followed by the flagship Zeekr 9X and Zeekr 8X SUVs.\nRead the full article on CnEVPost.",
+   "published": "2026-12-22 09:24 UTC",
+   "_ts": 1797931488,
+   "preview": false,
+   "bullets": [
+    "Zeekr plans to expand its South Korean footprint in 2027 by launching three new models: the 7GT crossover, and the 9X and 8X flagship SUVs.",
+    "The 9X model will introduce Zeekr's new super hybrid technology to the market, aiming to compete in the luxury long-range segment.",
+    "The brand is actively scaling its local infrastructure, including a growing network of dealer partners and service centers, to support its regional growth strategy."
+   ],
+   "rating": 2,
+   "read_time": 2
+  },
+  {
+   "_key": "CNEVPOST|https://cnevpost.com/2026/12/22/nio-in-talks-wuhan-components-manufacturing-base/?ref=rss",
+   "blog": "CNEVPOST",
+   "title": "Nio in talks with Wuhan's Optics Valley over components manufacturing base",
+   "link": "https://cnevpost.com/2026/12/22/nio-in-talks-wuhan-components-manufacturing-base/?ref=rss",
+   "summary": "If finalized, the project will mark another major investment by Nio in Optics Valley following the Nio Power headquarters and battery asset company Mirattery.\nRead the full article on CnEVPost.",
+   "published": "2026-12-22 05:00 UTC",
+   "_ts": 1797915628,
+   "preview": false,
+   "bullets": [
+    "Nio is in negotiations with the Wuhan Optics Valley zone to establish a new manufacturing base focused on intelligent connected vehicle components.",
+    "This potential investment would deepen Nio's existing industrial cluster in Wuhan, which already hosts its Nio Power headquarters and battery asset management operations.",
+    "The project aims to integrate R&D, manufacturing, and battery recycling, further localizing Nio's supply chain for its next-generation vehicle platforms."
+   ],
+   "rating": 2,
+   "read_time": 3
+  },
+  {
+   "_key": "Stratechery|https://stratechery.com/2026/winter-break-december-22nd-to-january-4th/",
+   "blog": "Stratechery",
+   "title": "Winter Break: December 22nd to January 4th",
+   "link": "https://stratechery.com/2026/winter-break-december-22nd-to-january-4th/",
+   "summary": "Stratechery is on holiday from December 22, 2025 to January 2, 2026; the next Stratechery Update will be on Tuesday, January 5. In addition, Sharp Tech, Sharp China, and Dithering will all return the week of January 4. Greatest of All Talk and Asianometry will post through the holidays on a reduced schedule. The full […]",
+   "published": "2026-12-22 15:04 UTC",
+   "_ts": 1797951844,
+   "preview": false,
+   "bullets": [
+    "Stratechery will be on a scheduled holiday hiatus from December 22, 2025, through January 2, 2026.",
+    "Regular publication of the Stratechery Update and associated podcasts, including Sharp Tech and Dithering, will resume the week of January 4, 2026.",
+    "Select content series, specifically Greatest of All Talk and Asianometry, will continue to publish on a reduced schedule during the break."
+   ],
+   "rating": 1,
+   "read_time": 1
+  },
+  {
+   "_key": "SemiEngineering|https://semiengineering.com/designing-quieter-ships-with-acoustic-simulation-software/",
+   "blog": "SemiEngineering",
+   "title": "Designing Quieter Ships With Acoustic Simulation Software",
+   "link": "https://semiengineering.com/designing-quieter-ships-with-acoustic-simulation-software/",
+   "summary": "No single computational method can resolve the full frequency spectrum of marine acoustics, so a hybrid of deterministic and statistical methods is essential.\nThe post Designing Quieter Ships With Acoustic Simulation Software appeared first on Semiconductor Engineering.",
+   "published": "2026-12-22 08:01 UTC",
+   "_ts": 1797926474,
+   "preview": false,
+   "bullets": [
+    "Advanced vibro-acoustic simulation software is essential for mitigating noise and vibration in marine vessels, which impacts structural integrity and operational stealth.",
+    "Hybrid computational methods combining deterministic and statistical approaches are required to resolve the full frequency spectrum of marine acoustics.",
+    "Early-stage simulation is becoming critical for regulatory compliance and environmental protection, particularly regarding the impact of underwater radiated noise on marine life."
+   ],
+   "rating": 1,
+   "read_time": 12
   }
  ]
 }

@@ -1,24 +1,24 @@
 {
- "generated_at": "2026-12-22 02:09 HKT",
+ "generated_at": "2026-12-23 10:15 HKT",
  "repos": [
   {
-   "name": "sickn33/agentic-awesome-skills",
-   "url": "https://github.com/sickn33/agentic-awesome-skills",
-   "language": "Python",
-   "description": "3,000+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.",
+   "name": "pydantic/monty",
+   "url": "https://github.com/pydantic/monty",
+   "language": "Rust",
+   "description": "A secure Python sandbox, written in Rust, for code written by AI.",
    "keywords": [
-    "AI skills"
+    "Agent sandbox"
    ],
-   "trendshift_pos": 20,
-   "stars": 53389,
+   "trendshift_pos": 13,
+   "stars": 9442,
    "fork": false,
    "parent_name": "",
-   "one_liner": "A massive, modular library of 3,000+ reusable skills designed for AI agents to execute complex tasks.",
+   "one_liner": "A secure, high-performance Python sandbox written in Rust designed specifically for executing AI-generated code.",
    "bullets": [
-    "Built on a modular architecture supporting MCP (Model Context Protocol), CLI, and IDE plugins.",
-    "Provides a local catalog discovery system for agent-owned skill selection and execution planning.",
-    "Enables developers to extend the capabilities of Claude Code, Cursor, and Gemini CLI.",
-    "Focuses on standardizing agentic workflows through reusable, composable functional units."
+    "Built in Rust to ensure memory safety and high-performance isolation for untrusted code execution.",
+    "Provides a secure runtime environment to prevent AI agents from accessing sensitive host system resources.",
+    "Essential infrastructure for LLM-based autonomous agents that need to write and run scripts dynamically.",
+    "Reduces the security risk of 'code interpreter' features in enterprise AI applications."
    ],
    "indicators": {
     "market": 1,
@@ -27,44 +27,21 @@
    }
   },
   {
-   "name": "the-shop/mitnc",
-   "url": "https://github.com/the-shop/mitnc",
-   "language": "—",
-   "description": "MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthropic, PBC",
-   "keywords": [],
-   "trendshift_pos": 1,
-   "stars": 18938,
-   "fork": false,
-   "parent_name": "",
-   "one_liner": "A permissive open-source license variant that explicitly excludes Anthropic from usage rights.",
-   "bullets": [
-    "Extends standard MIT license terms with a specific exclusion clause for Anthropic, PBC.",
-    "Represents a significant shift in legal infrastructure regarding AI model training and data usage.",
-    "Addresses growing developer concerns over the use of open-source code in proprietary AI model training.",
-    "Serves as a legal framework for projects seeking to protect their IP from specific AI entities."
-   ],
-   "indicators": {
-    "market": 2,
-    "ai_dev": 1,
-    "ai_econ": 2
-   }
-  },
-  {
-   "name": "Ikaleio/dubias",
-   "url": "https://github.com/Ikaleio/dubias",
+   "name": "cloudspannerecosystem/spannercg",
+   "url": "https://github.com/cloudspannerecosystem/spannercg",
    "language": "TypeScript",
-   "description": "Model fingerprint detection with a shared Web and Bun CLI reference bank",
+   "description": "Spanner Code Graph empowers coding agents with enterprise codebase context.",
    "keywords": [],
-   "trendshift_pos": 15,
-   "stars": 6204,
+   "trendshift_pos": 8,
+   "stars": 2444,
    "fork": false,
    "parent_name": "",
-   "one_liner": "A security-focused tool for model fingerprint detection and verification across Web and Bun CLI environments.",
+   "one_liner": "A code graph tool that provides enterprise-grade codebase context to AI coding agents.",
    "bullets": [
-    "Implements a shared reference bank for identifying and verifying AI model signatures.",
-    "Provides cross-platform support via TypeScript, targeting both browser-based and server-side (Bun) environments.",
-    "Essential for infrastructure security, preventing model spoofing, and ensuring provenance in AI pipelines.",
-    "Useful for developers building trust layers in AI-driven fintech or enterprise applications."
+    "Maps complex dependency structures within large-scale enterprise repositories.",
+    "Integrates directly with LLM workflows to improve the accuracy of code generation and refactoring tasks.",
+    "Optimizes context window usage by providing structured, relevant codebase insights rather than raw file dumps.",
+    "Targeted at developers building agentic workflows for large, legacy, or complex software systems."
    ],
    "indicators": {
     "market": 1,
@@ -73,52 +50,81 @@
    }
   },
   {
-   "name": "aglose/apksim",
-   "url": "https://github.com/aglose/apksim",
-   "language": "Java",
-   "description": "Run Android APKs on macOS without an emulator",
+   "name": "kalil0321/reverse-api-engineer",
+   "url": "https://github.com/kalil0321/reverse-api-engineer",
+   "language": "Python",
+   "description": "Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.",
    "keywords": [],
-   "trendshift_pos": 21,
-   "stars": 706,
+   "trendshift_pos": 4,
+   "stars": 7964,
    "fork": false,
    "parent_name": "",
-   "one_liner": "A lightweight tool for running Android APKs natively on macOS without the overhead of traditional emulators.",
+   "one_liner": "A tool that reverse engineers websites into typed API clients for use with AI coding assistants.",
    "bullets": [
-    "Utilizes Java-based translation layers to bridge Android application binaries to macOS environments.",
-    "Eliminates the resource-heavy requirements of standard Android Studio emulators.",
-    "Streamlines mobile development testing and debugging workflows for cross-platform engineers.",
-    "Provides a more efficient infrastructure for CI/CD pipelines targeting mobile-first applications."
+    "Automates the extraction of API schemas from web traffic and frontend code.",
+    "Generates typed client libraries compatible with Cursor, Claude Code, and other AI IDEs.",
+    "Accelerates the integration of external data sources into fintech or trading automation pipelines.",
+    "Reduces manual effort in mapping undocumented web endpoints for data scraping or service automation."
+   ],
+   "indicators": {
+    "market": 1,
+    "ai_dev": 2,
+    "ai_econ": 1
+   },
+   "img": "kalil0321_reverse-api-engineer_0.jpg",
+   "img_alt": "RAE Desktop recording an Airbnb search and running the generated Python client"
+  },
+  {
+   "name": "emirmrkaljevic/usb-rea",
+   "url": "https://github.com/emirmrkaljevic/usb-rea",
+   "language": "Python",
+   "description": "Reverse Engineer any USB gadget: capture vendor-app traffic, infer the protocol with evidence, generate an open Python/libusb driver. CLI + MCP server.",
+   "keywords": [],
+   "trendshift_pos": 11,
+   "stars": 699,
+   "fork": false,
+   "parent_name": "",
+   "one_liner": "A reverse engineering tool for USB gadgets that generates open Python/libusb drivers and includes an MCP server.",
+   "bullets": [
+    "Captures vendor-app traffic to infer proprietary protocols and generate functional drivers.",
+    "Includes an MCP (Model Context Protocol) server to allow LLMs to interact with physical hardware.",
+    "Enables automation of legacy hardware devices often found in industrial or specialized financial environments.",
+    "Provides a bridge between physical hardware interfaces and modern agentic AI workflows."
    ],
    "indicators": {
     "market": 0,
-    "ai_dev": 0,
+    "ai_dev": 2,
     "ai_econ": 0
    },
-   "img": "aglose_apksim_0.jpg",
-   "img_alt": "apksim — Run and test Android apps without an emulator. The sample app in dark and light mode."
+   "img": "emirmrkaljevic_usb-rea_0.jpg",
+   "img_alt": "usb-rea demo: capture labelled clicks, get the protocol and a working driver"
   },
   {
-   "name": "Leonxlnx/cinetic",
-   "url": "https://github.com/Leonxlnx/cinetic",
-   "language": "TypeScript",
-   "description": "Cinematic launch films and motion design from code, directed by your coding agent.",
+   "name": "thom-heinrich/piratecontextprotocol",
+   "url": "https://github.com/thom-heinrich/piratecontextprotocol",
+   "language": "Python",
+   "description": "A link is all you need to connect your LLM to anything you control. That's the premise behind PCP (Pirate Context Protocol). No plugin, SDK, or vendor approval. PCP writes over GET (we know it's evil) because opening a link is the one thing almost every AI agent can do.",
    "keywords": [],
-   "trendshift_pos": 5,
-   "stars": 8467,
+   "trendshift_pos": 16,
+   "stars": 182,
    "fork": false,
    "parent_name": "",
-   "one_liner": "An agentic framework for directing and generating cinematic motion design and launch films via code.",
+   "one_liner": "A lightweight protocol for connecting LLMs to external data sources using simple GET requests.",
    "bullets": [
-    "Integrates with coding agents to automate the creation of high-fidelity motion graphics.",
-    "Uses TypeScript to define programmatic animation parameters and visual sequences.",
-    "Reduces the barrier to entry for high-quality marketing assets in tech product launches.",
-    "Demonstrates the practical application of agentic workflows in creative and media production."
+    "Bypasses complex plugin or SDK requirements by using a simple, universal link-based protocol.",
+    "Allows LLMs to pull real-time context from any web-accessible data source.",
+    "Highly applicable for quick-start integrations in trading or financial data monitoring dashboards.",
+    "Focuses on interoperability and ease of deployment for agentic systems."
    ],
    "indicators": {
     "market": 0,
     "ai_dev": 1,
     "ai_econ": 1
-   }
+   },
+   "img": "thom-heinrich_piratecontextprotocol_0.jpg",
+   "img_alt": "Pirate Context Protocol — As long as the internet works, PCP works. (Somehow.)",
+   "img2": "thom-heinrich_piratecontextprotocol_1.jpg",
+   "img2_alt": "PCP server dashboard in dark mode showing sample activity, connectivity and applications"
   }
  ]
 }
