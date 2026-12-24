@@ -1,24 +1,22 @@
 {
- "generated_at": "2026-12-23 10:15 HKT",
+ "generated_at": "2026-12-24 10:34 HKT",
  "repos": [
   {
-   "name": "pydantic/monty",
-   "url": "https://github.com/pydantic/monty",
-   "language": "Rust",
-   "description": "A secure Python sandbox, written in Rust, for code written by AI.",
-   "keywords": [
-    "Agent sandbox"
-   ],
-   "trendshift_pos": 13,
-   "stars": 9442,
+   "name": "mlflow/mlflow",
+   "url": "https://github.com/mlflow/mlflow",
+   "language": "Python",
+   "description": "The open source AI engineering platform for agents, LLMs, and ML models. MLflow enables teams of all sizes to debug, evaluate, monitor, and optimize production-quality AI applications while controlling costs and managing access to models and data.",
+   "keywords": [],
+   "trendshift_pos": 3,
+   "stars": 29549,
    "fork": false,
    "parent_name": "",
-   "one_liner": "A secure, high-performance Python sandbox written in Rust designed specifically for executing AI-generated code.",
+   "one_liner": "The industry-standard open source platform for the end-to-end machine learning lifecycle.",
    "bullets": [
-    "Built in Rust to ensure memory safety and high-performance isolation for untrusted code execution.",
-    "Provides a secure runtime environment to prevent AI agents from accessing sensitive host system resources.",
-    "Essential infrastructure for LLM-based autonomous agents that need to write and run scripts dynamically.",
-    "Reduces the security risk of 'code interpreter' features in enterprise AI applications."
+    "Built on a modular Python architecture with REST API support for tracking, model registry, and deployment.",
+    "Provides comprehensive tools for experiment tracking, LLM evaluation, and production monitoring.",
+    "Essential for MLOps teams managing large-scale AI model lifecycles and reproducibility.",
+    "Integrates with major cloud providers and ML frameworks like PyTorch, TensorFlow, and LangChain."
    ],
    "indicators": {
     "market": 1,
@@ -27,104 +25,100 @@
    }
   },
   {
-   "name": "cloudspannerecosystem/spannercg",
-   "url": "https://github.com/cloudspannerecosystem/spannercg",
+   "name": "lusor-ai/lusor",
+   "url": "https://github.com/lusor-ai/lusor",
    "language": "TypeScript",
-   "description": "Spanner Code Graph empowers coding agents with enterprise codebase context.",
-   "keywords": [],
-   "trendshift_pos": 8,
-   "stars": 2444,
+   "description": "Turn mobile apps into agent-ready data. Scrape, crawl and interact with mobile app data on iOS and Android devices. The Firecrawl for phones.",
+   "keywords": [
+    "AI agent"
+   ],
+   "trendshift_pos": 2,
+   "stars": 654,
    "fork": false,
    "parent_name": "",
-   "one_liner": "A code graph tool that provides enterprise-grade codebase context to AI coding agents.",
+   "one_liner": "A data extraction and interaction engine that turns mobile apps into agent-ready data sources.",
    "bullets": [
-    "Maps complex dependency structures within large-scale enterprise repositories.",
-    "Integrates directly with LLM workflows to improve the accuracy of code generation and refactoring tasks.",
-    "Optimizes context window usage by providing structured, relevant codebase insights rather than raw file dumps.",
-    "Targeted at developers building agentic workflows for large, legacy, or complex software systems."
+    "TypeScript-based infrastructure designed to scrape, crawl, and interact with iOS and Android app interfaces.",
+    "Functions as a 'Firecrawl for phones,' enabling LLMs to ingest data from non-web mobile environments.",
+    "Facilitates agentic workflows that require real-time mobile app state and data retrieval.",
+    "Reduces friction for building cross-platform automation agents that operate on mobile-first services."
    ],
    "indicators": {
     "market": 1,
     "ai_dev": 2,
+    "ai_econ": 1
+   }
+  },
+  {
+   "name": "PycKamil/skyfall",
+   "url": "https://github.com/PycKamil/skyfall",
+   "language": "Swift",
+   "description": "A local-first macOS computer-use agent powered by Gemma and Apple Core AI. It understands your screen and proposes actions without sending data to the cloud.",
+   "keywords": [
+    "AI agent"
+   ],
+   "trendshift_pos": 21,
+   "stars": 2002,
+   "fork": false,
+   "parent_name": "",
+   "one_liner": "A local-first macOS computer-use agent that leverages Apple Core AI and Gemma for private automation.",
+   "bullets": [
+    "Utilizes Apple's Core AI and local LLMs to interpret screen content and execute user actions.",
+    "Prioritizes data privacy by processing all computer-use tasks locally without cloud dependencies.",
+    "Enables autonomous navigation and interaction with macOS applications for productivity tasks.",
+    "Represents a significant step toward secure, agentic desktop automation for finance and research workflows."
+   ],
+   "indicators": {
+    "market": 0,
+    "ai_dev": 2,
+    "ai_econ": 1
+   }
+  },
+  {
+   "name": "pydantic/pydantic",
+   "url": "https://github.com/pydantic/pydantic",
+   "language": "Python",
+   "description": "Data validation using Python type hints",
+   "keywords": [],
+   "trendshift_pos": 9,
+   "stars": 30188,
+   "fork": false,
+   "parent_name": "",
+   "one_liner": "The foundational data validation and settings management library for modern Python applications.",
+   "bullets": [
+    "Uses Python type hints to enforce data schemas, ensuring type safety and runtime validation.",
+    "Critical infrastructure for LLM-based applications to parse, validate, and structure model outputs.",
+    "High-performance implementation using Rust-based core for serialization and deserialization.",
+    "Widely adopted in fintech and data engineering pipelines to ensure data integrity between services."
+   ],
+   "indicators": {
+    "market": 2,
+    "ai_dev": 1,
     "ai_econ": 0
    }
   },
   {
-   "name": "kalil0321/reverse-api-engineer",
-   "url": "https://github.com/kalil0321/reverse-api-engineer",
+   "name": "hercyna/hercyna",
+   "url": "https://github.com/hercyna/hercyna",
    "language": "Python",
-   "description": "Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.",
+   "description": "Hercyna scores agent memory products by the action an agent acts on after reading what they return. Wrong action and withheld action are measured side by side, each above the decider's own repeat noise on the full history.",
    "keywords": [],
-   "trendshift_pos": 4,
-   "stars": 7964,
+   "trendshift_pos": 15,
+   "stars": 50,
    "fork": false,
    "parent_name": "",
-   "one_liner": "A tool that reverse engineers websites into typed API clients for use with AI coding assistants.",
+   "one_liner": "A benchmarking framework designed to evaluate agent memory and decision-making accuracy.",
    "bullets": [
-    "Automates the extraction of API schemas from web traffic and frontend code.",
-    "Generates typed client libraries compatible with Cursor, Claude Code, and other AI IDEs.",
-    "Accelerates the integration of external data sources into fintech or trading automation pipelines.",
-    "Reduces manual effort in mapping undocumented web endpoints for data scraping or service automation."
-   ],
-   "indicators": {
-    "market": 1,
-    "ai_dev": 2,
-    "ai_econ": 1
-   },
-   "img": "kalil0321_reverse-api-engineer_0.jpg",
-   "img_alt": "RAE Desktop recording an Airbnb search and running the generated Python client"
-  },
-  {
-   "name": "emirmrkaljevic/usb-rea",
-   "url": "https://github.com/emirmrkaljevic/usb-rea",
-   "language": "Python",
-   "description": "Reverse Engineer any USB gadget: capture vendor-app traffic, infer the protocol with evidence, generate an open Python/libusb driver. CLI + MCP server.",
-   "keywords": [],
-   "trendshift_pos": 11,
-   "stars": 699,
-   "fork": false,
-   "parent_name": "",
-   "one_liner": "A reverse engineering tool for USB gadgets that generates open Python/libusb drivers and includes an MCP server.",
-   "bullets": [
-    "Captures vendor-app traffic to infer proprietary protocols and generate functional drivers.",
-    "Includes an MCP (Model Context Protocol) server to allow LLMs to interact with physical hardware.",
-    "Enables automation of legacy hardware devices often found in industrial or specialized financial environments.",
-    "Provides a bridge between physical hardware interfaces and modern agentic AI workflows."
+    "Python-based evaluation suite that measures agent performance based on subsequent actions taken.",
+    "Quantifies 'wrong' versus 'withheld' actions to assess the reliability of agentic memory systems.",
+    "Provides a rigorous testing methodology for developers building autonomous agents for complex tasks.",
+    "Addresses the critical need for quality control in agentic systems deployed in high-stakes environments."
    ],
    "indicators": {
     "market": 0,
     "ai_dev": 2,
-    "ai_econ": 0
-   },
-   "img": "emirmrkaljevic_usb-rea_0.jpg",
-   "img_alt": "usb-rea demo: capture labelled clicks, get the protocol and a working driver"
-  },
-  {
-   "name": "thom-heinrich/piratecontextprotocol",
-   "url": "https://github.com/thom-heinrich/piratecontextprotocol",
-   "language": "Python",
-   "description": "A link is all you need to connect your LLM to anything you control. That's the premise behind PCP (Pirate Context Protocol). No plugin, SDK, or vendor approval. PCP writes over GET (we know it's evil) because opening a link is the one thing almost every AI agent can do.",
-   "keywords": [],
-   "trendshift_pos": 16,
-   "stars": 182,
-   "fork": false,
-   "parent_name": "",
-   "one_liner": "A lightweight protocol for connecting LLMs to external data sources using simple GET requests.",
-   "bullets": [
-    "Bypasses complex plugin or SDK requirements by using a simple, universal link-based protocol.",
-    "Allows LLMs to pull real-time context from any web-accessible data source.",
-    "Highly applicable for quick-start integrations in trading or financial data monitoring dashboards.",
-    "Focuses on interoperability and ease of deployment for agentic systems."
-   ],
-   "indicators": {
-    "market": 0,
-    "ai_dev": 1,
     "ai_econ": 1
-   },
-   "img": "thom-heinrich_piratecontextprotocol_0.jpg",
-   "img_alt": "Pirate Context Protocol — As long as the internet works, PCP works. (Somehow.)",
-   "img2": "thom-heinrich_piratecontextprotocol_1.jpg",
-   "img2_alt": "PCP server dashboard in dark mode showing sample activity, connectivity and applications"
+   }
   }
  ]
 }
