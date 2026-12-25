@@ -6,7 +6,7 @@
 <a class="skip-link" href="{% if _tp_ap == 'brief' %}#edition-root{% else %}#main-content{% endif %}">Skip to content</a>
 <header class="topbar"><div class="topbar-in">
 <a class="brand" href="{{ _tp_base }}/index.html" aria-label="Daily Market Brief — latest edition">
-<span class="brand-mark" aria-hidden="true"><img src="{{ _tp_base }}/icons/v3/logo.svg" alt="" width="30" height="30" decoding="async"></span>
+<span class="brand-mark" aria-hidden="true"><img src="{{ _tp_base }}/icons/v4/logo.svg" alt="" width="30" height="30" decoding="async"></span>
 <span class="brand-text"><span class="brand-name">Daily Market Brief</span><span class="brand-sub">Investment AI edition</span></span></a>
 <div class="top-actions">
 {% set cur_date_label = (_tp_dates | selectattr('date', 'equalto', page_date) | map(attribute='label') | list | first) or page_date %}
