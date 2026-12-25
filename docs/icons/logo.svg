@@ -1,22 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><defs><linearGradient id="mb-tile" gradientUnits="userSpaceOnUse" x1="70" y1="18" x2="452" y2="500"><stop offset="0" stop-color="#fefcf6"/><stop offset="1" stop-color="#efe6d3"/></linearGradient></defs><rect width="512" height="512" rx="120" fill="url(#mb-tile)"/><rect x="3" y="3" width="506" height="506" rx="117" fill="none" stroke="#221f1a" stroke-opacity="0.1" stroke-width="2.5"/><g transform="translate(135.04 133.04) scale(2.4192)"><path d="
-      M 9.0 58
-      L 17.0 58
-      Q 26.0 58 26.0 67
-      L 26.0 100
-      L 0.0 100
-      L 0.0 67
-      Q 0.0 58 9.0 58 Z" fill="#4338ca"/><path d="
-      M 46.0 32
-      L 54.0 32
-      Q 63.0 32 63.0 41
-      L 63.0 100
-      L 37.0 100
-      L 37.0 41
-      Q 37.0 32 46.0 32 Z" fill="#0f766e"/><path d="
-      M 83.0 0
-      L 91.0 0
-      Q 100.0 0 100.0 9
-      L 100.0 100
-      L 74.0 100
-      L 74.0 9
-      Q 74.0 0 83.0 0 Z" fill="#cf9d1f"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Daily Market Brief — Moon Icon">
+  <defs>
+    <radialGradient id="daylight" cx="66%" cy="22%" r="82%" fx="66%" fy="22%">
+      <stop offset="0%" stop-color="#fcfdff"/>
+      <stop offset="56%" stop-color="#e9effa"/>
+      <stop offset="82%" stop-color="#dce4f6"/>
+      <stop offset="100%" stop-color="#c8d5ee"/>
+    </radialGradient>
+    <radialGradient id="moonFill" cx="35%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
+      <stop offset="58%" stop-color="#b9c9ea" stop-opacity="0.46"/>
+      <stop offset="100%" stop-color="#364f8a" stop-opacity="0.22"/>
+    </radialGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#364f8a" stop-opacity="0.16"/>
+      <stop offset="65%" stop-color="#364f8a" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#364f8a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Rounded tile with luminous indigo-daylight orb & soft inner highlight ring -->
+  <rect x="6" y="6" width="500" height="500" rx="116" fill="url(#daylight)" stroke="#c5d2ee" stroke-width="6"/>
+  <circle cx="256" cy="256" r="218" fill="none" stroke="#ffffff" stroke-opacity="0.62" stroke-width="5"/>
+
+  <circle cx="242" cy="256" r="168" fill="url(#halo)"/>
+
+  <!-- Back half of tilted orbital arc -->
+  <g transform="rotate(-24 256 256)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 62 256 A 194 64 0 0 1 450 256" stroke="#364f8a" stroke-opacity="0.34" stroke-width="9"/>
+  </g>
+
+  <!-- Crisp luminous crescent moon -->
+  <path d="M 294 128 A 128 128 0 1 0 364 334 A 98 98 0 1 1 294 128 Z"
+        fill="url(#moonFill)" stroke="#364f8a" stroke-width="13.5" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- Front half of tilted orbital arc -->
+  <g transform="rotate(-24 256 256)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 450 256 A 194 64 0 0 1 62 256" stroke="#364f8a" stroke-width="10.5"/>
+    <circle cx="132" cy="304" r="14" fill="#5c76b2" stroke="#fcfdff" stroke-width="5"/>
+  </g>
+
+  <!-- Twin 4-point star sparkles -->
+  <path d="M 380 112 Q 384 140 412 144 Q 384 148 380 176 Q 376 148 348 144 Q 376 140 380 112 Z" fill="#364f8a"/>
+  <path d="M 424 214 Q 426 230 442 232 Q 426 234 424 250 Q 422 234 406 232 Q 422 230 424 214 Z" fill="#5c76b2"/>
+</svg>
