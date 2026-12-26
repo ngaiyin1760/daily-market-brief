@@ -1,6 +1,142 @@
 {
  "days": [
   {
+   "date": "2026-12-26",
+   "generated_at": "2026-12-26 10:18 HKT",
+   "repos": [
+    {
+     "name": "pingdotgg/t3os",
+     "url": "https://github.com/pingdotgg/t3os",
+     "language": "Python",
+     "description": "An OS for your agents. Pretty sloppy. Early alpha. Be careful.",
+     "keywords": [
+      "AI coding assistant"
+     ],
+     "trendshift_pos": 10,
+     "stars": 738,
+     "fork": false,
+     "parent_name": "",
+     "one_liner": "An experimental operating system designed specifically to host and manage autonomous AI agents.",
+     "bullets": [
+      "Built using Python to provide a high-level abstraction layer for agentic workflows.",
+      "Acts as a specialized runtime environment for managing agent state, permissions, and execution.",
+      "Targeted at developers building complex, multi-agent systems that require persistent infrastructure.",
+      "Focuses on the emerging paradigm of agent-centric computing rather than traditional user-centric OS design."
+     ],
+     "indicators": {
+      "market": 0,
+      "ai_dev": 2,
+      "ai_econ": 1
+     }
+    },
+    {
+     "name": "realMatthewhsu/folkbench-mcp",
+     "url": "https://github.com/realMatthewhsu/folkbench-mcp",
+     "language": "TypeScript",
+     "description": "Folkbench MCP 服务器（MCP Server）｜在 Claude Code、Codex、Cursor 和 VS Code 中查 AI API 中转站推荐与测评。GPT、Claude、Gemini 中转站哪个好？用中转测评工具按模型查中转站排名、可用率、首字延迟和降智检测记录。想找便宜中转站？按 Token 用量做中转站价格对比，查看 API 价格和预估费用。支持中转站比价、稳定性排行榜和成本排行榜。",
+     "keywords": [
+      "MCP"
+     ],
+     "trendshift_pos": 4,
+     "stars": 214,
+     "fork": false,
+     "parent_name": "",
+     "one_liner": "An MCP server that provides real-time benchmarking and price comparison for AI API providers.",
+     "bullets": [
+      "Implements the Model Context Protocol (MCP) to integrate directly into AI IDEs like Cursor and Claude Code.",
+      "Aggregates latency, availability, and cost data for various LLM API endpoints.",
+      "Enables developers to programmatically select the most cost-effective or performant API provider for their specific workload.",
+      "Critical tool for optimizing LLM inference costs in production-grade AI applications."
+     ],
+     "indicators": {
+      "market": 1,
+      "ai_dev": 2,
+      "ai_econ": 2
+     }
+    },
+    {
+     "name": "sidwebworks/nit",
+     "url": "https://github.com/sidwebworks/nit",
+     "language": "Rust",
+     "description": "Code review for power users: go to definition and search across the repository in any pull request, from the keyboard. Runs on your computer.",
+     "keywords": [],
+     "trendshift_pos": 16,
+     "stars": 262,
+     "fork": false,
+     "parent_name": "",
+     "one_liner": "A high-performance, local-first code review tool that enables deep repository navigation from the keyboard.",
+     "bullets": [
+      "Written in Rust to ensure low-latency performance during large-scale repository indexing.",
+      "Provides 'go-to-definition' and cross-repo search capabilities directly within pull request interfaces.",
+      "Operates locally to maintain security and privacy during sensitive code review processes.",
+      "Designed to significantly accelerate the developer workflow for high-velocity engineering teams."
+     ],
+     "indicators": {
+      "market": 0,
+      "ai_dev": 1,
+      "ai_econ": 0
+     },
+     "img": "sidwebworks_nit_0.jpg",
+     "img_alt": "nit reviewing a pull request: the files in reading order beside a side-by-side diff"
+    },
+    {
+     "name": "openai/openai-live-esp32",
+     "url": "https://github.com/openai/openai-live-esp32",
+     "language": "C",
+     "description": "Experimental Live API SDK for ESP32-S3 with a Waveshare voice app. Not officially supported by OpenAI.",
+     "keywords": [
+      "Voice agent",
+      "Embedded"
+     ],
+     "trendshift_pos": 8,
+     "stars": 265,
+     "fork": false,
+     "parent_name": "",
+     "one_liner": "An experimental SDK for integrating OpenAI's Realtime API with low-power ESP32-S3 hardware.",
+     "bullets": [
+      "C-based implementation optimized for embedded systems and voice-enabled IoT devices.",
+      "Demonstrates low-latency audio streaming capabilities for edge-based AI applications.",
+      "Provides a blueprint for integrating sophisticated LLM voice agents into physical hardware products.",
+      "Useful for prototyping voice-controlled fintech interfaces or automated trading notification systems."
+     ],
+     "indicators": {
+      "market": 1,
+      "ai_dev": 2,
+      "ai_econ": 1
+     },
+     "img": "openai_openai-live-esp32_0.jpg",
+     "img_alt": "Synthetic user and assistant captions in 36-pixel Roboto"
+    },
+    {
+     "name": "Jasper-Jiang01/frameleaf",
+     "url": "https://github.com/Jasper-Jiang01/frameleaf",
+     "language": "TypeScript",
+     "description": "Local-first visual workbench for existing React, Vue, HTML & Tailwind projects — edit visually and export minimal diffs.",
+     "keywords": [],
+     "trendshift_pos": 22,
+     "stars": 102,
+     "fork": false,
+     "parent_name": "",
+     "one_liner": "A local-first visual workbench for editing existing React, Vue, and Tailwind projects with minimal diffs.",
+     "bullets": [
+      "TypeScript-based visual editor that integrates directly into existing frontend codebases.",
+      "Focuses on maintaining clean code structure by generating minimal, human-readable diffs.",
+      "Reduces the friction between design and implementation for rapid UI prototyping.",
+      "Ideal for fintech teams needing to iterate quickly on complex dashboards without breaking existing component logic."
+     ],
+     "indicators": {
+      "market": 1,
+      "ai_dev": 1,
+      "ai_econ": 0
+     },
+     "img": "Jasper-Jiang01_frameleaf_0.jpg",
+     "img_alt": "The visual workspace with page layers, a selected Save trail button and the radius set to 24px",
+     "img2": "Jasper-Jiang01_frameleaf_1.jpg",
+     "img2_alt": "Frameleaf selects the Save trail button and updates its scoped radius in TrailCard.vue"
+    }
+   ]
+  },
+  {
    "date": "2026-12-25",
    "generated_at": "2026-12-25 10:31 HKT",
    "repos": [
