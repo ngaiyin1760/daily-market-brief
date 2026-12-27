@@ -1,135 +1,131 @@
 {
- "generated_at": "2026-12-26 10:18 HKT",
+ "generated_at": "2026-12-27 09:28 HKT",
  "repos": [
   {
-   "name": "pingdotgg/t3os",
-   "url": "https://github.com/pingdotgg/t3os",
+   "name": "opendatalab/MinerU",
+   "url": "https://github.com/opendatalab/MinerU",
    "language": "Python",
-   "description": "An OS for your agents. Pretty sloppy. Early alpha. Be careful.",
+   "description": "Transforms complex documents like PDFs and Office docs into LLM-ready markdown/JSON for your Agentic workflows.",
    "keywords": [
+    "Document parsing"
+   ],
+   "trendshift_pos": 17,
+   "stars": 86347,
+   "fork": false,
+   "parent_name": "",
+   "one_liner": "A high-performance tool for converting complex documents like PDFs into structured, LLM-ready formats.",
+   "bullets": [
+    "Built with Python, leveraging deep learning models for layout analysis and OCR.",
+    "Automates the extraction of tables, formulas, and text from unstructured documents.",
+    "Essential for RAG (Retrieval-Augmented Generation) pipelines and training data preparation.",
+    "Enables agentic workflows by providing clean, machine-readable data from legacy formats."
+   ],
+   "indicators": {
+    "market": 1,
+    "ai_dev": 2,
+    "ai_econ": 1
+   }
+  },
+  {
+   "name": "greenfield-inc/Pane",
+   "url": "https://github.com/greenfield-inc/Pane",
+   "language": "TypeScript",
+   "description": "Terminal-first, open-source AI agent manager for any CLI agent (agent agnostic), any OS (mac, windows, linux). The Open-Source Agentic Development Environment for running multiple coding agents in parallel. Run locally or self-host Remote Pane to manage agents from desktop or phone. Simplify multi-agent orchestration with the runpane CLI.",
+   "keywords": [
+    "AI agent",
     "AI coding assistant"
    ],
-   "trendshift_pos": 10,
-   "stars": 738,
+   "trendshift_pos": 24,
+   "stars": 773,
    "fork": false,
    "parent_name": "",
-   "one_liner": "An experimental operating system designed specifically to host and manage autonomous AI agents.",
+   "one_liner": "A terminal-first, agent-agnostic management platform for orchestrating multiple AI coding agents.",
    "bullets": [
-    "Built using Python to provide a high-level abstraction layer for agentic workflows.",
-    "Acts as a specialized runtime environment for managing agent state, permissions, and execution.",
-    "Targeted at developers building complex, multi-agent systems that require persistent infrastructure.",
-    "Focuses on the emerging paradigm of agent-centric computing rather than traditional user-centric OS design."
+    "TypeScript-based architecture designed for cross-platform CLI integration.",
+    "Provides a unified interface to manage and switch between various coding agents.",
+    "Focuses on developer productivity by centralizing agentic workflows within the terminal.",
+    "Supports diverse agent backends, making it a versatile tool for AI-assisted software engineering."
    ],
    "indicators": {
-    "market": 0,
+    "market": 1,
+    "ai_dev": 2,
+    "ai_econ": 0
+   },
+   "img": "greenfield-inc_Pane_0.jpg",
+   "img_alt": "A saved repository opens into a Pane with a worktree and branch; terminal panels in that Pane share the worktree"
+  },
+  {
+   "name": "HeyPuter/everything",
+   "url": "https://github.com/HeyPuter/everything",
+   "language": "JavaScript",
+   "description": "We're rebuilding and open-sourcing the world’s software from scratch.",
+   "keywords": [],
+   "trendshift_pos": 11,
+   "stars": 12420,
+   "fork": false,
+   "parent_name": "",
+   "one_liner": "An ambitious open-source project aiming to rebuild the world's software stack from scratch.",
+   "bullets": [
+    "JavaScript-based cloud computing environment that runs entirely in the browser.",
+    "Acts as a foundational infrastructure layer for web-based applications and OS-like experiences.",
+    "Provides a sandbox for developers to build and deploy software without traditional backend constraints.",
+    "Represents a significant shift in how web infrastructure and application delivery are conceptualized."
+   ],
+   "indicators": {
+    "market": 2,
+    "ai_dev": 0,
+    "ai_econ": 1
+   }
+  },
+  {
+   "name": "modelgo/dsh-modelgo-provider",
+   "url": "https://github.com/modelgo/dsh-modelgo-provider",
+   "language": "JavaScript",
+   "description": "ModelGo provider for DeepSeek Harness (dsh): ModelGo chat models in the dsh model picker with one key.",
+   "keywords": [],
+   "trendshift_pos": 5,
+   "stars": 1315,
+   "fork": false,
+   "parent_name": "",
+   "one_liner": "A provider integration for DeepSeek Harness (dsh) to enable seamless access to ModelGo chat models.",
+   "bullets": [
+    "JavaScript-based provider module for the DeepSeek ecosystem.",
+    "Simplifies the integration of specialized LLMs into existing model-picker workflows.",
+    "Facilitates rapid testing and deployment of different AI models via a single key.",
+    "Supports developers in building modular AI applications that require frequent model switching."
+   ],
+   "indicators": {
+    "market": 1,
     "ai_dev": 2,
     "ai_econ": 1
    }
   },
   {
-   "name": "realMatthewhsu/folkbench-mcp",
-   "url": "https://github.com/realMatthewhsu/folkbench-mcp",
-   "language": "TypeScript",
-   "description": "Folkbench MCP 服务器（MCP Server）｜在 Claude Code、Codex、Cursor 和 VS Code 中查 AI API 中转站推荐与测评。GPT、Claude、Gemini 中转站哪个好？用中转测评工具按模型查中转站排名、可用率、首字延迟和降智检测记录。想找便宜中转站？按 Token 用量做中转站价格对比，查看 API 价格和预估费用。支持中转站比价、稳定性排行榜和成本排行榜。",
-   "keywords": [
-    "MCP"
-   ],
-   "trendshift_pos": 4,
-   "stars": 214,
-   "fork": false,
-   "parent_name": "",
-   "one_liner": "An MCP server that provides real-time benchmarking and price comparison for AI API providers.",
-   "bullets": [
-    "Implements the Model Context Protocol (MCP) to integrate directly into AI IDEs like Cursor and Claude Code.",
-    "Aggregates latency, availability, and cost data for various LLM API endpoints.",
-    "Enables developers to programmatically select the most cost-effective or performant API provider for their specific workload.",
-    "Critical tool for optimizing LLM inference costs in production-grade AI applications."
-   ],
-   "indicators": {
-    "market": 1,
-    "ai_dev": 2,
-    "ai_econ": 2
-   }
-  },
-  {
-   "name": "sidwebworks/nit",
-   "url": "https://github.com/sidwebworks/nit",
+   "name": "fursonek/smooth",
+   "url": "https://github.com/fursonek/smooth",
    "language": "Rust",
-   "description": "Code review for power users: go to definition and search across the repository in any pull request, from the keyboard. Runs on your computer.",
+   "description": "A bar, home panel, Start and window switcher for Windows 11, written in Rust",
    "keywords": [],
-   "trendshift_pos": 16,
-   "stars": 262,
+   "trendshift_pos": 15,
+   "stars": 6322,
    "fork": false,
    "parent_name": "",
-   "one_liner": "A high-performance, local-first code review tool that enables deep repository navigation from the keyboard.",
+   "one_liner": "A high-performance, Rust-based UI shell for Windows 11 featuring a bar, home panel, and window switcher.",
    "bullets": [
-    "Written in Rust to ensure low-latency performance during large-scale repository indexing.",
-    "Provides 'go-to-definition' and cross-repo search capabilities directly within pull request interfaces.",
-    "Operates locally to maintain security and privacy during sensitive code review processes.",
-    "Designed to significantly accelerate the developer workflow for high-velocity engineering teams."
+    "Written in Rust, ensuring memory safety and high performance for system-level UI components.",
+    "Provides a modern, customizable alternative to standard Windows desktop shells.",
+    "Targets power users and developers seeking a more efficient, streamlined desktop environment.",
+    "Demonstrates the growing trend of using systems programming languages for desktop infrastructure."
    ],
    "indicators": {
     "market": 0,
-    "ai_dev": 1,
+    "ai_dev": 0,
     "ai_econ": 0
    },
-   "img": "sidwebworks_nit_0.jpg",
-   "img_alt": "nit reviewing a pull request: the files in reading order beside a side-by-side diff"
-  },
-  {
-   "name": "openai/openai-live-esp32",
-   "url": "https://github.com/openai/openai-live-esp32",
-   "language": "C",
-   "description": "Experimental Live API SDK for ESP32-S3 with a Waveshare voice app. Not officially supported by OpenAI.",
-   "keywords": [
-    "Voice agent",
-    "Embedded"
-   ],
-   "trendshift_pos": 8,
-   "stars": 265,
-   "fork": false,
-   "parent_name": "",
-   "one_liner": "An experimental SDK for integrating OpenAI's Realtime API with low-power ESP32-S3 hardware.",
-   "bullets": [
-    "C-based implementation optimized for embedded systems and voice-enabled IoT devices.",
-    "Demonstrates low-latency audio streaming capabilities for edge-based AI applications.",
-    "Provides a blueprint for integrating sophisticated LLM voice agents into physical hardware products.",
-    "Useful for prototyping voice-controlled fintech interfaces or automated trading notification systems."
-   ],
-   "indicators": {
-    "market": 1,
-    "ai_dev": 2,
-    "ai_econ": 1
-   },
-   "img": "openai_openai-live-esp32_0.jpg",
-   "img_alt": "Synthetic user and assistant captions in 36-pixel Roboto"
-  },
-  {
-   "name": "Jasper-Jiang01/frameleaf",
-   "url": "https://github.com/Jasper-Jiang01/frameleaf",
-   "language": "TypeScript",
-   "description": "Local-first visual workbench for existing React, Vue, HTML & Tailwind projects — edit visually and export minimal diffs.",
-   "keywords": [],
-   "trendshift_pos": 22,
-   "stars": 102,
-   "fork": false,
-   "parent_name": "",
-   "one_liner": "A local-first visual workbench for editing existing React, Vue, and Tailwind projects with minimal diffs.",
-   "bullets": [
-    "TypeScript-based visual editor that integrates directly into existing frontend codebases.",
-    "Focuses on maintaining clean code structure by generating minimal, human-readable diffs.",
-    "Reduces the friction between design and implementation for rapid UI prototyping.",
-    "Ideal for fintech teams needing to iterate quickly on complex dashboards without breaking existing component logic."
-   ],
-   "indicators": {
-    "market": 1,
-    "ai_dev": 1,
-    "ai_econ": 0
-   },
-   "img": "Jasper-Jiang01_frameleaf_0.jpg",
-   "img_alt": "The visual workspace with page layers, a selected Save trail button and the radius set to 24px",
-   "img2": "Jasper-Jiang01_frameleaf_1.jpg",
-   "img2_alt": "Frameleaf selects the Save trail button and updates its scoped radius in TrailCard.vue"
+   "img": "fursonek_smooth_0.jpg",
+   "img_alt": "Dark theme: quick settings, home panel and Start above the bar",
+   "img2": "fursonek_smooth_1.jpg",
+   "img2_alt": "The clipboard list and a screenshot in the pill"
   }
  ]
 }
