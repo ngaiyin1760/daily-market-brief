@@ -1,6 +1,98 @@
 {
  "days": [
   {
+   "date": "2026-12-29",
+   "generated_at": "2026-12-29 12:12 HKT",
+   "posts": [
+    {
+     "_key": "CNEVPOST|https://cnevpost.com/2026/12/29/li-auto-proposes-granting-share-options-to-ceo/?ref=rss",
+     "blog": "CNEVPOST",
+     "title": "Li Auto proposes granting 103 million share options to CEO tied to HK$1 trillion market cap goal",
+     "link": "https://cnevpost.com/2026/12/29/li-auto-proposes-granting-share-options-to-ceo/?ref=rss",
+     "summary": "The option will vest in 5 tranches tied to Hong Kong market capitalization targets ranging from HK$200 billion to HK$1 trillion.\nRead the full article on CnEVPost.",
+     "published": "2026-12-29 01:04 UTC",
+     "_ts": 1798506287,
+     "preview": false,
+     "bullets": [
+      "Li Auto has proposed a performance-based equity incentive plan for CEO Li Xiang, granting 103 million share options tied to market capitalization milestones.",
+      "The vesting schedule is linked to reaching specific valuation targets, ranging from HK$200 billion to HK$1 trillion.",
+      "As a condition of the new grant, the CEO has agreed to surrender 108.6 million restricted shares previously granted in 2021.",
+      "The exercise price for the new options is set above the current market price, signaling management's confidence in long-term valuation growth."
+     ],
+     "rating": 4,
+     "read_time": 6
+    },
+    {
+     "_key": "SemiEngineering|https://semiengineering.com/improving-llm-serving-performance-on-chiplet-based-gpus-uw-madison-uc-davis/",
+     "blog": "SemiEngineering",
+     "title": "Improving LLM Serving Performance On Chiplet-Based GPUs (UW-Madison, UC Davis)",
+     "link": "https://semiengineering.com/improving-llm-serving-performance-on-chiplet-based-gpus-uw-madison-uc-davis/",
+     "summary": "A new technical paper titled “Characterizing and Optimizing LLM Serving on Chiplet GPUs” was published by researchers at University of Wisconsin–Madison and University of California, Davis. Abstract Excerpt: “In this paper, we conduct a systematic characterization of chiplet GPUs under concurrent computation and communication, identifying four architectural root causes: cross-die synchronization, shared I/O contention, physical... » read more\nThe post Improving LLM Serving Performance On Chiplet-Based GPUs (UW-Madison, UC Davis) appeared first on Semiconductor Engineering.",
+     "published": "2026-12-28 22:32 UTC",
+     "_ts": 1798497138,
+     "preview": false,
+     "bullets": [
+      "A study on chiplet-based GPUs identifies four architectural bottlenecks, including cross-die synchronization and shared I/O contention, that degrade LLM serving performance.",
+      "The researchers developed a chiplet-aware serving system that achieves up to 5.08x higher throughput and 16.3x lower tail latency compared to standard colocated serving.",
+      "These findings provide critical design guidelines for hardware-software co-design, essential for scaling large models on disaggregated GPU architectures."
+     ],
+     "rating": 4,
+     "read_time": 1
+    },
+    {
+     "_key": "SemiEngineering|https://semiengineering.com/quantifying-copper-grain-intermixing-for-hybrid-bonding-using-image-based-metrology-lam-research/",
+     "blog": "SemiEngineering",
+     "title": "Quantifying Copper Grain Intermixing For Hybrid Bonding Using Image-Based Metrology (Lam Research)",
+     "link": "https://semiengineering.com/quantifying-copper-grain-intermixing-for-hybrid-bonding-using-image-based-metrology-lam-research/",
+     "summary": "A new technical paper titled “Cu–Cu Grain Intermixing Quantification for Hybrid Bonding Applications” was published by researchers at Lam Research. Abstract: “Cu–Cu hybrid bonding at reduced thermal budgets depends critically on reliable grain intermixing across the bonding interface. Yet interfacial evolution is still predominantly assessed qualitatively, precluding objective comparison across copper microstructures and process conditions.... » read more\nThe post Quantifying Copper Grain Intermixing For Hybrid Bonding Using Image-Based Metrology (Lam Research) appeared first on Semiconductor Engineering.",
+     "published": "2026-12-28 22:22 UTC",
+     "_ts": 1798496579,
+     "preview": false,
+     "bullets": [
+      "Lam Research introduced 'Bond IQ,' an automated metrology framework that quantifies copper grain intermixing to improve hybrid bonding reliability.",
+      "The tool converts FIB-SEM cross-sectional data into objective metrics like Bridged Interface Fraction and Interface Void Loading, replacing subjective qualitative assessments.",
+      "The research demonstrates that specific microstructural pairings, such as coarse-grain and fine-grain thermally dynamic copper, significantly impact bonding performance at low thermal budgets."
+     ],
+     "rating": 4,
+     "read_time": 2
+    },
+    {
+     "_key": "SemiEngineering|https://semiengineering.com/balancing-compute-and-memory-demands-for-efficient-llm-decoding-duke-meta/",
+     "blog": "SemiEngineering",
+     "title": "Balancing Compute And Memory Demands For Efficient LLM Decoding (Duke, Meta)",
+     "link": "https://semiengineering.com/balancing-compute-and-memory-demands-for-efficient-llm-decoding-duke-meta/",
+     "summary": "A new technical paper titled “Duet: Harmonizing Compute and Memory Demands for LLM Decoding” was published by researchers at Duke University and Meta. Abstract Excerpt: “The autoregressive decoding phase dominates the cost of serving large language models, and production systems execute it under continuous batching and prefill-decoding disaggregation. In this setting, the operators of a... » read more\nThe post Balancing Compute And Memory Demands For Efficient LLM Decoding (Duke, Meta) appeared first on Semiconductor Engineering.",
+     "published": "2026-12-28 22:08 UTC",
+     "_ts": 1798495734,
+     "preview": false,
+     "bullets": [
+      "Duke and Meta researchers introduced 'Duet,' a hardware-software co-design that harmonizes compute-bound weight layers and memory-bound KV attention operators.",
+      "Current production systems often waste resources by separating these tasks onto different devices; Duet enables both to run efficiently on a single array.",
+      "This approach addresses the high cost of autoregressive decoding in LLM serving by optimizing resource utilization and reducing the need for over-provisioning."
+     ],
+     "rating": 4,
+     "read_time": 2
+    },
+    {
+     "_key": "SemiEngineering|https://semiengineering.com/variable-granularity-hbm-for-more-efficient-llm-decoding-snu/",
+     "blog": "SemiEngineering",
+     "title": "Variable-Granularity HBM For More Efficient LLM Decoding (SNU)",
+     "link": "https://semiengineering.com/variable-granularity-hbm-for-more-efficient-llm-decoding-snu/",
+     "summary": "A new technical paper titled “VG-HBM: A Variable-Granularity High Bandwidth Memory for Heterogeneous Spatial Locality” was published by researchers at Seoul National University. Abstract Excerpt: “Contemporary large language models (LLMs) exhibit heterogeneous memory access patterns: bulk sequential transfers for model weights and variable, sparse accesses for key-value cache under emerging sparse attention mechanisms. This hybrid... » read more\nThe post Variable-Granularity HBM For More Efficient LLM Decoding (SNU) appeared first on Semiconductor Engineering.",
+     "published": "2026-12-28 21:46 UTC",
+     "_ts": 1798494395,
+     "preview": false,
+     "bullets": [
+      "Seoul National University researchers proposed VG-HBM, an architecture that adjusts memory access granularity to handle the heterogeneous patterns of LLM workloads.",
+      "The design combines column-level selectivity with row-level command abstraction to mitigate the overheads of fixed-granularity interfaces in conventional HBM.",
+      "This innovation targets the energy waste and performance bottlenecks caused by sparse attention mechanisms and bulk weight transfers in large-scale AI models."
+     ],
+     "rating": 4,
+     "read_time": 2
+    }
+   ]
+  },
+  {
    "date": "2026-12-28",
    "generated_at": "2026-12-28 10:06 HKT",
    "posts": [

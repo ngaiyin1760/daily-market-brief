@@ -1,73 +1,22 @@
 {
- "generated_at": "2026-12-28 10:06 HKT",
+ "generated_at": "2026-12-29 12:12 HKT",
  "repos": [
   {
-   "name": "zeeekh35k/moli",
-   "url": "https://github.com/zeeekh35k/moli",
-   "language": "Python",
-   "description": "AI trading agent for US stocks: a stock scanner, stock picker and prediction engine in one CLI. Factor screening across 2,500+ tickers, risk-aware sizing, point-in-time backtests, MCP server for Claude Code, Cursor and Codex.",
-   "keywords": [
-    "AI agent",
-    "Trading bot"
-   ],
-   "trendshift_pos": 18,
-   "stars": 416,
-   "fork": false,
-   "parent_name": "",
-   "one_liner": "An AI-driven trading agent for US stocks featuring automated scanning, picking, and prediction capabilities.",
-   "bullets": [
-    "Built as a CLI tool integrating stock screening for 2,500+ tickers with risk-aware position sizing.",
-    "Features point-in-time backtesting engines to validate trading strategies against historical data.",
-    "Includes an MCP (Model Context Protocol) server for seamless integration with Claude AI agents.",
-    "Designed for quantitative analysis and automated decision-making in financial markets."
-   ],
-   "indicators": {
-    "market": 2,
-    "ai_dev": 1,
-    "ai_econ": 2
-   }
-  },
-  {
-   "name": "google/meridian",
-   "url": "https://github.com/google/meridian",
-   "language": "Python",
-   "description": "Meridian is an MMM framework that enables advertisers to set up and run their own in-house models.",
+   "name": "therandomsecurityguy/signet",
+   "url": "https://github.com/therandomsecurityguy/signet",
+   "language": "TypeScript",
+   "description": "The seal of approval for agents and skills: a graph-first semantic governance registry with signed, transparency-logged publication trust.",
    "keywords": [],
-   "trendshift_pos": 19,
-   "stars": 1961,
+   "trendshift_pos": 3,
+   "stars": 1218,
    "fork": false,
    "parent_name": "",
-   "one_liner": "An open-source Marketing Mix Modeling (MMM) framework for advertisers to build in-house attribution models.",
+   "one_liner": "A graph-first semantic governance registry designed to provide trust, transparency, and verification for AI agents and their skills.",
    "bullets": [
-    "Python-based framework designed for high-fidelity causal inference in marketing spend optimization.",
-    "Enables businesses to move away from black-box vendor solutions toward transparent, in-house data science.",
-    "Utilizes Bayesian modeling to quantify the impact of various marketing channels on business KPIs.",
-    "Provides infrastructure for data-driven budget allocation and ROI forecasting."
-   ],
-   "indicators": {
-    "market": 2,
-    "ai_dev": 0,
-    "ai_econ": 1
-   }
-  },
-  {
-   "name": "dkaraush/tinyasr",
-   "url": "https://github.com/dkaraush/tinyasr",
-   "language": "HTML",
-   "description": "Lightweight speech recognition library and collection of quantized INT4 models bringing competitive, multilingual ASR accuracy at a tiny download size (~30–38 MiB per model) for 75 languages to every device — mobile, desktop, and browser (WebAssembly).",
-   "keywords": [
-    "Speech to text"
-   ],
-   "trendshift_pos": 11,
-   "stars": 1339,
-   "fork": false,
-   "parent_name": "",
-   "one_liner": "A lightweight, quantized speech recognition library supporting 75 languages in under 40 MiB.",
-   "bullets": [
-    "Uses INT4 quantization to achieve high-performance ASR on resource-constrained edge devices.",
-    "Provides a compact footprint (~30–38 MiB) suitable for local, private voice-to-text applications.",
-    "Supports multilingual inference, making it ideal for globalized AI agent interfaces.",
-    "Reduces latency and infrastructure costs by enabling on-device processing instead of cloud API calls."
+    "Built with TypeScript using a graph-based architecture for mapping agent capabilities.",
+    "Implements transparency-logged publication to ensure verifiable provenance of agent skills.",
+    "Provides a standardized 'seal of approval' framework for enterprise AI governance.",
+    "Critical for securing agentic workflows in high-stakes environments like fintech or automated trading."
    ],
    "indicators": {
     "market": 1,
@@ -76,44 +25,92 @@
    }
   },
   {
-   "name": "0x0funky/agent-sprite-forge",
-   "url": "https://github.com/0x0funky/agent-sprite-forge",
-   "language": "Python",
-   "description": "Agent Skill for generating 2D sprite sheets and map, transparent PNG frames, and animated GIFs from prompts.",
+   "name": "every-app/openhawk",
+   "url": "https://github.com/every-app/openhawk",
+   "language": "TypeScript",
+   "description": "The PostHog alternative that's 10x cheaper, 10x easier to self-host, and 100% open source.",
    "keywords": [],
-   "trendshift_pos": 7,
-   "stars": 9134,
+   "trendshift_pos": 16,
+   "stars": 263,
    "fork": false,
    "parent_name": "",
-   "one_liner": "An AI agent skill for generating 2D sprite sheets, maps, and animations from text prompts.",
+   "one_liner": "A lightweight, self-hostable, and cost-effective open-source alternative to PostHog for product analytics.",
    "bullets": [
-    "Automates the creation of transparent PNG frames and animated GIFs for game development.",
-    "Functions as an agentic skill, allowing LLMs to programmatically generate visual assets.",
-    "Streamlines the pipeline for rapid prototyping of game environments and character assets.",
-    "Reduces manual design overhead by integrating generative AI directly into the asset creation workflow."
+    "TypeScript-based stack optimized for low-resource self-hosting.",
+    "Focuses on reducing infrastructure overhead compared to enterprise-grade analytics platforms.",
+    "Provides granular event tracking and user behavior insights for SaaS and fintech applications.",
+    "Enables data sovereignty by keeping sensitive user analytics within internal infrastructure."
    ],
    "indicators": {
-    "market": 0,
-    "ai_dev": 2,
+    "market": 2,
+    "ai_dev": 0,
     "ai_econ": 0
    }
   },
   {
-   "name": "HuhDept/WinRust",
-   "url": "https://github.com/HuhDept/WinRust",
+   "name": "DEEIX-AI/Winc",
+   "url": "https://github.com/DEEIX-AI/Winc",
    "language": "Rust",
-   "description": "Windows shell replacement in Rust: taskbar, file manager, NTFS search, task manager, disk cleaner. One installer exe.",
+   "description": "winc is a desktop editor built with Rust and CPUI, our own UI toolkit. It starts in about a tenth of a second, stays light with large files open, and responds to every keystroke and scroll at once.",
    "keywords": [],
    "trendshift_pos": 25,
-   "stars": 18005,
+   "stars": 8002,
    "fork": false,
    "parent_name": "",
-   "one_liner": "A high-performance Windows shell replacement written entirely in Rust.",
+   "one_liner": "A high-performance desktop editor built in Rust using the custom CPUI toolkit for near-instant responsiveness.",
    "bullets": [
-    "Replaces core Windows components including the taskbar, file manager, and task manager.",
-    "Leverages Rust's memory safety and performance to provide a more efficient OS interaction layer.",
-    "Includes utility tools like NTFS search and disk cleaning within a single executable.",
-    "Represents a significant infrastructure-level project aimed at optimizing desktop environment performance."
+    "Developed in Rust for memory safety and extreme execution speed.",
+    "Utilizes a custom UI toolkit (CPUI) to eliminate latency in text rendering and input handling.",
+    "Designed to maintain low memory footprint even when handling massive codebases or log files.",
+    "Ideal for developers working on high-frequency trading systems or complex infrastructure codebases."
+   ],
+   "indicators": {
+    "market": 1,
+    "ai_dev": 1,
+    "ai_econ": 0
+   }
+  },
+  {
+   "name": "OpenBMB/VoxCPM",
+   "url": "https://github.com/OpenBMB/VoxCPM",
+   "language": "Python",
+   "description": "VoxCPM2: Tokenizer-Free TTS for Multilingual Speech Generation, Creative Voice Design, and True-to-Life Cloning",
+   "keywords": [
+    "Text to speech"
+   ],
+   "trendshift_pos": 6,
+   "stars": 45594,
+   "fork": false,
+   "parent_name": "",
+   "one_liner": "A tokenizer-free, multilingual speech generation model capable of high-fidelity voice cloning and creative voice design.",
+   "bullets": [
+    "Python-based architecture utilizing advanced neural audio synthesis techniques.",
+    "Tokenizer-free design improves naturalness and reduces artifacts in generated speech.",
+    "Supports multilingual output, making it suitable for globalized customer service or automated financial reporting.",
+    "Enables real-time voice synthesis for agentic interfaces and interactive AI applications."
+   ],
+   "indicators": {
+    "market": 1,
+    "ai_dev": 2,
+    "ai_econ": 1
+   }
+  },
+  {
+   "name": "zhinea/tinydroid",
+   "url": "https://github.com/zhinea/tinydroid",
+   "language": "C",
+   "description": "An entire Android emulator in 50 MB of RAM. Runs Android 11 apps in one process, without a virtual machine, on Windows, Linux and in the browser.",
+   "keywords": [],
+   "trendshift_pos": 8,
+   "stars": 816,
+   "fork": false,
+   "parent_name": "",
+   "one_liner": "A lightweight Android emulator that runs apps in a single process without a virtual machine, using only 50MB of RAM.",
+   "bullets": [
+    "Written in C for maximum efficiency and minimal resource consumption.",
+    "Eliminates the overhead of traditional VM-based emulation by running directly in a single process.",
+    "Cross-platform support including Windows, Linux, and browser-based environments.",
+    "Useful for automated testing of mobile fintech apps or lightweight agentic mobile automation."
    ],
    "indicators": {
     "market": 0,
