@@ -1,95 +1,24 @@
 {
- "generated_at": "2026-12-30 10:40 HKT",
+ "generated_at": "2026-12-31 10:37 HKT",
  "repos": [
   {
-   "name": "yungSNAT/reformed-agent",
-   "url": "https://github.com/yungSNAT/reformed-agent",
-   "language": "Rust",
-   "description": "Reformed Agent: a Rust port of Hermes Agent that runs without Python or Node.js.",
+   "name": "wzc520pyfm/open-intelligent-ui",
+   "url": "https://github.com/wzc520pyfm/open-intelligent-ui",
+   "language": "TypeScript",
+   "description": "Intelligent Generative UI without a component catalog — the model builds pages on UI SDK and DESIGN.md.",
    "keywords": [
-    "AI agent"
+    "UI framework"
    ],
    "trendshift_pos": 1,
-   "stars": 2058,
+   "stars": 2097,
    "fork": false,
    "parent_name": "",
-   "one_liner": "A high-performance Rust port of the Hermes Agent designed to operate without Python or Node.js dependencies.",
+   "one_liner": "A generative UI framework that dynamically constructs interfaces using LLMs without requiring a pre-defined component catalog.",
    "bullets": [
-    "Built entirely in Rust for memory safety and low-latency execution.",
-    "Eliminates runtime overhead by removing Python/Node.js dependency chains.",
-    "Designed for resource-constrained environments requiring agentic autonomy.",
-    "Focuses on native execution of agentic workflows."
-   ],
-   "indicators": {
-    "market": 0,
-    "ai_dev": 2,
-    "ai_econ": 1
-   }
-  },
-  {
-   "name": "git-wallet/gitwallet",
-   "url": "https://github.com/git-wallet/gitwallet",
-   "language": "JavaScript",
-   "description": "GitWallet — non-custodial multi-chain crypto wallet for Android. 14 blockchains, AI assistant, trading bot. Keys stay on your phone.",
-   "keywords": [],
-   "trendshift_pos": 10,
-   "stars": 256,
-   "fork": false,
-   "parent_name": "",
-   "one_liner": "A non-custodial, multi-chain mobile crypto wallet featuring an integrated AI assistant and automated trading capabilities.",
-   "bullets": [
-    "Supports 14 distinct blockchains with a non-custodial security model.",
-    "Integrates an AI assistant for transaction guidance and portfolio management.",
-    "Includes an automated trading bot for decentralized finance (DeFi) operations.",
-    "Ensures private keys remain locally stored on the user's device."
-   ],
-   "indicators": {
-    "market": 2,
-    "ai_dev": 1,
-    "ai_econ": 2
-   }
-  },
-  {
-   "name": "poteto/noodle",
-   "url": "https://github.com/poteto/noodle",
-   "language": "Go",
-   "description": "Orchestrate agents using skills",
-   "keywords": [
-    "AI agent"
-   ],
-   "trendshift_pos": 20,
-   "stars": 1508,
-   "fork": false,
-   "parent_name": "",
-   "one_liner": "A Go-based orchestration framework designed to manage and coordinate complex agentic workflows using modular skills.",
-   "bullets": [
-    "Written in Go for high concurrency and efficient infrastructure management.",
-    "Provides a structured interface for defining and chaining agent skills.",
-    "Simplifies the orchestration of multi-agent systems in production environments.",
-    "Ideal for building scalable agentic backends and automation pipelines."
-   ],
-   "indicators": {
-    "market": 0,
-    "ai_dev": 2,
-    "ai_econ": 1
-   }
-  },
-  {
-   "name": "shinyobjectz/raea",
-   "url": "https://github.com/shinyobjectz/raea",
-   "language": "TypeScript",
-   "description": "Render Anything Engine: tell your AI what to make. Videos, motion graphics, 3D and games as React and TypeScript, rendered on your own GPU. Rust + Bevy, macOS, Linux and Windows.",
-   "keywords": [],
-   "trendshift_pos": 6,
-   "stars": 7958,
-   "fork": false,
-   "parent_name": "",
-   "one_liner": "A Render Anything Engine that allows AI to generate 3D, motion graphics, and games using React and TypeScript.",
-   "bullets": [
-    "Utilizes Rust and the Bevy game engine for high-performance GPU rendering.",
-    "Exposes a React/TypeScript API for AI-driven visual content generation.",
-    "Supports cross-platform rendering on macOS, Linux, and Windows.",
-    "Enables programmatic creation of complex visual assets via agentic prompts."
+    "Built with TypeScript, leveraging LLM-driven component generation.",
+    "Decouples UI logic from static design files by interpreting SDK-based design constraints.",
+    "Enables rapid prototyping of agentic interfaces where the UI adapts to the user's intent in real-time.",
+    "Reduces frontend development overhead for AI-native applications."
    ],
    "indicators": {
     "market": 1,
@@ -98,25 +27,98 @@
    }
   },
   {
-   "name": "iddictive/Whisper-Killer",
-   "url": "https://github.com/iddictive/Whisper-Killer",
-   "language": "Swift",
-   "description": "Free Apple Silicon macOS dictation & live streaming (Parakeet, Cohere, Whisper, MLX), offline Live Translator, local diarization & BYOK AI.",
-   "keywords": [],
-   "trendshift_pos": 5,
-   "stars": 125,
+   "name": "Taichu-AI/ZDTaichu5.1-4B",
+   "url": "https://github.com/Taichu-AI/ZDTaichu5.1-4B",
+   "language": "Python",
+   "description": "ZDTaichu5.1-4B: A Multimodal Foundation Model for Physical World Understanding and Long-Horizon Embodied Action",
+   "keywords": [
+    "Robotics"
+   ],
+   "trendshift_pos": 8,
+   "stars": 3357,
    "fork": false,
    "parent_name": "",
-   "one_liner": "An offline, privacy-focused dictation and translation tool for Apple Silicon utilizing local MLX models.",
+   "one_liner": "A multimodal foundation model specifically optimized for physical world understanding and long-horizon embodied AI tasks.",
    "bullets": [
-    "Leverages Apple Silicon's Neural Engine via MLX for local AI inference.",
-    "Supports real-time live translation, diarization, and dictation without cloud APIs.",
-    "Integrates multiple models including Parakeet, Cohere, and Whisper.",
-    "Provides a secure, BYOK (Bring Your Own Key) architecture for local data processing."
+    "Compact 4B parameter architecture designed for edge deployment and real-time reasoning.",
+    "Focuses on spatial-temporal awareness for robotics and physical world interaction.",
+    "Supports long-horizon planning, essential for complex agentic workflows in industrial or logistics settings.",
+    "Bridges the gap between high-level LLM reasoning and low-level physical execution."
    ],
    "indicators": {
-    "market": 0,
-    "ai_dev": 1,
+    "market": 1,
+    "ai_dev": 2,
+    "ai_econ": 2
+   }
+  },
+  {
+   "name": "google/osv-scanner",
+   "url": "https://github.com/google/osv-scanner",
+   "language": "Go",
+   "description": "Vulnerability scanner written in Go which uses the data provided by https://osv.dev",
+   "keywords": [],
+   "trendshift_pos": 13,
+   "stars": 12066,
+   "fork": false,
+   "parent_name": "",
+   "one_liner": "A robust vulnerability scanner that leverages the Open Source Vulnerabilities (OSV) database to secure software supply chains.",
+   "bullets": [
+    "Written in Go for high-performance, cross-platform security auditing.",
+    "Integrates directly with the OSV.dev API to provide up-to-date vulnerability intelligence.",
+    "Essential infrastructure tool for fintech and enterprise environments to ensure dependency compliance.",
+    "Automates the detection of CVEs in complex dependency trees."
+   ],
+   "indicators": {
+    "market": 2,
+    "ai_dev": 0,
+    "ai_econ": 1
+   }
+  },
+  {
+   "name": "colombo-77/Trapman",
+   "url": "https://github.com/colombo-77/Trapman",
+   "language": "JavaScript",
+   "description": "Endless honeypot maze for AI attack agents",
+   "keywords": [],
+   "trendshift_pos": 20,
+   "stars": 851,
+   "fork": false,
+   "parent_name": "",
+   "one_liner": "An adversarial honeypot framework designed to detect, trap, and analyze malicious AI attack agents.",
+   "bullets": [
+    "JavaScript-based architecture for deploying deceptive environments.",
+    "Functions as a security layer to identify prompt injection and automated scraping attempts.",
+    "Provides telemetry on how AI agents interact with and attempt to exploit web infrastructure.",
+    "Critical for securing LLM-integrated services against adversarial probing."
+   ],
+   "indicators": {
+    "market": 1,
+    "ai_dev": 2,
+    "ai_econ": 1
+   }
+  },
+  {
+   "name": "ThingBoot/thingboot-device-esp-idf-sdk",
+   "url": "https://github.com/ThingBoot/thingboot-device-esp-idf-sdk",
+   "language": "C++",
+   "description": "Standalone ESP-IDF IoT firmware SDK for ESP32 / ESP32-S3 / ESP32-C6 / ESP32-C3 / ESP32-C2 — Wi-Fi, Ethernet, 4G Cat.1 and Bluetooth Mesh, with MQTT, OTA, BLE provisioning, LAN control and private deployment",
+   "keywords": [
+    "Embedded"
+   ],
+   "trendshift_pos": 7,
+   "stars": 1300,
+   "fork": false,
+   "parent_name": "",
+   "one_liner": "A comprehensive, standalone IoT firmware SDK for ESP32 series chips, optimized for industrial-grade connectivity and provisioning.",
+   "bullets": [
+    "C++ based SDK supporting ESP-IDF, covering Wi-Fi, Bluetooth Mesh, and 4G Cat.1.",
+    "Includes built-in MQTT, OTA update mechanisms, and secure BLE provisioning.",
+    "Designed for scalable infrastructure deployment in smart environments and industrial IoT.",
+    "Provides a stable foundation for edge-computing devices that require reliable cloud connectivity."
+   ],
+   "indicators": {
+    "market": 2,
+    "ai_dev": 0,
     "ai_econ": 1
    }
   }
