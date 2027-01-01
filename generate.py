@@ -2031,6 +2031,25 @@ def fetch_fred_2y():
             "labels": labels}
 
 
+def _yf_history(ticker, period="10y"):
+    """yfinance daily history with a short retry for SQLite lock contention.
+
+    On a cold CI runner yfinance lazily creates its tz/cookie SQLite caches on
+    first use, so parallel workers hit "sqlite3.OperationalError: database is
+    locked" — which the indicator try/except turned into silent nulls for
+    S&P 500 and Dow Jones. The first call is warmed up single-threaded in
+    fetch_indicators(); this retry absorbs any residual contention. Other
+    errors still fail immediately."""
+    import yfinance as yf
+    for attempt in range(3):
+        try:
+            return yf.Ticker(ticker).history(period=period)
+        except Exception as exc:
+            if "database is locked" not in str(exc).lower() or attempt == 2:
+                raise
+            time.sleep(0.5 * (attempt + 1))
+
+
 def fetch_indicator(item):
     """Fetch one indicator. Returns a dict; failures yield status n/a."""
     result = {
@@ -2046,8 +2065,7 @@ def fetch_indicator(item):
         if item.get("fred"):
             result.update(fetch_fred_2y())
             return result
-        import yfinance as yf
-        hist = yf.Ticker(item["ticker"]).history(period="10y")
+        hist = _yf_history(item["ticker"])
         if hist is None or hist.empty:
             raise ValueError("empty history")
         series = hist["Close"].dropna()
@@ -2076,16 +2094,35 @@ def fetch_indicator(item):
 
 
 def fetch_indicators():
+    # The first yfinance call must run single-threaded, before any pool is
+    # created: a fresh runner has no yfinance SQLite caches yet, and eight
+    # workers initializing them at once lose with "database is locked" (this
+    # silently zeroed S&P 500 and Dow Jones in CI). Fetch the first real
+    # yfinance item alone and reuse that result in the group loop, so no
+    # extra request is made; the rest of each group stays concurrent.
+    warm_item = None
+    for group in INDICATOR_GROUPS:
+        warm_item = next((i for i in group["items"] if not i.get("fred")), None)
+        if warm_item is not None:
+            break
+    prefetched = {}
+    if warm_item is not None:
+        prefetched[warm_item["label"]] = fetch_indicator(warm_item)
+
     groups = []
     for group in INDICATOR_GROUPS:
         log.info("Fetching indicators: %s", group["name"])
-        with ThreadPoolExecutor(max_workers=8) as pool:
-            futures = {pool.submit(fetch_indicator, item): item
-                       for item in group["items"]}
-            results = {}
-            for fut in as_completed(futures):
-                item = futures[fut]
-                results[item["label"]] = fut.result()
+        results = {item["label"]: prefetched[item["label"]]
+                   for item in group["items"] if item["label"] in prefetched}
+        pending = [item for item in group["items"]
+                   if item["label"] not in prefetched]
+        if pending:
+            with ThreadPoolExecutor(max_workers=8) as pool:
+                futures = {pool.submit(fetch_indicator, item): item
+                           for item in pending}
+                for fut in as_completed(futures):
+                    item = futures[fut]
+                    results[item["label"]] = fut.result()
         groups.append({
             "name": group["name"],
             "items": [results[i["label"]] for i in group["items"]],
